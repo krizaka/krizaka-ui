@@ -21,7 +21,7 @@ export function LoaderGlyph({ state = "loading", value, ...props }: Readonly<Loa
   const known = typeof value === "number" && Number.isFinite(value);
   const fill = state !== "loading" ? 100 : known ? Math.round(Math.min(1, Math.max(0, value)) * 100) : null;
   return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden data-state={state} data-progress={fill === null ? undefined : fill} {...props}>
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden data-state={state} data-progress={fill ?? undefined} {...props}>
       <path d={HEX} stroke="currentColor" strokeOpacity="0.22" strokeWidth="2.2" strokeLinejoin="round" />
       <path
         d={HEX}

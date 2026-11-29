@@ -130,7 +130,7 @@ export function DesktopWindow({
   const sideShown = sideOpen;
   const inspShown = hasInspector && inspOpen;
 
-  const keys = { sidebar: shortcuts?.sidebar === undefined ? "mod+b" : shortcuts.sidebar, inspector: shortcuts?.inspector === undefined ? "mod+i" : shortcuts.inspector };
+  const keys = { sidebar: shortcuts?.sidebar ?? "mod+b", inspector: shortcuts?.inspector ?? "mod+i" };
   const map: Record<string, () => void> = {};
   if (keys.sidebar) map[keys.sidebar] = () => setSideOpen(!sideOpen);
   if (keys.inspector && hasInspector) map[keys.inspector] = () => setInspOpen(!inspOpen);

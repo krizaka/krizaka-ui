@@ -1171,7 +1171,7 @@ function shapeOf<T extends RowData>(props: DataTableProps<T>) {
   const typed = columns.some((c) => c.type || c.priority);
   const list = phone === "list" && L !== "table";
   const hasExpander = Boolean(renderDetail || getSubRows);
-  const maxPriority = columns.reduce<1 | Priority>((max, column) => (priorityOf(column) > max ? priorityOf(column) : max), 1);
+  const maxPriority = columns.reduce<1 | Priority>((max, column) => Math.max(max, priorityOf(column)) as 1 | Priority, 1);
   const titleColumn = columns.find((col) => cardOf(col) === "title") ?? columns[0];
   const listAway = list ? columns.filter((col) => placeOf(titleColumn, col) === "away" && priorityOf(col) === 1) : [];
   const facts = list ? columns.filter((col) => placeOf(titleColumn, col) === "facts") : [];

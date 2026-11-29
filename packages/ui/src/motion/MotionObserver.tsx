@@ -35,12 +35,15 @@ export function MotionObserver({ settle = true, pauseOffscreen = true }: Readonl
     const reduce = globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let settleTimer: ReturnType<typeof setTimeout> | undefined;
-    const ready = () => (settleTimer = setTimeout(() => root.setAttribute("data-motion", "ready"), SETTLE_MS));
-    if (settle && !reduce && root.getAttribute("data-motion") !== "ready") {
-      root.setAttribute("data-motion", "settling");
+    const setReady = () => {
+      root.dataset.motion = "ready";
+    };
+    const ready = () => (settleTimer = setTimeout(setReady, SETTLE_MS));
+    if (settle && !reduce && root.dataset.motion !== "ready") {
+      root.dataset.motion = "settling";
       if (document.readyState === "complete") ready();
       else window.addEventListener("load", ready, { once: true });
-    } else root.setAttribute("data-motion", "ready");
+    } else root.dataset.motion = "ready";
 
     const revealIo = reduce
       ? null

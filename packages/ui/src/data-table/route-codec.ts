@@ -79,7 +79,8 @@ type Change = { sort?: RouteSort; filters?: DataTableFilterState; page?: number 
 
 /** Replaces the table's filter parameters: none when they equal the defaults, a marker when they were all cleared. */
 function writeFilters(params: URLSearchParams, key: string, filters: DataTableFilterState, defaults: RouteDefaults): void {
-  for (const name of [...params.keys()]) if (name.startsWith(filterPrefix(key)) || name === clearedFilters(key)) params.delete(name);
+  const stale = [...params.keys()].filter((name) => name.startsWith(filterPrefix(key)) || name === clearedFilters(key));
+  for (const name of stale) params.delete(name);
   if (sameFilters(filters, defaults.filters ?? {})) return;
   let written = 0;
   for (const [column, value] of Object.entries(filters)) {

@@ -104,8 +104,8 @@ export function useKrizakaFormCore<S extends FormSchema, R>(definition: KrizakaF
       let result: unknown;
       try {
         result = await latest.current.options.onSubmit?.(parsed.value as FormOutput<S>);
-      } catch (thrown) {
-        apply(isFormProblem(thrown) ? thrown : { code: "server" });
+      } catch (error_) {
+        apply(isFormProblem(error_) ? error_ : { code: "server" });
         return;
       }
       if (result && typeof result === "object" && "ok" in result && (result as FormActionResult).ok === false) {

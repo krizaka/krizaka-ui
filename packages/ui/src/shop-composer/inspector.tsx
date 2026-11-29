@@ -44,7 +44,7 @@ function Words({ section, m, run }: Readonly<Pick<InspectorProps, "section" | "r
             maxLength={600}
             value={text[name]?.[lang] ?? ""}
             onChange={(e) => {
-              const next = { ...(text[name] ?? {}), [lang]: e.target.value || undefined };
+              const next = { ...text[name], [lang]: e.target.value || undefined };
               const empty = !next.fr && !next.en;
               run({ type: "setText", key: section.key, field: name, value: empty ? undefined : next }, `text:${section.key}:${name}:${lang}`);
             }}

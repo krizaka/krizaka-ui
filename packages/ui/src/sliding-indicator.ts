@@ -4,7 +4,7 @@
 // items keep their own active style, so nothing flashes.
 import * as React from "react";
 
-const useIsoLayoutEffect = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
+const useIsoLayoutEffect = typeof globalThis.window === "undefined" ? React.useEffect : React.useLayoutEffect;
 
 /**
  * `item`: the selector of an item; `active`: of the current one, where the light rests; `prefer`: an item that, when
@@ -17,7 +17,7 @@ export function useSlidingIndicator<T extends HTMLElement>({ item, active, prefe
     const list = ref.current;
     if (!list) return;
     if (!(target instanceof HTMLElement) || !list.contains(target)) {
-      list.removeAttribute("data-indicator");
+      delete list.dataset.indicator;
       return;
     }
     const a = target.getBoundingClientRect();
@@ -26,7 +26,7 @@ export function useSlidingIndicator<T extends HTMLElement>({ item, active, prefe
     list.style.setProperty("--kz-ind-y", `${a.top - b.top + list.scrollTop}px`);
     list.style.setProperty("--kz-ind-w", `${a.width}px`);
     list.style.setProperty("--kz-ind-h", `${a.height}px`);
-    list.setAttribute("data-indicator", "on");
+    list.dataset.indicator = "on";
   }, []);
   const rest = React.useCallback(
     () => {

@@ -298,7 +298,8 @@ export function Combobox(props: ComboboxProps) {
   const onPaste = (event: React.ClipboardEvent<HTMLInputElement>) => {
     if (!separators?.length || !multiple) return;
     const text = event.clipboardData.getData("text");
-    const parts = text.split(new RegExp(`[${separators.map((c) => c.replaceAll(/[\\\]^-]/g, "\\$&")).join("")}\\n]`)).map((p) => p.trim()).filter(Boolean);
+    const escaped = separators.map((c) => c.replaceAll(/[\\\]^-]/g, String.raw`\$&`)).join("");
+    const parts = text.split(new RegExp(String.raw`[${escaped}\n]`)).map((p) => p.trim()).filter(Boolean);
     if (parts.length < 2) return;
     event.preventDefault();
     const next = [...values];
