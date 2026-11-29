@@ -201,7 +201,7 @@ export function TabsContent({ className, ...props }: Readonly<React.ComponentPro
 export function isTabActive(current: string, href: string, exact = false): boolean {
   const split = (value: string) => {
     const url = new URL(value.split("#")[0]!, "https://tabs.invalid");
-    return { path: url.pathname.replace(/\/+$/, "") || "/", search: url.searchParams };
+    return { path: (() => { let end = url.pathname.length; while (end > 0 && url.pathname[end - 1] === "/") end--; return url.pathname.slice(0, end); })() || "/", search: url.searchParams };
   };
   const here = split(current);
   const target = split(href);

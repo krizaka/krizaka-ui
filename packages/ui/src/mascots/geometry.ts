@@ -51,7 +51,7 @@ export interface BirdGeometry {
   readonly parcel?: readonly [string, string, string];
 }
 
-const mirror = (d: string) => d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (_, x: string, y: string) => `${120 - Number(x)} ${y}`);
+const mirror = (d: string) => d.replace(/(-?(?<!\d)\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (_, x: string, y: string) => `${120 - Number(x)} ${y}`);
 
 const falconWing = "M29 58 C17 68 19 88 37 86 C31 76 31 66 29 58 Z";
 const pigeonWing = "M36 58 C20 50 16 80 38 84 C34 74 34 66 36 58 Z";

@@ -176,7 +176,7 @@ function parseColorWithAlpha(text: string): Rgba | null {
 
   const components =
     /^rgba?\(([^)]+)\)$/.exec(value)?.[1] ??
-    /^color\(srgb\s+([^)]+)\)$/.exec(value)?.[1];
+    /^color\(srgb\s+([^)\s][^)]*)\)$/.exec(value)?.[1];
   if (!components) return [...color, 1];
 
   const [channels, slashAlpha] = components.split("/");

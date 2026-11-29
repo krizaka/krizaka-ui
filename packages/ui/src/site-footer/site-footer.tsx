@@ -89,7 +89,7 @@ export const siteFooter = tv({
   defaultVariants: { variant: "site", tone: "product" },
 });
 
-const bare = (p: string) => p.replace(/^\/(en|fr)(?=\/|$)/, "").replace(/\/+$/, "") || "/";
+const bare = (p: string) => { const s = p.replace(/^\/(en|fr)(?=\/|$)/, ""); let end = s.length; while (end > 0 && s[end - 1] === "/") end--; return s.slice(0, end) || "/"; };
 
 /** Is `href` (an absolute family address) the page `path` of the site at `siteUrl`? Locale prefix and trailing slash do not count. */
 function isThisPage(href: string, siteUrl: string, path: string): boolean {

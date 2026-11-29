@@ -23,7 +23,7 @@ let base: string | null = null;
  * (`https://www.krizaka.com/maps/v1`, a rewrite of the site) — no cross-origin request at all. Absolute URL, no trailing slash.
  */
 export function setMapAssetsBase(url: string | null) {
-  base = url ? url.replace(/\/+$/, "") : null;
+  base = url ? ((s: string) => { let end = s.length; while (end > 0 && s[end - 1] === "/") end--; return s.slice(0, end); })(url) : null;
 }
 
 /** The tiles and glyphs the maps read now: the CDN's, or under the base set by `setMapAssetsBase`. */
