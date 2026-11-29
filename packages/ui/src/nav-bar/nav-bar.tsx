@@ -511,7 +511,7 @@ export type NavBarFamilyProps = {
  * or ↓ (never on hover); ↑ ↓ walk the sites, Escape closes and returns the focus. Hidden below `md`: place a second
  * `NavBar.Family` as the last child of `NavBar.Mobile`, where it renders as the panel's last group.
  */
-export function NavBarFamily({ current, labels = familyLabels.en, defaultOpen, className }: Readonly<NavBarFamilyProps>) {
+function FamilySwitcher({ current, labels = familyLabels.en, defaultOpen, className }: Readonly<NavBarFamilyProps>) {
   const inMobile = React.useContext(MobileContext);
   const id = React.useId();
   const groups = sitesByGroup();
@@ -593,6 +593,9 @@ export function NavBarFamily({ current, labels = familyLabels.en, defaultOpen, c
   );
 }
 
+/** @deprecated No site carries the family switcher any more (2026-10-22): see `FamilySwitcher`'s notes above. Removed in the next minor. */
+export const NavBarFamily = FamilySwitcher;
+
 export type NavBarBadgeProps = React.ComponentProps<"span"> & {
   /** The environment, when it is not production (`DEV`). */
   env?: string;
@@ -664,7 +667,8 @@ export function NavBarRepo({ label, className, ...props }: Readonly<NavBarRepoPr
 export const NavBar = {
   Root: NavBarRoot,
   Brand: NavBarBrand,
-  Family: NavBarFamily,
+  /** @deprecated No site carries the family switcher any more (2026-10-22). Removed in the next minor. */
+  Family: FamilySwitcher,
   Badge: NavBarBadge,
   Items: NavBarItems,
   Link: NavBarLink,

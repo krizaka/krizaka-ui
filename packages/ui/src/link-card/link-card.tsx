@@ -4,7 +4,10 @@ import type * as React from "react";
 
 import { BlockLink, isExternal, type LinkComponent } from "../block-link";
 import { cn } from "../cn";
+import { withoutIgnoredProps } from "../deprecated";
 import { ArrowGlyph, ExternalGlyph } from "../glyphs";
+
+const IGNORED = ["hover"] as const;
 
 export type LinkCardProps = Omit<React.ComponentProps<"a">, "title" | "href"> & {
   /** Where the card leads. An absolute URL opens in a new tab, with the external mark. */
@@ -40,19 +43,15 @@ export type LinkCardProps = Omit<React.ComponentProps<"a">, "title" | "href"> & 
   /** The app's link component for internal addresses (Next's `Link`); an `<a>` otherwise. */
   linkAs?: LinkComponent;
   /** @deprecated Since 3.31 (krizaka-ui#393): does nothing — every card has the one quiet hover. Removed in 4.0. */
-  hover?: CardHover;
+  hover?: "light" | "quiet";
 };
 
 /** @deprecated Since 3.31 (krizaka-ui#393): a card has one quiet hover; the values are accepted and ignored. */
 export type CardHover = "light" | "quiet";
 
-/** @deprecated Since 3.31 (krizaka-ui#393): there is one hover, so no class says it. Always `undefined`. */
-export function cardHoverClass(_hover?: CardHover): string | undefined {
-  return undefined;
-}
-
 /** An entry point: the whole card is one link — icon, title, sentence, the way in. Its surface and hairline go one step up under the pointer; nothing moves. */
-export function LinkCard({ href, title, description, icon, meta, cta, extra, titleAs: Title = "h3", layout = "row", footerAlign = "bottom", linkAs, hover, className, ...props }: Readonly<LinkCardProps>) {
+export function LinkCard({ href, title, description, icon, meta, cta, extra, titleAs: Title = "h3", layout = "row", footerAlign = "bottom", linkAs, className, ...rest }: Readonly<LinkCardProps>) {
+  const props = withoutIgnoredProps(rest, IGNORED);
   const external = isExternal(href);
   return (
     <BlockLink

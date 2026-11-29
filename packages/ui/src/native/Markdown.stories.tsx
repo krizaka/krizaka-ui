@@ -3,7 +3,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import AiStreamExample from "../../registry/examples/markdown/native/ai-stream";
 import BasicExample from "../../registry/examples/markdown/native/basic";
 import WideTableExample from "../../registry/examples/markdown/native/wide-table";
-import { Markdown } from "./markdown";
 import { nativeFrame } from "./story-frame";
 
 /**
@@ -12,10 +11,8 @@ import { nativeFrame } from "./story-frame";
  */
 const meta = {
   title: "Native/Markdown",
-  component: Markdown,
   decorators: [nativeFrame],
-  args: { children: "" },
-} satisfies Meta<typeof Markdown>;
+} satisfies Meta;
 export default meta;
 
 type Story = StoryObj<typeof meta>;

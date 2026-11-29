@@ -103,7 +103,7 @@ export type ServiceCardProps = Omit<React.ComponentProps<"article">, "title" | "
   variant?: "default" | "index";
   /**
    * `variant="index"`: `list` lays the card out as a row for a single column (the media on the left from `sm`).
-   * @deprecated Since 3.64: use `ServicesSection variant="menu"` of `@krizaka/ui/shop/services` (the compact price board). Removed in 4.0.0.
+   * The `list` value is deprecated since 3.64: use `ServicesSection variant="menu"` of `@krizaka/ui/shop/services` (the compact price board). Removed in 4.0.0.
    * @default "grid"
    */
   density?: "grid" | "list";
