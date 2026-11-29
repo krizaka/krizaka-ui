@@ -1,5 +1,14 @@
 # @krizaka/ui
 
+## 5.3.6
+
+### Patch Changes
+
+- [#1128](https://github.com/krizaka/krizaka-ui/pull/1128) [`1cd795b`](https://github.com/krizaka/krizaka-ui/commit/1cd795b8eca148a647cf32995a4b0fdb5d6363d1) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - Internal: the deprecated entries no longer lean on their own deprecated symbols (`withoutIgnoredProps` keeps the ignored `hover` and `light` props off the DOM; the style objects keep their exports). No change for consumers.
+- Updated dependencies []:
+  - @krizaka/tailwind@5.3.6
+  - @krizaka/tokens@5.3.6
+
 ## 5.3.5
 
 ### Patch Changes
