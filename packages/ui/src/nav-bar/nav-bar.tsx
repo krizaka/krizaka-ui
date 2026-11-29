@@ -504,7 +504,7 @@ export type NavBarFamilyProps = {
 };
 
 /**
- * @deprecated No site carries the family switcher any more (2026-10-22): krizaka.com is the only way back between the Krizaka sites, through the footer's « A Krizaka project » line. Removed in the next minor; `krizaka/no-family-switcher` refuses it.
+ * Deprecated through `NavBarFamily` and `NavBar.Family`: no site carries the family switcher any more (2026-10-22), krizaka.com is the only way back between the Krizaka sites, through the footer's « A Krizaka project » line. Removed in the next minor; `krizaka/no-family-switcher` refuses it.
  *
  * The family switcher, attached to the brand (place it right after `NavBar.Brand`): a chevron that opens every site of
  * Krizaka grouped — Krizaka · Products · Open source · GitHub — the current one marked. It opens on click, Enter, Space
@@ -593,7 +593,10 @@ function FamilySwitcher({ current, labels = familyLabels.en, defaultOpen, classN
   );
 }
 
-/** @deprecated No site carries the family switcher any more (2026-10-22): see `FamilySwitcher`'s notes above. Removed in the next minor. */
+/**
+ * The family switcher, attached to the brand.
+ * @deprecated No site carries the family switcher any more (2026-10-22): krizaka.com is the only way back. Removed in the next minor; `krizaka/no-family-switcher` refuses it.
+ */
 export const NavBarFamily = FamilySwitcher;
 
 export type NavBarBadgeProps = React.ComponentProps<"span"> & {
