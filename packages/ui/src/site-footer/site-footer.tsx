@@ -89,13 +89,13 @@ export const siteFooter = tv({
   defaultVariants: { variant: "site", tone: "product" },
 });
 
-const bare = (p: string) => p.replace(/^\/(en|fr)(?=\/|$)/, "").replace(/\/+$/, "") || "/";
+const bare = (p: string) => `/${p.split(/[?#]/)[0]!.replace(/^\/(en|fr)(?=\/|$)/, "").split("/").filter(Boolean).join("/")}`;
 
 /** Is `href` (an absolute family address) the page `path` of the site at `siteUrl`? Locale prefix and trailing slash do not count. */
 function isThisPage(href: string, siteUrl: string, path: string): boolean {
   try {
     const target = new URL(href);
-    return target.host === new URL(siteUrl).host && bare(target.pathname) === bare(path.split(/[?#]/)[0]!);
+    return target.host === new URL(siteUrl).host && bare(target.pathname) === bare(path);
   } catch {
     return false;
   }
@@ -340,7 +340,7 @@ export function SiteFooter({
   );
 }
 
-const isCurrent = (l: FooterLink, path?: string) => path !== undefined && !l.external && bare(l.href.split(/[?#]/)[0]!) === bare(path.split(/[?#]/)[0]!);
+const isCurrent = (l: FooterLink, path?: string) => path !== undefined && !l.external && bare(l.href) === bare(path);
 
 /** The configured bottom line: the mark beside the legal identity, the version, the legal links and the socials. */
 function ConfigBottom({

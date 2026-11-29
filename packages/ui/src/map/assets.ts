@@ -2,7 +2,9 @@
 // No API key, no metered service: one file per region, read by HTTP range requests. A new extract is a new file (its
 // build date in the name) and a new default here.
 
-const CDN = "https://krizaka-assets.b-cdn.net/maps/v1";
+import { trimTrailingSlashes } from "../trim-trailing-slashes";
+
+const CDN ="https://krizaka-assets.b-cdn.net/maps/v1";
 
 /** The basemap extracts: OpenStreetMap data built by Protomaps (ODbL). `world` up to zoom 6, `quebec` (Montréal–Québec) up to 14. */
 export const MAP_TILES = {
@@ -23,7 +25,7 @@ let base: string | null = null;
  * (`https://www.krizaka.com/maps/v1`, a rewrite of the site) — no cross-origin request at all. Absolute URL, no trailing slash.
  */
 export function setMapAssetsBase(url: string | null) {
-  base = url ? url.replace(/\/+$/, "") : null;
+  base = url ? trimTrailingSlashes(url) : null;
 }
 
 /** The tiles and glyphs the maps read now: the CDN's, or under the base set by `setMapAssetsBase`. */

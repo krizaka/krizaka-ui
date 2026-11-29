@@ -13,7 +13,7 @@ const section = `${BEGIN}\n${lifeCss()}\n${END}`;
 const css = readFileSync(file, "utf8");
 const a = css.indexOf(BEGIN);
 const b = css.indexOf(END);
-const next = a < 0 ? `${css.replace(/\n*$/, "\n")}\n/* Mascot life — the Flock's birds at ease, in character (Mascot \`life\`). */\n${section}\n` : `${css.slice(0, a)}${section}${css.slice(b + END.length)}`;
+const next = a < 0 ? `${css.trimEnd()}\n\n/* Mascot life — the Flock's birds at ease, in character (Mascot \`life\`). */\n${section}\n` : `${css.slice(0, a)}${section}${css.slice(b + END.length)}`;
 if (process.argv.includes("--check")) {
   if (next !== css) {
     console.error("src/blocks.css is out of date with src/mascots/life.ts: run `node scripts/gen-mascot-life.mjs`");

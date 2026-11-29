@@ -33,7 +33,7 @@ const LINK_START = "https://";
 /** A line of markdown as a reader reads it: links keep their words, backticks and emphasis go. */
 export function plain(md: string): string {
   return md
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/\[([^[\]]*)\]\([^)]{0,2000}\)/g, "$1")
     .replace(/`([^`]*)`/g, "$1")
     .replace(/\*\*([^*]+)\*\*/g, "$1")
     .replace(/\s+/g, " ")
@@ -51,7 +51,7 @@ export function tagOf(text: string, fallback: ChangeTag): ChangeTag {
 const clip = (s: string, max = 220) => {
   const first = /^(.{20,}?[.!?])(\s|$)/.exec(s)?.[1];
   if (first && first.length <= max) return first;
-  return s.length <= max ? s : `${s.slice(0, max).replace(/\s+\S*$/, "")}…`;
+  return s.length <= max ? s : `${s.slice(0, max).replace(/\s\S*$/, "").trimEnd()}…`;
 };
 
 /** The first PR a line links to, read from its markdown (`[#293](…/pull/293)`) or a bare URL. */
@@ -82,7 +82,7 @@ export function parseChangesets(md: string, source: string, dateOf: (version: st
   let current: Release | undefined;
   let level: ChangeTag = "change";
   for (const raw of md.split("\n")) {
-    const h2 = /^## (\d+\.\d+\.\d+\S*)\s*$/.exec(raw);
+    const h2 = /^## (\d+\.\d+\.\d\S*)\s*$/.exec(raw);
     if (h2) {
       const date = dateOf(h2[1]);
       current = date ? { source, version: h2[1], date, changes: [] } : undefined;
@@ -104,7 +104,7 @@ export function parseChangesets(md: string, source: string, dateOf: (version: st
   return releases.filter((r) => r.changes.length > 0);
 }
 
-const CONVENTIONAL = /^(feat|fix|perf|security|sec|revert|refactor|docs|chore|ci|test|build|style|deps)(\([^)]*\))?(!)?:\s*(.+)$/i;
+const CONVENTIONAL = /^(feat|fix|perf|security|sec|revert|refactor|docs|chore|ci|test|build|style|deps)(\([^)]*\))?(!)?:\s*(\S.*)$/i;
 const TAG_OF_TYPE: Record<string, ChangeTag> = { feat: "feature", fix: "fix", perf: "change", security: "security", sec: "security", revert: "change" };
 /** Types that are the team's housekeeping, not news for a reader. */
 const QUIET_TYPES = new Set(["refactor", "docs", "chore", "ci", "test", "build", "style", "deps"]);
@@ -114,13 +114,13 @@ export function changeFromTitle(title: string, prUrl?: string): ChangeItem | nul
   const m = CONVENTIONAL.exec(title.trim());
   const type = m?.[1].toLowerCase();
   if (m && type && QUIET_TYPES.has(type) && !m[3]) return null;
-  const body = (m ? m[4] : title).replace(/\s*\(#\d+\)\s*$/, "").trim();
+  const body = (m ? m[4] : title).trim().replace(/\(#\d+\)$/, "").trim();
   const sentence = plain(body.replace(/^./, (c) => c.toUpperCase()));
   const tag = tagOf(m?.[3] ? `${type}!: ${body}` : sentence, type ? (TAG_OF_TYPE[type] ?? "change") : "change");
   const num = /\(#(\d+)\)\s*$/.exec(title)?.[1];
   const prFromTitle = num ? { number: Number(num), url: "" } : undefined;
   const pr = prUrl ? prOf(prUrl) : prFromTitle;
-  return { tag, text: sentence.replace(/[.\s]*$/, "."), pr };
+  return { tag, text: sentence.replace(/(?<![.\s])[.\s]*$/, "."), pr };
 }
 
 /** A GitHub Release body: bullets (`* feat: … by @x in <PR url>`, `- Fix …`), conventional titles tagged, the rest «change». */

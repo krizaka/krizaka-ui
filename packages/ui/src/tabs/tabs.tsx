@@ -7,6 +7,7 @@ import { tv, type VariantProps } from "tailwind-variants";
 import { cn } from "../cn";
 import { useRouteBinding } from "../router";
 import { useSlidingIndicator } from "../sliding-indicator";
+import { trimTrailingSlashes } from "../trim-trailing-slashes";
 
 export const tabs = tv({
   slots: {
@@ -201,7 +202,7 @@ export function TabsContent({ className, ...props }: Readonly<React.ComponentPro
 export function isTabActive(current: string, href: string, exact = false): boolean {
   const split = (value: string) => {
     const url = new URL(value.split("#")[0]!, "https://tabs.invalid");
-    return { path: url.pathname.replace(/\/+$/, "") || "/", search: url.searchParams };
+    return { path: trimTrailingSlashes(url.pathname) || "/", search: url.searchParams };
   };
   const here = split(current);
   const target = split(href);

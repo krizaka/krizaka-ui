@@ -148,7 +148,7 @@ export function parseColor(text: string): [number, number, number] | null {
     const parts = rgb.split(/[\s,/]+/).filter(Boolean).slice(0, 3).map((p) => (p.endsWith("%") ? (Number.parseFloat(p) / 100) * 255 : Number.parseFloat(p)));
     return parts.length === 3 && parts.every(Number.isFinite) ? (parts as [number, number, number]) : null;
   }
-  const srgb = /^color\(srgb\s+([^)]+)\)$/.exec(value)?.[1];
+  const srgb = /^color\(srgb\s+([^)\s][^)]*)\)$/.exec(value)?.[1];
   if (srgb) {
     const parts = srgb.split(/[\s/]+/).filter(Boolean).slice(0, 3).map((p) => Number.parseFloat(p) * 255);
     return parts.length === 3 && parts.every(Number.isFinite) ? (parts as [number, number, number]) : null;
