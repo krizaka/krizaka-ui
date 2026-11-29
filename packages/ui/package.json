@@ -1720,9 +1720,9 @@
       ]
     },
     {
-      "name": "./site-footer (the family's marks, still) // 2026-11-18: rows A–E of FamilyFooter, 11 → 11.7 kB (krizaka-internal#3562); 2026-11-29: 11.75 kB, the shared trailing-slash loop replaces a backtracking regex (krizaka-internal#5290)",
+      "name": "./site-footer (the family's marks, still) // 2026-11-18: rows A–E of FamilyFooter, 11 → 11.7 kB (krizaka-internal#3562)",
       "path": "dist/site-footer.js",
-      "limit": "11.75 kB",
+      "limit": "11.7 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",

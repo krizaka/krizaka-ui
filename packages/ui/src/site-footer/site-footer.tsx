@@ -15,7 +15,6 @@ import type { LinkComponent } from "../block-link";
 import { BrandLogo } from "../marks/BrandLogo";
 import { columnStatus, familyGroups, orgIdOf } from "../sites/family-groups";
 import { type FamilyLabels, familyLabels, type OrgFacts, siteById, type SiteGroup, type SiteId, type SiteStatus } from "../sites/sites";
-import { trimTrailingSlashes } from "../trim-trailing-slashes";
 import type { FooterLink, SiteFooterConfig } from "./footer-config";
 
 export const siteFooter = tv({
@@ -90,7 +89,7 @@ export const siteFooter = tv({
   defaultVariants: { variant: "site", tone: "product" },
 });
 
-const bare = (p: string) => trimTrailingSlashes(p.split(/[?#]/)[0]!.replace(/^\/(en|fr)(?=\/|$)/, "")) || "/";
+const bare = (p: string) => `/${p.split(/[?#]/)[0]!.replace(/^\/(en|fr)(?=\/|$)/, "").split("/").filter(Boolean).join("/")}`;
 
 /** Is `href` (an absolute family address) the page `path` of the site at `siteUrl`? Locale prefix and trailing slash do not count. */
 function isThisPage(href: string, siteUrl: string, path: string): boolean {

@@ -18,7 +18,7 @@ an entry with itself over time, not with its budget).
 | Foundations | 26 | 63.1 | 111.0 |
 | Forms | 13 | 76.1 | 192.5 |
 | Data display | 12 | 77.3 | 75.5 |
-| Navigation & shell | 29 | 188.2 | 225.2 |
+| Navigation & shell | 29 | 187.9 | 225.1 |
 | Feedback & overlays | 11 | 25.1 | 112.9 |
 | Geolocation & maps | 5 | 24.4 | 34.1 |
 | Media | 10 | 58.9 | 65.6 |
@@ -26,8 +26,8 @@ an entry with itself over time, not with its budget).
 | Identity & people | 9 | 39.3 | 18.1 |
 | Abuse protection | 1 | 5.8 | 5.0 |
 | Conversation & AI | 6 | 67.4 | 32.8 |
-| Page blocks & templates | 37 | 70.1 | 124.5 |
-| Cahier (sites register) | 15 | 81.1 | 76.9 |
+| Page blocks & templates | 37 | 69.9 | 124.5 |
+| Cahier (sites register) | 15 | 80.9 | 76.9 |
 
 | Entry | Domain | Status | Live importers (files) | Paused | Built on by | gzip kB / budget | Tests | Stories | Last change | Verdict | Why |
 | :-- | :-- | :-- | :-- | :-- | --: | :-- | --: | --: | :-- | :-- | :-- |
@@ -126,12 +126,12 @@ an entry with itself over time, not with its budget).
 | `platform-bar` | Navigation & shell | experimental | — | — | — | 0.9 / 0.8 | 1 | 1 | 2026-11-15 | **ask** | unused, new (2026-11-15): its adoption issue? |
 | `rail-nav` | Navigation & shell | beta | — | — | 1 | 5.2 / 3.0 | 1 | 1 | 2026-11-15 | **keep** | built on by app-frame |
 | `settings-layout` | Navigation & shell | beta | Yo 7 Ak 11 Oz 8 | — | 2 | 6.2 / 5.8 | 1 | 2 | 2026-11-29 | **keep** | 26 live importer file(s) |
-| `site-footer` | Navigation & shell | beta | Yo 4 Ak 5 Oz 2 www 3 blog 1 ui 1 java 1 ts 1 motion 1 | — | 3 | 13.9 / 11.8 | 4 | 1 | 2026-11-29 | **keep** | 18 live importer file(s) |
+| `site-footer` | Navigation & shell | beta | Yo 4 Ak 5 Oz 2 www 3 blog 1 ui 1 java 1 ts 1 motion 1 | — | 3 | 13.6 / 11.7 | 4 | 1 | 2026-11-29 | **keep** | 18 live importer file(s) |
 | `split-view` | Navigation & shell | beta | Ak 1 | — | — | 0.8 / 1.0 | 1 | 1 | 2026-11-15 | **keep** | 1 live importer file(s) |
 | `step-progress` | Navigation & shell | beta | motion 2 | — | — | 0.6 / 1.0 | 1 | 2 | 2026-11-15 | **merge** → `stepper` | ADR-006 merge (#675), or deprecated in favour of another entry |
 | `stepper` | Navigation & shell | beta | Yo 5 Oz 1 motion 1 (native: Yo 1) | — | — | 2.1 / 2.0 | 1 | 2 | 2026-11-16 | **keep** | 7 live importer file(s) |
 | `sticky-action` | Navigation & shell | beta | Ak 1 | — | 1 | 0.9 / 1.5 | 1 | 1 | 2026-11-15 | **keep** | 1 live importer file(s) |
-| `tabs` | Navigation & shell | beta | Yo 6 Ak 2 Oz 8 blog 1 ui 3 motion 2 cockpit 3 | — | 1 | 4.9 / 12.3 | 1 | 2 | 2026-11-29 | **keep** | 23 live importer file(s) |
+| `tabs` | Navigation & shell | beta | Yo 6 Ak 2 Oz 8 blog 1 ui 3 motion 2 cockpit 3 | — | 1 | 4.7 / 12.3 | 1 | 2 | 2026-11-29 | **keep** | 23 live importer file(s) |
 | `tree-view` | Navigation & shell | deprecated | cockpit 3 | — | — | 4.9 / 2.5 | 0 | 1 | 2026-11-16 | **merge** → `list` | ADR-006 merge (#675), or deprecated in favour of another entry |
 | `alert` | Feedback & overlays | stable | Yo 56 Ak 53 Oz 25 blog 1 ui 1 cockpit 2 | — | 2 | 0.7 / 1.0 | 1 | 1 | 2026-11-15 | **keep** | 138 live importer file(s) |
 | `confirm-button` | Feedback & overlays | beta | Yo 1 Ak 3 Oz 1 | — | 1 | 4.5 / 4.0 | 1 | 1 | 2026-11-15 | **keep** | 5 live importer file(s) |
@@ -230,7 +230,7 @@ an entry with itself over time, not with its budget).
 | `catalogue-page` | Page blocks & templates | beta | — | — | — | 2.7 / 2.5 | 1 | 1 | 2026-11-15 | **retire** | no live importer, no paused importer, no filed need, no kept entry built on it |
 | `changelog-page` | Page blocks & templates | beta | www 2 ui 3 java 3 | — | — | 3.4 / 2.7 | 2 | 1 | 2026-11-29 | **keep** | 8 live importer file(s) |
 | `clause-demo` | Page blocks & templates | beta | — | — | 1 | 1.5 / 1.1 | 1 | 1 | 2026-11-23 | **ask** | unused, new (2026-11-23): its adoption issue? |
-| `code-block` | Page blocks & templates | beta | Yo 1 Oz 3 www 4 blog 1 ui 3 java 1 ts 1 motion 6 cockpit 2 | — | 2 | 6.2 / 20.3 | 1 | 1 | 2026-11-15 | **keep** | 16 live importer file(s) |
+| `code-block` | Page blocks & templates | beta | Yo 1 Oz 3 www 4 blog 1 ui 3 java 1 ts 1 motion 6 cockpit 2 | — | 2 | 6.0 / 20.3 | 1 | 1 | 2026-11-15 | **keep** | 16 live importer file(s) |
 | `comparison-table` | Page blocks & templates | beta | blog 1 java 1 | — | — | 1.8 / 1.5 | 1 | 1 | 2026-11-15 | **keep** | 2 live importer file(s) |
 | `contact-page` | Page blocks & templates | beta | — | — | — | 0.5 / 0.4 | 1 | 1 | 2026-11-15 | **retire** | no live importer, no paused importer, no filed need, no kept entry built on it |
 | `cover-hero` | Page blocks & templates | beta | — | — | 1 | 4.0 / 2.0 | 1 | 1 | 2026-11-15 | **keep** | built on by shop |
@@ -275,7 +275,7 @@ an entry with itself over time, not with its budget).
 | `grade-stamp` | Cahier (sites register) | beta | — | — | — | 1.6 / 19.4 | 1 | 1 | 2026-11-15 | **ask** | unused, Cahier register (sites) |
 | `margin-layout` | Cahier (sites register) | beta | — | — | — | 0.6 / 0.6 | 1 | 1 | 2026-11-15 | **ask** | unused, Cahier register (sites) |
 | `mascot-quote` | Cahier (sites register) | beta | www 1 | — | 1 | 8.7 / 6.1 | 1 | 1 | 2026-11-15 | **keep** | 1 live importer file(s) |
-| `site-cahier` | Cahier (sites register) | beta | ui 2 | — | — | 23.5 / 17.4 | 1 | 1 | 2026-11-15 | **keep** | 2 live importer file(s) |
+| `site-cahier` | Cahier (sites register) | beta | ui 2 | — | — | 23.3 / 17.4 | 1 | 1 | 2026-11-15 | **keep** | 2 live importer file(s) |
 | `sketch` | Cahier (sites register) | experimental | blog 15 | — | — | 4.0 / 3.0 | 1 | 1 | 2026-11-16 | **keep** | 15 live importer file(s) |
 | `specimen-tag` | Cahier (sites register) | beta | Ak 2 www 3 blog 1 java 1 ts 1 | — | 3 | 1.2 / 0.8 | 1 | 1 | 2026-11-15 | **keep** | 8 live importer file(s) |
 | `speed-lines` | Cahier (sites register) | beta | — | — | — | 1.4 / 1.0 | 1 | 1 | 2026-11-15 | **ask** | unused, Cahier register (sites) |
