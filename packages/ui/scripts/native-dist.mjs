@@ -9,7 +9,21 @@ const dist = resolve(import.meta.dirname, "..", "dist");
 const js = readFileSync(resolve(dist, "native.js"), "utf8");
 const dts = readFileSync(resolve(dist, "native.d.ts"), "utf8");
 
-const specifiers = (source) => [...source.matchAll(/(?:^|\n)\s*(?:import|export)[^"';]*?from\s*["']([^"']+)["']/g)].map((m) => m[1]);
+const specifiers = (source) => [...source.matchAll(/^\s*(?:import|export)[^"';]*?from\s*["']([^"']+)["']/gm)].map((m) => m[1]);
+/** `source` without its line and block comments; a scan with indexOf, so no regex can backtrack across a long comment. */
+function withoutComments(source) {
+  const lines = source.replace(/\/\/.*/g, "");
+  let out = "";
+  let at = 0;
+  for (let open = lines.indexOf("/*"); open >= 0; open = lines.indexOf("/*", at)) {
+    out += lines.slice(at, open);
+    const close = lines.indexOf("*/", open + 2);
+    if (close < 0) return out;
+    at = close + 2;
+  }
+  return out + lines.slice(at);
+}
+const touchesDom = (source) => /\b(document|window|HTMLElement|localStorage|matchMedia)\b/.test(withoutComments(source));
 // @krizaka/pacer/react: the cadence (debounce) shared with the web, a dependency of this package like @krizaka/intl.
 const ALLOWED = new Set(["react", "react/jsx-runtime", "react-native", "react-native-svg", "@krizaka/pacer/react"]);
 
@@ -19,7 +33,7 @@ for (const spec of specifiers(js)) assert.ok(ALLOWED.has(spec), `dist/native.js 
 // package, types only — dist/native.js above still imports nothing of it.
 const DTS_ALLOWED = new Set([...ALLOWED, "@krizaka/organize/contract"]);
 for (const spec of specifiers(dts)) assert.ok(DTS_ALLOWED.has(spec), `dist/native.d.ts imports ${spec}`);
-assert.ok(!/\b(document|window|HTMLElement|localStorage|matchMedia)\b/.test(js.replace(/\/\/.*|\/\*[\s\S]*?\*\//g, "")), "dist/native.js touches the DOM");
+assert.ok(!touchesDom(js), "dist/native.js touches the DOM");
 assert.ok(specifiers(js).includes("react-native"), "dist/native.js does not import react-native");
 console.log(`✓ dist/native.js: no "use client", no DOM; imports ${[...new Set(specifiers(js))].join(", ")}`);
 
@@ -49,8 +63,8 @@ for (const [entry, ...modules] of [
     const chunk = readFileSync(resolve(dist, "native", spec), "utf8");
     assert.ok(!/["']use client["']/.test(chunk), `dist/${spec.slice(3)} carries a "use client" directive`);
     for (const inner of specifiers(chunk)) assert.ok(permitted(inner), `dist/${spec.slice(3)} imports ${inner}`);
-    assert.ok(!/\b(document|window|HTMLElement|localStorage|matchMedia)\b/.test(chunk.replace(/\/\/.*|\/\*[\s\S]*?\*\//g, "")), `dist/${spec.slice(3)} touches the DOM`);
+    assert.ok(!touchesDom(chunk), `dist/${spec.slice(3)} touches the DOM`);
   }
-  assert.ok(!/\b(document|window|HTMLElement|localStorage|matchMedia)\b/.test(code.replace(/\/\/.*|\/\*[\s\S]*?\*\//g, "")), `dist/native/${entry}.js touches the DOM`);
+  assert.ok(!touchesDom(code), `dist/native/${entry}.js touches the DOM`);
   console.log(`✓ dist/native/${entry}.js: imports ${[...new Set(specifiers(code))].join(", ")}`);
 }

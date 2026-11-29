@@ -1,4 +1,4 @@
-import { anchorOf, changeFromTitle, changelogRss, draftFromTitles, kindOfTag, parseChangesets, parseReleaseBody, releasesFromPulls, tagOf } from "./adapter";
+import { anchorOf, changeFromTitle, changelogRss, draftFromTitles, kindOfTag, parseChangesets, parseReleaseBody, plain, releasesFromPulls, tagOf } from "./adapter";
 
 const MD = `# @krizaka/ui
 
@@ -62,5 +62,16 @@ describe("changelog adapter", () => {
     );
     expect(r.map((x) => [x.version, x.date, x.changes.length])).toEqual([["2026-10-12", "2026-10-16", 2], ["2026-10-05", "2026-10-06", 1]]);
     expect(r[0].changes[0].pr?.number).toBe(12);
+  });
+
+  it("keeps the words of a link and ends a sentence with one full stop", () => {
+    expect(plain("see [the docs](https://a.test/x) now")).toBe("see the docs now");
+    expect(changeFromTitle("fix(ui): mend a thing. (#12)")?.text).toBe("Mend a thing.");
+    expect(changeFromTitle("feat: add a thing")?.text).toBe("Add a thing.");
+  });
+  it("reads a long run of unclosed brackets in linear time", () => {
+    const start = Date.now();
+    plain(`${"[x](".repeat(20_000)}`);
+    expect(Date.now() - start).toBeLessThan(1000);
   });
 });
