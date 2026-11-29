@@ -1,5 +1,14 @@
 # @krizaka/ui
 
+## 5.3.7
+
+### Patch Changes
+
+- [#1133](https://github.com/krizaka/krizaka-ui/pull/1133) [`5350b6e`](https://github.com/krizaka/krizaka-ui/commit/5350b6e06ad6b82ef66608c2bee96e17ab0cbe07) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - fix: trailing-slash trimming and a few parsers no longer use regexes that can backtrack on long input.
+- Updated dependencies []:
+  - @krizaka/tailwind@5.3.7
+  - @krizaka/tokens@5.3.7
+
 ## 5.3.6
 
 ### Patch Changes
