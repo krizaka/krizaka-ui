@@ -1,5 +1,14 @@
 # @krizaka/ui
 
+## 5.3.5
+
+### Patch Changes
+
+- [#1125](https://github.com/krizaka/krizaka-ui/pull/1125) [`0cbe84f`](https://github.com/krizaka/krizaka-ui/commit/0cbe84f6afc449d2ff5436660e8c74969dad1405) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - Mechanical TypeScript cleanups in `@krizaka/ui` (dataset, globalThis, replaceAll, String.raw, nullish coalescing); no behaviour change.
+- Updated dependencies []:
+  - @krizaka/tailwind@5.3.5
+  - @krizaka/tokens@5.3.5
+
 ## 5.3.4
 
 ### Patch Changes
