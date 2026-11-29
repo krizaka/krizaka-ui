@@ -4,7 +4,7 @@
 // items keep their own active style, so nothing flashes.
 import * as React from "react";
 
-const useIsoLayoutEffect = typeof globalThis.window === "undefined" ? React.useEffect : React.useLayoutEffect;
+const useIsoLayoutEffect = globalThis.window === undefined ? React.useEffect : React.useLayoutEffect;
 
 /**
  * `item`: the selector of an item; `active`: of the current one, where the light rests; `prefer`: an item that, when
