@@ -22,8 +22,8 @@ describe("Mascot", () => {
     expect(svg?.getAttribute("data-bird")).toBe(bird);
     expect(svg?.getAttribute("data-mood")).toBe(mood);
     expect(svg?.getAttribute("width")).toBe("40");
-    expect(container.querySelectorAll(".kzb-badge").length).toBe(mood === "success" || mood === "error" ? 1 : 0);
-    expect(container.querySelectorAll(".kzb-dot").length).toBe(mood === "thinking" ? 3 : 0);
+    expect(container.querySelectorAll(".kzb-badge")).toHaveLength(mood === "success" || mood === "error" ? 1 : 0);
+    expect(container.querySelectorAll(".kzb-dot")).toHaveLength(mood === "thinking" ? 3 : 0);
   });
 
   it("paints with the host's roles by default, its own palette with tone=own, and stops when still", () => {

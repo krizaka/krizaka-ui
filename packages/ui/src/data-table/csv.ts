@@ -10,7 +10,7 @@ const FORMULA = /^[=+\-@\t\r]/;
 function field(value: CellValue): string {
   const raw = value instanceof Date ? value.toISOString() : String(value ?? "");
   const text = typeof value === "string" && FORMULA.test(raw) ? `'${raw}` : raw;
-  return /[",\n\r;]/.test(text) || text !== text.trim() ? `"${text.replace(/"/g, '""')}"` : text;
+  return /[",\n\r;]/.test(text) || text !== text.trim() ? `"${text.replaceAll('"', '""')}"` : text;
 }
 
 /** The rows as CSV text: a header line, then one line per row, separated by `\r\n`. */

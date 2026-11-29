@@ -42,8 +42,8 @@ function indexPage(items: readonly TextItem[]): Index {
   items.forEach((item, i) => {
     for (let c = 0; c < item.str.length; c++) {
       const piece = fold(item.str[c]!);
-      for (let k = 0; k < piece.length; k++) {
-        text += piece[k];
+      for (const unit of piece.split("")) {
+        text += unit;
         at.push({ item: i, char: c });
       }
     }

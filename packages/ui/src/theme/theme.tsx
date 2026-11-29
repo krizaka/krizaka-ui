@@ -42,15 +42,15 @@ const listeners = new Set<() => void>();
 const notify = () => listeners.forEach((listener) => listener());
 function subscribe(listener: () => void) {
   listeners.add(listener);
-  window.addEventListener("storage", listener);
+  globalThis.addEventListener("storage", listener);
   return () => {
     listeners.delete(listener);
-    window.removeEventListener("storage", listener);
+    globalThis.removeEventListener("storage", listener);
   };
 }
 
 function applyMode(mode: Mode) {
-  const dark = window.matchMedia(DARK_QUERY).matches;
+  const dark = globalThis.matchMedia(DARK_QUERY).matches;
   document.documentElement.classList.toggle("light", mode === "light" || (mode === "system" && !dark));
 }
 
@@ -83,7 +83,7 @@ const SESSION_HINT_COOKIE = "kz-session";
 export function ThemeScript({ nonce, defaultMode = "system" }: Readonly<ThemeScriptProps>) {
   const fallback = isMode(defaultMode) ? defaultMode : "system";
   const js =
-    `(function(){try{if(/(?:^|;\\s*)${SESSION_HINT_COOKIE}=1(?:;|$)/.test(document.cookie))document.documentElement.setAttribute("data-session","")}catch(e){}try{var m=localStorage.getItem("${MODE_KEY}");if(m!=="dark"&&m!=="light"&&m!=="system")m="${fallback}";` +
+    String.raw`(function(){try{if(/(?:^|;\s*)${SESSION_HINT_COOKIE}=1(?:;|$)/.test(document.cookie))document.documentElement.setAttribute("data-session","")}catch(e){}try{var m=localStorage.getItem("${MODE_KEY}");if(m!=="dark"&&m!=="light"&&m!=="system")m="${fallback}";` +
     `var n=localStorage.getItem("${NAME_KEY}");var d=matchMedia("${DARK_QUERY}").matches;var c=document.documentElement.classList;` +
     `c.toggle("light",m==="light"||(m==="system"&&!d));if(n)c.add("theme-"+n);var a=localStorage.getItem("${ACCENT_KEY}");if(a)document.documentElement.setAttribute("data-accent",a);var y=localStorage.getItem("${DENSITY_KEY}");if(y)document.documentElement.setAttribute("data-density",y)}catch(e){}})()`;
   return <script nonce={nonce} dangerouslySetInnerHTML={{ __html: js }} />;
@@ -124,7 +124,7 @@ export function ThemeProvider({ children, defaultMode = "system" }: Readonly<The
   // "system" follows the operating system while the page is open.
   React.useEffect(() => {
     if (mode !== "system") return;
-    const query = window.matchMedia(DARK_QUERY);
+    const query = globalThis.matchMedia(DARK_QUERY);
     const onChange = () => applyMode("system");
     query.addEventListener?.("change", onChange);
     return () => query.removeEventListener?.("change", onChange);

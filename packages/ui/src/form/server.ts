@@ -34,7 +34,7 @@ export function formProblem(error: unknown): FormProblem {
         ...(typeof e.status === "number" ? { status: e.status } : {}),
         ...(typeof e.code === "string" ? { code: e.code } : {}),
         ...(typeof e.detail === "string" ? { detail: e.detail } : {}),
-        ...(e.fields && typeof e.fields === "object" ? { fields: JSON.parse(JSON.stringify(e.fields)) as FormProblem["fields"] } : {}),
+        ...(e.fields && typeof e.fields === "object" ? { fields: structuredClone(e.fields) as FormProblem["fields"] } : {}),
         ...(typeof e.retryAt === "number" ? { retryAt: e.retryAt } : {}),
       };
     }

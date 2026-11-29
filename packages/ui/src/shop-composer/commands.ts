@@ -102,7 +102,7 @@ const patchSettings: Handler<"patchSettings"> = (page, cmd) =>
 
 const setText: Handler<"setText"> = (page, cmd) =>
   withSection(page, cmd.key, (s) => {
-    const text = { ...(s.text ?? {}) } as Rec;
+    const text = { ...s.text } as Rec;
     if (cmd.value === undefined) delete text[cmd.field];
     else text[cmd.field] = cmd.value;
     const next = { ...s } as Rec;

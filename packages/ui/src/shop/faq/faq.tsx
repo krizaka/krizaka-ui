@@ -20,7 +20,7 @@ export function faqJsonLd(questions: readonly ShopQuestion[]): string {
     "@type": "FAQPage",
     mainEntity: questions.map((q) => ({ "@type": "Question", name: q.question, acceptedAnswer: { "@type": "Answer", text: q.answer } })),
   };
-  return JSON.stringify(data).replaceAll('<', "\\u003c");
+  return JSON.stringify(data).replaceAll('<', String.raw`\u003c`);
 }
 
 /** The questions and their answers. */

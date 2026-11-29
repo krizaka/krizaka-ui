@@ -49,7 +49,7 @@ export const measureWithFallback =
   (estimate: (index: number) => number) =>
   <S extends Element | Window, I extends Element>(element: I, entry: ResizeObserverEntry | undefined, instance: TanStackVirtualizer<S, I>) => {
     const size = measureTanStack(element, entry, instance);
-    return size > 0 ? size : estimate(Number(element.getAttribute("data-index") ?? 0));
+    return size > 0 ? size : estimate(Number((element as unknown as HTMLElement).dataset.index ?? 0));
   };
 
 /** The fallbacks as stable options (a new function at each render would re-observe the element at each render). */

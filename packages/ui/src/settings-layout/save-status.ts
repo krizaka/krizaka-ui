@@ -43,8 +43,8 @@ export function useSaveStatus(): SaveTracker {
         setStatus(SaveStatus.Saved);
         timer.current = setTimeout(() => setStatus(SaveStatus.Idle), SAVED_VISIBLE_MS);
         return true;
-      } catch (failure) {
-        setError(failure);
+      } catch (error_) {
+        setError(error_);
         setStatus(SaveStatus.Error);
         return false;
       }

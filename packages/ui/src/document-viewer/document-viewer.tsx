@@ -120,7 +120,7 @@ function PageCanvas({ page, doc, caption, onReady, className }: Readonly<{ page:
       const ctx = canvas?.getContext("2d");
       if (cancelled || !canvas || !ctx) return;
       const base = p.getViewport({ scale: 1 });
-      const dpr = typeof globalThis.window === "undefined" ? 1 : Math.min(2, globalThis.window.devicePixelRatio || 1);
+      const dpr = globalThis.window === undefined ? 1 : Math.min(2, globalThis.window.devicePixelRatio || 1);
       const scale = Math.min(2.5, Math.max(1, (canvas.parentElement?.clientWidth || base.width) / base.width)) * dpr;
       const viewport = p.getViewport({ scale });
       canvas.width = Math.floor(viewport.width);
@@ -229,7 +229,7 @@ export function DocumentViewer({ src, loadPdfjs, workerSrc, highlights = [], act
                   <span className={s.caption()} aria-hidden="true">{caption}</span>
                   {highlights.flatMap((h) => {
                     const f = found[h.id];
-                    if (!f || f.page !== t.page) return [];
+                    if (f?.page !== t.page) return [];
                     return f.boxes.map((b, k) => (
                       <div
                         key={`${h.id}:${k}`}
