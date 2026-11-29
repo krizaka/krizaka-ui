@@ -164,7 +164,7 @@ function summaryOf(name) {
  */
 function isOwnProp(prop) {
   const declarations = prop.declarations ?? [];
-  if (declarations.length === 0) return !prop.parent?.fileName.includes("node_modules");
+  if (declarations.length === 0) return !prop.parent || !prop.parent.fileName.includes("node_modules");
   return declarations.some((d) => !d.fileName.includes("node_modules"));
 }
 
@@ -225,7 +225,7 @@ export const SCREENSHOTS = resolve(PKG, "..", "..", "apps", "storybook", "__scre
 
 /** The story of a native example (`Native/EmptyState` › `IconOnly` → `native-emptystate--icon-only`) and its screenshots. */
 export function nativeScreenshotsOf(name, example) {
-  const id = `native-${name.replaceAll("-", "")}--${example}`;
+  const id = `native-${name.replace(/-/g, "")}--${example}`;
   const files = { dark: join(SCREENSHOTS, `${id}--dark.png`), light: join(SCREENSHOTS, `${id}--light.png`) };
   return existsSync(files.dark) && existsSync(files.light) ? files : null;
 }
