@@ -6,8 +6,7 @@ import { tv } from "tailwind-variants";
 
 import { warnDeprecated } from "../deprecated";
 
-/** @deprecated Since 3.55 (ADR-006, krizaka-ui#674): no product uses it. Removed in 4.0. */
-export const updatePrompt = tv({
+const updatePromptStyles = tv({
   slots: {
     root: "flex w-full flex-wrap items-center gap-3 rounded-xl border border-border-default bg-surface-1 p-4 text-sm text-fg",
     mark: "flex h-10 w-10 shrink-0 items-center justify-center [&>svg]:h-10 [&>svg]:w-10",
@@ -18,6 +17,9 @@ export const updatePrompt = tv({
     actions: "flex shrink-0 items-center gap-2",
   },
 });
+
+/** @deprecated Since 3.55 (ADR-006, krizaka-ui#674): no product uses it. Removed in 4.0. */
+export const updatePrompt = updatePromptStyles;
 
 export type UpdatePromptProps = Omit<React.ComponentProps<"section">, "title"> & {
   /** The headline (“A new version is available”). */
@@ -44,7 +46,7 @@ export type UpdatePromptProps = Omit<React.ComponentProps<"section">, "title"> &
  */
 export function UpdatePrompt({ title, message, versionLabel, mark, updateLabel, onUpdate, laterLabel, onLater, className, ...props }: Readonly<UpdatePromptProps>) {
   warnDeprecated("update-prompt");
-  const s = updatePrompt();
+  const s = updatePromptStyles();
   return (
     <section role="region" aria-label={typeof title === "string" ? title : undefined} data-kind="update-soft" className={s.root({ className })} {...props}>
       {mark && (

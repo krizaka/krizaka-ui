@@ -54,7 +54,8 @@ const noSpill: NonNullable<Story["play"]> = async ({ canvasElement }) => {
       let hidden = false;
       for (let a: HTMLElement | null = el; a && a !== nav.parentElement; a = a.parentElement) {
         const cs = getComputedStyle(a);
-        if (cs.clip !== "auto" && cs.clip !== "") hidden = true;
+        const clip = cs.getPropertyValue("clip");
+        if (clip !== "auto" && clip !== "") hidden = true;
         if (cs.overflowX !== "visible") right = Math.min(right, a.getBoundingClientRect().right);
       }
       if (!hidden && box.width > 0 && right > edge) out.push(`« ${text} » ends at ${Math.round(right)} past ${Math.round(edge)}`);

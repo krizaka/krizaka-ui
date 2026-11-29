@@ -3,7 +3,7 @@
 import * as React from "react";
 
 import { cn } from "../cn";
-import type { CardHover } from "../link-card/link-card";
+import { withoutIgnoredProps } from "../deprecated";
 
 const STEP_MS = 70;
 
@@ -53,7 +53,7 @@ export type CardGridProps = Omit<React.HTMLAttributes<HTMLElement>, "children"> 
   /** A short mono label on the frame's edge, naming the relation (`Powered by Sovkora`). Only with `foundation`. */
   foundationLabel?: React.ReactNode;
   /** @deprecated Since 3.31 (krizaka-ui#393): does nothing — every card has the one quiet hover. Removed in 4.0. */
-  hover?: CardHover;
+  hover?: "light" | "quiet";
 };
 
 /** A responsive grid of cards: equal rows, a staggered reveal. */
@@ -64,16 +64,15 @@ export function CardGrid({
   align = "stretch",
   reveal = true,
   columns = 3,
-  light: _light,
   as: Tag = "div",
   foundation,
   foundationPosition = "start",
   foundationLabel,
-  hover: _hover,
   className,
   style,
-  ...props
+  ...rest
 }: Readonly<CardGridProps>) {
+  const props = withoutIgnoredProps(rest, ["light", "hover"]);
   const Cell = Tag === "div" ? "div" : "li";
   const grid = (
     <Tag

@@ -7,8 +7,7 @@ import { tv } from "tailwind-variants";
 import { warnDeprecated } from "../deprecated";
 import { usePrefersReducedMotion } from "../media";
 
-/** @deprecated Since 3.55 (ADR-006, krizaka-ui#674): no product uses it. Removed in 4.0. */
-export const swipeDeck = tv({
+const swipeDeckStyles = tv({
   slots: {
     root: "flex w-full flex-col items-center gap-5",
     stack: "relative aspect-[3/4] w-full max-w-sm outline-hidden focus-visible:rounded-2xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-surface-0",
@@ -30,6 +29,9 @@ export const swipeDeck = tv({
     footer: "mt-1 flex flex-wrap gap-1.5",
   },
 });
+
+/** @deprecated Since 3.55 (ADR-006, krizaka-ui#674): no product uses it. Removed in 4.0. */
+export const swipeDeck = swipeDeckStyles;
 
 export type PersonCardProps = {
   /** The person's photos (URLs), the first shown first; click a side, or its buttons, to move between them. */
@@ -58,7 +60,7 @@ export type PersonCardProps = {
  */
 export function PersonCard({ photos, name, age, badge, meta, bio, footer, photoLabels = { previous: "Previous photo", next: "Next photo" }, className }: Readonly<PersonCardProps>) {
   warnDeprecated("swipe-deck");
-  const s = swipeDeck();
+  const s = swipeDeckStyles();
   const [index, setIndex] = React.useState(0);
   const photo = photos[index];
   return (
@@ -133,7 +135,7 @@ export type SwipeDeckProps<T> = {
  */
 export function SwipeDeck<T>({ items, getId, getName, renderCard, onSwipe, empty, labels, className }: Readonly<SwipeDeckProps<T>>) {
   warnDeprecated("swipe-deck");
-  const s = swipeDeck();
+  const s = swipeDeckStyles();
   const reduce = usePrefersReducedMotion();
   const [dx, setDx] = React.useState(0);
   const [leaving, setLeaving] = React.useState<SwipeDirection | null>(null);

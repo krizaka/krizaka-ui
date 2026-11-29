@@ -6,8 +6,7 @@ import { tv } from "tailwind-variants";
 
 import { warnDeprecated } from "../deprecated";
 
-/** @deprecated Since 3.55 (ADR-006, krizaka-ui#674): no product uses it. Removed in 4.0. */
-export const maintenanceScreen = tv({
+const maintenanceScreenStyles = tv({
   slots: {
     root: "mx-auto flex min-h-dvh w-full max-w-md flex-col items-center justify-center gap-4 px-6 py-12 text-center text-fg",
     mark: "flex h-24 w-24 items-center justify-center [&>svg]:h-24 [&>svg]:w-24",
@@ -16,6 +15,9 @@ export const maintenanceScreen = tv({
     actions: "mt-2 flex w-full flex-col gap-2",
   },
 });
+
+/** @deprecated Since 3.55 (ADR-006, krizaka-ui#674): no product uses it. Removed in 4.0. */
+export const maintenanceScreen = maintenanceScreenStyles;
 
 export type MaintenanceScreenProps = Omit<React.ComponentProps<"main">, "title"> & {
   /** The headline (“Back in a few minutes”). */
@@ -36,7 +38,7 @@ export type MaintenanceScreenProps = Omit<React.ComponentProps<"main">, "title">
  */
 export function MaintenanceScreen({ title, message, mark, retryLabel, onRetry, className, ...props }: Readonly<MaintenanceScreenProps>) {
   warnDeprecated("maintenance-screen");
-  const s = maintenanceScreen();
+  const s = maintenanceScreenStyles();
   return (
     <main data-kind="maintenance" className={s.root({ className })} {...props}>
       {mark && (

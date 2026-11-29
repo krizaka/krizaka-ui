@@ -6,8 +6,7 @@ import { tv } from "tailwind-variants";
 
 import { warnDeprecated } from "../deprecated";
 
-/** @deprecated Since 3.55 (ADR-006, krizaka-ui#674): no product uses it. Removed in 4.0. */
-export const forceUpdateScreen = tv({
+const forceUpdateScreenStyles = tv({
   slots: {
     root: "mx-auto flex min-h-dvh w-full max-w-md flex-col items-center justify-center gap-4 px-6 py-12 text-center text-fg",
     mark: "flex h-24 w-24 items-center justify-center [&>svg]:h-24 [&>svg]:w-24",
@@ -17,6 +16,9 @@ export const forceUpdateScreen = tv({
     actions: "mt-2 flex w-full flex-col gap-2",
   },
 });
+
+/** @deprecated Since 3.55 (ADR-006, krizaka-ui#674): no product uses it. Removed in 4.0. */
+export const forceUpdateScreen = forceUpdateScreenStyles;
 
 export type ForceUpdateScreenProps = Omit<React.ComponentProps<"main">, "title"> & {
   /** The headline (“Update to keep going”). */
@@ -43,7 +45,7 @@ export type ForceUpdateScreenProps = Omit<React.ComponentProps<"main">, "title">
  */
 export function ForceUpdateScreen({ title, message, versionLabel, mark, updateLabel, onUpdate, retryLabel, onRetry, className, ...props }: Readonly<ForceUpdateScreenProps>) {
   warnDeprecated("force-update-screen");
-  const s = forceUpdateScreen();
+  const s = forceUpdateScreenStyles();
   return (
     <main data-kind="update-force" className={s.root({ className })} {...props}>
       {mark && (

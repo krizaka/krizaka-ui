@@ -25,6 +25,14 @@ export function warnDeprecated(entry: string, since: string = DEPRECATED_SINCE):
   );
 }
 
+/**
+ * A copy of `props` without the named keys: for props kept in a type only to not break a caller (`@deprecated`, ignored),
+ * so they never reach the DOM and the component never names them.
+ */
+export function withoutIgnoredProps<T extends object>(props: T, keys: readonly string[]): T {
+  return Object.fromEntries(Object.entries(props).filter(([key]) => !keys.includes(key))) as T;
+}
+
 /** Forgets what was warned (tests only). */
 export function resetDeprecationWarnings(): void {
   warned.clear();
