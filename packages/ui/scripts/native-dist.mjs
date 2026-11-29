@@ -9,7 +9,21 @@ const dist = resolve(import.meta.dirname, "..", "dist");
 const js = readFileSync(resolve(dist, "native.js"), "utf8");
 const dts = readFileSync(resolve(dist, "native.d.ts"), "utf8");
 
-const specifiers = (source) => [...source.matchAll(/^\s*(?:import|export)[^"';]*?from\s*["']([^"']+)["']/gm)].map((m) => m[1]);
+/** The module of each `import … from "x"` / `export … from "x"`: the text from the keyword to the first quote must end on `from`. */
+function specifiers(source) {
+  const quote = /["']/g;
+  const found = [];
+  for (const statement of source.matchAll(/^[ \t]*(?:import|export)\b/gm)) {
+    quote.lastIndex = statement.index;
+    const open = quote.exec(source);
+    if (!open) continue;
+    const head = source.slice(statement.index, open.index);
+    if (head.includes(";") || !head.trimEnd().endsWith("from")) continue;
+    const close = source.indexOf(open[0], open.index + 1);
+    if (close > open.index) found.push(source.slice(open.index + 1, close));
+  }
+  return found;
+}
 /** `source` without its line and block comments; a scan with indexOf, so no regex can backtrack across a long comment. */
 function withoutComments(source) {
   const lines = source.replace(/\/\/.*/g, "");
