@@ -35,12 +35,12 @@
     "sg:fix": "node scripts/sg-fix.mjs"
   },
   "devDependencies": {
-    "@ast-grep/cli": "0.51.0",
+    "@ast-grep/cli": "0.51.3",
     "@changesets/changelog-github": "^1.0.1",
     "@changesets/cli": "^3.0.3",
-    "@krizaka/config": "^0.17.0",
+    "@krizaka/config": "^0.29.3",
     "eslint": "^9.39.0",
     "sharp": "^0.35.5",
-    "turbo": "^2.11.10"
+    "turbo": "^2.11.13"
   }
 }

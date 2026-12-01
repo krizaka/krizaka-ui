@@ -80,11 +80,11 @@
   },
   "dependencies": {
     "@krizaka/realtime": "workspace:^",
-    "@tanstack/query-async-storage-persister": "5.104.5",
-    "@tanstack/react-query": "5.104.5",
-    "@tanstack/react-query-devtools": "5.104.5",
-    "@tanstack/react-query-persist-client": "5.104.5",
-    "nuqs": "2.10.2"
+    "@tanstack/query-async-storage-persister": "5.108.4",
+    "@tanstack/react-query": "5.108.4",
+    "@tanstack/react-query-devtools": "5.108.4",
+    "@tanstack/react-query-persist-client": "5.108.4",
+    "nuqs": "2.10.3"
   },
   "peerDependencies": {
     "react": ">=18",
@@ -92,25 +92,25 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
-    "@krizaka/config": "^0.9.1",
+    "@krizaka/config": "^0.29.3",
     "@react-native-async-storage/async-storage": "^3.1.1",
     "@react-native-community/netinfo": "^12.0.1",
-    "@size-limit/preset-small-lib": "^14.2.0",
+    "@size-limit/preset-small-lib": "^14.3.0",
     "@testing-library/react": "^16.3.0",
     "@types/node": "^22.15.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
-    "@vitest/coverage-v8": "5.0.5",
+    "@vitest/coverage-v8": "5.1.1",
     "eslint": "^9.39.0",
     "happy-dom": "^21.0.4",
     "publint": "^0.3.25",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-native": "^0.86.3",
-    "size-limit": "^14.2.0",
+    "size-limit": "^14.3.0",
     "tsup": "^9.0.0",
     "typescript": "^5.9.0",
-    "vitest": "^5.0.5",
+    "vitest": "^5.1.1",
     "zod": "^4.6.7"
   },
   "engines": {

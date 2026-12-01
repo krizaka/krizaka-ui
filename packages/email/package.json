@@ -63,7 +63,7 @@
     "@react-email/img": "0.0.12",
     "@react-email/link": "0.0.13",
     "@react-email/preview": "0.0.14",
-    "@react-email/render": "2.1.1",
+    "@react-email/render": "2.3.1",
     "@react-email/row": "0.0.13",
     "@react-email/section": "0.0.17",
     "@react-email/text": "0.1.6",
@@ -74,18 +74,18 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
-    "@krizaka/config": "^0.9.1",
+    "@krizaka/config": "^0.29.3",
     "@krizaka/tokens": "workspace:^",
     "@types/node": "^22.15.0",
     "@types/react": "^19.2.0",
-    "@vitest/coverage-v8": "5.0.5",
+    "@vitest/coverage-v8": "5.1.1",
     "eslint": "^9.39.0",
-    "playwright": "1.64.1",
+    "playwright": "1.65.1",
     "publint": "^0.3.25",
     "react": "^19.3.1",
     "tsup": "^9.0.0",
     "typescript": "^5.9.0",
-    "vitest": "^5.0.5"
+    "vitest": "^5.1.1"
   },
   "engines": {
     "node": ">=22"
