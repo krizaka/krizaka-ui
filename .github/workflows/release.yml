@@ -94,7 +94,7 @@ jobs:
         env:
           PUBLISHED: ${{ steps.changesets.outputs.published }}
       - if: steps.family.outputs.packages != '' && vars.RELEASE_APP_ID != ''
-        uses: krizaka/.github/actions/dispatch-release@35a531bc0134861443e97bec7605736518b04ebf # main
+        uses: krizaka/.github/actions/dispatch-release@5b8dc8790643e7f5dcebd95679aa5a2daa30c2ba # main
         with:
           packages: ${{ steps.family.outputs.packages }}
           app-id: ${{ vars.RELEASE_APP_ID }}
