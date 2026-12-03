@@ -922,7 +922,7 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
    both themes) — comments quiet, strings green, keywords in the accent, types and numbers in the info colour. */
 .kz-code .th-comment { color: var(--kz-text-secondary); font-style: italic; }
 .kz-code .th-string, .kz-code .th-inserted { color: var(--kz-success-text); }
-.kz-code .th-attr, .kz-code .th-meta, .kz-code .th-property { color: var(--kz-warning-text); }
+.kz-code .th-attr, .kz-code .th-meta { color: var(--kz-warning-text); }
 .kz-code .th-keyword, .kz-code .th-tag, .kz-code .th-selector, .kz-code .th-command { color: var(--kz-accent-text); font-weight: 600; }
 .kz-code .th-type, .kz-code .th-function, .kz-code .th-number, .kz-code .th-literal { color: var(--kz-info-text); }
 .kz-code .th-deleted { color: var(--kz-danger-text); }
