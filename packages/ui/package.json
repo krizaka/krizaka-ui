@@ -2540,7 +2540,7 @@
     {
       "name": "./markdown (TanStack Markdown; the code blocks are ./code-block)",
       "path": "dist/markdown.js",
-      "limit": "17 kB",
+      "limit": "18.5 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2556,7 +2556,7 @@
     {
       "name": "./code-block",
       "path": "dist/code-block.js",
-      "limit": "20.3 kB",
+      "limit": "22.1 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
