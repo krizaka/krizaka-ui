@@ -15,7 +15,7 @@ export type CodeBlockProps = Omit<React.HTMLAttributes<HTMLElement>, "children">
   code: string;
   /**
    * Its language, shown as a tag and used by the highlighter: `ts`, `tsx`, `js`, `jsx`, `json`, `yaml`, `bash`, `html`
-   * (`xml`), `css`, `java`, `kotlin`, `diff`, `properties`. Another one is shown as plain text.
+   * (`xml`), `css`, `java`, `kotlin`, `python`, `sql`, `toml`, `dockerfile`, `diff`, `properties`. Another one is shown as plain text.
    */
   language?: string;
   /** The file it belongs in (`pom.xml`, `application.yml`), or what it is (`Terminal`). */
