@@ -1,5 +1,17 @@
 # @krizaka/ui
 
+## 5.4.0
+
+### Minor Changes
+
+- [#1140](https://github.com/krizaka/krizaka-ui/pull/1140) [`3f14c70`](https://github.com/krizaka/krizaka-ui/commit/3f14c706f4dd04a198733ea4878038b31bdefd0d) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - code-block: colour python, sql, toml and dockerfile (TanStack Highlight grammars, same `--kz-*` token colours in both themes).
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @krizaka/tailwind@5.4.0
+  - @krizaka/tokens@5.4.0
+
 ## 5.3.7
 
 ### Patch Changes
