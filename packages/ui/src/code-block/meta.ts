@@ -3,7 +3,7 @@ import type { ComponentMeta } from "../meta";
 export const meta = {
   title: "Code block",
   summary:
-    "A code sample: its language and file name, the code highlighted by TanStack Highlight on the tokens (TS, TSX, JS, JSON, YAML, Bash, HTML, CSS, Java, Kotlin, diff — it scrolls sideways, never shrinks), numbered lines, lines set apart (highlighted, added, removed, in focus) and a copy button that says it copied — `CodeTabs` puts several build tools side by side.",
+    "A code sample: its language and file name, the code highlighted by TanStack Highlight on the tokens (TS, TSX, JS, JSON, YAML, Bash, HTML, CSS, Java, Kotlin, Python, SQL, Rust, TOML, Dockerfile, Go, diff — it scrolls sideways, never shrinks), numbered lines, lines set apart (highlighted, added, removed, in focus) and a copy button that says it copied — `CodeTabs` puts several build tools side by side.",
   status: "beta",
   category: "blocks",
   domain: "page-blocks",
@@ -21,7 +21,7 @@ export const meta = {
     "Show the file the lines belong in (`pom.xml`, `application.yml`); `Terminal` for a command.",
     "Keep samples short enough to copy whole; link to the full file instead of pasting it.",
     "Set lines apart with `annotations` (`focus` greys the rest, `added` / `removed` for a change, `highlight` for the line to read); number them with `lineNumbers` when the text refers to a line.",
-    "Name the language (`ts`, `bash`, `yaml`, `java`…); an unknown one is shown as plain text, never an error. The same grammars colour the code of `Markdown`.",
+    "Name the language (`ts`, `bash`, `yaml`, `java`, `python`, `sql`, `rust`, `toml`, `dockerfile`, `go`…); an unknown one is shown as plain text, never an error. The same grammars colour the code of `Markdown`.",
     "The copy words arrive as props (`copyLabel`, `copiedLabel`).",
   ],
   accessibility: {

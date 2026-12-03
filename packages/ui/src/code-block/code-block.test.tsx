@@ -56,6 +56,12 @@ describe("CodeBlock", () => {
     ["css", "a { color: red }", ".th-selector"],
     ["kotlin", "val a = 1", ".th-keyword"],
     ["properties", "# c\na=b", ".th-comment"],
+    ["python", "def f(x):\n    return 1  # c", ".th-keyword"],
+    ["sql", "SELECT a FROM t WHERE a = 1", ".th-keyword"],
+    ["rust", "fn main() { let a = 1; }", ".th-keyword"],
+    ["toml", '[package]\nname = "x"', ".th-string"],
+    ["dockerfile", "FROM node:22\nRUN npm ci", ".th-keyword"],
+    ["go", "func main() { x := 1 }", ".th-keyword"],
   ])("has a grammar for %s", (language, code, selector) => {
     const { container } = render(<>{highlight(code, language)}</>);
     expect(container.querySelector(selector)).toBeTruthy();
