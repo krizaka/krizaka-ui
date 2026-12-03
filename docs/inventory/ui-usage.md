@@ -25,8 +25,8 @@ an entry with itself over time, not with its budget).
 | Commerce | 28 | 108.3 | 115.3 |
 | Identity & people | 9 | 39.3 | 18.1 |
 | Abuse protection | 1 | 5.8 | 5.0 |
-| Conversation & AI | 6 | 67.4 | 34.3 |
-| Page blocks & templates | 37 | 70.0 | 126.3 |
+| Conversation & AI | 6 | 67.4 | 32.6 |
+| Page blocks & templates | 37 | 70.0 | 123.3 |
 | Cahier (sites register) | 15 | 80.9 | 76.9 |
 
 | Entry | Domain | Status | Live importers (files) | Paused | Built on by | gzip kB / budget | Tests | Stories | Last change | Verdict | Why |
@@ -219,10 +219,10 @@ an entry with itself over time, not with its budget).
 | `chat` | Conversation & AI | beta | Oz 1 motion 3 | — | — | 6.3 / 7.6 | 1 | 2 | 2026-11-27 | **keep** | 1 live importer file(s) |
 | `engine-flow` | Conversation & AI | beta | www 2 ui 1 motion 2 | — | — | 3.7 / 2.7 | 1 | 1 | 2026-11-17 | **keep** | 3 live importer file(s) |
 | `genui` | Conversation & AI | beta | Oz 3 | — | — | 46.9 / — | 1 | 1 | 2026-11-27 | **keep** | 3 live importer file(s) |
-| `markdown` | Conversation & AI | beta | Oz 2 cockpit 4 | — | 2 | 2.5 / 18.5 | 1 | 2 | 2026-11-27 | **keep** | 6 live importer file(s) |
+| `markdown` | Conversation & AI | beta | Oz 2 cockpit 4 | — | 2 | 2.5 / 17.4 | 1 | 2 | 2026-11-27 | **keep** | 6 live importer file(s) |
 | `native/markdown` | Conversation & AI | — | — | — | — | 4.0 / — | — | — | 2026-11-29 | **retire** | no live importer, no paused importer, no filed need, no kept entry built on it |
-| `next-actions` | Conversation & AI | beta | Ak 1 | — | — | 0.5 / 1.0 | 1 | 1 | 2026-11-14 | **keep** | 1 live importer file(s) |
-| `proposal` | Conversation & AI | experimental | — | — | — | 6.6 / 6.5 | 1 | 1 | 2026-11-06 | **retire** | no live importer, no paused importer, no filed need, no kept entry built on it |
+| `next-actions` | Conversation & AI | beta | Ak 1 | — | — | 0.5 / 0.4 | 1 | 1 | 2026-11-14 | **keep** | 1 live importer file(s) |
+| `proposal` | Conversation & AI | experimental | — | — | — | 6.6 / 5.0 | 1 | 1 | 2026-11-06 | **retire** | no live importer, no paused importer, no filed need, no kept entry built on it |
 | `action-bar` | Page blocks & templates | beta | Oz 1 www 2 | — | — | 5.2 / 1.4 | 1 | 1 | 2026-11-15 | **keep** | 3 live importer file(s) |
 | `argument-card` | Page blocks & templates | beta | www 1 java 1 ts 1 | — | — | 4.6 / 1.4 | 1 | 1 | 2026-11-29 | **keep** | 3 live importer file(s) |
 | `blocks.css` | Page blocks & templates | — | Yo 3 Ak 3 Oz 1 www 1 blog 2 ui 1 java 1 ts 1 motion 1 cockpit 1 | — | — | — / — | — | — | 2026-12-02 | **keep** | 14 live importer file(s) |
@@ -230,7 +230,7 @@ an entry with itself over time, not with its budget).
 | `catalogue-page` | Page blocks & templates | beta | — | — | — | 2.7 / 2.5 | 1 | 1 | 2026-11-15 | **retire** | no live importer, no paused importer, no filed need, no kept entry built on it |
 | `changelog-page` | Page blocks & templates | beta | www 2 ui 3 java 3 | — | — | 3.4 / 2.7 | 2 | 1 | 2026-11-29 | **keep** | 8 live importer file(s) |
 | `clause-demo` | Page blocks & templates | beta | — | — | 1 | 1.5 / 1.1 | 1 | 1 | 2026-11-23 | **ask** | unused, new (2026-11-23): its adoption issue? |
-| `code-block` | Page blocks & templates | beta | Yo 1 Oz 3 www 4 blog 1 ui 3 java 1 ts 1 motion 6 cockpit 2 | — | 2 | 6.1 / 22.1 | 1 | 1 | 2026-12-02 | **keep** | 16 live importer file(s) |
+| `code-block` | Page blocks & templates | beta | Yo 1 Oz 3 www 4 blog 1 ui 3 java 1 ts 1 motion 6 cockpit 2 | — | 2 | 6.0 / 21.1 | 1 | 1 | 2026-12-02 | **keep** | 16 live importer file(s) |
 | `comparison-table` | Page blocks & templates | beta | blog 1 java 1 | — | — | 1.8 / 1.5 | 1 | 1 | 2026-11-15 | **keep** | 2 live importer file(s) |
 | `contact-page` | Page blocks & templates | beta | — | — | — | 0.5 / 0.4 | 1 | 1 | 2026-11-15 | **retire** | no live importer, no paused importer, no filed need, no kept entry built on it |
 | `cover-hero` | Page blocks & templates | beta | — | — | 1 | 4.0 / 2.0 | 1 | 1 | 2026-11-15 | **keep** | built on by shop |
@@ -242,11 +242,11 @@ an entry with itself over time, not with its budget).
 | `docs-nav` | Page blocks & templates | beta | Yo 1 Ak 1 | — | — | 1.2 / 1.0 | 1 | 1 | 2026-11-19 | **keep** | 2 live importer file(s) |
 | `docs-source` | Page blocks & templates | beta | — | — | — | 2.8 / 7.2 | 1 | 1 | 2026-11-18 | **ask** | unused, new (2026-11-18): its adoption issue? |
 | `docs-source/node` | Page blocks & templates | — | — | — | — | 0.4 / 0.5 | 1 | 1 | 2026-11-18 | **ask** | unused, new (2026-11-18): its adoption issue? |
-| `entity-header` | Page blocks & templates | beta | — | — | 1 | 2.8 / 41.0 | 1 | 2 | 2026-11-27 | **keep** | built on by native |
+| `entity-header` | Page blocks & templates | beta | — | — | 1 | 2.8 / 39.7 | 1 | 2 | 2026-11-27 | **keep** | built on by native |
 | `environment-notice` | Page blocks & templates | beta | Yo 2 Ak 1 Oz 2 (native: Yo 1 Ak 1) | — | — | 0.9 / 0.8 | 1 | 2 | 2026-11-19 | **keep** | 7 live importer file(s) |
 | `error-page` | Page blocks & templates | beta | Yo 1 Ak 1 Oz 2 www 1 blog 1 | — | — | 0.7 / 0.5 | 1 | 1 | 2026-11-15 | **keep** | 6 live importer file(s) |
 | `glossary` | Page blocks & templates | beta | Ak 1 | — | — | 0.4 / 0.4 | 1 | 1 | 2026-11-14 | **merge** → `glossary-term` | ADR-006 merge (#675), or deprecated in favour of another entry |
-| `glossary-term` | Page blocks & templates | beta | Ak 1 | — | — | 1.4 / 20.0 | 1 | 1 | 2026-11-14 | **keep** | 1 live importer file(s) |
+| `glossary-term` | Page blocks & templates | beta | Ak 1 | — | — | 1.4 / 19.3 | 1 | 1 | 2026-11-14 | **keep** | 1 live importer file(s) |
 | `glow-card` | Page blocks & templates | beta | Oz 2 motion 1 cockpit 1 | — | — | 0.7 / 1.9 | 1 | 1 | 2026-11-15 | **keep** | 3 live importer file(s) |
 | `kpi-explained` | Page blocks & templates | beta | Ak 1 | — | — | 1.1 / 1.6 | 1 | 1 | 2026-11-19 | **merge** → `stat` | ADR-006 merge (#675), or deprecated in favour of another entry |
 | `landing-page` | Page blocks & templates | beta | Yo 1 Ak 2 Oz 1 java 1 | — | — | 1.0 / 0.9 | 1 | 1 | 2026-11-15 | **keep** | 5 live importer file(s) |
