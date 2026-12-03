@@ -2,8 +2,8 @@
   "generated": "2026-11-23",
   "package": {
     "name": "@krizaka/ui",
-    "version": "5.3.6",
-    "distMeasured": "packages/ui/dist (@krizaka/ui@5.3.6)"
+    "version": "5.3.7",
+    "distMeasured": "packages/ui/dist (@krizaka/ui@5.3.7)"
   },
   "consumers": [
     {
@@ -3047,7 +3047,7 @@
       "issue": null,
       "mergeInto": null,
       "sizeGzip": 2462,
-      "budget": 17000,
+      "budget": 18500,
       "tests": 1,
       "stories": 2,
       "lastChange": "2026-11-27",
@@ -5040,11 +5040,11 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 5989,
-      "budget": 20300,
+      "sizeGzip": 6057,
+      "budget": 22100,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-02",
       "created": "2026-10-11",
       "verdict": "keep",
       "why": "16 live importer file(s)"
@@ -6230,7 +6230,7 @@
       "budget": null,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-11-16",
+      "lastChange": "2026-12-02",
       "created": "2026-10-11",
       "verdict": "keep",
       "why": "14 live importer file(s)"
@@ -6542,7 +6542,7 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 3923,
+      "sizeGzip": 3988,
       "budget": null,
       "tests": null,
       "stories": null,
