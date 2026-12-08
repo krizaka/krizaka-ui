@@ -20,7 +20,7 @@ jobs:
     permissions:
       contents: read
       issues: write # this job comments on or opens issues
-    uses: krizaka/.github/.github/workflows/post-deploy.yml@fe5381b13e40ec67f61f648fdc6446bfb573fee8
+    uses: krizaka/.github/.github/workflows/post-deploy.yml@461ff46a47b256596aff831442c58c5f41c81490
     with:
       site-url: https://ui.krizaka.com
       version-url: https://ui.krizaka.com/build.json
