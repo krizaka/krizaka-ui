@@ -53,7 +53,7 @@ function Tile({ item, featured }: Readonly<{ item: GalleryMedia; featured: boole
       <figure className="m-0 h-full w-full">
         <img src={item.src} alt={item.alt} loading="lazy" decoding="async" className={s.media()} />
         {play && item.video && (
-          <video className={s.media()} poster={item.src} autoPlay muted loop playsInline preload="none" aria-hidden tabIndex={-1}>
+          <video key={item.video.webm ?? item.video.mp4} className={s.media()} poster={item.src} autoPlay muted loop playsInline preload="none" aria-hidden tabIndex={-1}>
             {item.video.webm && <source src={item.video.webm} type="video/webm" />}
             {item.video.mp4 && <source src={item.video.mp4} type="video/mp4" />}
           </video>

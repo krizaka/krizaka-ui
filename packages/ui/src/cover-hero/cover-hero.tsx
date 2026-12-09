@@ -82,7 +82,7 @@ export function CoverHero({ cover, eyebrow, title, lead, facts, actions, back, l
             <img src={cover.src} alt={cover.alt ?? ""} className={s.media()} data-focus={cover.focus === "center" ? undefined : cover.focus} fetchPriority="high" decoding="async" />
           </picture>
           {play && cover.video && (
-            <video className={s.media()} poster={cover.src} autoPlay muted loop playsInline preload="metadata" aria-hidden tabIndex={-1}>
+            <video key={cover.video.webm ?? cover.video.mp4} className={s.media()} poster={cover.src} autoPlay muted loop playsInline preload="metadata" aria-hidden tabIndex={-1}>
               {cover.video.webm && <source src={cover.video.webm} type="video/webm" />}
               {cover.video.mp4 && <source src={cover.video.mp4} type="video/mp4" />}
             </video>

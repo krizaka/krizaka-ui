@@ -263,6 +263,7 @@ function SlideClip({ video, poster, playing, muted, onBroken, onTime }: Readonly
   const last = video.mp4 ? "mp4" : "webm";
   return (
     <video
+      key={video.webm ?? video.mp4}
       ref={ref}
       className={mediaCarousel().media()}
       poster={poster}
