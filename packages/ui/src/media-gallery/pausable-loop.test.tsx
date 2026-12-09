@@ -1,6 +1,7 @@
-import { render } from "@testing-library/react";
-import { readFileSync, readdirSync } from "node:fs";
+import { readdirSync,readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+
+import { render } from "@testing-library/react";
 
 import { focusStyle, PausableLoop } from "./loop-index";
 
