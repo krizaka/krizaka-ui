@@ -227,7 +227,7 @@ export function StepShowcase({ label, steps, device, deviceTitle, autoplay = tru
                 {active && playable && s.video && (
                   <video
                     ref={video}
-                    key={s.id}
+                    key={s.video.webm ?? s.video.mp4}
                     muted
                     playsInline
                     preload="metadata"

@@ -61,7 +61,7 @@ export function PausableLoop({ sources, poster, active = true, labels = loopLabe
     <>
       <div ref={holder} className="absolute inset-0 overflow-hidden" data-focus={focus ? "" : undefined} style={focus ? focusStyle(focus) : undefined}>
         {mounted && (
-          <video ref={video} className={className} poster={poster} muted loop playsInline preload="metadata" aria-hidden tabIndex={-1}>
+          <video key={sources.webm ?? sources.mp4} ref={video} className={className} poster={poster} muted loop playsInline preload="metadata" aria-hidden tabIndex={-1}>
             {sources.webm && <source src={sources.webm} type="video/webm" />}
             {sources.mp4 && <source src={sources.mp4} type="video/mp4" />}
           </video>
