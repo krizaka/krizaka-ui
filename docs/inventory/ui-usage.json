@@ -2,8 +2,8 @@
   "generated": "2026-11-23",
   "package": {
     "name": "@krizaka/ui",
-    "version": "5.3.7",
-    "distMeasured": "packages/ui/dist (@krizaka/ui@5.3.7)"
+    "version": "5.4.1",
+    "distMeasured": "packages/ui/dist (@krizaka/ui@5.4.1)"
   },
   "consumers": [
     {
@@ -304,6 +304,7 @@
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
+        "account-settings",
         "action-bar",
         "analysis-report",
         "captcha",
@@ -604,6 +605,7 @@
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
+        "account-settings",
         "action-bar",
         "analysis-report",
         "captcha",
@@ -644,7 +646,7 @@
       "lastChange": "2026-11-16",
       "created": "2026-10-09",
       "verdict": "keep",
-      "why": "built on by action-bar, analysis-report, captcha…"
+      "why": "built on by account-settings, action-bar, analysis-report…"
     },
     {
       "pkg": "ui",
@@ -2408,11 +2410,11 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 18240,
+      "sizeGzip": 19554,
       "budget": null,
-      "tests": 2,
+      "tests": 3,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-10",
       "created": "2026-10-22",
       "verdict": "keep",
       "why": "10 live importer file(s)"
@@ -2790,11 +2792,11 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 4007,
+      "sizeGzip": 4012,
       "budget": 3200,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-09",
       "created": "2026-10-17",
       "verdict": "keep",
       "why": "2 live importer file(s)"
@@ -4011,11 +4013,11 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 3958,
+      "sizeGzip": 3970,
       "budget": 2000,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-09",
       "created": "2026-10-17",
       "verdict": "keep",
       "why": "built on by shop"
@@ -4039,11 +4041,11 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 1165,
+      "sizeGzip": 1173,
       "budget": 1100,
       "tests": 7,
       "stories": 1,
-      "lastChange": "2026-11-27",
+      "lastChange": "2026-12-09",
       "created": "2026-10-17",
       "verdict": "keep",
       "why": "built on by shop"
@@ -4093,7 +4095,7 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 19385,
+      "sizeGzip": 19396,
       "budget": 34000,
       "tests": null,
       "stories": null,
@@ -4123,7 +4125,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 3037,
+      "sizeGzip": 3045,
       "budget": 2000,
       "tests": null,
       "stories": null,
@@ -5044,7 +5046,7 @@
       "budget": 21100,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-12-02",
+      "lastChange": "2026-12-03",
       "created": "2026-10-11",
       "verdict": "keep",
       "why": "16 live importer file(s)"
@@ -5340,7 +5342,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 6162,
+      "sizeGzip": 6170,
       "budget": 5800,
       "tests": 1,
       "stories": 2,
@@ -6230,7 +6232,7 @@
       "budget": null,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-12-02",
+      "lastChange": "2026-11-16",
       "created": "2026-10-11",
       "verdict": "keep",
       "why": "14 live importer file(s)"

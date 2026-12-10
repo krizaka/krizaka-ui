@@ -1,4 +1,3 @@
-"use client";
 // An account's API keys: the list in every state, a form to create one, and the new token shown once. No `@krizaka/api-keys`
 // import: a row is the shape of its `ApiKeyView`, so a server view is passed as it is. Every word comes in `labels`.
 import * as React from "react";
@@ -51,7 +50,9 @@ export interface ApiKeysSectionLabels {
 }
 
 export interface ApiKeysSectionProps {
+  /** The account's keys, as `@krizaka/api-keys` views them. */
   keys: readonly ApiKeyRow[];
+  /** Every word, translated by the app. */
   labels: ApiKeysSectionLabels;
   /** Formats an ISO date in the viewer's language (the app owns the locale). */
   formatDate: (iso: string) => string;
@@ -61,6 +62,7 @@ export interface ApiKeysSectionProps {
   onRevoke?: (id: string) => void;
   /** Without it, no rotate button. */
   onRotate?: (id: string) => void;
+  /** Merged onto the section. */
   className?: string;
 }
 
