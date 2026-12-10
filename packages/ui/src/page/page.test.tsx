@@ -118,4 +118,35 @@ describe("Page", () => {
     expect(container.querySelector('[data-tone="wip"]')).toBeTruthy();
     expect(await axeViolations(container)).toEqual([]);
   });
+  describe("a measured fact", () => {
+    it("shows value, unit, date and a source link", async () => {
+      const { container } = render(
+        <Facts
+          aria-label="Measures"
+          items={[{ label: "Uptime", measure: { value: "99.95", unit: "%", measuredAt: "2026-11-03", measuredLabel: "Measured", source: { label: "Status page", href: "https://status.example.com" } } }]}
+        />,
+      );
+      expect(screen.getByText("99.95 %")).toBeTruthy();
+      expect(container.querySelector("time")?.getAttribute("datetime")).toBe("2026-11-03");
+      expect(container.textContent).toContain("Measured 2026-11-03");
+      const link = screen.getByRole("link", { name: "Status page" });
+      expect(link.getAttribute("href")).toBe("https://status.example.com");
+      expect(link.getAttribute("target")).toBe("_blank");
+      expect(await axeViolations(container)).toEqual([]);
+    });
+
+    it("shows a source without a link as plain text", () => {
+      render(<Facts items={[{ label: "Size", measure: { value: 12, unit: "kB", measuredAt: "2026-11-03", source: { label: "size-limit run" } } }]} />);
+      expect(screen.getByText("size-limit run")).toBeTruthy();
+      expect(screen.queryByRole("link")).toBeNull();
+    });
+
+    it("refuses a value without a measurement date", () => {
+      const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+      const bad = { label: "Uptime", measure: { value: "99.95", measuredAt: "" } };
+      expect(() => render(<Facts items={[bad]} />)).toThrow(/measuredAt/);
+      expect(() => render(<Facts items={[{ label: "x", measure: { value: 1, measuredAt: "yesterday" } }]} />)).toThrow(/measuredAt/);
+      spy.mockRestore();
+    });
+  });
 });

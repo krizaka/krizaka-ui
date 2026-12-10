@@ -32,7 +32,7 @@ export const meta = {
     notes: [
       "A `Section` with a title is a `section` named by its heading (`aria-labelledby`); without one it is a plain region of the page.",
       "`SectionHeading` renders a real `h2` (or `h3`): keep the outline in order — one `h1` per page, in the hero.",
-      "`Facts` is a list; a fact with `href` opens in a new tab. `Ticks` renders `code` elements, read as text.",
+      "`Facts` is a list; a fact with `href` opens in a new tab. A measured fact reads value, unit, then a `time` and its source; the source link is the only link of the item. `Ticks` renders `code` elements, read as text.",
     ],
   },
   related: ["page-hero", "section-backdrop", "card-grid"],
@@ -44,6 +44,7 @@ export const meta = {
       { name: "frame", title: "The frame alone", description: "`Page` in its three widths: narrow, default, wide." },
       { name: "papers", title: "Papers", description: "`paper`: `ruled`, `lines`, `dot-grid` (a dot every 24 px) — absent is plain." },
       { name: "kraft", title: "Kraft paper", description: "`paper=\"kraft\"` with the one `PaperGrain` the host mounts: brown paper, ink at 7:1 on its darkest grain point." },
+      { name: "facts-measured", title: "Measured facts", description: "A figure with its unit, its measurement date and its source (a link, or plain text): never alone; no date, no render." },
       { name: "facts", title: "Facts and ticks", description: "Honest facts under a title, and a sentence where backticks read as code." },
     ],
   },

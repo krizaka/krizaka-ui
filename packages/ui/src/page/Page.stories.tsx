@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import BackdropExample from "../../registry/examples/page/backdrop";
 import FactsExample from "../../registry/examples/page/facts";
+import FactsMeasuredExample from "../../registry/examples/page/facts-measured";
 import FrameExample from "../../registry/examples/page/frame";
 import KraftExample from "../../registry/examples/page/kraft";
 import PapersExample from "../../registry/examples/page/papers";
@@ -21,5 +22,6 @@ export const Sections: Story = { render: () => <SectionsExample /> };
 export const Backdrop: Story = { render: () => <BackdropExample /> };
 export const Frame: Story = { render: () => <FrameExample /> };
 export const Facts: Story = { render: () => <FactsExample /> };
+export const FactsMeasured: Story = { render: () => <FactsMeasuredExample /> };
 export const Papers: Story = { render: () => <PapersExample /> };
 export const Kraft: Story = { render: () => <KraftExample /> };
