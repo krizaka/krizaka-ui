@@ -1,5 +1,14 @@
 # @krizaka/ui
 
+## 5.4.1
+
+### Patch Changes
+
+- [#1150](https://github.com/krizaka/krizaka-ui/pull/1150) [`c900187`](https://github.com/krizaka/krizaka-ui/commit/c900187d81d940fb730ad4b932a9350facdc3b8f) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - `PausableLoop`, `MediaGallery`, `MediaCarousel`, `CoverHero` and `StepShowcase` load the new clip when their video sources change (a theme or language switch): the `<video>` is keyed on its sources, since a browser keeps the first `<source>` it loaded.
+- Updated dependencies []:
+  - @krizaka/tailwind@5.4.1
+  - @krizaka/tokens@5.4.1
+
 ## 5.4.0
 
 ### Minor Changes
