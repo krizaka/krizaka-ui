@@ -67,6 +67,7 @@ export interface ApiKeysSectionProps {
 }
 
 const TONE: Record<ApiKeyStatus, NonNullable<BadgeProps["tone"]>> = { active: "success", rotated: "warning", expired: "neutral", revoked: "danger" };
+const CAN_ROTATE: ReadonlySet<ApiKeyStatus> = new Set(["active"]);
 /** A rotated key still works until its grace ends, so it can still be revoked. */
 const CAN_REVOKE: ReadonlySet<ApiKeyStatus> = new Set(["active", "rotated"]);
 
@@ -90,7 +91,7 @@ function KeyItem({ item, labels, formatDate, onRevoke, onRotate }: Readonly<Pick
         <p className="m-0 text-xs text-fg-secondary">{dates({ key: item, labels, formatDate }).join(" · ")}</p>
       </div>
       <div className="flex shrink-0 flex-wrap gap-2">
-        {onRotate && item.status === "active" ? (
+        {onRotate && CAN_ROTATE.has(item.status) ? (
           <Button size="sm" variant="secondary" aria-label={labels.rotateLabel(item.name)} onClick={() => onRotate(item.id)}>
             {labels.rotate}
           </Button>
