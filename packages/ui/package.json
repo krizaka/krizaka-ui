@@ -2338,9 +2338,9 @@
       ]
     },
     {
-      "name": "./page",
+      "name": "./page (adds the measured fact, 1.82 kB measured; krizaka-ui#2308)",
       "path": "dist/page.js",
-      "limit": "1.6 kB",
+      "limit": "1.9 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
