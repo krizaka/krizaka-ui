@@ -1,50 +1,50 @@
 {
-  "generated": "2026-11-23",
+  "generated": "2026-12-07",
   "package": {
     "name": "@krizaka/ui",
-    "version": "5.3.7",
-    "distMeasured": "packages/ui/dist (@krizaka/ui@5.3.7)"
+    "version": "5.4.0",
+    "distMeasured": "packages/ui/dist (@krizaka/ui@5.4.0)"
   },
   "consumers": [
     {
       "name": "verikora",
       "kind": "product",
       "absent": false,
-      "head": "ece11de2",
-      "sha": "ece11de21dd946402e1098cc5d01e636c79bc161",
-      "files": 1417
+      "head": "5a2dccdf",
+      "sha": "5a2dccdfbe0954405c3c42d1132d0ffb8f31f592",
+      "files": 1424
     },
     {
       "name": "folioviv",
       "kind": "product",
       "absent": false,
-      "head": "f5a48594",
-      "sha": "f5a485948b448a497547f6d634d96cea71fbef0c",
-      "files": 1273
+      "head": "cbd4d13f",
+      "sha": "cbd4d13f16fe568eef4fe6fda97153a2850fde8e",
+      "files": 1272
     },
     {
       "name": "sovkora-web",
       "kind": "product",
       "absent": false,
-      "head": "aa5a936a",
-      "sha": "aa5a936a0b163d433d3f8f281135cc5ad02bc0e5",
-      "files": 840
+      "head": "36188229",
+      "sha": "361882294cd30c294deabf9084915cc031d029ab",
+      "files": 865
     },
     {
       "name": "krizaka-com",
       "kind": "site",
       "absent": false,
-      "head": "6b226944",
-      "sha": "6b2269448d792d642ba35f42d28002c2237b4c98",
-      "files": 368
+      "head": "49b99498",
+      "sha": "49b994984af13d96b5b66d22d302417fbc707ab2",
+      "files": 381
     },
     {
       "name": "blog",
       "kind": "site",
       "absent": false,
-      "head": "42b003af",
-      "sha": "42b003af3e4b77669c0b10c48ae70b943eaf69bb",
-      "files": 431
+      "head": "c23ef958",
+      "sha": "c23ef958625d59c942808643e66fd5e7e2bd9da2",
+      "files": 441
     },
     {
       "name": "ui-site",
@@ -52,31 +52,31 @@
       "absent": false,
       "head": null,
       "sha": null,
-      "files": 190
+      "files": 186
     },
     {
       "name": "java-site",
       "kind": "site",
       "absent": false,
-      "head": "643af9cc",
-      "sha": "643af9cc30c18fbddab12ab62d6015598f2b89b1",
+      "head": "d8261353",
+      "sha": "d8261353223a433024452a2ef95e89f1272e347a",
       "files": 143
     },
     {
       "name": "ts-site",
       "kind": "site",
       "absent": false,
-      "head": "721aec2a",
-      "sha": "721aec2a776d0311309fcf03a0759be01afb49bd",
+      "head": "f1145cb5",
+      "sha": "f1145cb5f02ce75e809046c4d57e87a66f3d9ca1",
       "files": 59
     },
     {
       "name": "motion-lab",
       "kind": "site",
       "absent": false,
-      "head": "7532017f",
-      "sha": "7532017f2bc166a8d6779b9964c332fd2ff46a5c",
-      "files": 104
+      "head": "83293dcb",
+      "sha": "83293dcbc1ddf8f101743c0014e91b9a3af96171",
+      "files": 105
     },
     {
       "name": "cockpit",
@@ -101,7 +101,7 @@
       "importers": {
         "verikora": 7,
         "folioviv": 4,
-        "sovkora-web": 8,
+        "sovkora-web": 9,
         "krizaka-com": 11,
         "blog": 5,
         "ui-site": 3,
@@ -111,7 +111,7 @@
         "cockpit": 3
       },
       "nativeUse": {},
-      "live": 47,
+      "live": 48,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
@@ -124,7 +124,7 @@
       "lastChange": null,
       "created": null,
       "verdict": "keep",
-      "why": "43 live importer file(s)"
+      "why": "44 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -136,8 +136,8 @@
       "domain": "foundations",
       "adoption": null,
       "importers": {
-        "folioviv": 5,
-        "sovkora-web": 30,
+        "folioviv": 4,
+        "sovkora-web": 32,
         "krizaka-com": 4,
         "blog": 2,
         "ui-site": 3,
@@ -146,7 +146,7 @@
         "cockpit": 2
       },
       "nativeUse": {},
-      "live": 51,
+      "live": 52,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -245,7 +245,7 @@
       "lastChange": "2026-11-15",
       "created": "2026-10-09",
       "verdict": "keep",
-      "why": "51 live importer file(s)"
+      "why": "52 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -283,10 +283,10 @@
       "domain": "foundations",
       "adoption": null,
       "importers": {
-        "verikora": 59,
-        "folioviv": 57,
-        "sovkora-web": 93,
-        "krizaka-com": 9,
+        "verikora": 58,
+        "folioviv": 56,
+        "sovkora-web": 94,
+        "krizaka-com": 11,
         "blog": 12,
         "ui-site": 10,
         "java-site": 3,
@@ -300,7 +300,7 @@
         "blog": 2,
         "ui-site": 2
       },
-      "live": 292,
+      "live": 293,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -344,7 +344,7 @@
       "lastChange": "2026-11-16",
       "created": "2026-10-09",
       "verdict": "keep",
-      "why": "274 live importer file(s)"
+      "why": "275 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -356,8 +356,8 @@
       "domain": "foundations",
       "adoption": null,
       "importers": {
-        "verikora": 44,
-        "folioviv": 35,
+        "verikora": 43,
+        "folioviv": 34,
         "sovkora-web": 31,
         "krizaka-com": 1,
         "blog": 1,
@@ -369,7 +369,7 @@
         "verikora": 4,
         "folioviv": 5
       },
-      "live": 137,
+      "live": 135,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -394,7 +394,7 @@
       "lastChange": "2026-11-15",
       "created": "2026-10-09",
       "verdict": "keep",
-      "why": "133 live importer file(s)"
+      "why": "131 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -694,9 +694,9 @@
       "domain": "foundations",
       "adoption": null,
       "importers": {
-        "verikora": 12,
-        "folioviv": 7,
-        "sovkora-web": 17,
+        "verikora": 11,
+        "folioviv": 8,
+        "sovkora-web": 19,
         "krizaka-com": 2,
         "blog": 3,
         "ui-site": 3,
@@ -710,7 +710,7 @@
         "folioviv": 6,
         "ui-site": 2
       },
-      "live": 66,
+      "live": 68,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -726,7 +726,7 @@
       "lastChange": "2026-11-29",
       "created": "2026-10-09",
       "verdict": "keep",
-      "why": "65 live importer file(s)"
+      "why": "67 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -1255,8 +1255,8 @@
       "stories": 1,
       "lastChange": "2026-11-15",
       "created": "2026-11-15",
-      "verdict": "ask",
-      "why": "unused, new (2026-11-15): its adoption issue?"
+      "verdict": "retire",
+      "why": "no live importer, no paused importer, no filed need, no kept entry built on it"
     },
     {
       "pkg": "ui",
@@ -1736,8 +1736,8 @@
       "stories": 1,
       "lastChange": "2026-11-15",
       "created": "2026-11-14",
-      "verdict": "ask",
-      "why": "unused, new (2026-11-14): its adoption issue?"
+      "verdict": "retire",
+      "why": "no live importer, no paused importer, no filed need, no kept entry built on it"
     },
     {
       "pkg": "ui",
@@ -2193,9 +2193,9 @@
       "domain": "foundations",
       "adoption": null,
       "importers": {
-        "verikora": 12,
+        "verikora": 11,
         "folioviv": 11,
-        "sovkora-web": 12,
+        "sovkora-web": 13,
         "krizaka-com": 7,
         "blog": 1,
         "java-site": 1
@@ -2268,7 +2268,7 @@
       "importers": {
         "verikora": 1,
         "folioviv": 2,
-        "sovkora-web": 2,
+        "sovkora-web": 3,
         "krizaka-com": 1,
         "blog": 1,
         "ui-site": 1,
@@ -2277,7 +2277,7 @@
         "motion-lab": 3
       },
       "nativeUse": {},
-      "live": 13,
+      "live": 14,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
@@ -2290,7 +2290,7 @@
       "lastChange": "2026-11-29",
       "created": "2026-10-09",
       "verdict": "keep",
-      "why": "10 live importer file(s)"
+      "why": "11 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -2485,7 +2485,7 @@
       "importers": {
         "verikora": 3,
         "folioviv": 3,
-        "sovkora-web": 1,
+        "sovkora-web": 2,
         "krizaka-com": 1,
         "blog": 1,
         "ui-site": 2,
@@ -2494,7 +2494,7 @@
         "cockpit": 1
       },
       "nativeUse": {},
-      "live": 14,
+      "live": 15,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -2509,7 +2509,7 @@
       "lastChange": "2026-11-19",
       "created": "2026-10-17",
       "verdict": "keep",
-      "why": "14 live importer file(s)"
+      "why": "15 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -2551,7 +2551,7 @@
       "importers": {
         "verikora": 4,
         "folioviv": 5,
-        "sovkora-web": 2,
+        "sovkora-web": 3,
         "krizaka-com": 3,
         "blog": 1,
         "ui-site": 1,
@@ -2560,7 +2560,7 @@
         "motion-lab": 1
       },
       "nativeUse": {},
-      "live": 19,
+      "live": 20,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -2577,7 +2577,7 @@
       "lastChange": "2026-11-29",
       "created": "2026-10-14",
       "verdict": "keep",
-      "why": "18 live importer file(s)"
+      "why": "19 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -2591,7 +2591,7 @@
       "importers": {
         "verikora": 1,
         "folioviv": 1,
-        "sovkora-web": 1,
+        "sovkora-web": 2,
         "krizaka-com": 2,
         "blog": 1,
         "ui-site": 4,
@@ -2600,7 +2600,7 @@
         "motion-lab": 1
       },
       "nativeUse": {},
-      "live": 15,
+      "live": 16,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -2617,7 +2617,7 @@
       "lastChange": "2026-11-22",
       "created": "2026-10-14",
       "verdict": "keep",
-      "why": "14 live importer file(s)"
+      "why": "15 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -2778,11 +2778,12 @@
       "domain": "page-blocks",
       "adoption": null,
       "importers": {
+        "verikora": 1,
         "folioviv": 1,
         "sovkora-web": 1
       },
       "nativeUse": {},
-      "live": 2,
+      "live": 3,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -2797,7 +2798,7 @@
       "lastChange": "2026-11-29",
       "created": "2026-10-17",
       "verdict": "keep",
-      "why": "2 live importer file(s)"
+      "why": "3 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -4141,9 +4142,13 @@
       "status": "beta",
       "domain": "page-blocks",
       "adoption": null,
-      "importers": {},
+      "importers": {
+        "verikora": 3,
+        "folioviv": 4,
+        "sovkora-web": 2
+      },
       "nativeUse": {},
-      "live": 0,
+      "live": 9,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -4157,8 +4162,8 @@
       "stories": 1,
       "lastChange": "2026-11-24",
       "created": "2026-10-12",
-      "verdict": "retire",
-      "why": "no live importer, no paused importer, no filed need, no kept entry built on it"
+      "verdict": "keep",
+      "why": "9 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -4185,8 +4190,8 @@
       "stories": 1,
       "lastChange": "2026-11-23",
       "created": "2026-11-23",
-      "verdict": "ask",
-      "why": "unused, new (2026-11-23): its adoption issue?"
+      "verdict": "keep",
+      "why": "built on by product-page"
     },
     {
       "pkg": "ui",
@@ -4197,9 +4202,11 @@
       "status": "beta",
       "domain": "page-blocks",
       "adoption": null,
-      "importers": {},
+      "importers": {
+        "verikora": 1
+      },
       "nativeUse": {},
-      "live": 0,
+      "live": 1,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -4213,8 +4220,8 @@
       "stories": 1,
       "lastChange": "2026-11-23",
       "created": "2026-11-23",
-      "verdict": "ask",
-      "why": "unused, new (2026-11-23): its adoption issue?"
+      "verdict": "keep",
+      "why": "1 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -4242,8 +4249,8 @@
       "stories": 1,
       "lastChange": "2026-11-23",
       "created": "2026-11-23",
-      "verdict": "ask",
-      "why": "unused, new (2026-11-23): its adoption issue?"
+      "verdict": "keep",
+      "why": "built on by product-page, story-scroll"
     },
     {
       "pkg": "ui",
@@ -4398,8 +4405,8 @@
       "domain": "page-blocks",
       "adoption": null,
       "importers": {
-        "verikora": 9,
-        "folioviv": 12,
+        "verikora": 8,
+        "folioviv": 11,
         "sovkora-web": 4,
         "krizaka-com": 14,
         "blog": 9,
@@ -4409,7 +4416,7 @@
         "cockpit": 10
       },
       "nativeUse": {},
-      "live": 65,
+      "live": 63,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -4437,7 +4444,7 @@
       "lastChange": "2026-11-22",
       "created": "2026-10-11",
       "verdict": "keep",
-      "why": "60 live importer file(s)"
+      "why": "58 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -4934,12 +4941,12 @@
       "domain": "cahier",
       "adoption": null,
       "importers": {
-        "verikora": 3,
+        "verikora": 2,
         "krizaka-com": 2,
         "motion-lab": 1
       },
       "nativeUse": {},
-      "live": 6,
+      "live": 5,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
@@ -4952,7 +4959,7 @@
       "lastChange": "2026-11-15",
       "created": "2026-10-20",
       "verdict": "keep",
-      "why": "5 live importer file(s)"
+      "why": "4 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -5044,7 +5051,7 @@
       "budget": 21100,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-12-02",
+      "lastChange": "2026-12-03",
       "created": "2026-10-11",
       "verdict": "keep",
       "why": "16 live importer file(s)"
@@ -5543,8 +5550,8 @@
       "stories": 1,
       "lastChange": "2026-11-18",
       "created": "2026-11-18",
-      "verdict": "ask",
-      "why": "unused, new (2026-11-18): its adoption issue?"
+      "verdict": "retire",
+      "why": "no live importer, no paused importer, no filed need, no kept entry built on it"
     },
     {
       "pkg": "ui",
@@ -5569,8 +5576,8 @@
       "stories": 1,
       "lastChange": "2026-11-18",
       "created": "2026-11-18",
-      "verdict": "ask",
-      "why": "unused, new (2026-11-18): its adoption issue?"
+      "verdict": "retire",
+      "why": "no live importer, no paused importer, no filed need, no kept entry built on it"
     },
     {
       "pkg": "ui",
@@ -5722,13 +5729,11 @@
       "domain": "page-blocks",
       "adoption": null,
       "importers": {
-        "verikora": 1,
-        "folioviv": 2,
         "sovkora-web": 1,
         "java-site": 1
       },
       "nativeUse": {},
-      "live": 5,
+      "live": 2,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
@@ -5741,7 +5746,7 @@
       "lastChange": "2026-11-15",
       "created": "2026-10-12",
       "verdict": "keep",
-      "why": "5 live importer file(s)"
+      "why": "2 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -5982,10 +5987,10 @@
       "adoption": null,
       "importers": {
         "verikora": 1,
-        "sovkora-web": 1
+        "sovkora-web": 2
       },
       "nativeUse": {},
-      "live": 2,
+      "live": 3,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
@@ -5998,7 +6003,7 @@
       "lastChange": "2026-11-15",
       "created": "2026-10-12",
       "verdict": "keep",
-      "why": "2 live importer file(s)"
+      "why": "3 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -6210,7 +6215,7 @@
       "importers": {
         "verikora": 3,
         "folioviv": 3,
-        "sovkora-web": 1,
+        "sovkora-web": 2,
         "krizaka-com": 1,
         "blog": 2,
         "ui-site": 1,
@@ -6220,7 +6225,7 @@
         "cockpit": 1
       },
       "nativeUse": {},
-      "live": 15,
+      "live": 16,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
@@ -6230,10 +6235,10 @@
       "budget": null,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-12-02",
+      "lastChange": "2026-11-16",
       "created": "2026-10-11",
       "verdict": "keep",
-      "why": "14 live importer file(s)"
+      "why": "15 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -6278,10 +6283,13 @@
       "domain": "page-blocks",
       "adoption": null,
       "importers": {
+        "verikora": 1,
+        "folioviv": 1,
+        "sovkora-web": 1,
         "ui-site": 1
       },
       "nativeUse": {},
-      "live": 1,
+      "live": 4,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -6296,7 +6304,7 @@
       "lastChange": "2026-11-24",
       "created": "2026-10-12",
       "verdict": "keep",
-      "why": "1 live importer file(s)"
+      "why": "4 live importer file(s)"
     },
     {
       "pkg": "ui",
