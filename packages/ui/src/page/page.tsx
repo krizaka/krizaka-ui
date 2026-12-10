@@ -251,10 +251,10 @@ export type FactsProps = React.HTMLAttributes<HTMLUListElement> & {
   items: readonly Fact[];
 };
 
-const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
-
 function assertMeasuredAt(fact: Fact, measure: FactMeasure) {
-  if (!ISO_DAY.test(measure.measuredAt) || Number.isNaN(Date.parse(measure.measuredAt))) {
+  const time = Date.parse(measure.measuredAt);
+  const isDay = !Number.isNaN(time) && new Date(time).toISOString().slice(0, 10) === measure.measuredAt;
+  if (!isDay) {
     throw new Error(`Facts: the measured fact "${fact.label}" needs a measuredAt date (YYYY-MM-DD), got "${measure.measuredAt}"`);
   }
 }
