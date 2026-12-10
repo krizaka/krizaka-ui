@@ -8,4 +8,5 @@
  */
 export * from "./core.js";
 export { KrizakaQueryProvider, type KrizakaQueryProviderProps, useLiveInvalidation } from "./react.js";
+export { SessionBoundary, type SessionBoundaryProps } from "./session-boundary.js";
 export * from "@tanstack/react-query";
