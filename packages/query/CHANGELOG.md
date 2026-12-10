@@ -1,5 +1,11 @@
 # @krizaka/query
 
+## 0.4.0
+
+### Minor Changes
+
+- [#1156](https://github.com/krizaka/krizaka-ui/pull/1156) [`c704c22`](https://github.com/krizaka/krizaka-ui/commit/c704c22b784796547b5d554800009d446d07e7c8) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - Add `SessionBoundary` and `clearSession`: when the account changes, requests in flight are cancelled and the cache is emptied, so one account's data never shows to the next.
+
 ## 0.3.1
 
 ### Patch Changes
