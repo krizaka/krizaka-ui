@@ -1308,7 +1308,7 @@
     {
       "name": "./glossary-term",
       "path": "dist/glossary-term.js",
-      "limit": "19.3 kB",
+      "limit": "19.05 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1788,7 +1788,7 @@
     {
       "name": "./step-showcase",
       "path": "dist/step-showcase.js",
-      "limit": "3.2 kB",
+      "limit": "3.05 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2219,7 +2219,7 @@
     {
       "name": "./docs-source (the pages, nav groups, headings and pager of a docs folder; carries the Markdown parser)",
       "path": "dist/docs-source.js",
-      "limit": "7.2 kB",
+      "limit": "6.95 kB",
       "gzip": true
     },
     {
@@ -2340,7 +2340,7 @@
     {
       "name": "./page (adds the measured fact, 1.82 kB measured; krizaka-ui#2308)",
       "path": "dist/page.js",
-      "limit": "1.9 kB",
+      "limit": "1.83 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2378,9 +2378,9 @@
       ]
     },
     {
-      "name": "./argument-card",
+      "name": "./argument-card (bundles Facts, which gained the measured fact, 1.68 kB measured; krizaka-ui#2308)",
       "path": "dist/argument-card.js",
-      "limit": "1.4 kB",
+      "limit": "1.7 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2848,7 +2848,7 @@
     {
       "name": "./catalogue-page",
       "path": "dist/catalogue-page.js",
-      "limit": "2.5 kB",
+      "limit": "2.25 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
