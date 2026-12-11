@@ -47,7 +47,7 @@ export function IconGallery({ icons, groups }: Readonly<{ icons: IconEntry[]; gr
   };
 
   async function copy(kind: "react" | "native") {
-    if (!imports) return;
+    if (!imports) {return;}
     try {
       await navigator.clipboard.writeText(imports[kind]);
       setCopied(kind);

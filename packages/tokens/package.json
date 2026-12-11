@@ -1,6 +1,6 @@
 {
   "name": "@krizaka/tokens",
-  "version": "5.4.1",
+  "version": "5.5.0",
   "description": "The Krizaka semantic design tokens (--kz-*) and the brand themes (Krizaka, Sovkora, Verikora, Folioviv): one DTCG source compiled to CSS (dark, light, media invariants), typed constants and React Native themes.",
   "keywords": [
     "krizaka",
@@ -72,7 +72,7 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
-    "@krizaka/config": "^0.9.1",
+    "@krizaka/config": "^0.29.3",
     "@size-limit/preset-small-lib": "^14.2.0",
     "@types/node": "^22.15.0",
     "eslint": "^9.39.0",

@@ -22,7 +22,7 @@ export function pngSize(file: string): { width: number; height: number } {
 export function PhoneFrame({ example, os, alt, eager = false, inset = false }: { example: RegistryExample; os: "ios" | "android"; alt: string; eager?: boolean; inset?: boolean }) {
   const window = inset ? STORY_SCREEN : STORY_SCREEN + 2 * STORY_MARGIN;
   const shift = inset ? `${(-STORY_MARGIN / window) * 100}%` : "0";
-  if (!example.screenshots) return null;
+  if (!example.screenshots) {return null;}
   const shot = (theme: "dark" | "light") => {
     const file = example.screenshots![theme].replace(/^examples\//, "");
     const size = pngSize(path.join(process.cwd(), "public", "ui-examples", file));

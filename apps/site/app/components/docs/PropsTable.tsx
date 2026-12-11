@@ -8,7 +8,7 @@ import { InlineCode } from "./InlineCode";
 export function PropsTable({ groups: all, locale }: Readonly<{ groups: RegistryComponent[]; locale: Locale }>) {
   const t = getDictionary(locale).docs.props;
   const groups = all.filter((group) => group.props.length > 0);
-  if (groups.length === 0) return <p className="kz-docs-note">{t.none}</p>;
+  if (groups.length === 0) {return <p className="kz-docs-note">{t.none}</p>;}
 
   return (
     <div className="not-prose kz-props">

@@ -75,7 +75,7 @@ function foundationContents(page: Foundation): string[] {
   if (page === PLATFORMS_PAGE) {
     return getRegistryItems().flatMap((item) => (["web", "native", "desktop"] as const).flatMap((p) => { const cell = item.parity?.[p]; return cell && (cell.state === "gap" || cell.state === "n/a") ? [`${item.title} (${p}): ${cell.reason}`] : []; }));
   }
-  if (page === MOBILE_PAGE || page === BRAND_PAGE) return [];
+  if (page === MOBILE_PAGE || page === BRAND_PAGE) {return [];}
   if (page === TYPOGRAPHY_PAGE) {
     return [
       ...fonts.flatMap((f) => [`${f.family} — ${f.role}. ${f.description}`, f.why, ...f.use, ...f.avoid]),

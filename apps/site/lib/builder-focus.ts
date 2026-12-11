@@ -13,14 +13,14 @@ export function firstField(root: ParentNode): HTMLElement | undefined {
 
 /** Moves focus to the first text field of the selected block. Returns false when the editor is not there (yet). */
 export function focusFirstField(root: ParentNode | null, fieldsTab: string): boolean {
-  if (!root) return false;
+  if (!root) {return false;}
   const field = firstField(root);
   if (field) {
     field.focus();
     return true;
   }
   const tab = [...root.querySelectorAll("button")].find((button) => (button.getAttribute("aria-label") ?? button.textContent?.trim()) === fieldsTab);
-  if (!tab) return false;
+  if (!tab) {return false;}
   tab.click();
   requestAnimationFrame(() => firstField(root)?.focus());
   return true;

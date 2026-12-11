@@ -33,11 +33,11 @@ export function LazyExample({ exampleKey, heavy, placeholder }: Readonly<{ examp
 
   useEffect(() => {
     const el = host.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
+    if (!el || typeof IntersectionObserver === "undefined") {return;}
     let timer: ReturnType<typeof setTimeout> | undefined;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry?.isIntersecting) return;
+        if (!entry?.isIntersecting) {return;}
         observer.disconnect();
         // The heavy ones wait for the page to settle: the first screen is painted before anything expensive starts.
         timer = setTimeout(() => setWanted(true), heavy ? 700 : 0);

@@ -1,21 +1,28 @@
 {
   "counters": {
     "no-ambient-clock": 33,
+    "no-bare-skip": 0,
     "no-db-in-service-or-rules": 0,
     "no-enum-string-compare": 73,
     "no-env-in-domain": 1,
+    "no-fail-open-secret": 0,
     "no-get-time-arithmetic": 4,
     "no-get-time-difference": 4,
+    "no-hand-intl-format": 36,
+    "no-hand-money-math": 6,
     "no-hand-ms-days": 0,
     "no-hand-ms-hours": 1,
     "no-hand-ms-minutes": 0,
     "no-hand-ms-one-hour": 0,
     "no-hand-written-validation-regex": 33,
+    "no-long-function": 158,
     "no-sort-without-compare": 18,
+    "no-swallowed-catch-success": 0,
     "no-sync-fs-in-runtime": 23,
     "no-ts-enum": 0,
     "no-types-at-package-root": 2,
+    "no-unchecked-sent-log": 0,
     "no-unjustified-numeric-export": 16,
-    "props-readonly": 40
+    "props-readonly": 16
   }
 }

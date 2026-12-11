@@ -181,7 +181,7 @@ export function missingTranslations(doc: ComposerDocument, locale: ContentLocale
 
 /** The words for a locale, and whether they are the default language's (the French is missing). */
 export function wordsFor(value: unknown, locale: ContentLocale, defaultLocale: ContentLocale = DEFAULT_CONTENT_LOCALE): { text: string; fallback: boolean } {
-  if (typeof value !== "object" || value === null) return { text: "", fallback: false };
+  if (typeof value !== "object" || value === null) {return { text: "", fallback: false };}
   const resolved = resolveLocalized(value as LocalizedText, locale, { defaultLocale });
   return { text: resolved?.text ?? "", fallback: resolved?.fallback ?? false };
 }
@@ -221,7 +221,7 @@ export type VerdictState = "valid" | "refused" | "refused-as-expected";
 export function verdictOf(doc: ComposerDocument, picked: AttackId | null): { shown: unknown; state: VerdictState | "accepted"; issues: readonly DocumentIssue[] } {
   const shown = picked ? attack(picked, doc) : doc;
   const verdict = checkDocument(shown);
-  if (verdict.ok) return { shown, state: picked ? "accepted" : "valid", issues: [] };
+  if (verdict.ok) {return { shown, state: picked ? "accepted" : "valid", issues: [] };}
   return { shown, state: picked ? "refused-as-expected" : "refused", issues: verdict.issues };
 }
 
@@ -258,7 +258,7 @@ type Place = { chain: string[]; field?: string; language?: string; key?: string 
 function placeOf(path: string, doc: ComposerDocument, words: SentenceWords): Place {
   const parts = path.split(".");
   const chain: string[] = [];
-  if (parts[0] !== "blocks") return { chain };
+  if (parts[0] !== "blocks") {return { chain };}
   // parts: blocks.<n>, then props.<name>[.<locale>] or slots.<slot>.<n> followed by the same, one level down.
   let list: readonly Block[] = doc.blocks;
   let nested = false;
@@ -266,7 +266,7 @@ function placeOf(path: string, doc: ComposerDocument, words: SentenceWords): Pla
   for (;;) {
     const index = Number(parts[i]);
     const block: Block | undefined = list[index];
-    if (!block) return { chain };
+    if (!block) {return { chain };}
     const name = labelOf(words.editor, `block-${block.type}`);
     chain.push(nested ? fill(words.report.slotItem, { block: name, number: index + 1 }) : name);
     i += 1;
@@ -282,22 +282,22 @@ function placeOf(path: string, doc: ComposerDocument, words: SentenceWords): Pla
 
 /** The field (and the language written) a `props.<name>[.<locale>]` path ends in. */
 function propPlace(chain: string[], field: string | undefined, rest: string | undefined): Place {
-  if (field === undefined) return { chain };
+  if (field === undefined) {return { chain };}
   const localized = rest !== undefined && (CONTENT_LOCALES as readonly string[]).includes(rest);
   return { chain, field, key: field, language: localized ? rest : undefined };
 }
 
 const whereOf = (place: Place, words: SentenceWords, withField: boolean): string => {
   const block = place.chain.length ? place.chain.join(" › ") : words.report.document;
-  if (!withField || !place.field) return block;
+  if (!withField || !place.field) {return block;}
   const field = labelOf(words.editor, `field-${place.field}`);
   const language = place.language && words.report.languages[place.language];
   return fill(language ? words.report.pathLocale : words.report.path, { where: block, field, language: language ?? "" });
 };
 
 const keyReason = (key: string, code: "unsafe_key" | "unknown_prop", reasons: SentenceWords["report"]["reasons"]): string => {
-  if (key === "__proto__") return reasons.proto;
-  if (/^on[A-Z]/.test(key)) return reasons.unsafe_handler;
+  if (key === "__proto__") {return reasons.proto;}
+  if (/^on[A-Z]/.test(key)) {return reasons.unsafe_handler;}
   return reasons[code];
 };
 
@@ -308,8 +308,8 @@ export function explainIssue(issue: DocumentIssue, doc: ComposerDocument, words:
   const sentence = (where: string, reason: string) => fill(words.report.sentence, { where, reason });
   if (issue.path === "") {
     const key = /"([^"]+)"/.exec(issue.message)?.[1];
-    if (key === "__proto__") return sentence(words.report.document, fill(reasons.proto, { key }));
-    if (key) return sentence(words.report.document, fill(reasons.unsafe_key, { key }));
+    if (key === "__proto__") {return sentence(words.report.document, fill(reasons.proto, { key }));}
+    if (key) {return sentence(words.report.document, fill(reasons.unsafe_key, { key }));}
     return sentence(words.report.document, reasons.other);
   }
   switch (issue.code) {

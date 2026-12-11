@@ -38,7 +38,7 @@ export function docsStaticParams(locale: Locale) {
 
 function resolve(locale: Locale, slug: string[] = []): Page {
   const page = getSource(locale).getPage(slug);
-  if (!page) notFound();
+  if (!page) {notFound();}
   return page;
 }
 
@@ -108,16 +108,16 @@ async function PageBody({ locale, page }: { locale: Locale; page: Page }) {
     const purpose = purposeOf(foundation);
     const templates = foundation === TEMPLATE_PAGE || purpose !== null;
     const foundationToc = () => {
-      if (foundation === ICONS_PAGE) return iconsToc(t);
-      if (templates) return templatesToc(t, purpose ?? undefined);
+      if (foundation === ICONS_PAGE) {return iconsToc(t);}
+      if (templates) {return templatesToc(t, purpose ?? undefined);}
       return foundation === TYPOGRAPHY_PAGE ? typographyToc(t) : [];
     };
     const foundationBody = () => {
-      if (foundation === ICONS_PAGE) return <IconsDoc locale={locale} />;
-      if (templates) return <TemplatesDoc locale={locale} purpose={purpose ?? undefined} />;
-      if (foundation === PLATFORMS_PAGE) return <PlatformsDoc locale={locale} />;
-      if (foundation === MOBILE_PAGE) return <MobileDoc locale={locale} />;
-      if (foundation === BRAND_PAGE) return <BrandMarksDoc locale={locale} />;
+      if (foundation === ICONS_PAGE) {return <IconsDoc locale={locale} />;}
+      if (templates) {return <TemplatesDoc locale={locale} purpose={purpose ?? undefined} />;}
+      if (foundation === PLATFORMS_PAGE) {return <PlatformsDoc locale={locale} />;}
+      if (foundation === MOBILE_PAGE) {return <MobileDoc locale={locale} />;}
+      if (foundation === BRAND_PAGE) {return <BrandMarksDoc locale={locale} />;}
       return <TypographyDoc locale={locale} />;
     };
     const toc = foundationToc();

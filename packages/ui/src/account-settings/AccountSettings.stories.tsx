@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import AccountTemplateExample from "../../registry/examples/account-settings/account-template";
+import ApiKeysExample from "../../registry/examples/account-settings/api-keys";
 import AppearanceExample from "../../registry/examples/account-settings/appearance";
 import AvatarPickerExample from "../../registry/examples/account-settings/avatar-picker";
 import AvatarPickerFolderExample from "../../registry/examples/account-settings/avatar-picker-folder";
@@ -28,3 +29,7 @@ export const Patterns: Story = { render: () => <PatternsExample /> };
 /** Appearance (#657): theme cards with live miniatures, accent, density, language. */
 export const Appearance: Story = { render: () => <AppearanceExample /> };
 export const AppearancePhone: Story = { render: () => <AppearanceExample />, parameters: { phone: true } };
+
+/** The API keys of an account: every state, the token shown once after a creation. */
+export const ApiKeys: Story = { render: () => <ApiKeysExample /> };
+export const ApiKeysPhone: Story = { render: () => <ApiKeysExample />, parameters: { phone: true } };

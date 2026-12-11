@@ -43,7 +43,7 @@ export const meta = {
   },
   related: ["settings-layout", "radio-group", "avatar", "choice-grid", "confirm-button", "meter"],
   web: {
-    imports: ["AccountProfileCard", "AvatarPicker", "ChoiceCards", "LanguagePicker", "AppearanceSettings"],
+    imports: ["AccountProfileCard", "AvatarPicker", "ChoiceCards", "LanguagePicker", "AppearanceSettings", "ApiKeysSection"],
     examples: [
       { name: "profile", title: "Profile page", description: "A whole profile section: identity, name, pictures, language, side — one save, dirty then saved with Undo.", template: true, purpose: "operate", why: "A person changes who they are in the app in one place, and sees at once that it was kept." },
       { name: "account-template", title: "Account page from props", description: "Who is signed in, their name and language with one save; the person, the words and what saving does arrive as props.", template: true, purpose: "operate", why: "A new app starts its account page from this screen and only passes its own person and words." },
@@ -52,6 +52,7 @@ export const meta = {
       { name: "choice-cards", title: "Choice cards", description: "A single choice as two cards with an icon, a title and a line." },
       { name: "language-picker", title: "Language picker", description: "Labelled, native names." },
       { name: "appearance", title: "Appearance", description: "Theme cards (live miniatures, one check), accent, density and language as settings rows; applied at once with `useAppearance()`." },
+      { name: "api-keys", title: "API keys", description: "The keys of an account in every state (active, rotated, expired, revoked), a form to create one, the token shown once." },
       { name: "patterns", title: "Section patterns", description: "Security, subscription, storage and my data as flat sections of rows." },
     ],
   },
