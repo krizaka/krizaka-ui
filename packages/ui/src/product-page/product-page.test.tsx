@@ -9,7 +9,7 @@ import Footer from "../../registry/examples/product-page/footer";
 import Hero from "../../registry/examples/product-page/hero";
 import Scenes from "../../registry/examples/product-page/scenes";
 import { axeViolations } from "../test/axe";
-import { CahierSheet, ClosingBand, ProductPage } from "./index";
+import { CahierSheet, ClosingBand, ProductPage, SceneList } from "./index";
 
 function stubMotion(reduced: boolean) {
   vi.stubGlobal("matchMedia", (media: string) => ({ matches: reduced && media.includes("reduce"), media, addEventListener() {}, removeEventListener() {} }));
@@ -39,6 +39,26 @@ describe("ProductPage", () => {
     expect(rows[2]?.querySelector("[data-device='none']")).not.toBeNull();
     expect(rows[2]?.querySelector(".kz-pp-device [class*='rounded-xl']")).toBeNull();
     expect(rows[2]?.querySelector("img")).not.toBeNull();
+  });
+
+  it("a scene passes its frameTitle and its width/height ratio to the frame, the media filling the screen", () => {
+    const { container } = render(<Scenes />);
+    const frame = container.querySelector(".kz-pp-scene [data-device='browser']");
+    expect(frame?.querySelector("[data-frame-field]")).not.toBeNull();
+    const screenEl = frame?.querySelector("[data-frame-screen]") as HTMLElement;
+    expect(screenEl.style.aspectRatio).not.toBe("");
+    expect(screenEl.firstElementChild?.className).toContain("absolute inset-0");
+  });
+
+  it("a scene's frameTitle is the browser's address", () => {
+    const base = { id: "a", title: "A", device: "browser" as const, poster: "/p.webp", sources: { webm: "/a.webm" }, width: 300, height: 200 };
+    const { container } = render(<SceneList scenes={[{ ...base, frameTitle: "app.verikora.com" }]} />);
+    expect(container.querySelector("[data-frame-field]")?.textContent).toBe("app.verikora.com");
+  });
+
+  it("the scene line is capped at 32ch", () => {
+    const css = readFileSync(join(__dirname, "../product-page.css"), "utf8");
+    expect(css).toMatch(/\.kz-pp-scene-text p \{[^}]*max-width: 32ch/);
   });
 
   it("a scene's alt text is rendered on its media; without it the still stays decorative", () => {

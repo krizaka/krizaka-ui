@@ -136,3 +136,30 @@ describe("DeviceFrame", () => {
     if (kind !== "phone") expect(within(container).getByText("dev.sovkora.com")).toBeTruthy();
   });
 });
+
+describe("DeviceFrame", () => {
+  const bar = (c: HTMLElement) => c.querySelector("[data-frame-bar]");
+  it("browser draws an address field with a lock and the title, even without a title; the bar is aria-hidden", () => {
+    const { container, rerender } = render(<DeviceFrame kind="browser" title="dev.sovkora.com">x</DeviceFrame>);
+    expect(bar(container)?.getAttribute("aria-hidden")).toBe("true");
+    expect(container.querySelector("[data-frame-field]")?.textContent).toBe("dev.sovkora.com");
+    expect(container.querySelector("[data-frame-field] svg")).not.toBeNull();
+    rerender(<DeviceFrame kind="browser">x</DeviceFrame>);
+    expect(container.querySelector("[data-frame-field]")).not.toBeNull();
+  });
+  it("desktop draws a centred title bar and no field", () => {
+    const { container } = render(<DeviceFrame kind="desktop" title="Sovkora">x</DeviceFrame>);
+    expect(container.querySelector("[data-frame-field]")).toBeNull();
+    expect(bar(container)?.getAttribute("aria-hidden")).toBe("true");
+    expect(container.querySelector("[data-frame-title]")?.textContent).toBe("Sovkora");
+  });
+  it("ratio sets the screen's aspect-ratio; without it the default ratios stay", () => {
+    const { container, rerender } = render(<DeviceFrame kind="browser" ratio={1.5}>x</DeviceFrame>);
+    expect((container.querySelector("[data-frame-screen]") as HTMLElement).style.aspectRatio.replace(" / 1", "")).toBe("1.5");
+    rerender(<DeviceFrame kind="browser">x</DeviceFrame>);
+    const screenEl = container.querySelector("[data-frame-screen]") as HTMLElement;
+    expect(screenEl.style.aspectRatio).toBe("");
+    expect(screenEl.className).toContain("aspect-[16/10]");
+  });
+});
+

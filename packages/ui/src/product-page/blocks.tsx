@@ -196,6 +196,8 @@ export type ProductScene = {
   height: number;
   /** The excerpt shown enlarged on a phone (`PausableLoop`'s `focus`). */
   focus?: LoopFocus;
+  /** The frame's address (browser) or window title (desktop): “app.verikora.com”. */
+  frameTitle?: string;
 };
 
 export type SceneRowProps = {
@@ -211,7 +213,7 @@ export type SceneRowProps = {
 export function SceneRow({ scene, index, labels }: Readonly<SceneRowProps>) {
   const heading = `kz-scene-${scene.id}`;
   const media = (
-    <div className="relative w-full overflow-hidden" style={{ aspectRatio: `${scene.width} / ${scene.height}` }}>
+    <div className="absolute inset-0 overflow-hidden">
       <div className="absolute inset-0 overflow-hidden" data-focus={scene.focus ? "" : undefined} style={scene.focus ? focusStyle(scene.focus) : undefined}>
         <img src={scene.poster} alt={scene.alt ?? ""} className="h-full w-full object-cover" loading="lazy" />
       </div>
@@ -229,7 +231,15 @@ export function SceneRow({ scene, index, labels }: Readonly<SceneRowProps>) {
           {scene.line && <p>{scene.line}</p>}
         </div>
         <div className="kz-pp-device kz-pp-reveal" data-device={scene.device}>
-          {scene.device === "none" ? media : <DeviceFrame kind={scene.device}>{media}</DeviceFrame>}
+          {scene.device === "none" ? (
+            <div className="relative w-full overflow-hidden" style={{ aspectRatio: `${scene.width} / ${scene.height}` }}>
+              {media}
+            </div>
+          ) : (
+            <DeviceFrame kind={scene.device} title={scene.frameTitle} ratio={scene.width / scene.height}>
+              {media}
+            </DeviceFrame>
+          )}
         </div>
       </div>
     </section>
