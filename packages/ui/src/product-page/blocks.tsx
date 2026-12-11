@@ -2,9 +2,9 @@
 // blocks.css `.kz-pp-*`: no product name, no product colour — the words and the media come in as data, the colour from the
 // brand scope (`.brand-<id>` on an ancestor). The client parts (the pointer's depth, the loops, the bird) come through
 // their package entries, so their boundary stays where it is.
-import { Badge } from "@krizaka/ui/badge";
 import * as icons from "@krizaka/icons";
 import { glyphIndex } from "@krizaka/icons/glyphs";
+import { Badge } from "@krizaka/ui/badge";
 import { buttonVariants } from "@krizaka/ui/button";
 import { Mascot, type MascotBird } from "@krizaka/ui/mascots";
 import { DepthField } from "@krizaka/ui/motion-tier";
