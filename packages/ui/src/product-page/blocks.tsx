@@ -3,6 +3,8 @@
 // brand scope (`.brand-<id>` on an ancestor). The client parts (the pointer's depth, the loops, the bird) come through
 // their package entries, so their boundary stays where it is.
 import { Badge } from "@krizaka/ui/badge";
+import * as icons from "@krizaka/icons";
+import { glyphIndex } from "@krizaka/icons/glyphs";
 import { buttonVariants } from "@krizaka/ui/button";
 import { Mascot, type MascotBird } from "@krizaka/ui/mascots";
 import { DepthField } from "@krizaka/ui/motion-tier";
@@ -196,7 +198,20 @@ export type ProductScene = {
   height: number;
   /** The excerpt shown enlarged on a phone (`PausableLoop`'s `focus`). */
   focus?: LoopFocus;
+  /** Where the scene runs and at what stage: one short note, one glyph at most. */
+  note?: SceneNote;
 };
+
+/** The name of an `@krizaka/icons` glyph: a closed set. */
+export type IconName = keyof typeof glyphIndex;
+export type SceneNote = { text: string; icon?: IconName };
+
+const ICONS = icons as unknown as Readonly<Record<string, React.ComponentType<{ size?: number | string }>>>;
+
+function NoteIcon({ name }: Readonly<{ name: IconName }>) {
+  const Glyph = ICONS[glyphIndex[name].component];
+  return Glyph ? <Glyph size="1rem" /> : null;
+}
 
 export type SceneRowProps = {
   /** The scene: its words, its device and its recording. */
@@ -218,13 +233,26 @@ export function SceneRow({ scene, index, labels }: Readonly<SceneRowProps>) {
       <PausableLoop sources={scene.sources} poster={scene.poster} labels={labels} focus={scene.focus} />
     </div>
   );
+  const mark = (
+    <span className="kz-pp-mark" aria-hidden>
+      § {index + 1}
+    </span>
+  );
   return (
     <section className="kz-pp-scene" data-tint={index % 2 === 0 ? "1" : "2"} data-flip={index % 2 === 1 ? "" : undefined} aria-labelledby={heading}>
       <div className="kz-pp-scene-grid">
         <div className="kz-pp-scene-text kz-pp-reveal">
-          <span className="kz-pp-mark" aria-hidden>
-            § {index + 1}
-          </span>
+          {scene.note ? (
+            <div className="kz-pp-scene-markrow">
+              {mark}
+              <p className="kz-pp-scene-note">
+                {scene.note.icon && <NoteIcon name={scene.note.icon} />}
+                {scene.note.text}
+              </p>
+            </div>
+          ) : (
+            mark
+          )}
           <h2 id={heading}>{scene.title}</h2>
           {scene.line && <p>{scene.line}</p>}
         </div>
