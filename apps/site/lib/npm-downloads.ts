@@ -23,24 +23,31 @@ export function rangeWindow(endDay: string, weeks = 12): { start: string; end: s
 /** Weekly sums, oldest first, of a `downloads/range` payload; null unless every day of the window is present and sound. */
 export function weeklyBuckets(payload: unknown, endDay: string, weeks = 12): number[] | null {
   const rows = (payload as { downloads?: unknown } | null)?.downloads;
-  if (!Array.isArray(rows)) return null;
+  if (!Array.isArray(rows)) {return null;}
   const byDay = new Map<string, number>();
   for (const r of rows as { day?: unknown; downloads?: unknown }[]) {
-    if (typeof r?.day !== "string" || typeof r.downloads !== "number" || !Number.isInteger(r.downloads) || r.downloads < 0) return null;
+    if (typeof r?.day !== "string" || typeof r.downloads !== "number" || !Number.isInteger(r.downloads) || r.downloads < 0) {return null;}
     byDay.set(r.day, r.downloads);
   }
   const end = Date.parse(endDay);
   const out: number[] = [];
   for (let w = 0; w < weeks; w++) {
-    let sum = 0;
-    for (let d = 0; d < 7; d++) {
-      const n = byDay.get(iso(end - ((weeks - 1 - w) * 7 + (6 - d)) * DAY));
-      if (n === undefined) return null;
-      sum += n;
-    }
+    const sum = weekSum(byDay, end - (weeks - 1 - w) * 7 * DAY);
+    if (sum === null) {return null;}
     out.push(sum);
   }
   return out;
+}
+
+/** The sum of the 7 days ending on `lastDay`; null when a day is missing. */
+function weekSum(byDay: Map<string, number>, lastDay: number): number | null {
+  let sum = 0;
+  for (let d = 0; d < 7; d++) {
+    const n = byDay.get(iso(lastDay - (6 - d) * DAY));
+    if (n === undefined) {return null;}
+    sum += n;
+  }
+  return sum;
 }
 
 /** The sum of the figures that are known; undefined when none is. */
@@ -52,20 +59,26 @@ export function sumKnown(values: readonly (number | null | undefined)[]): number
 /** `last-week` payload → the weekly figure and the day it ends on; null when it is not exactly that. */
 export function parseLastWeek(payload: unknown): { weekly: number; end: string } | null {
   const p = payload as { downloads?: unknown; end?: unknown } | null;
-  if (typeof p?.downloads !== "number" || !Number.isInteger(p.downloads) || p.downloads < 0) return null;
-  if (typeof p.end !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(p.end)) return null;
+  if (typeof p?.downloads !== "number" || !Number.isInteger(p.downloads) || p.downloads < 0) {return null;}
+  if (typeof p.end !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(p.end)) {return null;}
   return { weekly: p.downloads, end: p.end };
+}
+
+/** One try: the body, null for a refusal that will not change, undefined to try again (rate limit). */
+async function tryJson(url: string): Promise<unknown> {
+  try {
+    const res = await fetch(url, { headers: { "user-agent": "krizaka-ui-site-build" }, signal: AbortSignal.timeout(8000) });
+    if (res.ok) {return await res.json();}
+    return res.status === 429 ? undefined : null;
+  } catch {
+    return null;
+  }
 }
 
 async function getJson(url: string): Promise<unknown> {
   for (let attempt = 0; attempt < 4; attempt++) {
-    try {
-      const res = await fetch(url, { headers: { "user-agent": "krizaka-ui-site-build" }, signal: AbortSignal.timeout(8000) });
-      if (res.ok) return await res.json();
-      if (res.status !== 429) return null;
-    } catch {
-      return null;
-    }
+    const body = await tryJson(url);
+    if (body !== undefined) {return body;}
     await new Promise((r) => setTimeout(r, 3000 * (attempt + 1)));
   }
   return null;
@@ -79,7 +92,7 @@ export function npmDownloads(names: readonly string[]): Promise<Map<string, Down
     const out = new Map<string, Downloads>();
     for (const name of names) {
       const week = parseLastWeek(await getJson(`https://api.npmjs.org/downloads/point/last-week/${name}`));
-      if (!week) continue;
+      if (!week) {continue;}
       // The window ends on the day `last-week` ends on: npm posts its counts a day or two late, and a day not yet counted would read as 0.
       const { start, end } = rangeWindow(week.end);
       const series = weeklyBuckets(await getJson(`https://api.npmjs.org/downloads/range/${start}:${end}/${name}`), end);

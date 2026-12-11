@@ -13,7 +13,7 @@ const anchor = (component: string, example: string) => `${component}-${example}`
 
 /** The contents of /docs/ui/templates (one entry per intent) and of /docs/ui/templates-<intent> (one per template). */
 export function templatesToc(t: TranslationDictionary, purpose?: TemplatePurpose): TOCItemType[] {
-  if (purpose) return templateEntries(purpose).map(({ item, example }) => ({ title: example.title, url: `#${anchor(item.name, example.name)}`, depth: 2 }));
+  if (purpose) {return templateEntries(purpose).map(({ item, example }) => ({ title: example.title, url: `#${anchor(item.name, example.name)}`, depth: 2 }));}
   return templatePurposes().map(({ id }) => ({ title: t.docs.ia.purposes[id].title, url: `#${id}`, depth: 2 }));
 }
 

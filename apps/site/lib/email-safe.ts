@@ -9,7 +9,7 @@ export function splitAtSigns(text: string): AtPart[] {
   const parts: AtPart[] = [];
   let from = 0;
   for (let i = 1; i < text.length; i++) {
-    if (text[i] !== "@" || !/[\w/.-]/.test(text[i - 1]!)) continue;
+    if (text[i] !== "@" || !/[\w/.-]/.test(text[i - 1]!)) {continue;}
     parts.push(text.slice(from, i), { at: true });
     from = i + 1;
   }

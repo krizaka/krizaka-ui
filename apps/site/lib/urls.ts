@@ -30,17 +30,26 @@ export const GET_STARTED_PAGES = ["installation", "theming"] as const;
 export const FOUNDATION_PAGES = ["tokens", "typography", "icons", "motion", "navigation", "layouts", "brand-marks", "cahier-site", "shop-presets"] as const;
 export const PACKAGE_PAGES = ["tailwind", "intl", "i18n", "query", "realtime", "push", "app-config", "config"] as const;
 
+/** The slug without its leading and trailing slashes (a loop: no regular expression on a path). */
+function trimSlashes(value: string): string {
+  let start = 0;
+  let end = value.length;
+  while (start < end && value[start] === "/") {start++;}
+  while (end > start && value[end - 1] === "/") {end--;}
+  return value.slice(start, end);
+}
+
 /** The path (no locale) of a page of the old /docs/ui, by its slug there (`""` for /docs/ui itself). */
 export function pathOfLegacySlug(slug: string): string {
-  const clean = slug.replace(/^\/+|\/+$/g, "");
-  if (clean === "") return "/";
-  if ((GET_STARTED_PAGES as readonly string[]).includes(clean)) return `/${clean}`;
-  if ((FOUNDATION_PAGES as readonly string[]).includes(clean)) return `/foundations/${clean}`;
-  if ((PACKAGE_PAGES as readonly string[]).includes(clean)) return `/packages/${clean}`;
-  if (clean === "mobile") return "/mobile";
-  if (clean === "platforms") return "/platforms";
-  if (clean === "templates" || clean === "screens") return "/templates";
-  if (clean.startsWith("templates-")) return `/templates/${clean.slice("templates-".length)}`;
+  const clean = trimSlashes(slug);
+  if (clean === "") {return "/";}
+  if ((GET_STARTED_PAGES as readonly string[]).includes(clean)) {return `/${clean}`;}
+  if ((FOUNDATION_PAGES as readonly string[]).includes(clean)) {return `/foundations/${clean}`;}
+  if ((PACKAGE_PAGES as readonly string[]).includes(clean)) {return `/packages/${clean}`;}
+  if (clean === "mobile") {return "/mobile";}
+  if (clean === "platforms") {return "/platforms";}
+  if (clean === "templates" || clean === "screens") {return "/templates";}
+  if (clean.startsWith("templates-")) {return `/templates/${clean.slice("templates-".length)}`;}
   return `/components/${clean}`;
 }
 
@@ -55,7 +64,7 @@ export function localePath(locale: string, path: string): string {
  * locale; an old `/docs/ui/…` link is mapped to its new address; anything else (another site, an anchor) is left as is.
  */
 export function resolveDocHref(href: string | undefined, locale: string): string | undefined {
-  if (!href || !href.startsWith("/") || href.startsWith("//")) return href;
+  if (!href || !href.startsWith("/") || href.startsWith("//")) {return href;}
   const [pathPart, hash = ""] = href.split("#");
   const legacy = /^\/docs\/ui(?:\/(.*))?$/.exec(pathPart);
   const path = legacy ? pathOfLegacySlug(legacy[1] ?? "") : pathPart;

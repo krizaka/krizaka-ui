@@ -18,7 +18,7 @@ export function cellWord(cell: ParityCell, words: CellWords): string {
 const TONE_BY_STATE = { gap: "gap", "n/a": "na" } as const;
 
 export function cellTone(cell: ParityCell): "accent" | "gap" | "na" {
-  if (cell.state === "gap" || cell.state === "n/a") return TONE_BY_STATE[cell.state];
+  if (cell.state === "gap" || cell.state === "n/a") {return TONE_BY_STATE[cell.state];}
   return "accent";
 }
 

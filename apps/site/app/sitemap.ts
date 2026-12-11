@@ -10,7 +10,7 @@ export const dynamic = "force-static";
 const BUILT = new Date().toISOString().slice(0, 10);
 
 function pagePriority(path: string): number {
-  if (path === "/") return 1;
+  if (path === "/") {return 1;}
   return path.startsWith("/components/") ? 0.7 : 0.8;
 }
 

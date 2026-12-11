@@ -67,7 +67,7 @@
     "tailwindcss": "^4.1"
   },
   "devDependencies": {
-    "@krizaka/config": "^0.9.1",
+    "@krizaka/config": "^0.29.3",
     "@size-limit/preset-small-lib": "^14.2.0",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^7.0.1",

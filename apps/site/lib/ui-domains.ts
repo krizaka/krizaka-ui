@@ -48,7 +48,7 @@ export interface EntryFacts {
 /** What the inventory knows of an entry; null for an entry it does not list (the page then says nothing). */
 export function factsOf(name: string): EntryFacts | null {
   const entry = ENTRIES.get(name);
-  if (!entry) return null;
+  if (!entry) {return null;}
   const byConsumer = Object.fromEntries(CONSUMERS.flatMap((consumer) => (entry.importers[consumer] ? [[consumer, entry.importers[consumer]]] : [])));
   return { live: entry.live, byConsumer, sizeGzip: entry.sizeGzip, budget: entry.budget };
 }

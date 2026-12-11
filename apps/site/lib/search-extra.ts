@@ -75,16 +75,16 @@ export interface SearchableItem {
 export function componentSearchContents(item: SearchableItem): SearchContent[] {
   const out: SearchContent[] = [];
   const aliases = ALIASES[item.name];
-  if (aliases?.length) out.push({ content: `${item.title}: ${aliases.join(", ")}` });
-  if (item.summary) out.push({ content: item.summary });
-  for (const use of item.whenToUse ?? []) out.push({ content: use });
+  if (aliases?.length) {out.push({ content: `${item.title}: ${aliases.join(", ")}` });}
+  if (item.summary) {out.push({ content: item.summary });}
+  for (const use of item.whenToUse ?? []) {out.push({ content: use });}
   for (const group of item.web?.props ?? []) {
     const names = group.props.map((p) => p.name).filter((n) => !/^on[A-Z]|^(className|asChild|children|ref)$/.test(n));
     const suffix = names.length ? `: ${names.join(", ")}` : "";
     out.push({ heading: group.component, content: `${group.component}${suffix}` });
   }
   const examples = [...(item.web?.examples ?? []), ...(item.native?.examples ?? [])].map((e) => e.title);
-  if (examples.length) out.push({ content: [...new Set(examples)].join(" · ") });
+  if (examples.length) {out.push({ content: [...new Set(examples)].join(" · ") });}
   return out;
 }
 

@@ -18,7 +18,7 @@ function withExtra(data: StructuredData | undefined, extra: SearchContent[]): St
 /** The search index of one language, built once at build time and downloaded by the search dialog (no server). A component
     page is found by its synonyms, props and examples; the tokens page by every --kz-* name. */
 function extraContents(component: string | undefined, slug: string) {
-  if (component) return componentSearchContents(getRegistryItem(component));
+  if (component) {return componentSearchContents(getRegistryItem(component));}
   return slug === TOKENS_PAGE ? tokenSearchContents(tokens) : [];
 }
 
