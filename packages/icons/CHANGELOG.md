@@ -1,5 +1,11 @@
 # @krizaka/icons
 
+## 0.12.0
+
+### Minor Changes
+
+- [#1170](https://github.com/krizaka/krizaka-ui/pull/1170) [`223f744`](https://github.com/krizaka/krizaka-ui/commit/223f7449b30ee363a32b037cc34a5803c6268970) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - Add the generic device glyphs `phone` and `laptop` to `@krizaka/icons` (`PhoneIcon`, `LaptopIcon`, web and native). `@krizaka/ui`'s `SceneNote.icon` accepts them: its type is derived from the set.
+
 ## 0.11.0
 
 ### Minor Changes
