@@ -1,5 +1,17 @@
 # @krizaka/ui
 
+## 5.9.0
+
+### Minor Changes
+
+- [#1162](https://github.com/krizaka/krizaka-ui/pull/1162) [`ca00287`](https://github.com/krizaka/krizaka-ui/commit/ca00287757d1ced9cb394bee472195a71a21bc1d) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - DeviceFrame: a browser draws an address field (lock + title), a desktop window a centred title bar; `ratio` gives the screen the content's ratio. `ProductScene.frameTitle`; SceneRow passes the title and the recording's ratio; scene lines cap at 32ch.
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @krizaka/tailwind@5.9.0
+  - @krizaka/tokens@5.9.0
+
 ## 5.8.0
 
 ### Minor Changes
