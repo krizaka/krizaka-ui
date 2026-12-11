@@ -40,6 +40,7 @@ export const meta = {
       { name: "fixture", title: "A fixture product", description: "A whole page from one data object: hero, story, demo, scenes, limits, closing and footer.", template: true, purpose: "convince", why: "A visitor gets the promise and its proof in five seconds, then follows one journey to the one way in." },
       { name: "hero", title: "Hero", description: "The promise and its way in beside the product moment, in layers of depth over a still out of focus." },
       { name: "scenes", title: "Scenes", description: "One useful action per row, its recording beside a few words, alternating; the first enlarged on a phone." },
+      { name: "scene-note", title: "A scene note", description: "One note on the § row of a scene: where it runs and at what stage, with one glyph at most." },
       { name: "bands", title: "Limits and closing", description: "What the product does not do beside its bird, then the closing sentence and its one way in." },
       { name: "footer", title: "Stamp and footer", description: "The neutral decision stamp in the brand's colour, and the public footer drawn from its data." },
     ],

@@ -4,6 +4,7 @@ import BandsExample from "../../registry/examples/product-page/bands";
 import FixtureExample from "../../registry/examples/product-page/fixture";
 import FooterExample from "../../registry/examples/product-page/footer";
 import HeroExample from "../../registry/examples/product-page/hero";
+import SceneNoteExample from "../../registry/examples/product-page/scene-note";
 import ScenesExample from "../../registry/examples/product-page/scenes";
 import { ProductPage } from "./product-page";
 
@@ -25,3 +26,4 @@ export const HeroPhone: Story = { render: () => <HeroExample />, parameters: { p
 export const Scenes: Story = { render: () => <ScenesExample /> };
 export const Bands: Story = { render: () => <BandsExample /> };
 export const Footer: Story = { render: () => <FooterExample /> };
+export const SceneNote: Story = { render: () => <SceneNoteExample /> };
