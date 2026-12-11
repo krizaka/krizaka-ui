@@ -117,6 +117,18 @@ Two complete examples compile in this folder: [`examples/next-app-router`](examp
 | `onUnauthorized` | — | Any 401, query or mutation: refresh the session or go to sign-in. |
 | `throwOnError` | a first load throws to the error boundary; a list (`meta: { list: true }`) or a refetch with data does not | A list shows its error in place, with a retry. |
 
+## One account's cache never shows to the next
+
+On a shared device, render `SessionBoundary` inside the provider with the signed-in account's id (`null` when signed out). When the id changes, requests in flight are cancelled and the query and mutation caches are emptied before the children render again; the children remount. `clearSession(client)` does the same for code outside React (a sign-out handler).
+
+```tsx
+<KrizakaQueryProvider>
+  <SessionBoundary sessionId={session?.userId ?? null}>{children}</SessionBoundary>
+</KrizakaQueryProvider>
+```
+
+The same id on a rerender keeps the cache. A persisted cache (`./persist`) is a separate store: remove it with the persister's own `removeClient()` on sign-out.
+
 ## `krizakaFetch` and its errors
 
 `krizakaFetch(url, { schema, json, query, ...init })` is `fetch` with the contract: the body is validated by the

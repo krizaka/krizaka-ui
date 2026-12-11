@@ -58,6 +58,15 @@ export function throwUnlessList(_error: Error, query: { state: { data: unknown }
   return query.state.data === undefined && (query.meta as KrizakaQueryMeta | undefined)?.list !== true;
 }
 
+/**
+ * Forgets everything one account loaded: requests in flight are cancelled, then the query and mutation caches are
+ * emptied. Call it when the session changes so the next account never sees the previous one's data.
+ */
+export function clearSession(client: QueryClient): void {
+  void client.cancelQueries(); // aborts the signal of every request in flight, in this tick
+  client.clear(); // then drops the query and mutation caches, synchronously: the next render sees nothing
+}
+
 export function createQueryClient(options: KrizakaQueryClientOptions = {}): QueryClient {
   const { staleTime = DEFAULT_STALE_TIME, gcTime, maxRetries = DEFAULT_MAX_RETRIES, maxRetryWait = DEFAULT_MAX_RETRY_WAIT, onUnauthorized, onError, throwOnError = throwUnlessList } = options;
   const report = (error: unknown) => {
