@@ -196,7 +196,7 @@ export type ProductScene = {
   height: number;
   /** The excerpt shown enlarged on a phone (`PausableLoop`'s `focus`). */
   focus?: LoopFocus;
-  /** The frame's address (browser) or window title (desktop): “app.verikora.com”. */
+  /** The frame's address (browser) or window title (desktop): “app.example.com”. */
   frameTitle?: string;
 };
 
