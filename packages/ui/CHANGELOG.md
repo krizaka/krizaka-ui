@@ -1,5 +1,17 @@
 # @krizaka/ui
 
+## 5.10.0
+
+### Minor Changes
+
+- [#1169](https://github.com/krizaka/krizaka-ui/pull/1169) [`6f6efc5`](https://github.com/krizaka/krizaka-ui/commit/6f6efc5bc325a4c48cbdb2dbfe845374eec4814f) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - ProductPage: `demo.id` anchors the demo section (`scroll-margin-top` on `.kz-clause`); `story.from: "md"` (also `StoryScroll from`) emits `data-from` and hides the story below 48 rem.
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @krizaka/tailwind@5.10.0
+  - @krizaka/tokens@5.10.0
+
 ## 5.9.2
 
 ### Patch Changes
