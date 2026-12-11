@@ -23,5 +23,7 @@ export const Backdrop: Story = { render: () => <BackdropExample /> };
 export const Frame: Story = { render: () => <FrameExample /> };
 export const Facts: Story = { render: () => <FactsExample /> };
 export const FactsMeasured: Story = { render: () => <FactsMeasuredExample /> };
+// The measured facts read at a phone's 360 px: nothing sticks out of the page or of the story (axe audits both themes).
+export const FactsMeasured360: Story = { render: () => <FactsMeasuredExample />, parameters: { viewportWidth: 360, noOverflow: true, contain: true } };
 export const Papers: Story = { render: () => <PapersExample /> };
 export const Kraft: Story = { render: () => <KraftExample /> };
