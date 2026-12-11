@@ -13,6 +13,7 @@ import FiltersExample from "../../registry/examples/data-table/filters";
 import GroupedExample from "../../registry/examples/data-table/grouped";
 import InvoicesExample from "../../registry/examples/data-table/invoices";
 import JobsExample from "../../registry/examples/data-table/jobs";
+import ListTemplateExample from "../../registry/examples/data-table/list-template";
 import LoadingExample from "../../registry/examples/data-table/loading";
 import PaginatedExample from "../../registry/examples/data-table/paginated";
 import PinnedExample from "../../registry/examples/data-table/pinned";
@@ -102,3 +103,6 @@ export const AutoWrapLongValues: Story = {
 };
 
 export { ErrorStory as Error };
+
+export const ListTemplate: Story = { render: () => <ListTemplateExample />, parameters: { layout: "fullscreen" } };
+export const ListTemplatePhone: Story = { render: () => <ListTemplateExample />, parameters: { layout: "fullscreen", phone: true } };

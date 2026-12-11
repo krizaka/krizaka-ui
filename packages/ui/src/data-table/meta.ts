@@ -55,6 +55,7 @@ export const meta = {
   web: {
     imports: ["DataTable", "DataTableFilters", "DataTableColumnsMenu", "DataTableExport", "SelectionBar", "useDataTable"],
     examples: [
+      { name: "list-template", title: "List page from props", description: "The page title with its one action, the table of rows, and its empty and error states; the rows and the words arrive as props.", template: true, purpose: "operate", why: "A person scans their records, creates one, and is told plainly when there is none or when loading failed." },
       { name: "catalogue", title: "Models catalogue", description: "Eight typed columns that never overflow: priorities move the maker, licence, context and date into the row's detail as the table narrows, then cards under 36 rem." },
       { name: "invoices", title: "Invoice list", description: "Title, status and amount always in the row; dates and contact in the detail on a narrow screen; sticky header and zebra rows." },
       { name: "runs", title: "Admin runs", description: "An admin console: filters, columns menu and CSV export in the toolbar, selection, a range filter on the duration, the error in the detail." },
