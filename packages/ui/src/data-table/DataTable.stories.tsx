@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
+import ListTemplateExample from "../../registry/examples/data-table/list-template";
 import ApplicantFilesExample from "../../registry/examples/data-table/applicant-files";
 import BulkExample from "../../registry/examples/data-table/bulk";
 import CardsExample from "../../registry/examples/data-table/cards";
@@ -102,3 +103,6 @@ export const AutoWrapLongValues: Story = {
 };
 
 export { ErrorStory as Error };
+
+export const ListTemplate: Story = { render: () => <ListTemplateExample />, parameters: { layout: "fullscreen" } };
+export const ListTemplatePhone: Story = { render: () => <ListTemplateExample />, parameters: { layout: "fullscreen", phone: true } };

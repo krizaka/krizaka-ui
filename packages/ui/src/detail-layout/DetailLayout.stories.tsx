@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import DetailTemplateExample from "../../registry/examples/detail-layout/detail-template";
 import CheckoutExample from "../../registry/examples/detail-layout/checkout";
 import ClientExample from "../../registry/examples/detail-layout/client";
 import JobExample from "../../registry/examples/detail-layout/job";
@@ -33,3 +34,6 @@ export const ClientPhone: Story = { render: () => <ClientExample />, parameters:
 export const NewInvoice: Story = { render: () => <NewInvoiceExample /> };
 /** The StickyAction in task mode, with the total. */
 export const NewInvoicePhone: Story = { render: () => <NewInvoiceExample />, parameters: { phone: true } };
+
+export const DetailTemplate: Story = { render: () => <DetailTemplateExample />, parameters: { layout: "fullscreen" } };
+export const DetailTemplatePhone: Story = { render: () => <DetailTemplateExample />, parameters: { layout: "fullscreen", phone: true } };

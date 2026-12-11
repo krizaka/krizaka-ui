@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import EmptyTemplateExample from "../../registry/examples/empty-state/empty-template";
 import DefaultExample from "../../registry/examples/empty-state/default";
 import LibraryExample from "../../registry/examples/empty-state/library";
 import TitleOnlyExample from "../../registry/examples/empty-state/title-only";
@@ -32,3 +33,6 @@ export const TitleOnly: Story = { render: () => <TitleOnlyExample /> };
 export const Library: Story = { render: () => <LibraryExample /> };
 /** On a phone (390 × 844). */
 export const LibraryPhone: Story = { render: () => <LibraryExample />, parameters: { phone: true } };
+
+export const EmptyTemplate: Story = { render: () => <EmptyTemplateExample />, parameters: { layout: "fullscreen" } };
+export const EmptyTemplatePhone: Story = { render: () => <EmptyTemplateExample />, parameters: { layout: "fullscreen", phone: true } };
