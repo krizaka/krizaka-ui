@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import EmptyTemplateExample from "../../registry/examples/empty-state/empty-template";
 import DefaultExample from "../../registry/examples/empty-state/default";
+import EmptyTemplateExample from "../../registry/examples/empty-state/empty-template";
 import LibraryExample from "../../registry/examples/empty-state/library";
 import TitleOnlyExample from "../../registry/examples/empty-state/title-only";
 import WithActionExample from "../../registry/examples/empty-state/with-action";

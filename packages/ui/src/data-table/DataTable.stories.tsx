@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import ListTemplateExample from "../../registry/examples/data-table/list-template";
 import ApplicantFilesExample from "../../registry/examples/data-table/applicant-files";
 import BulkExample from "../../registry/examples/data-table/bulk";
 import CardsExample from "../../registry/examples/data-table/cards";
@@ -14,6 +13,7 @@ import FiltersExample from "../../registry/examples/data-table/filters";
 import GroupedExample from "../../registry/examples/data-table/grouped";
 import InvoicesExample from "../../registry/examples/data-table/invoices";
 import JobsExample from "../../registry/examples/data-table/jobs";
+import ListTemplateExample from "../../registry/examples/data-table/list-template";
 import LoadingExample from "../../registry/examples/data-table/loading";
 import PaginatedExample from "../../registry/examples/data-table/paginated";
 import PinnedExample from "../../registry/examples/data-table/pinned";
