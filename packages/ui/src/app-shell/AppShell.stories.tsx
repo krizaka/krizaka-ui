@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import AdminConsoleExample from "../../registry/examples/app-shell/admin-console";
+import AppMenuTemplateExample from "../../registry/examples/app-shell/app-menu-template";
 import BasicExample from "../../registry/examples/app-shell/basic";
 import CollapseOverflowExample from "../../registry/examples/app-shell/collapse-overflow";
 import ConsoleExample from "../../registry/examples/app-shell/console";
@@ -24,6 +25,8 @@ export const CreatorStudioPhone: Story = { render: () => <CreatorStudioExample /
 export const AdminConsole: Story = { render: () => <AdminConsoleExample /> };
 /** The same template on a phone (390 × 844): the screenshot is taken at that width. */
 export const AdminConsolePhone: Story = { render: () => <AdminConsoleExample />, parameters: { phone: true } };
+export const AppMenuTemplate: Story = { render: () => <AppMenuTemplateExample /> };
+export const AppMenuTemplatePhone: Story = { render: () => <AppMenuTemplateExample />, parameters: { phone: true } };
 export const Console: Story = { render: () => <ConsoleExample /> };
 /** The console on a phone (390 × 844): the sidebar is a drawer, the table shows cards, the search is an icon. */
 export const ConsolePhone: Story = { render: () => <ConsoleExample />, parameters: { phone: true } };
