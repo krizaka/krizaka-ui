@@ -161,5 +161,11 @@ describe("DeviceFrame", () => {
     expect(screenEl.style.aspectRatio).toBe("");
     expect(screenEl.className).toContain("aspect-[16/10]");
   });
+  it("desktop without a title draws no title; a phone takes the ratio too", () => {
+    const { container, rerender } = render(<DeviceFrame kind="desktop">x</DeviceFrame>);
+    expect(container.querySelector("[data-frame-title]")).toBeNull();
+    rerender(<DeviceFrame kind="phone" ratio={0.5}>x</DeviceFrame>);
+    expect((container.querySelector("[data-frame-screen]") as HTMLElement).style.aspectRatio).not.toBe("");
+  });
 });
 

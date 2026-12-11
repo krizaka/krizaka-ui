@@ -56,6 +56,13 @@ describe("ProductPage", () => {
     expect(container.querySelector("[data-frame-field]")?.textContent).toBe("app.verikora.com");
   });
 
+  it("a scene with device none is shown alone, with its own ratio and no frame", () => {
+    const scene = { id: "n", title: "N", device: "none" as const, poster: "/p.webp", sources: { webm: "/a.webm" }, width: 300, height: 200 };
+    const { container } = render(<SceneList scenes={[scene]} />);
+    expect(container.querySelector("[data-frame-screen]")).toBeNull();
+    expect(container.querySelector(".kz-pp-device [style*='aspect-ratio']")).not.toBeNull();
+  });
+
   it("the scene line is capped at 32ch", () => {
     const css = readFileSync(join(__dirname, "../product-page.css"), "utf8");
     expect(css).toMatch(/\.kz-pp-scene-text p \{[^}]*max-width: 32ch/);
