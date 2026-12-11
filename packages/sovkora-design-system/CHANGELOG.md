@@ -3,6 +3,16 @@
 All notable changes to `@krizaka/sovkora-design-system` (published as `@krizaka/orazaka-design-system` up to 3.4.0). Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions: [Semantic Versioning](https://semver.org/).
 
+## 4.0.5
+
+### Patch Changes
+
+- Updated dependencies [[`223f744`](https://github.com/krizaka/krizaka-ui/commit/223f7449b30ee363a32b037cc34a5803c6268970)]:
+  - @krizaka/icons@0.12.0
+  - @krizaka/ui@5.9.2
+  - @krizaka/tailwind@5.9.2
+  - @krizaka/tokens@5.9.2
+
 ## 4.0.4
 
 ### Patch Changes
