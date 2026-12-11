@@ -7,9 +7,12 @@ import Bands from "../../registry/examples/product-page/bands";
 import Fixture from "../../registry/examples/product-page/fixture";
 import Footer from "../../registry/examples/product-page/footer";
 import Hero from "../../registry/examples/product-page/hero";
+import SceneNote from "../../registry/examples/product-page/scene-note";
 import Scenes from "../../registry/examples/product-page/scenes";
 import { axeViolations } from "../test/axe";
-import { CahierSheet, ClosingBand, ProductPage } from "./index";
+import { CahierSheet, ClosingBand, ProductPage, type ProductScene } from "./index";
+
+const base: ProductScene = { id: "a", title: "A", device: "none", poster: "p.jpg", sources: { mp4: "a.mp4" }, width: 16, height: 9 };
 
 function stubMotion(reduced: boolean) {
   vi.stubGlobal("matchMedia", (media: string) => ({ matches: reduced && media.includes("reduce"), media, addEventListener() {}, removeEventListener() {} }));
@@ -71,12 +74,29 @@ describe("the product-page blocks", () => {
   it.each([
     ["hero", Hero],
     ["scenes", Scenes],
+    ["scene note", SceneNote],
     ["bands", Bands],
     ["footer", Footer],
   ])("%s renders with no axe violation", async (_name, Example) => {
     stubMotion(false);
     const { container } = render(<Example />);
     expect(await axeViolations(container)).toEqual([]);
+  });
+
+  it("puts the scene's note in a paragraph outside the aria-hidden mark, its glyph hidden", () => {
+    const { container } = render(<SceneNote />);
+    const note = container.querySelector("p.kz-pp-scene-note");
+    expect(note?.textContent).toBe("On the Mac, in beta");
+    expect(note?.closest("[aria-hidden]")).toBeNull();
+    expect(note?.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true");
+    expect(container.querySelector(".kz-pp-mark")?.contains(note ?? null)).toBe(false);
+    expect(container.querySelectorAll(".kz-pp-scene-note")).toHaveLength(1);
+  });
+
+  it("refuses an icon that @krizaka/icons does not have, at the type level", () => {
+    const scene: ProductScene = { ...base, note: { text: "x", // @ts-expect-error not an @krizaka/icons name
+      icon: "not-an-icon" } };
+    expect(scene.note?.text).toBe("x");
   });
 
   it("numbers each line of the sheet in the margin and marks the flagged one", () => {
