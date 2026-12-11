@@ -160,3 +160,25 @@ describe("the product-page blocks", () => {
     }
   });
 });
+
+describe("ProductPage anchor and story breakpoint", () => {
+  const page = {
+    hero: { title: "T", primary: { href: "#x", label: "Go" } },
+    story: { label: "Story", steps: [{ id: "a", title: "A" }], scene: { lines: [{ text: "L" }], reference: "R", decision: { title: "D", primary: "Yes", secondary: "No", stamp: "Done" } }, from: "md" as const },
+    demo: { id: "demo", title: "Touch", lines: [{ id: "1", text: "Clause", finding: { verdict: "V", tone: "danger" as const, title: "F", reference: "R" } }] },
+    closing: { title: "C", action: { href: "#x", label: "Go" } },
+  };
+
+  it("puts the demo's id on its section and the story's `from` on the story", () => {
+    stubMotion(false);
+    const { container } = render(<ProductPage data={page} />);
+    expect(container.querySelector("section.kz-clause")?.id).toBe("demo");
+    expect(container.querySelector("section.kz-story")?.getAttribute("data-from")).toBe("md");
+  });
+
+  it("keeps the demo anchored below the sticky header and hides a `from md` story under 48rem", () => {
+    const css = readFileSync(join(import.meta.dirname, "..", "product-page.css"), "utf8");
+    expect(css).toMatch(/\.kz-clause\s*\{[^}]*scroll-margin-top/);
+    expect(css).toMatch(/@media \(max-width: 47\.99rem\)\s*\{\s*\.kz-story\[data-from="md"\]\s*\{\s*display: none;/);
+  });
+});

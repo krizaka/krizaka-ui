@@ -29,6 +29,7 @@ const data: ProductPageData = {
   story: {
     label: "How a lease is checked",
     guide: "owl",
+    from: "md",
     steps: [
       { id: "arrive", title: "The file arrives.", cue: "arrive" },
       { id: "read", title: "Every line is read.", cue: "read", mood: "thinking" },

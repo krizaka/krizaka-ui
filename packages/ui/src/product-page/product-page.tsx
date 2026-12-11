@@ -35,9 +35,9 @@ export type ProductPageData = {
   /** The proof beside the hero's words: a document read, the finding that leaves it. */
   moment?: { label: string; tag?: string; lines: readonly SheetLine[]; finding: ProductFinding; id?: string };
   /** The one journey, told while scrolling, over a document scene. */
-  story?: { label: string; steps: readonly StoryStep[]; guide?: MascotBird; scene: DocumentSceneProps };
+  story?: { label: string; steps: readonly StoryStep[]; guide?: MascotBird; from?: "md"; scene: DocumentSceneProps };
   /** The document the visitor touches. */
-  demo?: { title: string; tag?: string; lines: readonly ClauseLine[] };
+  demo?: { id?: string; title: string; tag?: string; lines: readonly ClauseLine[] };
   scenes?: { items: readonly ProductScene[]; labels?: LoopLabels; id?: string };
   limits?: { title: string; items: readonly string[]; bird?: MascotBird; caption?: string };
   closing: { title: string; inked?: string; action: ProductLink };
@@ -66,8 +66,8 @@ export function ProductPage({ data, className, ...props }: Readonly<ProductPageP
         visual={moment && <Moment moment={moment} />}
       />
       <div className="kz-pp-body">
-        {story && <StoryScroll label={story.label} steps={story.steps} guide={story.guide} scene={<DocumentScene {...story.scene} />} />}
-        {demo && <ClauseDemo title={demo.title} tag={demo.tag} lines={demo.lines} />}
+        {story && <StoryScroll label={story.label} steps={story.steps} guide={story.guide} from={story.from} scene={<DocumentScene {...story.scene} />} />}
+        {demo && <ClauseDemo id={demo.id} title={demo.title} tag={demo.tag} lines={demo.lines} />}
         {scenes && scenes.items.length > 0 && <SceneList id={scenes.id} scenes={scenes.items} labels={scenes.labels} />}
         {limits && <LimitsBand title={limits.title} items={limits.items} bird={limits.bird} caption={limits.caption} />}
         <ClosingBand title={closing.title} inked={closing.inked} action={<ProductActions primary={closing.action} />} />

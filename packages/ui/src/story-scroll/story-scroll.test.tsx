@@ -68,3 +68,13 @@ describe("StoryScroll", () => {
     expect(observed).toBeUndefined();
   });
 });
+
+describe("StoryScroll from", () => {
+  it("emits data-from only when `from` is given", () => {
+    stubMotion(false);
+    const { container, rerender } = render(<StoryScroll label="S" steps={steps} scene={<p>s</p>} from="md" />);
+    expect(container.querySelector(".kz-story")?.getAttribute("data-from")).toBe("md");
+    rerender(<StoryScroll label="S" steps={steps} scene={<p>s</p>} />);
+    expect(container.querySelector(".kz-story")?.hasAttribute("data-from")).toBe(false);
+  });
+});
