@@ -225,6 +225,25 @@ export interface Fact {
   tone?: "ok" | "wip" | "neutral";
   /** Where the fact is proven (a registry page): the fact becomes a link. */
   href?: string;
+  /**
+   * A measured figure: always shown with its measurement date and its source, never alone. When set, `label` names the
+   * figure and `href` is ignored (the link is the source's).
+   */
+  measure?: FactMeasure;
+}
+
+/** A measured value of a {@link Fact}. A value without a valid `measuredAt` is refused (an error), never shown alone. */
+export interface FactMeasure {
+  /** The figure, as read (`99.95`, `1.2`). */
+  value: string | number;
+  /** Its unit (`%`, `kB`, `ms`). */
+  unit?: string;
+  /** The day it was measured: ISO `YYYY-MM-DD`. Required. */
+  measuredAt: string;
+  /** The word before the date, translated by the app (`Measured`, `Mesuré le`). */
+  measuredLabel?: string;
+  /** Where it was read: a link when `href` is set, plain text otherwise. */
+  source?: { label: string; href?: string };
 }
 
 export type FactsProps = React.HTMLAttributes<HTMLUListElement> & {
@@ -232,11 +251,53 @@ export type FactsProps = React.HTMLAttributes<HTMLUListElement> & {
   items: readonly Fact[];
 };
 
+function assertMeasuredAt(fact: Fact, measure: FactMeasure) {
+  const time = Date.parse(measure.measuredAt);
+  const isDay = !Number.isNaN(time) && new Date(time).toISOString().slice(0, 10) === measure.measuredAt;
+  if (!isDay) {
+    throw new Error(`Facts: the measured fact "${fact.label}" needs a measuredAt date (YYYY-MM-DD), got "${measure.measuredAt}"`);
+  }
+}
+
+function MeasuredFact({ fact, measure }: Readonly<{ fact: Fact; measure: FactMeasure }>) {
+  assertMeasuredAt(fact, measure);
+  const { source } = measure;
+  return (
+    <span className="kz-fact kz-fact-measure">
+      <span className="kz-fact-name">{fact.label}</span>{" "}
+      <strong className="kz-fact-value">{[measure.value, measure.unit].filter(Boolean).join(" ")}</strong>
+      <span className="kz-fact-meta">
+        {measure.measuredLabel ? `${measure.measuredLabel} ` : ""}
+        <time dateTime={measure.measuredAt}>{measure.measuredAt}</time>
+        {source && (
+          <>
+            {" · "}
+            {source.href ? (
+              <a href={source.href} target="_blank" rel="noopener noreferrer" className="kz-fact-source">
+                {source.label}
+              </a>
+            ) : (
+              <span>{source.label}</span>
+            )}
+          </>
+        )}
+      </span>
+    </span>
+  );
+}
+
 /** Compact facts on one line — a dot that says the state, a few mono words. Links open in a new tab. */
 export function Facts({ items, className, ...props }: Readonly<FactsProps>) {
   return (
     <ul className={cn("kz-facts", className)} {...props}>
       {items.map((fact) => {
+        if (fact.measure) {
+          return (
+            <li key={fact.label}>
+              <MeasuredFact fact={fact} measure={fact.measure} />
+            </li>
+          );
+        }
         const body = (
           <>
             <span className="kz-fact-dot" aria-hidden /> {fact.label}
