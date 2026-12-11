@@ -41,6 +41,8 @@ export type StoryScrollProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> 
   scene: React.ReactNode;
   /** The bird that guides each step, beside the scene. */
   guide?: MascotBird;
+  /** Shown from this breakpoint up; below it the story is not drawn (`md` = 48rem). Always shown when unset. */
+  from?: "md";
 };
 
 function useStepInView(list: React.RefObject<HTMLOListElement | null>, enabled: boolean) {
@@ -61,7 +63,7 @@ function useStepInView(list: React.RefObject<HTMLOListElement | null>, enabled: 
 }
 
 /** One sticky scene and the steps that pass beside it (beneath it on a phone). */
-export function StoryScroll({ label, steps, scene, guide, className, ...props }: Readonly<StoryScrollProps>) {
+export function StoryScroll({ label, steps, scene, guide, from, className, ...props }: Readonly<StoryScrollProps>) {
   const tier = useMotionTier();
   const list = React.useRef<HTMLOListElement>(null);
   const seenAt = useStepInView(list, tier !== "still");
@@ -69,7 +71,7 @@ export function StoryScroll({ label, steps, scene, guide, className, ...props }:
   const step = steps[at];
   const cues = steps.slice(0, at + 1).flatMap((s) => (s.cue ? [s.cue] : []));
   return (
-    <section className={cn("kz-story", className)} data-tier={tier} aria-label={label} {...props}>
+    <section className={cn("kz-story", className)} data-tier={tier} data-from={from} aria-label={label} {...props}>
       <div className="kz-story-grid">
         <div className="kz-story-stage" data-step={step?.id} data-cue={step?.cue} data-cues={cues.join(" ")} data-light={step?.light ?? "accent"} aria-hidden>
           <span className="kz-story-light" />
