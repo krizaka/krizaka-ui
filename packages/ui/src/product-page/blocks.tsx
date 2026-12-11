@@ -227,13 +227,14 @@ export type SceneRowProps = {
 /** A scene as a row: the words and the recording side by side (alternating), numbered in the margin, the tint shifting. */
 export function SceneRow({ scene, index, labels }: Readonly<SceneRowProps>) {
   const heading = `kz-scene-${scene.id}`;
+  const Wrap = scene.alt ? "figure" : "div";
   const media = (
-    <div className="absolute inset-0 overflow-hidden">
+    <Wrap className="absolute inset-0 m-0 overflow-hidden">
       <div className="absolute inset-0 overflow-hidden" data-focus={scene.focus ? "" : undefined} style={scene.focus ? focusStyle(scene.focus) : undefined}>
         <img src={scene.poster} alt={scene.alt ?? ""} className="h-full w-full object-cover" loading="lazy" />
       </div>
-      <PausableLoop sources={scene.sources} poster={scene.poster} labels={labels} focus={scene.focus} />
-    </div>
+      <PausableLoop sources={scene.sources} poster={scene.poster} labels={labels} focus={scene.focus} control="bottom-end" describedBy={heading} />
+    </Wrap>
   );
   const mark = (
     <span className="kz-pp-mark" aria-hidden>

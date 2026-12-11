@@ -25,6 +25,35 @@ describe("PausableLoop focus", () => {
   });
 });
 
+describe("PausableLoop pause control", () => {
+  beforeEach(() => {
+    window.matchMedia = vi.fn().mockReturnValue({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn(), addListener: vi.fn(), removeListener: vi.fn() }) as never;
+  });
+  const button = (c: HTMLElement) => c.querySelector("button")!;
+
+  it("sits at the top end by default and at the bottom end when asked", () => {
+    const top = render(<PausableLoop sources={{ mp4: "/a.mp4" }} poster="/a.jpg" />);
+    expect(button(top.container).className).toMatch(/\btop-3\b/);
+    top.unmount();
+    const bottom = render(<PausableLoop sources={{ mp4: "/a.mp4" }} poster="/a.jpg" control="bottom-end" />);
+    expect(button(bottom.container).className).toMatch(/\bbottom-3\b/);
+    expect(button(bottom.container).className).not.toMatch(/\btop-/);
+  });
+
+  it("is a 44 px target, its focus ring kept inside the frame (12 px inset)", () => {
+    const { container } = render(<PausableLoop sources={{ mp4: "/a.mp4" }} poster="/a.jpg" />);
+    const cls = button(container).className;
+    expect(cls).toMatch(/\bsize-11\b/);
+    expect(cls).toMatch(/\bright-3\b/);
+    expect(cls).not.toMatch(/\b(h|w)-9\b/);
+  });
+
+  it("points to the heading that names its clip", () => {
+    const { container } = render(<PausableLoop sources={{ mp4: "/a.mp4" }} poster="/a.jpg" describedBy="kz-scene-x" />);
+    expect(button(container).getAttribute("aria-describedby")).toBe("kz-scene-x");
+  });
+});
+
 describe("PausableLoop sources", () => {
   beforeEach(() => {
     window.matchMedia = vi.fn().mockReturnValue({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn(), addListener: vi.fn(), removeListener: vi.fn() }) as never;
