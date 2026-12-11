@@ -1,5 +1,17 @@
 # @krizaka/ui
 
+## 5.7.0
+
+### Minor Changes
+
+- [#1154](https://github.com/krizaka/krizaka-ui/pull/1154) [`77287fd`](https://github.com/krizaka/krizaka-ui/commit/77287fdd0b4ea518aed955a0bcf16af86f796eeb) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - Three app templates every product starts from, fed by props only: an entry (sign-in) screen on `AuthLayout`, an account page on `SettingsLayout` and `AccountProfileCard`, and an app shell with its account menu in the header.
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @krizaka/tailwind@5.7.0
+  - @krizaka/tokens@5.7.0
+
 ## 5.6.0
 
 ### Minor Changes
