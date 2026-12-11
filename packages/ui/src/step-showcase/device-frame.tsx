@@ -3,7 +3,7 @@
 import * as React from "react";
 
 import { cn } from "../cn";
-import { LockGlyph } from "../glyphs";
+import { LockGlyph } from "../glyph/lock";
 
 export type DeviceKind = "phone" | "browser" | "desktop";
 
@@ -21,11 +21,6 @@ const screen: Record<DeviceKind, string> = {
   browser: "aspect-[16/10]",
   desktop: "aspect-[16/10]",
 };
-
-/** The screen's ratio: the content's when given, else the device's. */
-function screenProps(kind: DeviceKind, ratio: number | undefined) {
-  return ratio ? { className: "", style: { aspectRatio: String(ratio) } } : { className: screen[kind], style: undefined };
-}
 
 /** The bar of a browser (an address field with a lock, always) or of a macOS window (the title, centred on the whole bar). */
 function FrameBar({ kind, title }: Readonly<{ kind: "browser" | "desktop"; title?: string }>) {
@@ -52,11 +47,12 @@ function FrameBar({ kind, title }: Readonly<{ kind: "browser" | "desktop"; title
 
 /** A phone, a browser window or a macOS window around a screen of content. */
 export function DeviceFrame({ kind, title, ratio, className, children, ...props }: Readonly<DeviceFrameProps>) {
-  const area = screenProps(kind, ratio);
+  const style = ratio ? { aspectRatio: String(ratio) } : undefined;
+  const area = ratio ? "" : screen[kind];
   if (kind === "phone") {
     return (
       <div data-device="phone" className={cn("relative mx-auto w-full max-w-[18rem] rounded-[2.4rem] border border-border-strong bg-surface-3 p-2 shadow-2xl", className)} {...props}>
-        <div data-frame-screen style={area.style} className={cn("relative overflow-hidden rounded-[1.9rem] bg-surface-0", area.className)}>
+        <div data-frame-screen style={style} className={cn("relative overflow-hidden rounded-[1.9rem] bg-surface-0", area)}>
           {children}
           <span aria-hidden className="absolute left-1/2 top-2 h-5 w-20 -translate-x-1/2 rounded-full bg-surface-3" />
         </div>
@@ -66,7 +62,7 @@ export function DeviceFrame({ kind, title, ratio, className, children, ...props 
   return (
     <div data-device={kind} className={cn("relative w-full overflow-hidden rounded-xl border border-border-default bg-surface-1 shadow-2xl", className)} {...props}>
       <FrameBar kind={kind} title={title} />
-      <div data-frame-screen style={area.style} className={cn("relative overflow-hidden bg-surface-0", area.className)}>
+      <div data-frame-screen style={style} className={cn("relative overflow-hidden bg-surface-0", area)}>
         {children}
       </div>
     </div>
