@@ -1,5 +1,17 @@
 # @krizaka/ui
 
+## 5.6.0
+
+### Minor Changes
+
+- [#1153](https://github.com/krizaka/krizaka-ui/pull/1153) [`ffac7c6`](https://github.com/krizaka/krizaka-ui/commit/ffac7c6f51c63554cd499f0782fbd8eb5d0bf5b1) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - `Facts`: a measured fact (`measure`: value, unit, `measuredAt`, source link or plain text); a value without a valid date throws.
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @krizaka/tailwind@5.6.0
+  - @krizaka/tokens@5.6.0
+
 ## 5.5.0
 
 ### Minor Changes
