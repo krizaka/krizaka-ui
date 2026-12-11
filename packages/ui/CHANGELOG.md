@@ -1,5 +1,17 @@
 # @krizaka/ui
 
+## 5.5.0
+
+### Minor Changes
+
+- [#1155](https://github.com/krizaka/krizaka-ui/pull/1155) [`7dc5e5d`](https://github.com/krizaka/krizaka-ui/commit/7dc5e5d4cf9c9c05d5bdddcc6d9913e5973713d4) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - Account settings: `ApiKeysSection`, the API keys block fed by `ApiKeyView` rows (empty, active, rotated, expired, revoked; the new token shown once).
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @krizaka/tailwind@5.5.0
+  - @krizaka/tokens@5.5.0
+
 ## 5.4.1
 
 ### Patch Changes
