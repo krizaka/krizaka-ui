@@ -2,8 +2,8 @@
   "generated": "2026-11-23",
   "package": {
     "name": "@krizaka/ui",
-    "version": "5.4.1",
-    "distMeasured": "packages/ui/dist (@krizaka/ui@5.4.1)"
+    "version": "5.5.0",
+    "distMeasured": "packages/ui/dist (@krizaka/ui@5.5.0)"
   },
   "consumers": [
     {
@@ -304,6 +304,7 @@
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
+        "account-settings",
         "action-bar",
         "analysis-report",
         "captcha",
@@ -604,6 +605,7 @@
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
+        "account-settings",
         "action-bar",
         "analysis-report",
         "captcha",
@@ -644,7 +646,7 @@
       "lastChange": "2026-11-16",
       "created": "2026-10-09",
       "verdict": "keep",
-      "why": "built on by action-bar, analysis-report, captcha…"
+      "why": "built on by account-settings, action-bar, analysis-report…"
     },
     {
       "pkg": "ui",
@@ -2408,9 +2410,9 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 18240,
+      "sizeGzip": 19575,
       "budget": null,
-      "tests": 2,
+      "tests": 3,
       "stories": 1,
       "lastChange": "2026-11-15",
       "created": "2026-10-22",
@@ -4434,7 +4436,7 @@
       "budget": 1830,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-12-10",
+      "lastChange": "2026-12-11",
       "created": "2026-10-11",
       "verdict": "keep",
       "why": "60 live importer file(s)"
@@ -5340,7 +5342,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 6162,
+      "sizeGzip": 6170,
       "budget": 5800,
       "tests": 1,
       "stories": 2,
