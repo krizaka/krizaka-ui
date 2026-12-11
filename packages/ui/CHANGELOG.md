@@ -1,5 +1,17 @@
 # @krizaka/ui
 
+## 5.8.0
+
+### Minor Changes
+
+- [#1164](https://github.com/krizaka/krizaka-ui/pull/1164) [`e534a98`](https://github.com/krizaka/krizaka-ui/commit/e534a98c223c3fd803f16a7566c92543bf969ccb) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - `ProductScene.note`: one short note on the § row of a scene (where it runs, at what stage), with an optional `@krizaka/icons` glyph.
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @krizaka/tailwind@5.8.0
+  - @krizaka/tokens@5.8.0
+
 ## 5.7.0
 
 ### Minor Changes
