@@ -111,7 +111,7 @@ function TokenPanel({ token, labels, onDone }: Readonly<{ token: string; labels:
   const id = React.useId();
   const copy = () => void navigator.clipboard?.writeText(token);
   return (
-    <div role="group" aria-label={labels.tokenTitle} className="flex flex-col gap-2 border border-border-default bg-surface-2 p-4">
+    <fieldset aria-label={labels.tokenTitle} className="m-0 flex min-w-0 flex-col gap-2 border border-border-default bg-surface-2 p-4">
       <p className="m-0 text-sm font-medium text-fg">{labels.tokenTitle}</p>
       <p className="m-0 text-sm text-fg-secondary">{labels.tokenHelp}</p>
       <Field.Root>
@@ -126,7 +126,7 @@ function TokenPanel({ token, labels, onDone }: Readonly<{ token: string; labels:
           {labels.done}
         </Button>
       </div>
-    </div>
+    </fieldset>
   );
 }
 
