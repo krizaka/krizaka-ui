@@ -61,6 +61,10 @@ export const knowledge: Glyph = /* @__PURE__ */ Object.freeze({ p: ["M4 5.5 5.5 
 export const shield: Glyph = /* @__PURE__ */ Object.freeze({ p: ["M12 2.8 19.5 6v5.5c0 4.6-3.2 8.3-7.5 9.7-4.3-1.4-7.5-5.1-7.5-9.7V6z"], n: [[12,11.5]] });
 /** local device laptop on-premise offline */
 export const local: Glyph = /* @__PURE__ */ Object.freeze({ p: ["M6.3 4.5H17.7L19.5 6.3V13.2L17.7 15H6.3L4.5 13.2V6.3Z","M2 19.5h20","M4.5 15 3 18M19.5 15l1.5 3"], n: [[12,9.75]] });
+/** phone handset mobile smartphone device app */
+export const phone: Glyph = /* @__PURE__ */ Object.freeze({ p: ["M9 2.5H15L17 4.5V19.5L15 21.5H9L7 19.5V4.5Z","M10.5 5.5h3"], n: [[12,17.5]] });
+/** laptop notebook computer device app */
+export const laptop: Glyph = /* @__PURE__ */ Object.freeze({ p: ["M6.8 4.5H17.2L19 6.3V13.7L17.2 15.5H6.8L5 13.7V6.3Z","M3 15.5h18v2L19.5 19h-15L3 17.5z"], n: [[12,10]] });
 /** server self-hosted infrastructure node */
 export const server: Glyph = /* @__PURE__ */ Object.freeze({ p: ["M5.3 3.5H18.7L20.5 5.3V8.7L18.7 10.5H5.3L3.5 8.7V5.3Z","M5.3 13.5H18.7L20.5 15.3V18.7L18.7 20.5H5.3L3.5 18.7V15.3Z","M7 7h4M7 17h4"], n: [[16.5,17]] });
 /** billing invoice receipt */
@@ -349,6 +353,16 @@ export const glyphIndex = {
     "component": "LocalIcon",
     "group": "product",
     "keywords": "local device laptop on-premise offline"
+  },
+  "phone": {
+    "component": "PhoneIcon",
+    "group": "product",
+    "keywords": "phone handset mobile smartphone device app"
+  },
+  "laptop": {
+    "component": "LaptopIcon",
+    "group": "product",
+    "keywords": "laptop notebook computer device app"
   },
   "server": {
     "component": "ServerIcon",

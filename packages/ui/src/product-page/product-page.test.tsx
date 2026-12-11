@@ -139,6 +139,16 @@ describe("the product-page blocks", () => {
     expect(scene.note?.text).toBe("x");
   });
 
+  it("accepts the device glyphs of @krizaka/icons as a note icon, the type coming from the set", () => {
+    const scenes = (["phone", "laptop"] as const).map((icon): ProductScene => ({ ...base, id: icon, note: { text: icon, icon } }));
+    const { container } = render(<SceneList scenes={scenes} />);
+    const notes = container.querySelectorAll("p.kz-pp-scene-note");
+    expect([...notes].map((n) => n.textContent)).toEqual(["phone", "laptop"]);
+    for (const note of notes) {
+      expect(note.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true");
+    }
+  });
+
   it("numbers each line of the sheet in the margin and marks the flagged one", () => {
     const { container } = render(<CahierSheet lines={[{ text: "one" }, { text: "two", flagged: true }]} reading />);
     expect([...container.querySelectorAll(".kz-sheet-par")].map((n) => n.textContent)).toEqual(["§1", "§2"]);
