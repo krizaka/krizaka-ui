@@ -136,3 +136,41 @@ describe("DeviceFrame", () => {
     if (kind !== "phone") expect(within(container).getByText("dev.sovkora.com")).toBeTruthy();
   });
 });
+
+describe("DeviceFrame", () => {
+  const bar = (c: HTMLElement) => c.querySelector("[data-frame-bar]");
+  it("browser draws an address field with a lock and the title, even without a title; the bar is aria-hidden", () => {
+    const { container, rerender } = render(<DeviceFrame kind="browser" title="dev.sovkora.com">x</DeviceFrame>);
+    expect(bar(container)?.getAttribute("aria-hidden")).toBe("true");
+    expect(container.querySelector("[data-frame-field]")?.textContent).toBe("dev.sovkora.com");
+    expect(container.querySelector("[data-frame-field] svg")).not.toBeNull();
+    // jsdom has no layout: the ellipsis at 360 px is the field shrinking (min-w-0) and its text truncating.
+    expect(container.querySelector("[data-frame-field]")?.className).toContain("min-w-0");
+    expect(container.querySelector("[data-frame-field] .truncate")?.textContent).toBe("dev.sovkora.com");
+    rerender(<DeviceFrame kind="browser">x</DeviceFrame>);
+    expect(container.querySelector("[data-frame-field]")).not.toBeNull();
+  });
+  it("desktop draws a centred title bar and no field", () => {
+    const { container } = render(<DeviceFrame kind="desktop" title="Sovkora">x</DeviceFrame>);
+    expect(container.querySelector("[data-frame-field]")).toBeNull();
+    expect(bar(container)?.getAttribute("aria-hidden")).toBe("true");
+    expect(container.querySelector("[data-frame-title]")?.textContent).toBe("Sovkora");
+    // Centred on the whole bar, not after the three dots: laid over the bar, text centred.
+    expect(container.querySelector("[data-frame-title]")?.className).toMatch(/\babsolute\b.*\binset-x-\d+\b.*\btext-center\b/);
+  });
+  it("ratio sets the screen's aspect-ratio; without it the default ratios stay", () => {
+    const { container, rerender } = render(<DeviceFrame kind="browser" ratio={1.5}>x</DeviceFrame>);
+    expect((container.querySelector("[data-frame-screen]") as HTMLElement).style.aspectRatio.replace(" / 1", "")).toBe("1.5");
+    rerender(<DeviceFrame kind="browser">x</DeviceFrame>);
+    const screenEl = container.querySelector("[data-frame-screen]") as HTMLElement;
+    expect(screenEl.style.aspectRatio).toBe("");
+    expect(screenEl.className).toContain("aspect-[16/10]");
+  });
+  it("desktop without a title draws no title; a phone takes the ratio too", () => {
+    const { container, rerender } = render(<DeviceFrame kind="desktop">x</DeviceFrame>);
+    expect(container.querySelector("[data-frame-title]")).toBeNull();
+    rerender(<DeviceFrame kind="phone" ratio={0.5}>x</DeviceFrame>);
+    expect((container.querySelector("[data-frame-screen]") as HTMLElement).style.aspectRatio).not.toBe("");
+  });
+});
+

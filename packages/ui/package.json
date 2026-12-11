@@ -1758,7 +1758,7 @@
     {
       "name": "./glow-card",
       "path": "dist/glow-card.js",
-      "limit": "1.9 kB",
+      "limit": "1.75 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1788,7 +1788,7 @@
     {
       "name": "./step-showcase",
       "path": "dist/step-showcase.js",
-      "limit": "3.05 kB",
+      "limit": "3.3 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2169,7 +2169,7 @@
     {
       "name": "./wall",
       "path": "dist/wall.js",
-      "limit": "3 kB",
+      "limit": "2.9 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",

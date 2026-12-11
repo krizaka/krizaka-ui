@@ -43,6 +43,8 @@ export const meta = {
     examples: [
       { name: "phone", title: "In your pocket", description: "Four steps of a phone app beside one phone; resize to a phone: dots, swipe." },
       { name: "desktop", title: "On your Mac", description: "A macOS window: the control panel, the local stack starting, the workspace." },
+      { name: "browser-vs-desktop", title: "Browser or Mac window", description: "The browser's address field with a lock, the window's centred title: told apart at a glance." },
+      { name: "ratio", title: "The content's ratio", description: "`ratio` gives the screen the recording's ratio (3 : 2): never letterboxed." },
     ],
   },
 } satisfies ComponentMeta;

@@ -10,7 +10,7 @@ import Hero from "../../registry/examples/product-page/hero";
 import SceneNote from "../../registry/examples/product-page/scene-note";
 import Scenes from "../../registry/examples/product-page/scenes";
 import { axeViolations } from "../test/axe";
-import { CahierSheet, ClosingBand, ProductPage, type ProductScene } from "./index";
+import { CahierSheet, ClosingBand, ProductPage, type ProductScene, SceneList } from "./index";
 
 const base: ProductScene = { id: "a", title: "A", device: "none", poster: "p.jpg", sources: { mp4: "a.mp4" }, width: 16, height: 9 };
 
@@ -42,6 +42,33 @@ describe("ProductPage", () => {
     expect(rows[2]?.querySelector("[data-device='none']")).not.toBeNull();
     expect(rows[2]?.querySelector(".kz-pp-device [class*='rounded-xl']")).toBeNull();
     expect(rows[2]?.querySelector("img")).not.toBeNull();
+  });
+
+  it("a scene passes its frameTitle and its width/height ratio to the frame, the media filling the screen", () => {
+    const { container } = render(<Scenes />);
+    const frame = container.querySelector(".kz-pp-scene [data-device='browser']");
+    expect(frame?.querySelector("[data-frame-field]")).not.toBeNull();
+    const screenEl = frame?.querySelector("[data-frame-screen]") as HTMLElement;
+    expect(screenEl.style.aspectRatio).not.toBe("");
+    expect(screenEl.firstElementChild?.className).toContain("absolute inset-0");
+  });
+
+  it("a scene's frameTitle is the browser's address", () => {
+    const base = { id: "a", title: "A", device: "browser" as const, poster: "/p.webp", sources: { webm: "/a.webm" }, width: 300, height: 200 };
+    const { container } = render(<SceneList scenes={[{ ...base, frameTitle: "app.verikora.com" }]} />);
+    expect(container.querySelector("[data-frame-field]")?.textContent).toBe("app.verikora.com");
+  });
+
+  it("a scene with device none is shown alone, with its own ratio and no frame", () => {
+    const scene = { id: "n", title: "N", device: "none" as const, poster: "/p.webp", sources: { webm: "/a.webm" }, width: 300, height: 200 };
+    const { container } = render(<SceneList scenes={[scene]} />);
+    expect(container.querySelector("[data-frame-screen]")).toBeNull();
+    expect(container.querySelector(".kz-pp-device [style*='aspect-ratio']")).not.toBeNull();
+  });
+
+  it("the scene line is capped at 32ch", () => {
+    const css = readFileSync(join(__dirname, "../product-page.css"), "utf8");
+    expect(css).toMatch(/\.kz-pp-scene-text p \{[^}]*max-width: 32ch/);
   });
 
   it("a scene's alt text is rendered on its media; without it the still stays decorative", () => {
