@@ -2776,7 +2776,8 @@
       "ignore": [
         "tailwind-variants",
         "clsx",
-        "@krizaka/ui"
+        "@krizaka/ui",
+        "@krizaka/icons"
       ]
     },
     {
