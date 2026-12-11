@@ -3,6 +3,7 @@
  * test. Built as its own chunk so `.`, `./server` and the client components share one `KrizakaApiError` class.
  */
 export {
+  clearSession,
   createQueryClient,
   DEFAULT_MAX_RETRIES,
   DEFAULT_MAX_RETRY_WAIT,
