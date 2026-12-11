@@ -60,8 +60,8 @@ export function Playground({ name, controls, words }: Readonly<{ name: Playgroun
   const Component = LAZY_PLAYGROUNDS[name];
 
   const props: Record<string, unknown> = { ...spec.base, ...values };
-  if ("text" in spec) props[spec.text.prop] = text;
-  if ("number" in spec) props[spec.number.prop] = number;
+  if ("text" in spec) {props[spec.text.prop] = text;}
+  if ("number" in spec) {props[spec.number.prop] = number;}
   const jsx = playgroundJsx(spec, controls, values, text, number);
 
   return (

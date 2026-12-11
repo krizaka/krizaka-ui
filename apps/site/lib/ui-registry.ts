@@ -146,7 +146,7 @@ export const UI_PACKAGES = ["@krizaka/ui", "@krizaka/charts"] as const;
 /** A registry file of a package (`index.json`, `button.json`), from the static imports of lib/ui-registry-data.ts. */
 function readPackageJson<T>(pkg: string, file: string): T {
   const data = REGISTRY_FILES[`${pkg}/${file}`];
-  if (data === undefined) throw new Error(`${pkg}/${file} is not in the registry (lib/ui-registry-data.ts: run scripts/gen-ui-docs.mjs)`);
+  if (data === undefined) {throw new Error(`${pkg}/${file} is not in the registry (lib/ui-registry-data.ts: run scripts/gen-ui-docs.mjs)`);}
   return data as T;
 }
 /** The package that documents a name: the first of UI_PACKAGES that has it. */
@@ -165,7 +165,7 @@ export function getPackageIndex(pkg: string): RegistryIndex {
 }
 
 export function getRegistryItem(name: string): RegistryItem {
-  if (!/^[a-z0-9-]+$/.test(name)) throw new Error(`Invalid registry item name: ${name}`);
+  if (!/^[a-z0-9-]+$/.test(name)) {throw new Error(`Invalid registry item name: ${name}`);}
   return readPackageJson<RegistryItem>(packageOf(name), `${name}.json`);
 }
 

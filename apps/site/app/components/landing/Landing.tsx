@@ -47,8 +47,10 @@ const PACKAGES: { name: string; path?: string; dir: string }[] = [
 /** A package's description, cut to its first clause (before a colon or a full stop), at most ~90 characters. */
 function short(text: string): string {
   const clause = text.split(/:\s|(?<=\.)\s/)[0] ?? "";
-  if (clause.length <= 90) return clause.replace(/\.$/, "");
-  return `${clause.slice(0, 88).replace(/\s+\S*$/, "")}…`;
+  if (clause.length <= 90) {return clause.replace(/\.$/, "");}
+  const head = clause.slice(0, 88);
+  const lastSpace = head.lastIndexOf(" ");
+  return `${lastSpace < 0 ? head : head.slice(0, lastSpace).trimEnd()}…`;
 }
 
 /** The descriptions of the workspace packages published on npm (not private). */

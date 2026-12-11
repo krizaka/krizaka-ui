@@ -1,0 +1,37 @@
+{
+  "globs": ["packages/*/src/**/*.tsx", "apps/*/app/**/*.tsx", "apps/*/components/**/*.tsx"],
+  "stackGlobs": [
+    "packages/*/src/**/*.{js,jsx,mjs,ts,tsx,mts}",
+    "apps/*/app/**/*.{js,jsx,mjs,ts,tsx,mts}",
+    "apps/*/components/**/*.{js,jsx,mjs,ts,tsx,mts}",
+    "apps/*/lib/**/*.{js,jsx,mjs,ts,tsx,mts}"
+  ],
+  "counters": {
+    "palette": 0,
+    "light": 8,
+    "arbitraryVar": 16,
+    "classNameTemplate": 5,
+    "fetchInClientEffect": 0,
+    "asyncInEffect": 15,
+    "derivedStateInEffect": 1,
+    "directTanstackImport": 45,
+    "localTableOrForm": 14,
+    "retiredImport": 0,
+    "routeStateSelection": 27,
+    "cognitiveComplexity": 35,
+    "sonar": 16,
+    "codeRules": 2197,
+    "code/curly": 2129,
+    "code/max-depth": 47,
+    "code/no-console": 19,
+    "sonarjs/super-linear-regex": 2,
+    "sonarjs/single-character-alternation": 1,
+    "sonarjs/pseudo-random": 2,
+    "sonarjs/regex-complexity": 1,
+    "sonarjs/no-inverted-boolean-check": 2,
+    "sonarjs/redundant-type-aliases": 5,
+    "code/max-nested-callbacks": 2,
+    "sonarjs/updated-loop-counter": 2,
+    "sonarjs/no-nested-conditional": 1
+  }
+}

@@ -69,7 +69,7 @@ export function StageFrame({ item, locale, web }: Readonly<{ item: RegistryItem;
 
 /** The web panel of a component with a playground (lib/ui-playgrounds.ts): its props to play with; null without one. */
 export function playgroundPanel(item: RegistryItem, locale: Locale): ReactNode | null {
-  if (!hasPlayground(item.name)) return null;
+  if (!hasPlayground(item.name)) {return null;}
   const spec = PLAYGROUNDS[item.name];
   const controls = playgroundControls(spec, item.web?.props.find((group) => group.component === spec.component)?.props ?? []);
   return <Playground name={item.name} controls={controls} words={getDictionary(locale).docs.stage.playground} />;

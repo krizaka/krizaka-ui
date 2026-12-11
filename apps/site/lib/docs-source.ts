@@ -55,11 +55,11 @@ function componentFiles(files: VirtualFile[]): VirtualFile[] {
     .map((file) => {
       const name = file.type === "page" && file.path.startsWith("components/") ? file.path.slice(11, -4) : undefined;
       const item = name ? byName.get(name) : undefined;
-      if (!item || file.type !== "page") return file;
+      if (!item || file.type !== "page") {return file;}
       return { ...file, data: { ...file.data, title: item.title, description: plain(item.summary), component: item.name, structuredData: structuredData(item) } };
     });
   for (const item of items) {
-    if (written.has(pagePath(item.name))) continue;
+    if (written.has(pagePath(item.name))) {continue;}
     out.push({
       type: "page",
       path: pagePath(item.name),
@@ -72,7 +72,7 @@ function componentFiles(files: VirtualFile[]): VirtualFile[] {
   for (const foundation of foundationSlugs()) {
     // `templates` is a folder too (templates/<intent>): its page is the folder's index.
     const file = foundation === "templates" ? "templates/index.mdx" : `${foundation}.mdx`;
-    if (written.has(file)) continue;
+    if (written.has(file)) {continue;}
     out.push({
       type: "page",
       path: file,
@@ -100,7 +100,7 @@ export type DocsPage = ReturnType<DocsSource["getPages"]>[number];
 const sources = new Map<string, DocsSource>();
 
 export function getSource(locale: Locale): DocsSource {
-  if (!sources.has(locale)) sources.set(locale, createSource(locale));
+  if (!sources.has(locale)) {sources.set(locale, createSource(locale));}
   return sources.get(locale)!;
 }
 
@@ -129,7 +129,7 @@ export function pageText(page: DocsPage, t: TranslationDictionary): PageText {
   }
   // A component page: its title and summary come from its code (the registry), in English.
   const component = (page.data as ComponentPageData).component;
-  if (component) return { title: page.data.title ?? component, description: page.data.description ?? "" };
+  if (component) {return { title: page.data.title ?? component, description: page.data.description ?? "" };}
   const pages: Record<string, PageText | undefined> = t.docs.pages.ui;
   const text = pages[pageKey(page.slugs)];
   return { title: text?.title ?? page.data.title ?? "", description: text?.description ?? page.data.description ?? "" };
@@ -165,7 +165,7 @@ function uiTree(source: DocsSource, t: TranslationDictionary, name: string): Pag
   const domains = DOMAINS.flatMap((domain): PageTree.Folder[] => {
     const entries = inDomain(listed, domain);
     const index = pages.get(`domains/${domain}`);
-    if (entries.length === 0 || !index) return [];
+    if (entries.length === 0 || !index) {return [];}
     const children = entries.flatMap((entry) => {
       const page = pages.get(`components/${entry.name}`);
       return page ? [item(page, entry.status === "experimental" ? format(t.docs.component.experimentalName, { name: entry.title }) : undefined)] : [];

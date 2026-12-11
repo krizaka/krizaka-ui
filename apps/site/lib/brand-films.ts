@@ -54,7 +54,7 @@ export function loopOf(bird: FlockBird, theme: LoopTheme): { mp4: string; poster
   const url = (ext: string) => {
     const name = `${bird}-square-${theme}`;
     const hash = LOOP_HASHES[`${name}.${ext}`];
-    if (!hash) throw new Error(`brand-films/loops/${name}.${ext} is not on the CDN — render it, upload it from krizaka-com, run tools/brand-films/hashes.mjs`);
+    if (!hash) {throw new Error(`brand-films/loops/${name}.${ext} is not on the CDN — render it, upload it from krizaka-com, run tools/brand-films/hashes.mjs`);}
     return `${CDN}/brand-films/loops/${name}.${hash}.${ext}`;
   };
   return { mp4: url("mp4"), poster: url("jpg") };

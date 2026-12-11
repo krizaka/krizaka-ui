@@ -47,9 +47,9 @@ function pngSize(file: string): { width: number; height: number } {
 
 function previewOf(item: RegistryItem, alt: string): CatalogPreview {
   const web = item.web ? previewExample(item.web.examples, exampleKey) : undefined;
-  if (web) return { kind: "live", key: exampleKey(web), heavy: HEAVY_CATEGORIES.has(item.category) || HEAVY_NAMES.has(item.name) };
+  if (web) {return { kind: "live", key: exampleKey(web), heavy: HEAVY_CATEGORIES.has(item.category) || HEAVY_NAMES.has(item.name) };}
   const shot = item.native?.examples.find((example) => example.screenshots);
-  if (!shot?.screenshots) return null;
+  if (!shot?.screenshots) {return null;}
   const file = (theme: "dark" | "light") => shot.screenshots![theme].replace(/^examples\//, "");
   try {
     return { kind: "shot", dark: `/ui-examples/${file("dark")}`, light: `/ui-examples/${file("light")}`, ...pngSize(path.join(process.cwd(), "public", "ui-examples", file("dark"))), alt };
@@ -93,16 +93,16 @@ export function catalogFamilies(entries: CatalogEntry[], keys: readonly string[]
   const items = new Map(getRegistryItems().map((item) => [item.name, item]));
   return keys.flatMap((key) => {
     const members = entries.filter((entry) => entry.group === key);
-    if (members.length === 0) return [];
+    if (members.length === 0) {return [];}
     const examples = members.reduce((n, entry) => n + (items.get(entry.name)?.web?.examples.length ?? 0) + (items.get(entry.name)?.native?.examples.length ?? 0), 0);
     const wanted = FAMILY_COVERS[key];
     const item = wanted && items.has(wanted.component) ? items.get(wanted.component)! : items.get(members.find((m) => m.preview?.kind === "live")?.name ?? "");
     const example = item?.web?.examples.find((e) => e.name === wanted?.example) ?? (item?.web ? previewExample(item.web.examples, exampleKey) : undefined);
     // A cover that names a component or an example the registry no longer has fails the build: never a blank card.
     if (wanted && (!items.has(wanted.component) || (wanted.example && example?.name !== wanted.example)))
-      throw new Error(`catalogue: the cover of "${key}" (${wanted.component}/${wanted.example ?? "first"}) is not in the registry`);
+      {throw new Error(`catalogue: the cover of "${key}" (${wanted.component}/${wanted.example ?? "first"}) is not in the registry`);}
     if (example && THIRD_PARTY_EXAMPLES.has(exampleKey(example)))
-      throw new Error(`catalogue: the cover of "${key}" (${exampleKey(example)}) calls a third party`);
+      {throw new Error(`catalogue: the cover of "${key}" (${exampleKey(example)}) calls a third party`);}
     return [{
       key,
       components: members.length,

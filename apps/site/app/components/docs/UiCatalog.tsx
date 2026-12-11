@@ -55,10 +55,10 @@ const subscribe = (listener: () => void) => {
 const readSearch = () => globalThis.location.search;
 const writeFilters = (filters: ReturnType<typeof readFilters>) => {
   const params = new URLSearchParams();
-  if (filters.platform !== "all") params.set("platform", filters.platform);
-  if (filters.group !== "all") params.set("group", filters.group);
-  if (filters.status !== "all") params.set("status", filters.status);
-  if (filters.used !== "all") params.set("by", filters.used);
+  if (filters.platform !== "all") {params.set("platform", filters.platform);}
+  if (filters.group !== "all") {params.set("group", filters.group);}
+  if (filters.status !== "all") {params.set("status", filters.status);}
+  if (filters.used !== "all") {params.set("by", filters.used);}
   const query = params.toString();
   const { history, location } = globalThis.window;
   const search = query ? `?${query}` : "";
@@ -155,7 +155,7 @@ export function UiCatalog({ entries, families, usageDate }: Readonly<{ entries: 
       {shown.length === 0 && <p className="kz-docs-note">{c.empty}</p>}
       {FILTER_KEYS.map((key) => {
         const items = shown.filter((entry) => entry.group === key);
-        if (items.length === 0) return null;
+        if (items.length === 0) {return null;}
         const words = sectionTitle(key);
         return (
           <div key={key} className="kz-catalog-group">
@@ -217,7 +217,7 @@ function Preview({ entry }: Readonly<{ entry: CatalogEntry }>) {
       <Icon aria-hidden />
     </span>
   );
-  if (!preview) return placeholder;
+  if (!preview) {return placeholder;}
   if (preview.kind === "shot") {
     return (
       <span className="kz-catalog-shot">
