@@ -62,6 +62,10 @@ export const KnowledgeIcon = /* @__PURE__ */ createIcon("KnowledgeIcon", g.knowl
 export const ShieldIcon = /* @__PURE__ */ createIcon("ShieldIcon", g.shield);
 /** local device laptop on-premise offline */
 export const LocalIcon = /* @__PURE__ */ createIcon("LocalIcon", g.local);
+/** phone handset mobile smartphone device app */
+export const PhoneIcon = /* @__PURE__ */ createIcon("PhoneIcon", g.phone);
+/** laptop notebook computer device app */
+export const LaptopIcon = /* @__PURE__ */ createIcon("LaptopIcon", g.laptop);
 /** server self-hosted infrastructure node */
 export const ServerIcon = /* @__PURE__ */ createIcon("ServerIcon", g.server);
 /** billing invoice receipt */

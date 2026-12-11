@@ -114,6 +114,28 @@ describe("the grammar", () => {
   });
 });
 
+describe("device glyphs", () => {
+  it.each(["phone", "laptop"] as const)("%s is a product glyph with one node, a generic shape and its component", (name) => {
+    const entry = catalog.glyphIndex[name];
+    expect(entry.group).toBe("product");
+    expect(entry.component).toBe(`${name[0].toUpperCase()}${name.slice(1)}Icon`);
+    expect((GLYPHS[name].n ?? []).length).toBe(1);
+    expect(entry.keywords).not.toMatch(/apple|iphone|android|mac\b/i);
+  });
+
+  it.each([
+    ["PhoneIcon", "Phone"],
+    ["LaptopIcon", "Laptop"],
+  ] as const)("%s names itself for a screen reader when it has a title", (component, title) => {
+    const Icon = icons[component];
+    const { container } = render(<Icon title={title} />);
+    const svg = container.querySelector("svg")!;
+    expect(svg.getAttribute("role")).toBe("img");
+    expect(svg.querySelector("title")?.textContent).toBe(title);
+    expect(svg.getAttribute("stroke")).toBe("currentColor");
+  });
+});
+
 describe("<Icon>", () => {
   it("is decorative by default: aria-hidden, currentColor, 24 px, a pen stroke 1.5 with square caps (not lucide's rounded marker)", () => {
     const { container } = render(<icons.ChatIcon />);

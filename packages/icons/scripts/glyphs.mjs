@@ -69,6 +69,8 @@ export const GLYPHS = {
   knowledge: { group: "product", keywords: "knowledge documents rag library book", p: ["M4 5.5 5.5 4H11l1 1.5L13 4h5.5L20 5.5v13H13l-1 1.5-1-1.5H4z", "M12 5.5v13"], n: [[16.5, 9]] },
   shield: { group: "product", keywords: "privacy shield security sovereign protect", p: ["M12 2.8 19.5 6v5.5c0 4.6-3.2 8.3-7.5 9.7-4.3-1.4-7.5-5.1-7.5-9.7V6z"], n: [[12, 11.5]] },
   local: { group: "product", keywords: "local device laptop on-premise offline", p: [cut(4.5, 4.5, 15, 10.5, 1.8), "M2 19.5h20", "M4.5 15 3 18M19.5 15l1.5 3"], n: [[12, 9.75]] },
+  phone: { group: "product", keywords: "phone handset mobile smartphone device app", p: [cut(7, 2.5, 10, 19, 2), "M10.5 5.5h3"], n: [[12, 17.5]] },
+  laptop: { group: "product", keywords: "laptop notebook computer device app", p: [cut(5, 4.5, 14, 11, 1.8), "M3 15.5h18v2L19.5 19h-15L3 17.5z"], n: [[12, 10]] },
   server: { group: "product", keywords: "server self-hosted infrastructure node", p: [cut(3.5, 3.5, 17, 7, 1.8), cut(3.5, 13.5, 17, 7, 1.8), "M7 7h4M7 17h4"], n: [[16.5, 17]] },
   billing: { group: "product", keywords: "billing invoice receipt", p: ["M5 3.5h14v17l-2.3-1.5-2.4 1.5-2.3-1.5-2.3 1.5-2.4-1.5L5 20.5z", "M8.5 8h7M8.5 11.5h7M8.5 15h3.5"], n: [[15.5, 15]] },
   credits: { group: "product", keywords: "credits coins tokens balance", p: [hex(9.5, 10, 6.5), "M14.6 6.3a6.5 6.5 0 0 1 2.4 12.6 6.5 6.5 0 0 1-5.3-.4"], n: [[9.5, 10]] },
