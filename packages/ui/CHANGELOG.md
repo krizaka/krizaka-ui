@@ -1,5 +1,14 @@
 # @krizaka/ui
 
+## 5.9.1
+
+### Patch Changes
+
+- [#1167](https://github.com/krizaka/krizaka-ui/pull/1167) [`68c91a2`](https://github.com/krizaka/krizaka-ui/commit/68c91a266426bf25562d45fd163f0c81a2049169) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - PausableLoop: `control` ("top-end" default, or "bottom-end"), a 44 px target (`size-11`) inset 12 px so its focus ring stays in the frame, and `describedBy` (the heading that names the clip). SceneRow places it at the bottom end, points it to its own h2 and wraps an alt media in a figure.
+- Updated dependencies []:
+  - @krizaka/tailwind@5.9.1
+  - @krizaka/tokens@5.9.1
+
 ## 5.9.0
 
 ### Minor Changes
