@@ -16,8 +16,8 @@ export function EntryFacts({ item, locale }: Readonly<{ item: Pick<RegistryItem,
   const domain = domainOf(item);
   const facts = factsOf(item.name);
   const sizeWords = () => {
-    if (!facts || facts.sizeGzip === null) return c.domain.sizeNone;
-    if (facts.budget) return format(c.domain.sizeOf, { size: kb(facts.sizeGzip), budget: kb(facts.budget) });
+    if (!facts || facts.sizeGzip === null) {return c.domain.sizeNone;}
+    if (facts.budget) {return format(c.domain.sizeOf, { size: kb(facts.sizeGzip), budget: kb(facts.budget) });}
     return format(c.domain.sizeAlone, { size: kb(facts.sizeGzip) });
   };
   const size = sizeWords();

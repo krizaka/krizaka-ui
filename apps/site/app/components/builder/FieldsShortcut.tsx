@@ -16,7 +16,7 @@ export function FieldsShortcut() {
     <SkipLink
       href="#builder-editor"
       onClick={(event) => {
-        if (focusFirstField(document.querySelector(".kz-builder-editor"), b.editor["plugin-fields"])) event.preventDefault();
+        if (focusFirstField(document.querySelector(".kz-builder-editor"), b.editor["plugin-fields"])) {event.preventDefault();}
       }}
     >
       {b.toFields}

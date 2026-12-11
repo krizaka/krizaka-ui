@@ -32,8 +32,8 @@ importers:
         specifier: ^3.0.3
         version: 3.0.3
       '@krizaka/config':
-        specifier: ^0.17.0
-        version: 0.17.0(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
+        specifier: ^0.29.3
+        version: 0.29.3(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
       eslint:
         specifier: ^9.39.0
         version: 9.39.5(jiti@2.7.0)
@@ -102,8 +102,8 @@ importers:
         version: 19.3.1(react@19.3.1)
     devDependencies:
       '@krizaka/config':
-        specifier: ^0.9.1
-        version: 0.9.1(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
+        specifier: ^0.29.3
+        version: 0.29.3(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
       '@tailwindcss/postcss':
         specifier: ^4.3.3
         version: 4.3.3
@@ -141,8 +141,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/charts
       '@krizaka/config':
-        specifier: ^0.9.1
-        version: 0.9.1(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
+        specifier: ^0.29.3
+        version: 0.29.3(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
       '@krizaka/icons':
         specifier: workspace:*
         version: link:../../packages/icons
@@ -235,8 +235,8 @@ importers:
         specifier: ^0.18.5
         version: 0.18.5
       '@krizaka/config':
-        specifier: ^0.9.1
-        version: 0.9.1(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
+        specifier: ^0.29.3
+        version: 0.29.3(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
       '@size-limit/preset-small-lib':
         specifier: ^14.2.0
         version: 14.2.0(size-limit@14.2.0)
@@ -278,8 +278,8 @@ importers:
         specifier: ^0.18.5
         version: 0.18.5
       '@krizaka/config':
-        specifier: ^0.9.1
-        version: 0.9.1(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
+        specifier: ^0.29.3
+        version: 0.29.3(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
       '@size-limit/preset-small-lib':
         specifier: ^14.2.0
         version: 14.2.0(size-limit@14.2.0)
@@ -332,8 +332,8 @@ importers:
         specifier: ^0.18.5
         version: 0.18.5
       '@krizaka/config':
-        specifier: ^0.9.1
-        version: 0.9.1(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
+        specifier: ^0.29.3
+        version: 0.29.3(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
       '@size-limit/preset-small-lib':
         specifier: ^14.2.0
         version: 14.2.0(size-limit@14.2.0)
@@ -393,8 +393,8 @@ importers:
         specifier: ^0.18.5
         version: 0.18.5
       '@krizaka/config':
-        specifier: ^0.9.1
-        version: 0.9.1(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
+        specifier: ^0.29.3
+        version: 0.29.3(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
       '@size-limit/preset-small-lib':
         specifier: ^14.2.0
         version: 14.2.0(size-limit@14.2.0)
@@ -448,8 +448,8 @@ importers:
         specifier: 30.5.2
         version: 30.5.2
       '@krizaka/config':
-        specifier: ^0.9.1
-        version: 0.9.1(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
+        specifier: ^0.29.3
+        version: 0.29.3(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
       '@krizaka/tokens':
         specifier: workspace:*
         version: link:../tokens
@@ -575,8 +575,8 @@ importers:
         specifier: ^0.18.5
         version: 0.18.5
       '@krizaka/config':
-        specifier: ^0.9.1
-        version: 0.9.1(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
+        specifier: ^0.29.3
+        version: 0.29.3(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
       '@size-limit/preset-small-lib':
         specifier: ^14.2.0
         version: 14.2.0(size-limit@14.2.0)
@@ -681,8 +681,8 @@ importers:
         specifier: ^0.18.5
         version: 0.18.5
       '@krizaka/config':
-        specifier: ^0.9.1
-        version: 0.9.1(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
+        specifier: ^0.29.3
+        version: 0.29.3(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
       '@krizaka/tokens':
         specifier: workspace:^
         version: link:../tokens
@@ -723,8 +723,8 @@ importers:
         specifier: ^0.18.5
         version: 0.18.5
       '@krizaka/config':
-        specifier: ^0.9.1
-        version: 0.9.1(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
+        specifier: ^0.29.3
+        version: 0.29.3(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
       '@size-limit/file':
         specifier: ^14.2.0
         version: 14.2.0(size-limit@14.2.0)
@@ -757,8 +757,8 @@ importers:
         specifier: ^0.18.5
         version: 0.18.5
       '@krizaka/config':
-        specifier: ^0.9.1
-        version: 0.9.1(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
+        specifier: ^0.29.3
+        version: 0.29.3(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
       '@size-limit/preset-small-lib':
         specifier: ^14.2.0
         version: 14.2.0(size-limit@14.2.0)
@@ -805,8 +805,8 @@ importers:
         specifier: ^0.18.5
         version: 0.18.5
       '@krizaka/config':
-        specifier: ^0.9.1
-        version: 0.9.1(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
+        specifier: ^0.29.3
+        version: 0.29.3(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
       '@size-limit/preset-small-lib':
         specifier: ^14.2.0
         version: 14.2.0(size-limit@14.2.0)
@@ -859,8 +859,8 @@ importers:
         specifier: ^0.18.5
         version: 0.18.5
       '@krizaka/config':
-        specifier: ^0.9.1
-        version: 0.9.1(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
+        specifier: ^0.29.3
+        version: 0.29.3(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
       '@size-limit/preset-small-lib':
         specifier: ^14.2.0
         version: 14.2.0(size-limit@14.2.0)
@@ -899,8 +899,8 @@ importers:
         specifier: ^0.18.5
         version: 0.18.5
       '@krizaka/config':
-        specifier: ^0.9.1
-        version: 0.9.1(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
+        specifier: ^0.29.3
+        version: 0.29.3(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
       '@size-limit/preset-small-lib':
         specifier: ^14.2.0
         version: 14.2.0(size-limit@14.2.0)
@@ -953,8 +953,8 @@ importers:
         specifier: ^0.18.5
         version: 0.18.5
       '@krizaka/config':
-        specifier: ^0.9.1
-        version: 0.9.1(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
+        specifier: ^0.29.3
+        version: 0.29.3(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
       '@size-limit/preset-small-lib':
         specifier: ^14.2.0
         version: 14.2.0(size-limit@14.2.0)
@@ -1008,8 +1008,8 @@ importers:
         specifier: ^0.18.5
         version: 0.18.5
       '@krizaka/config':
-        specifier: ^0.9.1
-        version: 0.9.1(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
+        specifier: ^0.29.3
+        version: 0.29.3(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
       '@react-native-async-storage/async-storage':
         specifier: ^3.1.1
         version: 3.1.1(react-native@0.86.3(@babel/core@7.29.7)(@react-native/jest-preset@0.86.3(@babel/core@7.29.7)(react@19.3.1))(@types/react@19.3.0)(react@19.3.1))(react@19.3.1)
@@ -1074,8 +1074,8 @@ importers:
         specifier: ^0.18.5
         version: 0.18.5
       '@krizaka/config':
-        specifier: ^0.9.1
-        version: 0.9.1(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
+        specifier: ^0.29.3
+        version: 0.29.3(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
       '@size-limit/preset-small-lib':
         specifier: ^14.2.0
         version: 14.2.0(size-limit@14.2.0)
@@ -1135,8 +1135,8 @@ importers:
         version: 3.3.1(tailwindcss@4.3.3)
     devDependencies:
       '@krizaka/config':
-        specifier: ^0.9.1
-        version: 0.9.1(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
+        specifier: ^0.29.3
+        version: 0.29.3(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
       '@size-limit/preset-small-lib':
         specifier: ^14.2.0
         version: 14.2.0(size-limit@14.2.0)
@@ -1205,8 +1205,8 @@ importers:
         specifier: ^0.18.5
         version: 0.18.5
       '@krizaka/config':
-        specifier: ^0.9.1
-        version: 0.9.1(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
+        specifier: ^0.29.3
+        version: 0.29.3(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
       '@krizaka/tokens':
         specifier: workspace:^
         version: link:../tokens
@@ -1238,8 +1238,8 @@ importers:
   packages/tailwind:
     devDependencies:
       '@krizaka/config':
-        specifier: ^0.9.1
-        version: 0.9.1(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
+        specifier: ^0.29.3
+        version: 0.29.3(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
       '@krizaka/tokens':
         specifier: workspace:^
         version: link:../tokens
@@ -1283,8 +1283,8 @@ importers:
         specifier: ^0.18.5
         version: 0.18.5
       '@krizaka/config':
-        specifier: ^0.9.1
-        version: 0.9.1(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
+        specifier: ^0.29.3
+        version: 0.29.3(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
       '@size-limit/preset-small-lib':
         specifier: ^14.2.0
         version: 14.2.0(size-limit@14.2.0)
@@ -1380,8 +1380,8 @@ importers:
         specifier: 0.3.0
         version: 0.3.0(bundle-require@5.1.0(esbuild@0.28.2))(esbuild@0.28.2)
       '@krizaka/config':
-        specifier: ^0.9.1
-        version: 0.9.1(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
+        specifier: ^0.29.3
+        version: 0.29.3(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
       '@krizaka/org':
         specifier: ^1.1.0
         version: 1.11.0
@@ -2818,30 +2818,15 @@ packages:
     engines: {node: '>=22'}
     hasBin: true
 
-  '@krizaka/config@0.17.0':
-    resolution: {integrity: sha512-fVvkhV10sPAuA2AkrOuYt1ItT7a6hHQUJlUhEUEzgJIl+1majrLfelu2KpWQ1IoW1jsBCZvTvtIyUWAljgf+7Q==}
+  '@krizaka/config@0.29.3':
+    resolution: {integrity: sha512-Zd9D61QNAehMLysj7vOje+UfndC167ncgzY7y03fTPTYeqcQJYrECZcNgn6lUTIqj2PTP+aRpVetBTDRXzm4SQ==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
       eslint: ^9 || ^10
       eslint-config-next: '>=16'
       prettier: ^3
-      typescript: ^5
-    peerDependenciesMeta:
-      eslint-config-next:
-        optional: true
-      prettier:
-        optional: true
-
-  '@krizaka/config@0.9.1':
-    resolution: {integrity: sha512-lFlf0HtVCWoYmK3DH0oI6m1CIraAcWHY2kEDNK2t6em8IAvDuS1lNLq9JIjWU4/TfBJ8LKHp9B2iGlLQqfLK/w==}
-    engines: {node: '>=22'}
-    hasBin: true
-    peerDependencies:
-      eslint: ^9 || ^10
-      eslint-config-next: '>=16'
-      prettier: ^3
-      typescript: ^5
+      typescript: ^5 || ^6
     peerDependenciesMeta:
       eslint-config-next:
         optional: true
@@ -12580,7 +12565,7 @@ snapshots:
       - ioredis
       - uploadthing
 
-  '@krizaka/config@0.17.0(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)':
+  '@krizaka/config@0.29.3(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)':
     dependencies:
       '@eslint/js': 10.0.1(eslint@9.39.5(jiti@2.7.0))
       dependency-cruiser: 18.7.0
@@ -12592,23 +12577,7 @@ snapshots:
       tinyglobby: 0.2.17
       typescript: 5.9.3
       typescript-eslint: 8.72.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
-    optionalDependencies:
-      eslint-config-next: 16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
-      prettier: 3.9.10
-    transitivePeerDependencies:
-      - supports-color
-
-  '@krizaka/config@0.9.1(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)':
-    dependencies:
-      '@eslint/js': 10.0.1(eslint@9.39.5(jiti@2.7.0))
-      dependency-cruiser: 18.7.0
-      eslint: 9.39.5(jiti@2.7.0)
-      eslint-plugin-react-hooks: 7.1.1(eslint@9.39.5(jiti@2.7.0))
-      eslint-plugin-simple-import-sort: 14.0.0(eslint@9.39.5(jiti@2.7.0))
-      globals: 17.13.0
-      tinyglobby: 0.2.17
-      typescript: 5.9.3
-      typescript-eslint: 8.72.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
+      yaml: 2.8.3
     optionalDependencies:
       eslint-config-next: 16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
       prettier: 3.9.10

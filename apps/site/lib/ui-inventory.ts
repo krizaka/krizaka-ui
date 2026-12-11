@@ -160,9 +160,9 @@ export interface Inventory {
 /** The decision on one component: used (and by whom), planned (and for what), or on its way out (and why). */
 export function inventoryOf(name: string, status: string, deprecated?: { reason?: string; removedIn?: string } | null): Inventory | null {
   const users = usedBy(name);
-  if (status === "deprecated") return { state: "removal", why: deprecated?.reason ?? RETIRED[name] ?? "", usedBy: users };
-  if (RETIRED[name]) return { state: "removal", why: RETIRED[name], usedBy: users };
-  if (users.length > 0) return { state: "used", why: `Used by ${users.map((p) => PRODUCT_NAMES[p]).join(", ")}.`, usedBy: users };
+  if (status === "deprecated") {return { state: "removal", why: deprecated?.reason ?? RETIRED[name] ?? "", usedBy: users };}
+  if (RETIRED[name]) {return { state: "removal", why: RETIRED[name], usedBy: users };}
+  if (users.length > 0) {return { state: "used", why: `Used by ${users.map((p) => PRODUCT_NAMES[p]).join(", ")}.`, usedBy: users };}
   const plan = PLANNED[name];
   return plan ? { state: "planned", why: plan, usedBy: [] } : null;
 }

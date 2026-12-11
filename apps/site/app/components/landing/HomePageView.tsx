@@ -16,7 +16,7 @@ import { Landing } from "./Landing";
 
 function homeText(locale: Locale) {
   const page = getSource(locale).getPage([]);
-  if (!page) throw new Error("content/docs/index.mdx is missing: the home has no title");
+  if (!page) {throw new Error("content/docs/index.mdx is missing: the home has no title");}
   return pageText(page, getDictionary(locale));
 }
 

@@ -55,10 +55,10 @@ export function literalOptions(type: string): string[] | null {
 export function playgroundControls(spec: PlaygroundSpec, props: { name: string; type: string; default: string | null }[]): PlaygroundControl[] {
   return spec.controls.map((name) => {
     const prop = props.find((p) => p.name === name);
-    if (!prop) throw new Error(`playground ${spec.component}: no prop "${name}" in the registry`);
-    if (prop.type === "boolean") return { prop: name, kind: "boolean", initial: prop.default === "true" };
+    if (!prop) {throw new Error(`playground ${spec.component}: no prop "${name}" in the registry`);}
+    if (prop.type === "boolean") {return { prop: name, kind: "boolean", initial: prop.default === "true" };}
     const options = literalOptions(prop.type)?.filter((option) => !spec.exclude?.[name]?.includes(option));
-    if (!options?.length) throw new Error(`playground ${spec.component}: "${name}" is neither a boolean nor a union of strings (${prop.type})`);
+    if (!options?.length) {throw new Error(`playground ${spec.component}: "${name}" is neither a boolean nor a union of strings (${prop.type})`);}
     const fallback = prop.default?.replaceAll(/^"|"$/g, "");
     return { prop: name, kind: "enum", options, initial: fallback && options.includes(fallback) ? fallback : options[0]! };
   });
@@ -68,19 +68,19 @@ export function playgroundControls(spec: PlaygroundSpec, props: { name: string; 
 export function playgroundJsx(spec: PlaygroundSpec, controls: PlaygroundControl[], values: Record<string, string | boolean>, text: string, number: number): string {
   const attrs: string[] = [];
   const attr = (name: string, value: unknown) => {
-    if (value === true) attrs.push(name);
-    else if (typeof value === "number") attrs.push(`${name}={${value}}`);
-    else if (typeof value === "string") attrs.push(`${name}="${value.replaceAll('"', "&quot;")}"`);
+    if (value === true) {attrs.push(name);}
+    else if (typeof value === "number") {attrs.push(`${name}={${value}}`);}
+    else if (typeof value === "string") {attrs.push(`${name}="${value.replaceAll('"', "&quot;")}"`);}
   };
-  for (const [name, value] of Object.entries(spec.base)) attr(name, value);
+  for (const [name, value] of Object.entries(spec.base)) {attr(name, value);}
   for (const control of controls) {
     const value = values[control.prop];
-    if (value === control.initial) continue;
-    if (value === false) attrs.push(`${control.prop}={false}`);
-    else attr(control.prop, value);
+    if (value === control.initial) {continue;}
+    if (value === false) {attrs.push(`${control.prop}={false}`);}
+    else {attr(control.prop, value);}
   }
-  if (spec.number) attr(spec.number.prop, number);
-  if (spec.text && spec.text.prop !== "children") attr(spec.text.prop, text);
+  if (spec.number) {attr(spec.number.prop, number);}
+  if (spec.text && spec.text.prop !== "children") {attr(spec.text.prop, text);}
   const attrList = attrs.length ? ` ${attrs.join(" ")}` : "";
   const open = `<${spec.component}${attrList}`;
   return spec.text?.prop === "children" ? `${open}>${text}</${spec.component}>` : `${open} />`;

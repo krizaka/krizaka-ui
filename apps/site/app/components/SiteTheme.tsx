@@ -33,7 +33,7 @@ export function ThemeSync() {
     const meta = document.querySelector('meta[name="theme-color"]');
     // The page surface token (not the body's colour: it transitions between themes).
     const surface = getComputedStyle(document.documentElement).getPropertyValue("--kz-surface-0").trim();
-    if (meta && surface) meta.setAttribute("content", surface);
+    if (meta && surface) {meta.setAttribute("content", surface);}
   }, [theme]);
   return null;
 }

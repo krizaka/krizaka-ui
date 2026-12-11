@@ -4,8 +4,8 @@
 
 /** True when following `href` from a sample would leave nothing useful behind: a path, an anchor or an address of this site. */
 export function staysInPlace(href: string | null, siteOrigin: string): boolean {
-  if (href === null || href === "") return true;
-  if (/^(mailto|tel|sms):/i.test(href)) return false;
+  if (href === null || href === "") {return true;}
+  if (/^(mailto|tel|sms):/i.test(href)) {return false;}
   try {
     return new URL(href, siteOrigin).origin === new URL(siteOrigin).origin;
   } catch {

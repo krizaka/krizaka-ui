@@ -23,7 +23,7 @@ export function ExamplePreview({ title, example, locale }: Readonly<{ title: str
   const key = exampleKey(example);
   const t = getDictionary(locale).docs.preview;
   const code = <ServerCodeBlock code={exampleSource(example)} lang="tsx" themes={THEMES} />;
-  if (!UI_EXAMPLE_KEYS.has(key)) return code;
+  if (!UI_EXAMPLE_KEYS.has(key)) {return code;}
   const snapshot = mapSnapshotOf(key);
   return (
     <PreviewFrame label={format(t.label, { name: `${title} — ${example.title}` })} code={code}>
@@ -49,7 +49,7 @@ function pngSize(file: string): { width: number; height: number } {
 export function NativeExamplePreview({ title, example, locale, eager = false }: { title: string; example: RegistryExample; locale: Locale; eager?: boolean }) {
   const t = getDictionary(locale).docs;
   const code = <ServerCodeBlock code={exampleSource(example)} lang="tsx" themes={THEMES} />;
-  if (!example.screenshots) return <div className="kz-native-code">{code}</div>;
+  if (!example.screenshots) {return <div className="kz-native-code">{code}</div>;}
   const alt = format(t.component.nativeShot, { name: `${title} — ${example.title}` });
   const shot = (theme: "dark" | "light") => {
     const file = example.screenshots![theme].replace(/^examples\//, "");

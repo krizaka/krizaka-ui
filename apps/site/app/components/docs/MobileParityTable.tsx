@@ -36,7 +36,7 @@ export function MobileParityTable({ rows, labels }: Readonly<{ rows: ParityRow[]
       id: "differences",
       header: labels.differences,
       cell: (row) => {
-        if (row.differences === null) return labels.onlyMobile;
+        if (row.differences === null) {return labels.onlyMobile;}
         return row.differences ? <InlineCode text={row.differences} /> : labels.same;
       },
     },

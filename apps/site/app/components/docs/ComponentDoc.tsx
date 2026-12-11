@@ -38,14 +38,14 @@ export const WEB_CSS = `@import "tailwindcss";
 @import "@krizaka/ui/tailwind.css";`;
 
 function metaFile(item: RegistryItem): string {
-  if (item.type === "native") return `src/native/meta/${item.name}.ts`;
+  if (item.type === "native") {return `src/native/meta/${item.name}.ts`;}
   return item.name === "cn" ? "src/cn.meta.ts" : `src/${item.name}/meta.ts`;
 }
 
 /** Where the documentation of a component is written: its meta.ts in krizaka-ui. */
 export function metaSourceUrl(item: RegistryItem): string {
   // Another package of Krizaka UI (@krizaka/charts) says where its meta is, from the repository root.
-  if (item.source) return `${KRIZAKA_UI_REPO_URL}/blob/main/${item.source}`;
+  if (item.source) {return `${KRIZAKA_UI_REPO_URL}/blob/main/${item.source}`;}
   const file = metaFile(item);
   return `${KRIZAKA_UI_REPO_URL}/blob/main/packages/ui/${file}`;
 }
@@ -102,7 +102,7 @@ function PlatformAbsences({ item, t, locale }: Readonly<{ item: RegistryItem; t:
     const cell = item.parity?.[p];
     return cell && (cell.state === "gap" || cell.state === "n/a") ? [{ p, cell }] : [];
   });
-  if (absent.length === 0) return null;
+  if (absent.length === 0) {return null;}
   return (
     <ul className="kz-parity-list">
       {absent.map(({ p, cell }) => (

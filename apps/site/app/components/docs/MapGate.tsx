@@ -12,14 +12,14 @@ let tilesReadable: boolean | null = null;
 let tilesAsked = false;
 const watchers = new Set<() => void>();
 function askTiles(): void {
-  if (tilesAsked) return;
+  if (tilesAsked) {return;}
   tilesAsked = true;
   void fetch(MAP_TILES.world, { headers: { Range: "bytes=0-0" } })
     .then((r) => r.ok)
     .catch(() => false)
     .then((ok) => {
       tilesReadable = ok;
-      for (const watcher of watchers) watcher();
+      for (const watcher of watchers) {watcher();}
     });
 }
 /* The answer is an external store (read by every gate of the page, asked once): no effect, nothing on the server. */
@@ -31,7 +31,7 @@ function watchTiles(watcher: () => void): () => void {
 
 export function MapGate({ snapshot, alt, children }: Readonly<{ snapshot: MapSnapshot; alt: string; children: ReactNode }>) {
   const live = useSyncExternalStore(watchTiles, () => tilesReadable === true, () => false);
-  if (live) return <>{children}</>;
+  if (live) {return <>{children}</>;}
   return (
     <span className="kz-map-snapshot" role="img" aria-label={alt}>
       {/* eslint-disable-next-line @next/next/no-img-element -- a CDN photograph, static export: no image server */}

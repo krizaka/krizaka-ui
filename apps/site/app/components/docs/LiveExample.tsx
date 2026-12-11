@@ -29,10 +29,10 @@ function keepSamplesInPlace(event: SyntheticEvent) {
   const target = event.target instanceof Element ? event.target : null;
   if (event.type === "click") {
     const href = target?.closest("a[href]")?.getAttribute("href");
-    if (href !== undefined && href !== null && staysInPlace(href, globalThis.location.origin)) (event as MouseEvent).preventDefault();
+    if (href !== undefined && href !== null && staysInPlace(href, globalThis.location.origin)) {(event as MouseEvent).preventDefault();}
   } else if (event.type === "submit") {
     const action = (target?.closest("form") ?? null)?.getAttribute("action") ?? null;
-    if (staysInPlace(action, globalThis.location.origin)) event.preventDefault();
+    if (staysInPlace(action, globalThis.location.origin)) {event.preventDefault();}
   }
 }
 
@@ -43,7 +43,7 @@ export function LiveExample({ exampleKey }: Readonly<{ exampleKey: string }>) {
   useEffect(() => {
     const frame = host.current?.parentElement;
     const load = UI_EXAMPLES[exampleKey as keyof typeof UI_EXAMPLES];
-    if (!load) return;
+    if (!load) {return;}
     let alive = true;
     const wake = () => void load().then((module) => alive && setLive(() => module.default as AnyExample));
     if (!frame || typeof IntersectionObserver === "undefined") {
@@ -54,7 +54,7 @@ export function LiveExample({ exampleKey }: Readonly<{ exampleKey: string }>) {
     }
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry?.isIntersecting) return;
+        if (!entry?.isIntersecting) {return;}
         observer.disconnect();
         wake();
       },
@@ -69,7 +69,7 @@ export function LiveExample({ exampleKey }: Readonly<{ exampleKey: string }>) {
 
   if (ON_SERVER) {
     const Example = SERVER_EXAMPLES[exampleKey];
-    if (!Example) return null;
+    if (!Example) {return null;}
     return (
       <div ref={host} className="kz-live-example">
         <Suspense fallback={null}>
