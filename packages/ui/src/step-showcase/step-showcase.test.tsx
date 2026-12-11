@@ -144,6 +144,9 @@ describe("DeviceFrame", () => {
     expect(bar(container)?.getAttribute("aria-hidden")).toBe("true");
     expect(container.querySelector("[data-frame-field]")?.textContent).toBe("dev.sovkora.com");
     expect(container.querySelector("[data-frame-field] svg")).not.toBeNull();
+    // jsdom has no layout: the ellipsis at 360 px is the field shrinking (min-w-0) and its text truncating.
+    expect(container.querySelector("[data-frame-field]")?.className).toContain("min-w-0");
+    expect(container.querySelector("[data-frame-field] .truncate")?.textContent).toBe("dev.sovkora.com");
     rerender(<DeviceFrame kind="browser">x</DeviceFrame>);
     expect(container.querySelector("[data-frame-field]")).not.toBeNull();
   });
@@ -152,6 +155,8 @@ describe("DeviceFrame", () => {
     expect(container.querySelector("[data-frame-field]")).toBeNull();
     expect(bar(container)?.getAttribute("aria-hidden")).toBe("true");
     expect(container.querySelector("[data-frame-title]")?.textContent).toBe("Sovkora");
+    // Centred on the whole bar, not after the three dots: laid over the bar, text centred.
+    expect(container.querySelector("[data-frame-title]")?.className).toMatch(/\babsolute\b.*\binset-x-\d+\b.*\btext-center\b/);
   });
   it("ratio sets the screen's aspect-ratio; without it the default ratios stay", () => {
     const { container, rerender } = render(<DeviceFrame kind="browser" ratio={1.5}>x</DeviceFrame>);
