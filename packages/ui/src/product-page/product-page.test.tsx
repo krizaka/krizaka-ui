@@ -78,6 +78,19 @@ describe("ProductPage", () => {
     expect(rows[1]?.querySelector("img")?.getAttribute("alt")).toBe("");
   });
 
+  it("a scene puts its pause control at the bottom end, described by its own heading, and wraps an alt media in a figure", () => {
+    stubMotion(false);
+    const { container } = render(<SceneList scenes={[{ ...base, id: "one", alt: "A clip" }, { ...base, id: "two", title: "B" }]} />);
+    const rows = container.querySelectorAll(".kz-pp-scene");
+    rows.forEach((row) => {
+      const button = row.querySelector("button")!;
+      expect(button.className).toMatch(/\bbottom-3\b/);
+      expect(button.getAttribute("aria-describedby")).toBe(row.querySelector("h2")!.id);
+    });
+    expect(rows[0]?.querySelector("figure")).not.toBeNull();
+    expect(rows[1]?.querySelector("figure")).toBeNull();
+  });
+
   it("draws only the parts it is given: no story, no demo, no scenes, no footer without their data", () => {
     stubMotion(false);
     const { container } = render(

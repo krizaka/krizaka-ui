@@ -38,10 +38,16 @@ export type PausableLoopProps = {
   className?: string;
   /** On a phone, the loop is enlarged on this excerpt (a legible detail of a wide recording), in a visible focus frame. */
   focus?: LoopFocus;
+  /** Where the pause control sits: `top-end` (default), or `bottom-end` clear of an app's header and of a tilted frame. */
+  control?: "top-end" | "bottom-end";
+  /** The id of the heading that names this clip: the control says which clip it pauses. */
+  describedBy?: string;
 };
 
+const CONTROL_PLACE = { "top-end": "right-3 top-3", "bottom-end": "bottom-3 right-3" } as const;
+
 /** A muted, silent loop over a still, with a visible pause / play. Drop it into a frame that is `relative`: `MediaPlayer`'s `preview`, `MediaCarousel`'s `renderLoop`. */
-export function PausableLoop({ sources, poster, active = true, labels = loopLabels, className = "absolute inset-0 h-full w-full object-cover", focus }: Readonly<PausableLoopProps>) {
+export function PausableLoop({ sources, poster, active = true, labels = loopLabels, className = "absolute inset-0 h-full w-full object-cover", focus, control = "top-end", describedBy }: Readonly<PausableLoopProps>) {
   const calm = useCalm();
   const loaded = usePageLoaded();
   const mounted = !calm && loaded;
@@ -71,9 +77,11 @@ export function PausableLoop({ sources, poster, active = true, labels = loopLabe
         <button
           type="button"
           aria-label={paused ? labels.play : labels.pause}
+          aria-describedby={describedBy}
           onClick={() => setPaused((p) => !p)}
           className={cn(
-            "absolute right-2 top-2 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-scrim-strong text-fg-on-media transition-colors hover:bg-scrim " +
+            CONTROL_PLACE[control],
+            "absolute z-10 flex size-11 items-center justify-center rounded-full bg-scrim-strong text-fg-on-media transition-colors hover:bg-scrim " +
               "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none",
           )}
         >
