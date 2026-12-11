@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import EntryTemplateExample from "../../registry/examples/auth-layout/entry-template";
 import OnboardingExample from "../../registry/examples/auth-layout/onboarding";
 import SignInExample from "../../registry/examples/auth-layout/sign-in";
 import VerifyExample from "../../registry/examples/auth-layout/verify";
@@ -22,3 +23,5 @@ export const Onboarding: Story = { render: () => <OnboardingExample /> };
 /** The same template on a phone (390 × 844): the screenshot is taken at that width. */
 export const OnboardingPhone: Story = { render: () => <OnboardingExample />, parameters: { phone: true } };
 export const Verify: Story = { render: () => <VerifyExample /> };
+export const EntryTemplate: Story = { render: () => <EntryTemplateExample /> };
+export const EntryTemplatePhone: Story = { render: () => <EntryTemplateExample />, parameters: { phone: true } };

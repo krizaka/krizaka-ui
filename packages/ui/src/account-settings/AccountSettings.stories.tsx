@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import AccountTemplateExample from "../../registry/examples/account-settings/account-template";
 import ApiKeysExample from "../../registry/examples/account-settings/api-keys";
 import AppearanceExample from "../../registry/examples/account-settings/appearance";
 import AvatarPickerExample from "../../registry/examples/account-settings/avatar-picker";
@@ -17,6 +18,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Profile: Story = { render: () => <ProfileExample />, parameters: { layout: "fullscreen" } };
+export const AccountTemplate: Story = { render: () => <AccountTemplateExample />, parameters: { layout: "fullscreen" } };
+export const AccountTemplatePhone: Story = { render: () => <AccountTemplateExample />, parameters: { layout: "fullscreen", phone: true } };
 export const Avatars: Story = { render: () => <AvatarPickerExample /> };
 export const AvatarsOfAFolder: Story = { render: () => <AvatarPickerFolderExample /> };
 export const Choices: Story = { render: () => <ChoiceCardsExample /> };
