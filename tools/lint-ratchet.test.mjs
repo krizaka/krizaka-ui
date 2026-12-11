@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 
@@ -17,8 +18,9 @@ test("lint-ratchet.json records the cognitive-complexity counter", () => {
 });
 
 test("the recorded counters are not above the measured ones (<=)", () => {
-  const run = spawnSync("npx", ["krizaka-ratchet", "--json"], { encoding: "utf8" });
-  assert.equal(run.status, 0, run.stdout);
+  const root = fileURLToPath(new URL("..", import.meta.url));
+  const run = spawnSync("pnpm", ["exec", "krizaka-ratchet", "--json", "--root", root], { cwd: root, encoding: "utf8" });
+  assert.equal(run.status, 0, run.stdout + run.stderr);
   const { counters } = JSON.parse(run.stdout);
   for (const [name, { recorded, current }] of Object.entries(counters)) {
     assert.ok(recorded <= current, `${name}: recorded ${recorded} is above the measured ${current}: lower it`);
