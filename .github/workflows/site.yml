@@ -1,0 +1,70 @@
+# ui.krizaka.com on GitHub Pages (krizaka-internal#4149, #6255), built and deployed by the org's pages-site.yml:
+#   check  - every pull request and the merge queue: install, the static export of apps/site, the expected files, CNAME and
+#            /build.json written, the size against the 1 GB Pages limit. Never deploys.
+#   deploy - a push to main (or a manual run of main): the same export is published to Pages.
+# DigitalOcean (apps/site/deploy/app.yaml) keeps serving the site until the Pages site is proven and the DNS moves.
+# The build runs from the workspace root, not apps/site: pnpm's version (packageManager) and the one lockfile live there, and
+# the export needs the workspace packages built first, as in ci.yml and app.yaml (`turbo run build --filter=@krizaka/site...`).
+# The site's address is read from apps/site/lib/urls.ts (scripts/site-url.mjs), never written here.
+name: Site on GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  address:
+    name: The site's address
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      host: ${{ steps.site.outputs.host }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: apps/site
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          package-manager-cache: false # one script, no dependency
+      - id: site
+        run: node apps/site/scripts/site-url.mjs >> "$GITHUB_OUTPUT"
+
+  site:
+    name: Static site
+    needs: address
+    uses: krizaka/.github/.github/workflows/pages-site.yml@d76418fb4c41eea131766944043c44d93f4ca904 # main
+    permissions:
+      contents: read
+      pages: write # deploys to GitHub Pages (the deploy job only)
+      id-token: write # OIDC token of actions/deploy-pages (the deploy job only)
+    with:
+      package-manager: pnpm
+      # The install of ci.yml and app.yaml: pnpm 10 runs only the build scripts the workspace allows, and the site's
+      # postinstall (fumadocs-mdx) writes the .source/ the export reads.
+      install-command: pnpm install --frozen-lockfile
+      build-command: pnpm turbo run build --filter=@krizaka/site...
+      output-dir: apps/site/out
+      cname: ${{ needs.address.outputs.host }}
+      build-env: NODE_OPTIONS=--max-old-space-size=6144
+      timeout-minutes: 45
+      expect-files: |
+        404.html
+        fr/index.html
+        components/index.html
+        fr/components/index.html
+        installation/index.html
+        sitemap.xml
+        robots.txt
+        llms.txt
