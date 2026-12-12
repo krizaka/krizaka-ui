@@ -16,6 +16,13 @@ assert.ok(html.includes("Line chart, 3 (Apr 2026 – Jun 2026).") && html.includ
 const funnel = renderToString(createElement(Funnel, { title: "Sign-up", data: [{ s: "Visit", n: 100 }, { s: "Sign-up", n: 20 }], label: "s", value: "n" }));
 assert.ok(funnel.includes("Visit → Sign-up 20%"), "an ECharts chart renders its frame on the server without loading ECharts");
 console.log("✓ @krizaka/charts installed alone: charts render on the server with their summary and table");
+const { readFileSync } = await import("node:fs");
+const { fileURLToPath } = await import("node:url");
+const css = readFileSync(fileURLToPath(import.meta.resolve("@krizaka/charts/charts.css")), "utf8");
+assert.ok(html.includes(css), "@krizaka/charts/charts.css is the stylesheet the charts render inline");
+const { ChartsProvider } = await import("@krizaka/charts/provider");
+assert.ok(!renderToString(createElement(ChartsProvider, { styles: "external" }, createElement(LineChart, { title: "Earnings", data, x: "m", y: "v" }))).includes("<style"), "no <style> under styles external");
+console.log("✓ @krizaka/charts/charts.css resolves; under ChartsProvider styles=\\"external\\" a chart renders no <style>");
 const { default: registry } = await import("@krizaka/charts/registry/index", { with: { type: "json" } });
 const { default: line } = await import("@krizaka/charts/registry/line-chart", { with: { type: "json" } });
 const { default: Example } = await import("@krizaka/charts/registry/examples/line-chart/creator-earnings");

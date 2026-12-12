@@ -124,6 +124,7 @@
       "types": "./dist/scatter.d.ts",
       "import": "./dist/scatter.js"
     },
+    "./charts.css": "./dist/charts.css",
     "./chart": {
       "types": "./dist/chart.d.ts",
       "import": "./dist/chart.js"
@@ -160,7 +161,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run --coverage && jest",
     "size": "size-limit",
-    "publint": "publint && attw --pack . --profile esm-only && node scripts/consumer.mjs && node scripts/dist-check.mjs",
+    "publint": "publint && attw --pack . --profile esm-only --exclude-entrypoints ./charts.css && node scripts/consumer.mjs && node scripts/dist-check.mjs",
     "world": "node scripts/world.mjs",
     "prepublishOnly": "pnpm run build"
   },

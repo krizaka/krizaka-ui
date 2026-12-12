@@ -51,7 +51,10 @@
   height; the browser draws once it knows the width (`useWidth`). A `Sparkline` with a `width` draws on the server.
 - **Colours: tokens and the palette only.** Components read `var(--kz-*)` and `var(--kzc-<slot>)`; the palette
   (`src/core/palette.ts`) is eight hues stepped per theme, ordered per brand (slot 1 = the brand's hue), written as
-  `light-dark()` in the embedded stylesheet (`src/web/styles.tsx`, React 19 hoisting) so it follows `color-scheme`.
+  `light-dark()` in the charts' stylesheet (`src/web/css.ts`) so it follows `color-scheme`. One constant, two ways:
+  inline by default (`src/web/styles.tsx`, React 19 hoisting), or the file `dist/charts.css` the build writes
+  (`@krizaka/charts/charts.css`) under `ChartsProvider styles="external"` (a `style-src 'self'` policy); every chart,
+  card and KPI renders `ChartStyles`, never its own `<style>` (`src/web/styles.test.tsx`).
   ECharts gets resolved colours (`src/echarts/theme.ts`) and re-reads them on a theme change. Changing a palette
   value or order requires `src/core/core.test.ts` (CVD checks) to stay green.
 - **Motion**: one entrance, when the chart comes on screen, inside `@media (prefers-reduced-motion: no-preference)`;
