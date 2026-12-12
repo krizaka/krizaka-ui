@@ -1,4 +1,8 @@
+import { writeFile } from "node:fs/promises";
+
 import { defineConfig, type Options } from "tsup";
+
+import { CSS } from "./src/web/css";
 
 /**
  * ESM + types, one entry per chart family, in three builds:
@@ -9,6 +13,9 @@ import { defineConfig, type Options } from "tsup";
  * - native: React Native (react-native-svg), no directive, no DOM; @krizaka/tokens/native inlined (its values);
  * - examples: the registry's named examples (`registry/examples/<name>/<example>.tsx`, `…/native/…`), importing the
  *   charts through the package's own entries (external): one copy of each chart.
+ * The web build also writes the charts' stylesheet, `dist/charts.css` (`@krizaka/charts/charts.css`), from the same
+ * constant the charts render inline: an app under a `style-src 'self'` policy imports it and sets
+ * `ChartsProvider styles="external"`.
  * `dist/` is emptied by the build script, not by tsup: the builds run side by side.
  */
 const shared = {
@@ -53,6 +60,7 @@ export default defineConfig([
     },
     splitting: true,
     banner: { js: '"use client";' },
+    onSuccess: () => writeFile("dist/charts.css", CSS),
   },
   {
     ...shared,

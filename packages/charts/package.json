@@ -124,6 +124,7 @@
       "types": "./dist/scatter.d.ts",
       "import": "./dist/scatter.js"
     },
+    "./charts.css": "./dist/charts.css",
     "./chart": {
       "types": "./dist/chart.d.ts",
       "import": "./dist/chart.js"
@@ -153,14 +154,16 @@
     "README.md",
     "LICENSE"
   ],
-  "sideEffects": false,
+  "sideEffects": [
+    "*.css"
+  ],
   "scripts": {
     "build": "node -e \"const fs=require('node:fs');fs.rmSync('dist',{recursive:true,force:true});for(const f of fs.readdirSync('registry/examples',{recursive:true}))if(/\\.(js|d\\.ts)$/.test(f))fs.rmSync('registry/examples/'+f)\" && tsup && node scripts/build-registry.mjs",
     "lint": "eslint . --max-warnings 0 && tsc --noEmit --noUnusedLocals --noUnusedParameters --noFallthroughCasesInSwitch --noImplicitReturns",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --coverage && jest",
     "size": "size-limit",
-    "publint": "publint && attw --pack . --profile esm-only && node scripts/consumer.mjs && node scripts/dist-check.mjs",
+    "publint": "publint && attw --pack . --profile esm-only --exclude-entrypoints ./charts.css && node scripts/consumer.mjs && node scripts/dist-check.mjs",
     "world": "node scripts/world.mjs",
     "prepublishOnly": "pnpm run build"
   },

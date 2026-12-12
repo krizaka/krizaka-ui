@@ -53,8 +53,26 @@ defaults chosen; the core charts are what they are built on; the advanced ones h
 | `@krizaka/charts/provider` | `ChartsProvider` (locale, brand, words), `useSlidingWindow` | — |
 | `@krizaka/charts/native` | the six ready-made charts, `LineChart`, `AreaChart`, `BarChart`, `PieChart`, `DonutChart`, `Gauge`, `Sparkline` | react-native-svg |
 
-Needs React 19 and the Krizaka tokens in the page (`@krizaka/tokens/tokens.css`, or `@krizaka/tailwind`); the
-charts' own CSS is embedded. Themes follow `color-scheme` (`html.light`, `.theme-light`); brands follow a
+Needs React 19 and the Krizaka tokens in the page (`@krizaka/tokens/tokens.css`, or `@krizaka/tailwind`). Themes follow `color-scheme` (`html.light`, `.theme-light`); brands follow a
 `.brand-<id>` ancestor or `brand` (`krizaka`, `sovkora`).
+
+**The charts' stylesheet**, two ways, the same CSS:
+
+| Mode | When | What to do |
+| :-- | :-- | :-- |
+| `inline` (default) | Most apps: nothing to set up. | Nothing: each chart renders a `<style>` that React 19 hoists once into `<head>` (server-rendered too). |
+| `external` | A client-rendered page (Vite, a single-page app) under a content security policy that refuses inline styles (`style-src 'self'`, no `'unsafe-inline'`, no nonce). | Import `@krizaka/charts/charts.css` once, and wrap the app in `<ChartsProvider styles="external">`: no chart, card or KPI renders a `<style>`. |
+
+```tsx
+import "@krizaka/charts/charts.css";
+import { ChartsProvider } from "@krizaka/charts/provider";
+
+<ChartsProvider styles="external" locale="fr-FR">{app}</ChartsProvider>;
+```
+
+`external` removes the `<style>` element only. The charts still set a few inline styles (sizes, positions) through
+`style` props: React applies them through the DOM in the browser, which `style-src 'self'` allows, but server-rendered
+HTML carries them as `style=""` attributes, which that policy blocks. A server-rendered page under such a policy needs a
+nonce or `style-src-attr 'unsafe-inline'`.
 
 Apache-2.0. The world map data is Natural Earth (public domain) through world-atlas (ISC).
