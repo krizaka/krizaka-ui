@@ -23,7 +23,7 @@ const css = readFileSync(fileURLToPath(import.meta.resolve("@krizaka/charts/char
 assert.ok(html.includes(css), "@krizaka/charts/charts.css is the stylesheet the charts render inline");
 const { ChartsProvider } = await import("@krizaka/charts/provider");
 assert.ok(!renderToString(createElement(ChartsProvider, { styles: "external" }, createElement(LineChart, { title: "Earnings", data, x: "m", y: "v" }))).includes("<style"), "no <style> under styles external");
-console.log("✓ @krizaka/charts/charts.css resolves; under ChartsProvider styles=\\"external\\" a chart renders no <style>");
+console.log('✓ @krizaka/charts/charts.css resolves; under ChartsProvider styles="external" a chart renders no <style>');
 const { default: registry } = await import("@krizaka/charts/registry/index", { with: { type: "json" } });
 const { default: line } = await import("@krizaka/charts/registry/line-chart", { with: { type: "json" } });
 const { default: Example } = await import("@krizaka/charts/registry/examples/line-chart/creator-earnings");
@@ -32,14 +32,14 @@ assert.ok(line.web.examples.length > 0 && line.native.examples.length > 0 && lin
 assert.equal(typeof Example, "function", "a compiled example is a component");
 console.log("✓ the registry (" + registry.items.length + " components) and its examples resolve from the package");
 const { default: webpack } = await import("webpack");
-writeFileSync("app.js", 'import "@krizaka/charts/charts.css";\\n');
+writeFileSync("app.js", 'import "@krizaka/charts/charts.css";');
 const stats = await new Promise((done, fail) =>
   webpack({ mode: "production", entry: "./app.js", context: process.cwd(), experiments: { css: true }, output: { path: process.cwd() + "/out" } }, (error, result) => (error ? fail(error) : done(result))),
 );
 assert.ok(!stats.hasErrors(), stats.toString("errors-only"));
 const bundled = Object.keys(stats.compilation.assets).find((name) => name.endsWith(".css"));
-assert.ok(bundled && readFileSync("out/" + bundled, "utf8").includes(".kzc-sr{"), "webpack (production) dropped import \\"@krizaka/charts/charts.css\\": the package's sideEffects must list *.css");
-console.log("✓ import \\"@krizaka/charts/charts.css\\" survives a webpack production build");
+assert.ok(bundled && readFileSync("out/" + bundled, "utf8").includes(".kzc-sr{"), 'webpack (production) dropped import "@krizaka/charts/charts.css": the sideEffects of the package must list *.css');
+console.log('✓ import "@krizaka/charts/charts.css" survives a webpack production build');
 `;
 
 process.stdout.write(installedAlone(resolve(import.meta.dirname, ".."), { extra: ["react@19", "react-dom@19", "webpack@5"], script: check }));
