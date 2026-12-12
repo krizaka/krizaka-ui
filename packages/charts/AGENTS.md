@@ -31,7 +31,8 @@
 - **No echarts-gl.** The globe is an orthographic projection in SVG (d3-geo): echarts-gl weighs ~300 kB gzip on top
   of ECharts, needs WebGL, and its deep extensionless imports do not resolve under ECharts 6's `exports`.
 - An engine module registers its parts in an exported `install()`, never as a side effect of its import (the package
-  is `sideEffects: false`: a bundler drops a module imported for its side effects only).
+  is `sideEffects: ["*.css"]`: a bundler drops a JS module imported for its side effects only; only `charts.css` is kept,
+  which `scripts/consumer.mjs` proves through a webpack production build).
 - The world (`src/geo/world-110m.json`, Natural Earth 1:110m via world-atlas, keyed by ISO alpha-2) is a lazy chunk;
   regenerate it with `pnpm --filter @krizaka/charts world`.
 

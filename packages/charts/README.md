@@ -61,7 +61,7 @@ Needs React 19 and the Krizaka tokens in the page (`@krizaka/tokens/tokens.css`,
 | Mode | When | What to do |
 | :-- | :-- | :-- |
 | `inline` (default) | Most apps: nothing to set up. | Nothing: each chart renders a `<style>` that React 19 hoists once into `<head>` (server-rendered too). |
-| `external` | A content security policy that refuses inline styles (`style-src 'self'`, no `'unsafe-inline'`, no nonce). | Import `@krizaka/charts/charts.css` once, and wrap the app in `<ChartsProvider styles="external">`: no chart, card or KPI renders a `<style>`. |
+| `external` | A client-rendered page (Vite, a single-page app) under a content security policy that refuses inline styles (`style-src 'self'`, no `'unsafe-inline'`, no nonce). | Import `@krizaka/charts/charts.css` once, and wrap the app in `<ChartsProvider styles="external">`: no chart, card or KPI renders a `<style>`. |
 
 ```tsx
 import "@krizaka/charts/charts.css";
@@ -69,5 +69,10 @@ import { ChartsProvider } from "@krizaka/charts/provider";
 
 <ChartsProvider styles="external" locale="fr-FR">{app}</ChartsProvider>;
 ```
+
+`external` removes the `<style>` element only. The charts still set a few inline styles (sizes, positions) through
+`style` props: React applies them through the DOM in the browser, which `style-src 'self'` allows, but server-rendered
+HTML carries them as `style=""` attributes, which that policy blocks. A server-rendered page under such a policy needs a
+nonce or `style-src-attr 'unsafe-inline'`.
 
 Apache-2.0. The world map data is Natural Earth (public domain) through world-atlas (ISC).
