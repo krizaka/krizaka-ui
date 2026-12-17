@@ -183,3 +183,10 @@ test("the committed declaration names every brand and its marks", () => {
   for (const themes of Object.values(DECLARED_MARKS)) assert.match(`${themes.light}${themes.dark}`, /^[0-9a-f]{20}$/);
   assert.notEqual(DECLARED_MARKS.krizaka.light, DECLARED_MARKS.krizaka.dark);
 });
+
+test("the release names no org secret it is not granted (the Bunny account key)", () => {
+  const secret = ["MEDIA_ACCOUNT", "API_KEY"].join("_"); // joined so this file does not name it either
+  for (const file of [".github/workflows/release.yml", "tools/export-brand.mjs"]) {
+    assert.ok(!readFileSync(new URL(`../${file}`, import.meta.url), "utf8").includes(secret), `${file} names ${secret}`);
+  }
+});
