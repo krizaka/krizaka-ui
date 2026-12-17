@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { assertDistinctMarks, assertMarksDeclared, assertMarksOfficial, assertWritable, BRANDS, DECLARED_MARKS, OFFICIAL_MARKS, shapesOf, avatarFiles, brandFiles, brandIndex, emblem, hslToRgba, stalePaths, standalone, tokensOf } from "./export-brand.mjs";
+import { assertDistinctMarks, assertMarksDeclared, assertMarksOfficial, assertWritable, avatarFiles, brandFiles, brandIndex, BRANDS, DECLARED_MARKS, emblem, hslToRgba, OFFICIAL_MARKS, shapesOf, stalePaths, standalone, tokensOf } from "./export-brand.mjs";
 
 test("reads the tokens of a theme block", () => {
   const css = ":root, .theme-dark {\n  --kz-text-primary: hsl(0 0% 96%); /* x */\n}\nhtml.light {\n  --kz-text-primary: hsl(240 6% 10%);\n}\n";
