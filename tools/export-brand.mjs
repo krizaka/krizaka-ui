@@ -19,9 +19,9 @@
 // Credentials (environment or --env-file, never printed): MEDIA_STORAGE_API_KEY, MEDIA_STORAGE_ZONE,
 // MEDIA_STORAGE_ENDPOINT (default storage.bunnycdn.com), MEDIA_CDN_HOSTNAME. Names are stable (the library is "the latest
 // logo"); the default avatars are versioned by folder (`v1`): a changed picture is a new folder, never an overwrite.
-// Cache: the names are stable, so a changed file stays cached at the edge until the pull zone is purged (the storage key
+// Cache: the names are stable, so a changed file stays cached at the edge until the pull zone's cache expires (the storage key
 // cannot purge, and Bunny storage takes no per-object Cache-Control): set the pull zone's cache expiry for brand/* to 5 minutes
-// (dashboard → pull zone → Caching) or purge with the account API key. Release workflow: .github/workflows/release.yml.
+// (dashboard → pull zone → Caching). Release workflow: .github/workflows/release.yml.
 // The layout of the zone: krizaka-com scripts/bunny-layout.mjs, AGENTS.md §5.2.
 // Why: the family's marks must come from the code, never from a hand-made file. Owner: krizaka-ui (lane platform).
 // ADR-026 phase D: no regex over 80 characters; the SVG edits below are string edits on React's own markup, each a named, tested pattern.
@@ -390,23 +390,6 @@ export async function send(cfg, files, guard = assertWritable) {
   return files.size;
 }
 
-/**
- * Purges `brand/*` on the pull zone (Bunny `POST /purge?url=`, the ACCOUNT key). Bunny ignores the query string, so a changed
- * mark stays cached on the edge under its old URL: `?v=` busts only GitHub's image cache (krizaka-internal#4592).
- * Without the key it says so and returns false; a refusal throws.
- */
-export async function purgeBrand(cfg, accountKey, fetchImpl = fetch, log = console.log) {
-  if (!accountKey) {
-    log("not purged: MEDIA_ACCOUNT_API_KEY is not set (the pull zone may serve the old marks until its cache expires)");
-    return false;
-  }
-  const url = `https://${cfg.pull || DEFAULT_CDN}/brand/*`;
-  const res = await fetchImpl(`https://api.bunny.net/purge?${new URLSearchParams({ url, async: "false" })}`, { method: "POST", headers: { AccessKey: accountKey } });
-  if (!res.ok) throw new Error(`purge of brand/* failed: HTTP ${res.status}`);
-  log(`${url} purged`);
-  return true;
-}
-
 /** The paths of `listed` (everything the zone holds under the export's roots) that the export no longer produces: a brand that left the family. */
 export function stalePaths(listed, files) {
   return listed.filter((path) => !files.has(path)).sort();
@@ -453,6 +436,5 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   }
   console.log(`${files.size} file(s) from @krizaka/ui@${version} written to ${outDir}`);
   if (cfg) console.log(`${await send(cfg, files)} file(s) uploaded to the storage zone`);
-  if (cfg) await purgeBrand(cfg, process.env.MEDIA_ACCOUNT_API_KEY ?? "");
   if (cfg && argv.includes("--prune")) console.log(`${(await prune(cfg, files)).length} stale file(s) removed from the storage zone`);
 }
