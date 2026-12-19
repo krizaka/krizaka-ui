@@ -132,9 +132,12 @@ product's identity or domain?"* → level 2. Otherwise → level 3. Only levels 
   component here") are `lib/ui-ia.ts` and `lib/ui-inventory.ts`, guarded by `tests/docs-ia.test.mjs`; `lib/ui-usage.json`
   is refreshed by hand (`pnpm --filter @krizaka/site ui:usage`).
 - **Built on every pull request** (CI job « Documentation site »: `turbo run build lint typecheck test
-  --filter=@krizaka/site`) and **deployed on every push to `main`** — so on every release — by DigitalOcean App Platform
-  (app `krizaka-ui-site`, project `krizaka`, a static site: `apps/site/deploy/app.yaml`). No server: what needs one
-  (redirects, a proxy) does not belong here.
+  --filter=@krizaka/site`) and **deployed on every push to `main`** — so on every release — to GitHub Pages by
+  `.github/workflows/site.yml` (the org's `pages-site.yml`: its check job builds the export on every pull request and in
+  the merge queue, its deploy job publishes it from `main`). DigitalOcean App Platform (app `krizaka-ui-site`,
+  `apps/site/deploy/app.yaml`) serves it until the Pages site is proven and the DNS moves. The workflows read the
+  site's address from `apps/site/lib/urls.ts` (`scripts/site-url.mjs`). No server: what needs one (redirects, a proxy)
+  does not belong here.
 - **Never an empty map**: the maps read their tiles from the CDN cross-origin; until it answers with CORS headers, a map
   example shows its photograph (`lib/map-snapshots.json`, `MapGate`) and turns live once the tiles can be read. Retake the
   photographs when a map example changes.

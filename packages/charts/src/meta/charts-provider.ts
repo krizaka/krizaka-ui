@@ -11,6 +11,7 @@ export const meta = {
   whenToUse: [
     "Once near the root of an app: its locale (`fr-FR`), its brand (`sovkora`), its translated words.",
     "An app that loads a brand stylesheet on `:root` rather than a `.brand-<id>` class: set `brand` here.",
+    "A page whose content security policy refuses inline styles (`style-src 'self'`): set `styles=\"external\"` and import `@krizaka/charts/charts.css` once.",
   ],
   whenNotToUse: [{ when: "To change one chart only: every chart takes `locale`, `brand` and `labels` itself.", use: "line-chart" }],
   bestPractices: [
@@ -26,7 +27,7 @@ export const meta = {
   },
   native: {
     imports: ["ChartsProvider"],
-    differences: ["Also takes `scheme` and `theme` (the app's roles); no `useSlidingWindow` export on native."],
+    differences: ["Also takes `scheme` and `theme` (the app's roles); no `useSlidingWindow` export and no `styles` (no stylesheet) on native."],
     examples: [{ name: "french-sovkora", title: "French, Sovkora", description: "French figures, the Sovkora palette." }],
   },
 } satisfies ComponentMeta;

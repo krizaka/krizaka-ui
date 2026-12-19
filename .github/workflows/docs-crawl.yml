@@ -11,8 +11,8 @@ on:
   workflow_dispatch:
     inputs:
       base:
-        description: "The site to crawl"
-        default: "https://ui.krizaka.com"
+        description: "The site to crawl (empty: the site's own address, apps/site/lib/urls.ts)"
+        default: ""
 
 permissions:
   contents: read
@@ -37,9 +37,12 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @krizaka/storybook exec playwright install --with-deps chromium
+      - name: The site's address (apps/site/lib/urls.ts)
+        id: site
+        run: node apps/site/scripts/site-url.mjs >> "$GITHUB_OUTPUT"
       - name: Crawl
         env:
-          CRAWL_BASE: ${{ inputs.base || 'https://ui.krizaka.com' }}
+          CRAWL_BASE: ${{ inputs.base || steps.site.outputs.url }}
         run: |
           node apps/site/scripts/docs-crawl.mjs --base "$CRAWL_BASE" --playwright "$(cd apps/storybook && node -p 'require.resolve("playwright")')" --concurrency 4 --out docs-crawl-report
       - name: Summary
