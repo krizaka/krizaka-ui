@@ -22,6 +22,7 @@ export const meta = {
   web: {
     imports: ["DetailLayout", "DetailSection", "DetailNotes", "FormSteps", "FormTotals"],
     examples: [
+      { name: "detail-template", title: "Detail page from props", description: "One object's header (back, name, status, facts, one action) and its sections, all from props.", template: true, purpose: "show", why: "A person sees the object and what concerns it first, with the one action that matters." },
       { name: "video", title: "A video", description: "A video page: thumbnail, status, facts, tabs and the sales beside.", template: true, purpose: "show", why: "A viewer sees the object itself first, with its facts and the actions that concern it beside it." },
       { name: "checkout", title: "Tip checkout", description: "Who is paid, the amount in one tap, an optional word, the total beside the pay button.", template: true, purpose: "act", why: "A person pays in a few taps and sees the exact total before committing." },
       { name: "client", title: "A client", description: "The profile banner, binder sections (`DetailSection`) and the notes column (`notes`, `DetailNotes`) (#653).", template: true, purpose: "show", why: "An owner reads who the client is, what is open with them, and what they noted, on one page." },
