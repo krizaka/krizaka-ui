@@ -5,9 +5,11 @@ import BookingClosingClosed from "../../registry/examples/shop/booking-closing-c
 import BookingClosingMark from "../../registry/examples/shop/booking-closing-mark";
 import BookingPanel from "../../registry/examples/shop/booking-panel";
 import BookingSticky from "../../registry/examples/shop/booking-sticky";
+import BookingStickyScrolled from "../../registry/examples/shop/booking-sticky-scrolled";
 import BookingStrip from "../../registry/examples/shop/booking-strip";
 import Cards from "../../registry/examples/shop/cards";
 import Carousel from "../../registry/examples/shop/carousel";
+import ContainerNarrow from "../../registry/examples/shop/container-narrow";
 import GalleryFilmstrip from "../../registry/examples/shop/gallery-filmstrip";
 import GalleryGrid from "../../registry/examples/shop/gallery-grid";
 import GalleryMosaic from "../../registry/examples/shop/gallery-mosaic";
@@ -19,9 +21,7 @@ import TvExample from "../../registry/examples/shop/hero-tv";
 import Index from "../../registry/examples/shop/index";
 import Menu from "../../registry/examples/shop/menu";
 import MenuColumns from "../../registry/examples/shop/menu-columns";
-import ContainerNarrow from "../../registry/examples/shop/container-narrow";
 import Page from "../../registry/examples/shop/page";
-import BookingStickyScrolled from "../../registry/examples/shop/booking-sticky-scrolled";
 
 /** Shop page. Each story renders a named example of the registry (`registry/examples/shop/*`), in both themes. */
 const meta = { title: "Primitives/Shop", parameters: { layout: "fullscreen" } } satisfies Meta;
