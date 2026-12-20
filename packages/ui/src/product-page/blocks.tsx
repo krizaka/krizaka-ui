@@ -7,7 +7,7 @@ import { glyphIndex } from "@krizaka/icons/glyphs";
 import { Badge } from "@krizaka/ui/badge";
 import { Button } from "@krizaka/ui/button";
 import { Mascot, type MascotBird } from "@krizaka/ui/mascots";
-import { focusStyle, type LoopFocus, type LoopLabels, type LoopSources, PausableLoop, PhoneSwitch } from "@krizaka/ui/pausable-loop";
+import { type LoopFocus, type LoopLabels, type LoopSources, PhoneSwitch, StillLoop } from "@krizaka/ui/pausable-loop";
 import { SectionBackdrop } from "@krizaka/ui/section-backdrop";
 import { SiteFooter, type SiteFooterProps } from "@krizaka/ui/site-footer";
 import { Stamp } from "@krizaka/ui/specimen-tag";
@@ -227,54 +227,26 @@ export type SceneRowProps = {
   labels?: LoopLabels;
 };
 
-type SceneMediaProps = {
-  poster: string;
-  sources: LoopSources;
-  alt?: string;
-  focus?: LoopFocus;
-  heading: string;
-  labels?: LoopLabels;
-};
+type RecordingProps = PhoneVersion & { kind: ProductScene["device"]; heading: string; labels?: LoopLabels; focus?: LoopFocus; title?: string };
 
-function SceneMedia({ poster, sources, alt, focus, heading, labels }: Readonly<SceneMediaProps>) {
-  const Wrap = alt ? "figure" : "div";
-  return (
-    <Wrap className="absolute inset-0 m-0 overflow-hidden">
-      <div className="absolute inset-0 overflow-hidden" data-focus={focus ? "" : undefined} style={focus ? focusStyle(focus) : undefined}>
-        <img src={poster} alt={alt ?? ""} className="h-full w-full object-cover" loading="lazy" />
-      </div>
-      <PausableLoop sources={sources} poster={poster} labels={labels} focus={focus} control="bottom-end" describedBy={heading} />
-    </Wrap>
+/** One recording in its frame (or alone), whichever version it is. */
+function Recording({ kind, title, width, height, ...media }: Readonly<RecordingProps>) {
+  const inner = <StillLoop {...media} />;
+  return kind === "none" ? (
+    <div className="relative w-full overflow-hidden" style={{ aspectRatio: `${width} / ${height}` }}>
+      {inner}
+    </div>
+  ) : (
+    <DeviceFrame kind={kind} title={title} ratio={width / height}>
+      {inner}
+    </DeviceFrame>
   );
 }
 
 function SceneDevice({ scene, heading, labels }: Readonly<{ scene: ProductScene; heading: string; labels?: LoopLabels }>) {
-  const media = <SceneMedia poster={scene.poster} sources={scene.sources} alt={scene.alt} focus={scene.focus} heading={heading} labels={labels} />;
-  const desktop =
-    scene.device === "none" ? (
-      <div className="relative w-full overflow-hidden" style={{ aspectRatio: `${scene.width} / ${scene.height}` }}>
-        {media}
-      </div>
-    ) : (
-      <DeviceFrame kind={scene.device} title={scene.frameTitle} ratio={scene.width / scene.height}>
-        {media}
-      </DeviceFrame>
-    );
   const { phone } = scene;
-  if (!phone) {
-    return desktop;
-  }
-  return (
-    <PhoneSwitch
-      phone={
-        <DeviceFrame kind="phone" ratio={phone.width / phone.height}>
-          <SceneMedia poster={phone.poster} sources={phone.sources} alt={phone.alt} heading={heading} labels={labels} />
-        </DeviceFrame>
-      }
-    >
-      {desktop}
-    </PhoneSwitch>
-  );
+  const desktop = <Recording {...scene} kind={scene.device} title={scene.frameTitle} heading={heading} labels={labels} />;
+  return phone ? <PhoneSwitch phone={<Recording {...phone} kind="phone" heading={heading} labels={labels} />}>{desktop}</PhoneSwitch> : desktop;
 }
 
 /** A scene as a row: the words and the recording side by side (alternating), numbered in the margin, the tint shifting. */
