@@ -59,9 +59,9 @@ function Mosaic({ photos }: Readonly<{ photos: readonly ShopGalleryPhoto[] }>) {
   const [lead, ...rest] = photos;
   if (!lead) return null;
   return (
-    <ul className="m-0 grid list-none grid-cols-2 gap-2 p-0 sm:grid-cols-[1.6fr_1fr_1fr] sm:gap-3">
-      <li className="col-span-2 aspect-[16/11] sm:col-span-1 sm:row-span-2 sm:aspect-auto">
-        <Photo photo={lead.photo} ratio="4/5" sizes="(min-width: 40rem) 36rem, 100vw" className="h-full min-h-0 sm:aspect-auto" />
+    <ul className="m-0 grid list-none grid-cols-2 gap-2 p-0 @min-[40rem]:grid-cols-[1.6fr_1fr_1fr] @min-[40rem]:gap-3">
+      <li className="col-span-2 aspect-[16/11] @min-[40rem]:col-span-1 @min-[40rem]:row-span-2 @min-[40rem]:aspect-auto">
+        <Photo photo={lead.photo} ratio="4/5" sizes="(min-width: 40rem) 36rem, 100vw" className="h-full min-h-0 @min-[40rem]:aspect-auto" />
       </li>
       {rest.slice(0, 4).map((p) => (
         <li key={p.id}>
@@ -74,10 +74,10 @@ function Mosaic({ photos }: Readonly<{ photos: readonly ShopGalleryPhoto[] }>) {
 
 function Filmstrip({ photos, label }: Readonly<{ photos: readonly ShopGalleryPhoto[]; label: string }>) {
   return (
-    <div role="group" aria-label={label} tabIndex={0} className="-mx-4 overflow-x-auto px-4 pb-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:mx-0 sm:px-0">
+    <div role="group" aria-label={label} tabIndex={0} className="-mx-4 overflow-x-auto px-4 pb-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring @min-[40rem]:mx-0 @min-[40rem]:px-0">
       <ul className="m-0 flex w-max snap-x snap-mandatory list-none gap-3 p-0">
         {photos.map((p) => (
-          <li key={p.id} className="w-[42vw] max-w-64 shrink-0 snap-start sm:w-64">
+          <li key={p.id} className="w-[42vw] max-w-64 shrink-0 snap-start @min-[40rem]:w-64">
             <Photo photo={p.photo} ratio="3/4" sizes="(min-width: 40rem) 16rem, 42vw" />
           </li>
         ))}

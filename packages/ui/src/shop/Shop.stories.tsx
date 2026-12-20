@@ -1,13 +1,16 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
 import BookingClosing from "../../registry/examples/shop/booking-closing";
 import BookingClosingClosed from "../../registry/examples/shop/booking-closing-closed";
 import BookingClosingMark from "../../registry/examples/shop/booking-closing-mark";
 import BookingPanel from "../../registry/examples/shop/booking-panel";
 import BookingSticky from "../../registry/examples/shop/booking-sticky";
+import BookingStickyScrolled from "../../registry/examples/shop/booking-sticky-scrolled";
 import BookingStrip from "../../registry/examples/shop/booking-strip";
 import Cards from "../../registry/examples/shop/cards";
 import Carousel from "../../registry/examples/shop/carousel";
+import ContainerNarrow from "../../registry/examples/shop/container-narrow";
 import GalleryFilmstrip from "../../registry/examples/shop/gallery-filmstrip";
 import GalleryGrid from "../../registry/examples/shop/gallery-grid";
 import GalleryMosaic from "../../registry/examples/shop/gallery-mosaic";
@@ -58,5 +61,59 @@ export const GalleryFilmstrip_: Story = { name: "Gallery · filmstrip", render: 
 export const GalleryWall_: Story = { name: "Gallery · wall", render: () => <GalleryWall />, parameters: { screenshot: false } };
 export const GalleryGrid_: Story = { name: "Gallery · grid", render: () => <GalleryGrid /> };
 
-export const SalonPage: Story = { name: "A compact salon page", render: () => <Page />, parameters: { viewportWidth: 1440 } };
-export const SalonPagePhone: Story = { name: "A compact salon page (phone)", render: () => <Page />, parameters: { phone: true, noOverflow: true } };
+export const SalonPage: Story = {
+  name: "A compact salon page",
+  render: () => <Page />,
+  parameters: { viewportWidth: 1440 },
+  play: async () => {
+    await expect(window.innerWidth).toBe(1440);
+    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
+  },
+};
+export const SalonPagePhone: Story = {
+  name: "A compact salon page (phone)",
+  render: () => <Page />,
+  parameters: { phone: true, noOverflow: true },
+  play: async () => {
+    await expect(window.innerWidth).toBe(390);
+    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
+  },
+};
+export const SalonPageTablet: Story = {
+  name: "A compact salon page (tablet)",
+  render: () => <Page />,
+  parameters: { viewportWidth: 768, noOverflow: true },
+  play: async () => {
+    await expect(window.innerWidth).toBe(768);
+    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
+  },
+};
+
+// A 390 px column inside a 1440 px window: one column, as in a 390 px window (krizaka-ui#7385).
+export const SectionInNarrowContainer: Story = {
+  name: "Section in a 390 px container",
+  render: () => <ContainerNarrow />,
+  parameters: { viewportWidth: 1440 },
+  play: async ({ canvasElement }) => {
+    await expect(window.innerWidth).toBe(1440);
+    const list = canvasElement.querySelector("section ul") as HTMLElement;
+    const columns = new Set([...list.children].map((li) => Math.round(li.getBoundingClientRect().left)));
+    await expect(columns.size).toBe(1);
+    await expect(list.getBoundingClientRect().width).toBeLessThanOrEqual(390);
+  },
+};
+// The phone bar after the page scrolled: still on the bottom edge of the screen.
+export const BookingStickyScrolled_: Story = {
+  name: "Booking · sticky, after scrolling",
+  render: () => <BookingStickyScrolled />,
+  parameters: { phone: true },
+  play: async ({ canvasElement }) => {
+    await expect(window.innerWidth).toBe(390);
+    window.scrollTo(0, document.documentElement.scrollHeight);
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    await expect(window.scrollY).toBeGreaterThan(0);
+    const bar = (canvasElement.querySelector("[data-variant='sticky']") as HTMLElement).getBoundingClientRect();
+    await expect(bar.height).toBeGreaterThan(0);
+    await expect(Math.abs(bar.bottom - window.innerHeight)).toBeLessThanOrEqual(1);
+  },
+};

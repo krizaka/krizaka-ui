@@ -36,7 +36,7 @@ export function StorySection({ variant = "quote", title, quote, body, owner, act
           </div>
         </div>
       ) : (
-        <div className="grid max-w-4xl gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-10">
+        <div className="grid max-w-4xl gap-4 @min-[48rem]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] @min-[48rem]:gap-10">
           {quote && <blockquote className="m-0 border-s-2 border-accent ps-4 font-display text-2xl leading-snug text-fg">{quote}</blockquote>}
           <p className="m-0 text-base leading-relaxed text-fg-secondary">{body}</p>
         </div>

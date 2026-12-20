@@ -79,10 +79,10 @@ function ClosingCall({ title, body, photo, mark, nextTime, nextTimeLabel, second
   return (
     <ShopSection aria-labelledby={headingId} data-variant="closing" bleed className={className} {...props}>
       <Page>
-        <div className={cn("grid items-center gap-6 rounded-2xl bg-surface-1 p-4 sm:p-6 lg:gap-10 lg:p-8", hasMedia && "lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]")}>
+        <div className={cn("grid items-center gap-6 rounded-2xl bg-surface-1 p-4 @min-[40rem]:p-6 @min-[64rem]:gap-10 @min-[64rem]:p-8", hasMedia && "@min-[64rem]:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]")}>
           <ClosingMedia photo={photo} mark={mark} />
           <div className="flex min-w-0 flex-col items-start gap-4">
-            <h2 id={headingId} className="m-0 text-2xl font-bold leading-tight text-fg sm:text-3xl">
+            <h2 id={headingId} className="m-0 text-2xl font-bold leading-tight text-fg @min-[40rem]:text-3xl">
               {title}
             </h2>
             {body ? <p className="m-0 max-w-prose text-[15px] leading-relaxed text-fg-secondary">{body}</p> : null}
@@ -141,10 +141,10 @@ export function BookingSection({ variant = "strip", times = [], label, emptyLabe
   }
   return (
     <ShopSection aria-label={label} data-variant="strip" className={className} {...props}>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-border-default bg-surface-1 p-3 sm:px-4">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-border-default bg-surface-1 p-3 @min-[40rem]:px-4">
         <p className="m-0 order-1 text-sm font-semibold text-fg">{label}</p>
         {times.length > 0 ? (
-          <ul className="m-0 order-3 grid w-full list-none grid-cols-2 gap-2 p-0 sm:order-2 sm:flex sm:w-auto sm:min-w-0 sm:flex-1 sm:flex-wrap">
+          <ul className="m-0 order-3 grid w-full list-none grid-cols-2 gap-2 p-0 @min-[40rem]:order-2 @min-[40rem]:flex @min-[40rem]:w-auto @min-[40rem]:min-w-0 @min-[40rem]:flex-1 @min-[40rem]:flex-wrap">
             {times.map((t) => (
               <li key={t.id}>
                 <BlockLink href={t.href} linkAs={linkAs} className="inline-flex min-h-11 items-center rounded-md border border-border-control bg-surface-2 px-3 text-[13px] font-semibold tabular-nums text-fg no-underline hover:border-accent hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
@@ -154,9 +154,9 @@ export function BookingSection({ variant = "strip", times = [], label, emptyLabe
             ))}
           </ul>
         ) : (
-          <p className="m-0 order-3 w-full text-sm text-fg-secondary sm:order-2 sm:w-auto sm:flex-1">{emptyLabel}</p>
+          <p className="m-0 order-3 w-full text-sm text-fg-secondary @min-[40rem]:order-2 @min-[40rem]:w-auto @min-[40rem]:flex-1">{emptyLabel}</p>
         )}
-        <BlockLink href={href} linkAs={linkAs} className="order-2 ml-auto inline-flex min-h-11 items-center gap-1 text-[13px] sm:order-3 font-semibold text-fg-accent no-underline hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+        <BlockLink href={href} linkAs={linkAs} className="order-2 ml-auto inline-flex min-h-11 items-center gap-1 text-[13px] @min-[40rem]:order-3 font-semibold text-fg-accent no-underline hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
           {actionLabel} <span aria-hidden>→</span>
         </BlockLink>
       </div>

@@ -35,10 +35,10 @@ export type HeroSectionProps = Omit<React.ComponentProps<"header">, "title"> & {
   tv?: RetroTvProps;
 };
 
-const lead = "m-0 max-w-xl text-base leading-relaxed text-fg-secondary sm:text-lg";
+const lead = "m-0 max-w-xl text-base leading-relaxed text-fg-secondary @min-[40rem]:text-lg";
 const eyebrowClass = "m-0 font-mono text-[13px] text-fg-accent";
 // The weight comes from the preset (`--kz-shop-title-weight`: Young Serif has one, Plus Jakarta Sans 650): `blocks.css`.
-const titleClass = "kz-shop-title m-0 font-display text-4xl leading-[1.05] tracking-tight text-fg sm:text-5xl";
+const titleClass = "kz-shop-title m-0 font-display text-4xl leading-[1.05] tracking-tight text-fg @min-[40rem]:text-5xl";
 
 function Text({ title, eyebrow, lead: leadText, facts, actions }: Readonly<Pick<HeroSectionProps, "title" | "eyebrow" | "lead" | "facts" | "actions">>) {
   return (
@@ -52,14 +52,15 @@ function Text({ title, eyebrow, lead: leadText, facts, actions }: Readonly<Pick<
   );
 }
 
-/** The first section of a shop page: poster, split, banner or tv. */
-export function HeroSection({ variant = "poster", title, eyebrow, lead: leadText, facts, actions, cover, focus = "center", tv, className, ...props }: Readonly<HeroSectionProps>) {
-  if (variant === "poster") {
-    return (
+type PosterHeroProps = Omit<HeroSectionProps, "variant" | "tv">;
+
+// The section is the container; the poster's height follows it from the header inside.
+function PosterHero({ title, eyebrow, lead: leadText, facts, actions, cover, focus = "center", className, ...props }: Readonly<PosterHeroProps>) {
+  return (
+    <div data-first="" data-variant="poster" className="kz-shop-section">
       <CoverHero
-        data-first=""
         data-variant="poster"
-        className={cn("kz-shop-section min-h-[24rem] sm:min-h-[28rem] lg:min-h-[31rem]", className)}
+        className={cn("min-h-[24rem] @min-[40rem]:min-h-[28rem] @min-[64rem]:min-h-[31rem]", className)}
         cover={cover && { src: cover.src, alt: cover.alt, video: cover.video, phone: cover.phone, focus }}
         eyebrow={eyebrow}
         title={title}
@@ -68,16 +69,23 @@ export function HeroSection({ variant = "poster", title, eyebrow, lead: leadText
         actions={actions}
         {...props}
       />
-    );
+    </div>
+  );
+}
+
+/** The first section of a shop page: poster, split, banner or tv. */
+export function HeroSection({ variant = "poster", title, eyebrow, lead: leadText, facts, actions, cover, focus = "center", tv, className, ...props }: Readonly<HeroSectionProps>) {
+  if (variant === "poster") {
+    return <PosterHero title={title} eyebrow={eyebrow} lead={leadText} facts={facts} actions={actions} cover={cover} focus={focus} className={className} {...props} />;
   }
   const text = <Text title={title} eyebrow={eyebrow} lead={leadText} facts={facts} actions={actions} />;
   if (variant === "split") {
     return (
       <header data-first="" data-variant="split" className={cn("kz-shop-section", className)} {...props}>
         <Page>
-          <div className="grid items-center gap-6 py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] md:gap-12 md:py-8">
-            <div className="order-2 md:order-1">{text}</div>
-            {cover && <Photo photo={cover} ratio="4/5" priority sizes="(min-width: 48rem) 32rem, 100vw" className="order-1 max-h-[26rem] md:order-2 md:max-h-none" />}
+          <div className="grid items-center gap-6 py-6 @min-[48rem]:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] @min-[48rem]:gap-12 @min-[48rem]:py-8">
+            <div className="order-2 @min-[48rem]:order-1">{text}</div>
+            {cover && <Photo photo={cover} ratio="4/5" priority sizes="(min-width: 48rem) 32rem, 100vw" className="order-1 max-h-[26rem] @min-[48rem]:order-2 @min-[48rem]:max-h-none" />}
           </div>
         </Page>
       </header>
@@ -88,7 +96,7 @@ export function HeroSection({ variant = "poster", title, eyebrow, lead: leadText
       <header data-first="" data-variant="banner" className={cn("kz-shop-section", className)} {...props}>
         {cover && (
           <div className="mx-auto w-full max-w-[90rem]">
-            <Photo photo={cover} ratio="21/9" priority sizes="100vw" className="rounded-none aspect-[3/2] sm:aspect-[21/9]" />
+            <Photo photo={cover} ratio="21/9" priority sizes="100vw" className="rounded-none aspect-[3/2] @min-[40rem]:aspect-[21/9]" />
           </div>
         )}
         <Page>
@@ -100,14 +108,14 @@ export function HeroSection({ variant = "poster", title, eyebrow, lead: leadText
   return (
     <header data-first="" data-variant="tv" className={cn("kz-shop-section", className)} {...props}>
       <Page>
-        <div className="grid items-center gap-6 py-6 md:grid-cols-[minmax(0,1fr)_17rem] md:gap-12 md:py-8">
+        <div className="grid items-center gap-6 py-6 @min-[48rem]:grid-cols-[minmax(0,1fr)_17rem] @min-[48rem]:gap-12 @min-[48rem]:py-8">
           <div className="flex min-w-0 flex-col items-start gap-4">
             <ShopSign as="h1" variant="neon">{title}</ShopSign>
             {leadText && <p className={lead}>{leadText}</p>}
             {facts && <div className="flex flex-wrap items-center gap-2">{facts}</div>}
             {actions && <div className="flex flex-wrap items-center gap-3 pt-1">{actions}</div>}
           </div>
-          {tv && <RetroTv {...tv} className={cn("mx-auto w-56 md:w-full", tv.className)} />}
+          {tv && <RetroTv {...tv} className={cn("mx-auto w-56 @min-[48rem]:w-full", tv.className)} />}
         </div>
       </Page>
     </header>

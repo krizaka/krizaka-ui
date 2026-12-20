@@ -1,5 +1,5 @@
 import * as React from "react";
-import { KeyboardAvoidingView, Platform, ScrollView, type StyleProp, StyleSheet, View, type ViewStyle } from "react-native";
+import { KeyboardAvoidingView, ScrollView, type StyleProp, StyleSheet, View, type ViewStyle } from "react-native";
 
 import { PullToRefresh } from "./pull-to-refresh";
 import { useTheme } from "./theme";
@@ -54,7 +54,7 @@ export function Screen({ header, footer, children, scroll = true, keyboard = tru
   return (
     <View style={[styles.flex, { backgroundColor: theme[surface] }]}>
       {keyboard ? (
-        <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+        <KeyboardAvoidingView style={styles.flex} behavior="padding">
           {inner}
         </KeyboardAvoidingView>
       ) : (

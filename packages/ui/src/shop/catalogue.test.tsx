@@ -1,3 +1,6 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import { render, screen, within } from "@testing-library/react";
 import type * as React from "react";
 import { describe, expect, it } from "vitest";
@@ -172,9 +175,9 @@ describe("services · menu", () => {
   it("puts the aside beside the list, and two columns only when nothing is beside it", () => {
     const { container, rerender } = render(<ServicesSection title="Services" services={demoSalon.services} chooseLabel="Choose" popularLabel="Popular" aside={<p>Open now</p>} columns={2} />);
     expect(container.querySelector(".kz-shop-aside")?.textContent).toBe("Open now");
-    expect(container.querySelector(".lg\\:grid-cols-2")).toBeNull();
+    expect(container.querySelector(".\\@min-\\[64rem\\]\\:grid-cols-2")).toBeNull();
     rerender(<ServicesSection title="Services" services={demoSalon.services} chooseLabel="Choose" popularLabel="Popular" columns={2} />);
-    expect(container.querySelector(".lg\\:grid-cols-2")).toBeTruthy();
+    expect(container.querySelector(".\\@min-\\[64rem\\]\\:grid-cols-2")).toBeTruthy();
   });
 
   it("keeps the aside out of the landmarks: a complementary inside main is a violation (krizaka-ui#891)", async () => {
@@ -395,5 +398,22 @@ describe("a whole page", () => {
     const photos = [...container.querySelectorAll("img")].map((i) => i.getAttribute("src"));
     expect(new Set(photos).size, "a photo twice on one page").toBe(photos.length);
     expect(await axeViolations(container)).toEqual([]);
+  });
+});
+
+describe("shop sections follow their container, not the window (#7385)", () => {
+  const windowVariant = /(?<![\w@-])(?:sm|md|lg|xl|2xl):/;
+
+  it("no shop section source holds a window variant (sm: md: lg: xl:)", () => {
+    const dir = join(process.cwd(), "src/shop");
+    const files = (readdirSync(dir, { recursive: true }) as string[])
+      .filter((f) => /\.tsx$/.test(f) && !/\.(test|stories)\.tsx$/.test(f));
+    const offenders = files.filter((f) => windowVariant.test(readFileSync(join(dir, f), "utf8")));
+    expect(offenders, `window variant in: ${offenders.join(", ")}`).toEqual([]);
+  });
+
+  it("each section is a size container", () => {
+    const css = readFileSync(join(process.cwd(), "src/blocks.css"), "utf8");
+    expect(css).toMatch(/\.kz-shop-section\s*\{[^}]*container-type:\s*inline-size/);
   });
 });
