@@ -182,7 +182,9 @@ describe("nothing moves under the pointer", () => {
     const { container } = render(<Fixture />);
     const actions = container.querySelectorAll(".kz-pp-actions a");
     expect(actions.length).toBeGreaterThan(0);
-    for (const a of actions) expect(a.getAttribute("data-variant")).not.toBeNull();
+    for (const a of actions) {
+      expect(a.getAttribute("data-variant")).not.toBeNull();
+    }
   });
 });
 

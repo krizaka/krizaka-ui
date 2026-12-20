@@ -261,7 +261,9 @@ function SceneDevice({ scene, heading, labels }: Readonly<{ scene: ProductScene;
       </DeviceFrame>
     );
   const { phone } = scene;
-  if (!phone) return desktop;
+  if (!phone) {
+    return desktop;
+  }
   return (
     <PhoneSwitch
       phone={
