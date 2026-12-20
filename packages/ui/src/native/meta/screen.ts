@@ -12,7 +12,7 @@ export const meta = {
   whenNotToUse: [
     { when: "For a sheet over a screen.", use: "dialog" },
   ],
-  bestPractices: ["Put a `Header` (or a `StepProgress`) in `header` and a `TabBar`, a composer or a main button in `footer`.", "`scroll={false}` when the content is a list that scrolls itself.", "`onRefresh` and `refreshing` add the platform's pull to refresh to a scrolling screen; keep `refreshing` true until the new data is there.", "Lay a stat strip or a gallery out with `Grid`, two panes with `ListDetail`: the columns follow the room, not the device."],
+  bestPractices: ["The content rises above the keyboard on iOS and Android alike (`keyboard`, default true).", "Put a `Header` (or a `StepProgress`) in `header` and a `TabBar`, a composer or a main button in `footer`.", "`scroll={false}` when the content is a list that scrolls itself.", "`onRefresh` and `refreshing` add the platform's pull to refresh to a scrolling screen; keep `refreshing` true until the new data is there.", "Lay a stat strip or a gallery out with `Grid`, two panes with `ListDetail`: the columns follow the room, not the device."],
   accessibility: {
     keyboard: [],
     notes: ["The parts keep the safe areas; the content scrolls and is reachable by the keyboard on the web."],
