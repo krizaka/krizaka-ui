@@ -52,25 +52,31 @@ function Text({ title, eyebrow, lead: leadText, facts, actions }: Readonly<Pick<
   );
 }
 
+type PosterHeroProps = Omit<HeroSectionProps, "variant" | "tv">;
+
+// The section is the container; the poster's height follows it from the header inside.
+function PosterHero({ title, eyebrow, lead: leadText, facts, actions, cover, focus = "center", className, ...props }: Readonly<PosterHeroProps>) {
+  return (
+    <div data-first="" data-variant="poster" className="kz-shop-section">
+      <CoverHero
+        data-variant="poster"
+        className={cn("min-h-[24rem] @min-[40rem]:min-h-[28rem] @min-[64rem]:min-h-[31rem]", className)}
+        cover={cover && { src: cover.src, alt: cover.alt, video: cover.video, phone: cover.phone, focus }}
+        eyebrow={eyebrow}
+        title={title}
+        lead={leadText}
+        facts={facts}
+        actions={actions}
+        {...props}
+      />
+    </div>
+  );
+}
+
 /** The first section of a shop page: poster, split, banner or tv. */
 export function HeroSection({ variant = "poster", title, eyebrow, lead: leadText, facts, actions, cover, focus = "center", tv, className, ...props }: Readonly<HeroSectionProps>) {
   if (variant === "poster") {
-    // The section is the container; the poster's height follows it from the header inside.
-    return (
-      <div data-first="" data-variant="poster" className="kz-shop-section">
-        <CoverHero
-          data-variant="poster"
-          className={cn("min-h-[24rem] @min-[40rem]:min-h-[28rem] @min-[64rem]:min-h-[31rem]", className)}
-          cover={cover && { src: cover.src, alt: cover.alt, video: cover.video, phone: cover.phone, focus }}
-          eyebrow={eyebrow}
-          title={title}
-          lead={leadText}
-          facts={facts}
-          actions={actions}
-          {...props}
-        />
-      </div>
-    );
+    return <PosterHero title={title} eyebrow={eyebrow} lead={leadText} facts={facts} actions={actions} cover={cover} focus={focus} className={className} {...props} />;
   }
   const text = <Text title={title} eyebrow={eyebrow} lead={leadText} facts={facts} actions={actions} />;
   if (variant === "split") {
