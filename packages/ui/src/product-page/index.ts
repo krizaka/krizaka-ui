@@ -10,6 +10,7 @@ export {
   type FindingCardProps,
   LimitsBand,
   type LimitsBandProps,
+  type PhoneVersion,
   ProductActions,
   type ProductActionsProps,
   type ProductFinding,

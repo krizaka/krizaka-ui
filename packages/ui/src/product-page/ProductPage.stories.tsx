@@ -24,6 +24,8 @@ export const FixturePhone: Story = { render: () => <FixtureExample />, parameter
 export const Hero: Story = { render: () => <HeroExample /> };
 export const HeroPhone: Story = { render: () => <HeroExample />, parameters: { phone: true } };
 export const Scenes: Story = { render: () => <ScenesExample /> };
+/** On a phone (390 px) the first scene draws its phone version in the phone frame; only its files are requested. */
+export const ScenesPhone: Story = { render: () => <ScenesExample />, parameters: { phone: true } };
 export const Bands: Story = { render: () => <BandsExample /> };
 export const Footer: Story = { render: () => <FooterExample /> };
 export const SceneNote: Story = { render: () => <SceneNoteExample /> };

@@ -1,14 +1,13 @@
 // Server-safe. The blocks of a product's public page (krizaka-internal#4693, the approved design of #4692), styled by
 // blocks.css `.kz-pp-*`: no product name, no product colour — the words and the media come in as data, the colour from the
-// brand scope (`.brand-<id>` on an ancestor). The client parts (the pointer's depth, the loops, the bird) come through
+// brand scope (`.brand-<id>` on an ancestor). The client parts (the loops, the bird) come through
 // their package entries, so their boundary stays where it is.
 import * as icons from "@krizaka/icons";
 import { glyphIndex } from "@krizaka/icons/glyphs";
 import { Badge } from "@krizaka/ui/badge";
-import { buttonVariants } from "@krizaka/ui/button";
+import { Button } from "@krizaka/ui/button";
 import { Mascot, type MascotBird } from "@krizaka/ui/mascots";
-import { DepthField } from "@krizaka/ui/motion-tier";
-import { focusStyle, type LoopFocus, type LoopLabels, type LoopSources, PausableLoop } from "@krizaka/ui/pausable-loop";
+import { focusStyle, type LoopFocus, type LoopLabels, type LoopSources, PausableLoop, PhoneSwitch } from "@krizaka/ui/pausable-loop";
 import { SectionBackdrop } from "@krizaka/ui/section-backdrop";
 import { SiteFooter, type SiteFooterProps } from "@krizaka/ui/site-footer";
 import { Stamp } from "@krizaka/ui/specimen-tag";
@@ -21,7 +20,7 @@ import { CahierSheet, type SheetLine } from "./cahier-sheet";
 /** A way in: an address and its words. */
 export type ProductLink = { href: string; label: string };
 
-/** The main way in (filled, its arrow moving on hover) and the quiet one (the pen's underline). */
+/** The main way in (a filled `Button` drawn as a link) and the quiet one (a ghost `Button`). */
 export type ProductActionsProps = {
   /** The main way in: filled, its arrow. */
   primary: ProductLink;
@@ -32,19 +31,18 @@ export type ProductActionsProps = {
 export function ProductActions({ primary, secondary }: Readonly<ProductActionsProps>) {
   return (
     <div className="kz-pp-actions">
-      <a href={primary.href} className={buttonVariants({ className: "kz-pp-cta" })}>
-        {primary.label}
-        <span className="kz-pp-arrow" aria-hidden>
-          →
-        </span>
-      </a>
-      {secondary && (
-        <a href={secondary.href} className="kz-pp-link">
-          {secondary.label}
+      <Button asChild variant="primary" size="lg">
+        <a href={primary.href}>
+          {primary.label}
           <span className="kz-pp-arrow" aria-hidden>
             →
           </span>
         </a>
+      </Button>
+      {secondary && (
+        <Button asChild variant="ghost" size="lg">
+          <a href={secondary.href}>{secondary.label}</a>
+        </Button>
       )}
     </div>
   );
@@ -65,11 +63,11 @@ export type ProductHeroProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> 
   mark?: React.ReactNode;
 };
 
-/** The hero in layers of depth: a still far behind, the grid under the brand's light, the moment, a § nearest the eye. */
+/** The hero in still layers: a still far behind, a flat grid under the brand's light, the moment, a § in front. Nothing follows the pointer. */
 export function ProductHero({ title, lead, actions, visual, backdrop, mark = "§", className, ...props }: Readonly<ProductHeroProps>) {
   return (
     <header className={cn("kz-pp-hero", className)} {...props}>
-      <DepthField>
+      <div className="kz-pp-layers">
         {backdrop && <img src={backdrop} alt="" className="kz-pp-l kz-pp-l-back" fetchPriority="low" />}
         <span className="kz-pp-l kz-pp-l-grid" aria-hidden />
         <span className="kz-pp-l kz-pp-l-light" aria-hidden />
@@ -84,7 +82,7 @@ export function ProductHero({ title, lead, actions, visual, backdrop, mark = "§
           </div>
           {visual && <div className="kz-pp-stage">{visual}</div>}
         </div>
-      </DepthField>
+      </div>
     </header>
   );
 }
@@ -123,7 +121,7 @@ export type ProductMomentProps = {
   id?: string;
 };
 
-/** A tilted Cahier document, read line by line, and the finding that leaves it. On a phone: the lines around the finding. */
+/** A flat Cahier document, read line by line, and the finding that leaves it. On a phone: the lines around the finding. */
 export function ProductMoment({ label, lines, tag, answer, id }: Readonly<ProductMomentProps>) {
   return (
     <figure id={id} className="kz-pp-moment" aria-label={label}>
@@ -183,6 +181,9 @@ export function DocumentScene({ lines, reference, decision }: Readonly<DocumentS
   );
 }
 
+/** A scene's recording for a phone: its still, its files, its size and what it shows. */
+export type PhoneVersion = { poster: string; sources: LoopSources; width: number; height: number; alt?: string };
+
 /** One scene: one useful action of the product, its recording and a few words. */
 export type ProductScene = {
   id: string;
@@ -196,7 +197,9 @@ export type ProductScene = {
   sources: LoopSources;
   width: number;
   height: number;
-  /** The excerpt shown enlarged on a phone (`PausableLoop`'s `focus`). */
+  /** The recording made for a phone: below 48 rem it replaces the desktop one, in the phone frame; only the version shown is downloaded. */
+  phone?: PhoneVersion;
+  /** The excerpt shown enlarged on a phone, when there is no `phone` version (`PausableLoop`'s `focus`). */
   focus?: LoopFocus;
   /** The frame's address (browser) or window title (desktop): “app.example.com”. */
   frameTitle?: string;
@@ -224,18 +227,57 @@ export type SceneRowProps = {
   labels?: LoopLabels;
 };
 
+type SceneMediaProps = {
+  poster: string;
+  sources: LoopSources;
+  alt?: string;
+  focus?: LoopFocus;
+  heading: string;
+  labels?: LoopLabels;
+};
+
+function SceneMedia({ poster, sources, alt, focus, heading, labels }: Readonly<SceneMediaProps>) {
+  const Wrap = alt ? "figure" : "div";
+  return (
+    <Wrap className="absolute inset-0 m-0 overflow-hidden">
+      <div className="absolute inset-0 overflow-hidden" data-focus={focus ? "" : undefined} style={focus ? focusStyle(focus) : undefined}>
+        <img src={poster} alt={alt ?? ""} className="h-full w-full object-cover" loading="lazy" />
+      </div>
+      <PausableLoop sources={sources} poster={poster} labels={labels} focus={focus} control="bottom-end" describedBy={heading} />
+    </Wrap>
+  );
+}
+
+function SceneDevice({ scene, heading, labels }: Readonly<{ scene: ProductScene; heading: string; labels?: LoopLabels }>) {
+  const media = <SceneMedia poster={scene.poster} sources={scene.sources} alt={scene.alt} focus={scene.focus} heading={heading} labels={labels} />;
+  const desktop =
+    scene.device === "none" ? (
+      <div className="relative w-full overflow-hidden" style={{ aspectRatio: `${scene.width} / ${scene.height}` }}>
+        {media}
+      </div>
+    ) : (
+      <DeviceFrame kind={scene.device} title={scene.frameTitle} ratio={scene.width / scene.height}>
+        {media}
+      </DeviceFrame>
+    );
+  const { phone } = scene;
+  if (!phone) return desktop;
+  return (
+    <PhoneSwitch
+      phone={
+        <DeviceFrame kind="phone" ratio={phone.width / phone.height}>
+          <SceneMedia poster={phone.poster} sources={phone.sources} alt={phone.alt} heading={heading} labels={labels} />
+        </DeviceFrame>
+      }
+    >
+      {desktop}
+    </PhoneSwitch>
+  );
+}
+
 /** A scene as a row: the words and the recording side by side (alternating), numbered in the margin, the tint shifting. */
 export function SceneRow({ scene, index, labels }: Readonly<SceneRowProps>) {
   const heading = `kz-scene-${scene.id}`;
-  const Wrap = scene.alt ? "figure" : "div";
-  const media = (
-    <Wrap className="absolute inset-0 m-0 overflow-hidden">
-      <div className="absolute inset-0 overflow-hidden" data-focus={scene.focus ? "" : undefined} style={scene.focus ? focusStyle(scene.focus) : undefined}>
-        <img src={scene.poster} alt={scene.alt ?? ""} className="h-full w-full object-cover" loading="lazy" />
-      </div>
-      <PausableLoop sources={scene.sources} poster={scene.poster} labels={labels} focus={scene.focus} control="bottom-end" describedBy={heading} />
-    </Wrap>
-  );
   const mark = (
     <span className="kz-pp-mark" aria-hidden>
       § {index + 1}
@@ -260,15 +302,7 @@ export function SceneRow({ scene, index, labels }: Readonly<SceneRowProps>) {
           {scene.line && <p>{scene.line}</p>}
         </div>
         <div className="kz-pp-device kz-pp-reveal" data-device={scene.device}>
-          {scene.device === "none" ? (
-            <div className="relative w-full overflow-hidden" style={{ aspectRatio: `${scene.width} / ${scene.height}` }}>
-              {media}
-            </div>
-          ) : (
-            <DeviceFrame kind={scene.device} title={scene.frameTitle} ratio={scene.width / scene.height}>
-              {media}
-            </DeviceFrame>
-          )}
+          <SceneDevice scene={scene} heading={heading} labels={labels} />
         </div>
       </div>
     </section>
