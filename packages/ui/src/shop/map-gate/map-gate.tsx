@@ -37,7 +37,7 @@ export function MapGate({ label, center, zoom = 14, places, showLabel, map, clas
   const still = <StaticMap label={label} center={center} zoom={zoom} places={places} />;
   return (
     <div className={className} data-live={live ? "" : undefined}>
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-border-default sm:aspect-[16/9]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-border-default @min-[40rem]:aspect-[16/9]">
         {live ? <LiveMap label={label} center={center} zoom={zoom} fallback={still} {...map} className={map?.className ?? "h-full w-full"} /> : still}
         {!live && (
           <button

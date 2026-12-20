@@ -31,7 +31,7 @@ export function SocialSection({ variant = "links", title, links, labels = {}, pl
   return (
     <ShopSection title={title} className={className} data-variant={variant} {...props}>
       {variant === "facade" && playLabels ? (
-        <div className="w-44 sm:w-52">
+        <div className="w-44 @min-[40rem]:w-52">
           <EmbedFacade platform={first.platform} url={first.url} title={reelTitle ?? labels[first.platform] ?? EMBED_PLATFORMS[first.platform]} playLabel={playLabels[first.platform]} poster={poster} notice={notice} />
         </div>
       ) : (

@@ -52,7 +52,7 @@ export function VideoSection({ variant = "tv", title, lead, reels = [], clip, pl
     body = (
       <ul className="m-0 flex list-none snap-x snap-mandatory gap-3 overflow-x-auto p-0 pb-2">
         {reels.slice(0, SHOP_LIMITS.reels).map((r) => (
-          <li key={r.id} className="w-44 shrink-0 snap-start sm:w-52">
+          <li key={r.id} className="w-44 shrink-0 snap-start @min-[40rem]:w-52">
             {facade(r)}
           </li>
         ))}
@@ -64,9 +64,9 @@ export function VideoSection({ variant = "tv", title, lead, reels = [], clip, pl
     if (clip) tv = <RetroTv {...clip} variant={cabinet} channel={channel} />;
     else if (first) tv = <RetroTv title={first.title} variant={cabinet} channel={channel}>{facade(first)}</RetroTv>;
     body = (
-      <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_17rem] md:gap-12">
-        <div className="order-2 md:order-1">{aside}</div>
-        <div className="order-1 mx-auto w-56 md:order-2 md:w-full">{tv}</div>
+      <div className="grid items-center gap-6 @min-[48rem]:grid-cols-[minmax(0,1fr)_17rem] @min-[48rem]:gap-12">
+        <div className="order-2 @min-[48rem]:order-1">{aside}</div>
+        <div className="order-1 mx-auto w-56 @min-[48rem]:order-2 @min-[48rem]:w-full">{tv}</div>
       </div>
     );
   }

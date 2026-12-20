@@ -19,7 +19,9 @@ import TvExample from "../../registry/examples/shop/hero-tv";
 import Index from "../../registry/examples/shop/index";
 import Menu from "../../registry/examples/shop/menu";
 import MenuColumns from "../../registry/examples/shop/menu-columns";
+import ContainerNarrow from "../../registry/examples/shop/container-narrow";
 import Page from "../../registry/examples/shop/page";
+import BookingStickyScrolled from "../../registry/examples/shop/booking-sticky-scrolled";
 
 /** Shop page. Each story renders a named example of the registry (`registry/examples/shop/*`), in both themes. */
 const meta = { title: "Primitives/Shop", parameters: { layout: "fullscreen" } } satisfies Meta;
@@ -60,3 +62,16 @@ export const GalleryGrid_: Story = { name: "Gallery · grid", render: () => <Gal
 
 export const SalonPage: Story = { name: "A compact salon page", render: () => <Page />, parameters: { viewportWidth: 1440 } };
 export const SalonPagePhone: Story = { name: "A compact salon page (phone)", render: () => <Page />, parameters: { phone: true, noOverflow: true } };
+export const SalonPageTablet: Story = { name: "A compact salon page (tablet)", render: () => <Page />, parameters: { viewportWidth: 768, noOverflow: true } };
+
+// A 390 px column inside a 1440 px window: one column, as in a 390 px window (krizaka-ui#7385).
+export const SectionInNarrowContainer: Story = { name: "Section in a 390 px container", render: () => <ContainerNarrow />, parameters: { viewportWidth: 1440 } };
+// The phone bar after the page scrolled: still on the bottom edge of the screen.
+export const BookingStickyScrolled_: Story = {
+  name: "Booking · sticky, after scrolling",
+  render: () => <BookingStickyScrolled />,
+  parameters: { phone: true },
+  play: async () => {
+    window.scrollTo(0, document.documentElement.scrollHeight);
+  },
+};

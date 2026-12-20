@@ -85,12 +85,12 @@ function MenuRow({ service, chooseLabel, popularLabel, linkAs }: Readonly<{ serv
   return (
     <li className="flex items-center gap-3 border-b border-border-subtle py-2.5 last:border-b-0" data-service={service.id}>
       {service.photo && (
-        <Photo photo={service.photo} ratio="1/1" sizes="56px" className="h-12 w-12 shrink-0 rounded-md sm:h-14 sm:w-14" />
+        <Photo photo={service.photo} ratio="1/1" sizes="56px" className="h-12 w-12 shrink-0 rounded-md @min-[40rem]:h-14 @min-[40rem]:w-14" />
       )}
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline gap-2">
           <h3 className="m-0 shrink truncate text-[15px] font-semibold leading-tight text-fg">{service.name}</h3>
-          {service.popular && <Badge tone="accent" size="sm" className="hidden shrink-0 self-center sm:inline-flex">{popularLabel}</Badge>}
+          {service.popular && <Badge tone="accent" size="sm" className="hidden shrink-0 self-center @min-[40rem]:inline-flex">{popularLabel}</Badge>}
           <span aria-hidden className="min-w-4 flex-1 -translate-y-0.5 border-b border-dotted border-border-control" />
           <span className="shrink-0 whitespace-nowrap text-[15px] font-bold tabular-nums text-fg">
             {service.priceFrom && <span className="mr-1 text-xs font-medium text-fg-secondary">{service.priceFrom}</span>}
@@ -98,7 +98,7 @@ function MenuRow({ service, chooseLabel, popularLabel, linkAs }: Readonly<{ serv
           </span>
         </div>
         <p className="m-0 mt-0.5 truncate text-[13px] leading-snug text-fg-secondary">
-          {service.popular && <Badge tone="accent" size="sm" className="mr-1.5 sm:hidden">{popularLabel}</Badge>}
+          {service.popular && <Badge tone="accent" size="sm" className="mr-1.5 @min-[40rem]:hidden">{popularLabel}</Badge>}
           <span className="font-mono tabular-nums">{facts}</span>
           {facts && service.description && <span aria-hidden> · </span>}
           {service.description}
@@ -122,7 +122,7 @@ function Menu({ services, groupBy, columns, aside, chooseLabel, popularLabel, li
   const groups = groupsOf(services, groupBy);
   const uid = React.useId();
   const list = (
-    <div className={cn("grid gap-x-12", !aside && columns === 2 && "lg:grid-cols-2")}>
+    <div className={cn("grid gap-x-12", !aside && columns === 2 && "@min-[64rem]:grid-cols-2")}>
       {groups.map((g, i) => (
         <div key={g.name ?? i} className="mb-3 min-w-0 last:mb-0">
           {g.name && <p className={GROUP_NOTE} id={`${uid}-grp-${i}`}>{g.name}</p>}
@@ -137,7 +137,7 @@ function Menu({ services, groupBy, columns, aside, chooseLabel, popularLabel, li
   );
   if (!aside) return list;
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
+    <div className="grid items-start gap-6 @min-[64rem]:grid-cols-[minmax(0,1fr)_20rem] @min-[64rem]:gap-12">
       {list}
       <div className="kz-shop-aside flex flex-col gap-4">{aside}</div>
     </div>
@@ -172,13 +172,13 @@ export function ServicesSection({ variant = "menu", services, title, lead, group
     body = <Menu services={services} groupBy={groupBy} columns={columns} aside={aside} chooseLabel={chooseLabel} popularLabel={popularLabel} listLabel={listLabel} linkAs={linkAs} />;
   } else if (variant === "carousel") {
     body = (
-      <div role="group" aria-label={listLabel ?? (typeof title === "string" ? title : undefined)} tabIndex={0} className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:mx-0 sm:px-0">
-        {services.map((s, i) => card(s, i, "w-[78vw] max-w-72 shrink-0 snap-start sm:w-72"))}
+      <div role="group" aria-label={listLabel ?? (typeof title === "string" ? title : undefined)} tabIndex={0} className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring @min-[40rem]:mx-0 @min-[40rem]:px-0">
+        {services.map((s, i) => card(s, i, "w-[78vw] max-w-72 shrink-0 snap-start @min-[40rem]:w-72"))}
       </div>
     );
   } else {
     const shown = variant === "cards" ? services.slice(0, SHOP_LIMITS.cards) : services;
-    body = <div className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">{shown.map((s, i) => card(s, i, "h-auto"))}</div>;
+    body = <div className="grid items-start gap-4 @min-[40rem]:grid-cols-2 @min-[64rem]:grid-cols-3">{shown.map((s, i) => card(s, i, "h-auto"))}</div>;
   }
   return (
     <ShopSection title={title} lead={lead} className={className} data-variant={variant} {...props}>

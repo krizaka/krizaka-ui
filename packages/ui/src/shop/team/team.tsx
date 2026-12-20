@@ -30,7 +30,7 @@ export function TeamSection({ variant = "row", members, title, lead, className, 
   if (members.length === 0) return null;
   const list =
     variant === "cards" ? (
-      <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="m-0 grid list-none gap-3 p-0 @min-[40rem]:grid-cols-2 @min-[64rem]:grid-cols-4">
         {members.map((m) => (
           <li key={m.id} className="flex items-center gap-3 rounded-xl border border-border-default bg-surface-1 p-3">
             <Avatar src={m.photo} fallback={m.name.slice(0, 1)} size="lg" />

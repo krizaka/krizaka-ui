@@ -45,7 +45,7 @@ export function ReviewsSection({ variant = "summary-cards", title, summary, revi
     return (
       <ShopSection title={title} className={className} data-variant="quote" {...props}>
         <figure className="m-0 max-w-3xl">
-          <blockquote className="m-0 font-display text-2xl leading-snug text-fg sm:text-3xl">“{text}”</blockquote>
+          <blockquote className="m-0 font-display text-2xl leading-snug text-fg @min-[40rem]:text-3xl">“{text}”</blockquote>
           <figcaption className="mt-3 flex flex-wrap items-baseline gap-x-2 text-sm text-fg-secondary">
             <span className="font-semibold text-fg">{author}</span>
             <time dateTime={dateTime}>{date}</time>
@@ -58,9 +58,9 @@ export function ReviewsSection({ variant = "summary-cards", title, summary, revi
   }
   return (
     <ShopSection title={title} className={className} data-variant="summary-cards" {...props}>
-      <div className="grid items-start gap-4 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-8">
+      <div className="grid items-start gap-4 @min-[64rem]:grid-cols-[18rem_minmax(0,1fr)] @min-[64rem]:gap-8">
         <ReviewSummary {...summary} minCount={minCount} />
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]">
+        <div className="grid gap-3 @min-[40rem]:grid-cols-2 @min-[64rem]:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]">
           {shown.map(({ id, ...review }) => (
             <ReviewCard key={id} {...review} />
           ))}
