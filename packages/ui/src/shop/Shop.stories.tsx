@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
 import BookingClosing from "../../registry/examples/shop/booking-closing";
 import BookingClosingClosed from "../../registry/examples/shop/booking-closing-closed";
@@ -60,18 +61,51 @@ export const GalleryFilmstrip_: Story = { name: "Gallery · filmstrip", render: 
 export const GalleryWall_: Story = { name: "Gallery · wall", render: () => <GalleryWall />, parameters: { screenshot: false } };
 export const GalleryGrid_: Story = { name: "Gallery · grid", render: () => <GalleryGrid /> };
 
-export const SalonPage: Story = { name: "A compact salon page", render: () => <Page />, parameters: { viewportWidth: 1440 } };
-export const SalonPagePhone: Story = { name: "A compact salon page (phone)", render: () => <Page />, parameters: { phone: true, noOverflow: true } };
-export const SalonPageTablet: Story = { name: "A compact salon page (tablet)", render: () => <Page />, parameters: { viewportWidth: 768, noOverflow: true } };
+export const SalonPage: Story = {
+  name: "A compact salon page",
+  render: () => <Page />,
+  parameters: { viewportWidth: 1440 },
+  play: async () => {
+    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
+  },
+};
+export const SalonPagePhone: Story = {
+  name: "A compact salon page (phone)",
+  render: () => <Page />,
+  parameters: { phone: true, noOverflow: true },
+  play: async () => {
+    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
+  },
+};
+export const SalonPageTablet: Story = {
+  name: "A compact salon page (tablet)",
+  render: () => <Page />,
+  parameters: { viewportWidth: 768, noOverflow: true },
+  play: async () => {
+    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
+  },
+};
 
 // A 390 px column inside a 1440 px window: one column, as in a 390 px window (krizaka-ui#7385).
-export const SectionInNarrowContainer: Story = { name: "Section in a 390 px container", render: () => <ContainerNarrow />, parameters: { viewportWidth: 1440 } };
+export const SectionInNarrowContainer: Story = {
+  name: "Section in a 390 px container",
+  render: () => <ContainerNarrow />,
+  parameters: { viewportWidth: 1440 },
+  play: async ({ canvasElement }) => {
+    const list = canvasElement.querySelector("section ul") as HTMLElement;
+    const columns = new Set([...list.children].map((li) => Math.round(li.getBoundingClientRect().left)));
+    await expect(columns.size).toBe(1);
+    await expect(list.getBoundingClientRect().width).toBeLessThanOrEqual(390);
+  },
+};
 // The phone bar after the page scrolled: still on the bottom edge of the screen.
 export const BookingStickyScrolled_: Story = {
   name: "Booking · sticky, after scrolling",
   render: () => <BookingStickyScrolled />,
   parameters: { phone: true },
-  play: async () => {
+  play: async ({ canvasElement }) => {
     window.scrollTo(0, document.documentElement.scrollHeight);
+    const bar = canvasElement.querySelector(".sticky") as HTMLElement;
+    await expect(Math.abs(bar.getBoundingClientRect().bottom - window.innerHeight)).toBeLessThanOrEqual(1);
   },
 };
