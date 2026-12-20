@@ -1955,7 +1955,7 @@ svg[data-bird="beaver"]{--kzb-pivot:60px 56px;--kzb-head-a:kzb-beaver-head 10s e
   .kz-shop { --kz-shop-gap: 40px; }
   .kz-shop[data-density="airy"] { --kz-shop-gap: 64px; }
 }
-.kz-shop-section { position: relative; padding-block: calc(var(--kz-shop-gap) / 2); }
+.kz-shop-section { position: relative; container-type: inline-size; padding-block: calc(var(--kz-shop-gap) / 2); }
 .kz-shop-section + .kz-shop-section::before {
   content: ""; position: absolute; top: 0; left: 50%; height: 1px; transform: translateX(-50%);
   width: min(calc(100% - 2 * var(--kz-shop-g)), var(--kz-page-max, 72rem)); background: var(--kz-border-subtle);

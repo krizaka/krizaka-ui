@@ -49,7 +49,7 @@ export function BulletinSection({ variant = "board", flyers, today, title, class
   }
   return (
     <ShopSection title={title} className={className} data-variant="board" {...props}>
-      <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="m-0 grid list-none gap-4 p-0 @min-[40rem]:grid-cols-2 @min-[64rem]:grid-cols-3">
         {live.map((f, i) => (
           <li key={f.id}>
             <PinnedNote text={f.text} signature={f.signature} rotation={[-1.2, 1, -0.6][i % 3]} hold={i % 2 === 0 ? "tape" : "pin"} lines={3} />

@@ -202,13 +202,43 @@ async function checkQuietHover(page: Page) {
   }
 }
 
+type PlayWatch = Window & { __kzPlayErrors?: string[]; __kzPlayWatched?: boolean };
+
+/**
+ * The runner does not fail a story whose `play` threw (Storybook 10 emits `playFunctionThrewException` and the story
+ * still renders): every `play` passed in CI whatever it asserted (krizaka-internal#7385). The errors are collected
+ * from the story's channel and checked in postVisit.
+ */
+async function watchPlay(page: Page) {
+  await page.evaluate(() => {
+    const win = globalThis as unknown as PlayWatch & { __STORYBOOK_ADDONS_CHANNEL__?: { on: (event: string, listener: (error: { message?: string }) => void) => void } };
+    win.__kzPlayErrors = [];
+    const channel = win.__STORYBOOK_ADDONS_CHANNEL__;
+    if (win.__kzPlayWatched || !channel) return;
+    win.__kzPlayWatched = true;
+    channel.on("playFunctionThrewException", (error) => win.__kzPlayErrors?.push(error.message ?? String(error)));
+  });
+}
+
+async function playErrors(page: Page): Promise<string[]> {
+  return page.evaluate(() => (globalThis as unknown as PlayWatch).__kzPlayErrors ?? []);
+}
+
+/** `parameters.viewportWidth` (a tablet's 768, a laptop's 1440), or a phone's 390 for `parameters.phone`. */
+function storyWidth(story: Story): number | undefined {
+  return story.parameters?.viewportWidth ?? (story.parameters?.phone ? 390 : undefined);
+}
+
 const config: TestRunnerConfig = {
   setup() {
     expect.extend({ toMatchImageSnapshot });
   },
-  async preVisit(page) {
+  async preVisit(page, context) {
     startViewport ??= page.viewportSize();
-    if (startViewport) await page.setViewportSize(startViewport);
+    // A story with its own width is drawn and played at it: a `play` that measures a layout measures it at the width
+    // it names (krizaka-internal#7385), not at the runner's default.
+    const width = storyWidth(await getStoryContext(page, context));
+    if (startViewport) await page.setViewportSize(width ? { width, height: 844 } : startViewport);
     // Every story starts in dark: the previous story's light pass must not leak into the next one (the page is reused,
     // and the native frame reads `html.light` when it mounts).
     await page.evaluate(() => document.documentElement.classList.remove("light"));
@@ -228,17 +258,18 @@ const config: TestRunnerConfig = {
     await page.mouse.move(0, 0);
     await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur?.());
     await injectAxe(page);
+    await watchPlay(page);
   },
   async postVisit(page, context) {
     const story = await getStoryContext(page, context);
+    expect({ playErrors: await playErrors(page) }).toEqual({ playErrors: [] });
     // A first-party asset without its fixture in apps/storybook/fixtures.
     expect({ missingFixtures: missing }).toEqual({ missingFixtures: [] });
     const viewport = story.parameters?.capture === "viewport";
     // A template's phone story (`parameters.phone`): the page is laid out and captured at a phone's width, then the
     // viewport is put back for the next story.
     const before = page.viewportSize();
-    // `parameters.viewportWidth`: the same at any width (a tablet's 768, a laptop's 1024).
-    const width: number | undefined = story.parameters?.viewportWidth ?? (story.parameters?.phone ? 390 : undefined);
+    const width = storyWidth(story);
     if (width) {
       await page.setViewportSize({ width, height: 844 });
       await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
