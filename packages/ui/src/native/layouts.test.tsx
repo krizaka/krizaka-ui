@@ -1,7 +1,7 @@
 // The native templates built on Screen: ListDetail, FormFlow, StateScreen and the pull to refresh of Screen.
 import { describe, expect, jest, test } from "@jest/globals";
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
-import { Text } from "react-native";
+import { Platform, Text } from "react-native";
 
 import { FormFlow } from "./form-flow";
 import { ListDetail } from "./list-detail";
@@ -9,6 +9,16 @@ import { PullToRefresh } from "./pull-to-refresh";
 import { Screen } from "./screen";
 import { OfflineBanner, StateScreen } from "./state-screen";
 import { ThemeProvider } from "./theme";
+
+// KeyboardAvoidingView renders a plain View, so its `behavior` is only readable on the props it receives.
+const mockKeyboardAvoidingProps: { behavior?: string }[] = [];
+jest.mock("react-native/Libraries/Components/Keyboard/KeyboardAvoidingView", () => ({
+  __esModule: true,
+  default: ({ behavior, children }: { behavior?: string; children?: unknown }) => {
+    mockKeyboardAvoidingProps.push({ behavior });
+    return children;
+  },
+}));
 
 const layout = (width: number) => ({ nativeEvent: { layout: { x: 0, y: 0, width, height: 640 } } });
 const insets = { top: 47, right: 0, bottom: 34, left: 0 };
@@ -171,5 +181,32 @@ describe("Screen pull to refresh", () => {
       </ThemeProvider>,
     );
     expect(screen.getByTestId("scroll").props.refreshControl).toBeUndefined();
+  });
+});
+
+describe("Screen keyboard", () => {
+  const behaviorOn = async (os: "ios" | "android") => {
+    const before = Platform.OS;
+    Platform.OS = os;
+    try {
+      await render(
+        <ThemeProvider insets={insets}>
+          <Screen>
+            <Text>Field at the bottom</Text>
+          </Screen>
+        </ThemeProvider>,
+      );
+      return mockKeyboardAvoidingProps.at(-1)?.behavior;
+    } finally {
+      Platform.OS = before;
+    }
+  };
+
+  test("on Android the keyboard-avoiding view pads, so a focused bottom field stays above the keyboard", async () => {
+    expect(await behaviorOn("android")).toBe("padding");
+  });
+
+  test("on iOS the keyboard-avoiding view still pads", async () => {
+    expect(await behaviorOn("ios")).toBe("padding");
   });
 });
