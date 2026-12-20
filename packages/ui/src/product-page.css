@@ -19,14 +19,7 @@
   --kz-pp-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .kz-pp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; }
-.kz-pp-cta { position: relative; overflow: hidden; isolation: isolate; transition: transform 0.2s var(--kz-pp-ease), box-shadow 0.3s var(--kz-pp-ease); }
-.kz-pp-cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in oklab, var(--kz-text-primary) 14%, transparent); transform: translateX(-101%); transition: transform 0.45s var(--kz-pp-ease); }
-.kz-pp-cta:hover::before, .kz-pp-cta:focus-visible::before { transform: none; }
-.kz-pp-cta:hover { box-shadow: 0 14px 30px -12px color-mix(in oklab, var(--kz-accent) 70%, transparent); }
-.kz-pp-cta:active { transform: scale(0.97); }
-.kz-pp-arrow { display: inline-block; margin-inline-start: 0.4em; transition: transform 0.3s var(--kz-pp-ease); }
-.kz-pp-cta:focus-visible .kz-pp-arrow, .kz-pp-link:focus-visible .kz-pp-arrow { transform: translateX(0.3em); }
-.kz-pp-link,
+.kz-pp-arrow { display: inline-block; margin-inline-start: 0.4em; }
 .kz-pp-footer a {
   color: var(--kz-text-primary);
   font-weight: 600;
@@ -34,36 +27,30 @@
   background: linear-gradient(var(--kz-accent), var(--kz-accent)) no-repeat 0 100% / 0% 0.1em;
   transition: background-size 0.35s var(--kz-pp-ease);
 }
-.kz-pp-link:hover, .kz-pp-link:focus-visible, .kz-pp-footer a:hover, .kz-pp-footer a:focus-visible { background-size: 100% 0.1em; }
+.kz-pp-footer a:hover, .kz-pp-footer a:focus-visible { background-size: 100% 0.1em; }
 .kz-pp-mark { font-family: var(--kz-font-cahier, serif); font-style: italic; font-size: 1.375rem; color: var(--kz-accent-text); }
 .kz-pp-scene-markrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
 .kz-pp-scene-note { display: inline-flex; align-items: center; gap: 0.375rem; margin: 0; font-size: 0.875rem; color: var(--kz-text-secondary); }
 .kz-pp-scene-note svg { flex: none; width: 1rem; height: 1rem; }
 
-/* The hero: five planes of depth — a still far behind out of focus, the grid under the brand's light, the moment, a § nearest the eye. */
+/* The hero: still layers — a still far behind out of focus, a flat grid under the brand's light, the moment, a § in front. Nothing follows the pointer. */
 .kz-pp-hero { position: relative; overflow: clip; background: var(--kz-surface-0); color: var(--kz-text-primary); }
-.kz-depth { --kz-px: 0; --kz-py: 0; position: relative; }
-.kz-pp-l { position: absolute; pointer-events: none; transition: translate 0.6s var(--kz-pp-ease); }
-.kz-pp-l-back { inset: -10%; width: 120%; height: 120%; object-fit: cover; opacity: 0.2; filter: blur(28px) saturate(1.2); translate: calc(var(--kz-px) * -10px) calc(var(--kz-py) * -8px); }
+.kz-pp-layers { position: relative; }
+.kz-pp-l { position: absolute; pointer-events: none; }
+.kz-pp-l-back { inset: -10%; width: 120%; height: 120%; object-fit: cover; opacity: 0.2; filter: blur(28px) saturate(1.2); }
 .kz-pp-l-grid {
   inset: 30% -20% -30%;
   background:
     linear-gradient(color-mix(in oklab, var(--kz-accent) 22%, transparent) 1px, transparent 1px) 0 0 / 56px 56px,
     linear-gradient(90deg, color-mix(in oklab, var(--kz-accent) 22%, transparent) 1px, transparent 1px) 0 0 / 56px 56px;
-  transform: perspective(700px) rotateX(62deg);
   mask-image: radial-gradient(60% 60% at 60% 30%, #000, transparent 75%);
-  translate: calc(var(--kz-px) * -18px) 0;
 }
 .kz-pp-l-light {
   inset: -20% -10% auto 35%;
   height: 110%;
   background: radial-gradient(closest-side, color-mix(in oklab, var(--kz-accent) 42%, transparent), color-mix(in oklab, var(--kz-accent-2) 16%, transparent) 55%, transparent);
-  translate: calc(var(--kz-px) * 26px) calc(var(--kz-py) * 18px);
 }
-.kz-depth[data-live][data-tier="full"] .kz-pp-l-light { animation: kz-pp-breathe 7s ease-in-out infinite alternate; }
-@keyframes kz-pp-breathe { to { opacity: 0.72; scale: 1.06; } }
-.kz-pp-l-front { right: 4%; bottom: -6rem; z-index: 2; font: italic 22rem/1 var(--kz-font-cahier, serif); color: color-mix(in oklab, var(--kz-accent) 30%, transparent); filter: blur(10px); translate: calc(var(--kz-px) * 46px) calc(var(--kz-py) * 30px); }
-.kz-depth[data-tier="light"] .kz-pp-l-back, .kz-depth[data-tier="light"] .kz-pp-l-front { filter: none; }
+.kz-pp-l-front { right: 4%; bottom: -6rem; z-index: 2; font: italic 22rem/1 var(--kz-font-cahier, serif); color: color-mix(in oklab, var(--kz-accent) 30%, transparent); filter: blur(10px); }
 .kz-pp-hero-grid { position: relative; display: grid; align-items: center; gap: 3.5rem; max-width: var(--kz-page-max, 72rem); margin-inline: auto; padding: 7rem 1.25rem 6rem; }
 .kz-pp-hero-text { display: flex; flex-direction: column; gap: 1.5rem; }
 .kz-pp-hero-text h1 { margin: 0; max-width: 15ch; font: 600 clamp(2.5rem, 6vw, 4.5rem)/1.02 var(--kz-font-display, var(--kz-font-sans)); letter-spacing: -0.02em; }
@@ -71,19 +58,12 @@
 .kz-pp-hero-text > :not(h1) { animation: kz-pp-rise 0.7s var(--kz-pp-ease) both; }
 .kz-pp-hero-text > :nth-child(3) { animation-delay: 0.08s; }
 @keyframes kz-pp-rise { from { opacity: 0; transform: translateY(18px); } }
-.kz-pp-stage { perspective: 1400px; padding-bottom: 2.5rem; }
+.kz-pp-stage { padding-bottom: 2.5rem; }
 @media (min-width: 48rem) {
   .kz-pp-hero-grid { padding-block: 9rem 13rem; }
   .kz-pp-hero-grid[data-split] { grid-template-columns: 1fr 1.05fr; }
   .kz-pp-stage { padding-bottom: 0; }
 }
-@supports (animation-timeline: scroll()) {
-  .kz-depth[data-tier="full"] :is(.kz-pp-l-back, .kz-pp-l-front, .kz-pp-moment) { animation: kz-pp-par linear both; animation-timeline: scroll(); animation-range: 0 100vh; }
-  .kz-pp-l-back { --kz-pp-par: 12vh; }
-  .kz-pp-l-front { --kz-pp-par: -30vh; }
-  .kz-pp-moment { --kz-pp-par: -6vh; }
-}
-@keyframes kz-pp-par { to { transform: translateY(var(--kz-pp-par, 0)); } }
 
 /* The Cahier paper: ink, the red margin, a § per line, faint ruling; with `reading`, the beam and the caret pass line by line. */
 .kz-sheet {
@@ -117,11 +97,10 @@
 @keyframes kz-pp-caret { 10%, 90% { opacity: 1; } to { left: 100%; opacity: 0; } }
 @keyframes kz-pp-mark { to { background-size: 100% 45%; } }
 
-/* The moment: the page tilted on the grid, the finding leaving it towards the eye. */
-.kz-pp-moment { position: relative; z-index: 1; margin: 0; transform-style: preserve-3d; rotate: x 14deg; }
-.kz-pp-moment > .kz-sheet { transform: rotateY(-16deg) rotateZ(3deg); translate: calc(var(--kz-px) * 8px) calc(var(--kz-py) * 6px); transition: translate 0.6s var(--kz-pp-ease); }
-.kz-pp-card { position: absolute; right: -8%; top: calc(100% - 1.5rem); width: min(80%, 23rem); border-radius: var(--kz-card-radius, 0.75rem); background: var(--kz-surface-2); box-shadow: 0 30px 60px -20px color-mix(in oklab, var(--kz-text-primary) 35%, transparent); translate: calc(var(--kz-px) * 22px) calc(var(--kz-py) * 16px); animation: kz-pp-card 0.8s var(--kz-pp-ease) 3s both; }
-@keyframes kz-pp-card { from { opacity: 0; transform: translateY(-40px) scale(0.92) rotate(-2deg); } to { opacity: 1; transform: translateZ(80px); } }
+/* The moment: one flat page, the finding beside it. */
+.kz-pp-moment { position: relative; z-index: 1; margin: 0; }
+.kz-pp-card { position: absolute; right: -8%; top: calc(100% - 1.5rem); width: min(80%, 23rem); border-radius: var(--kz-card-radius, 0.75rem); background: var(--kz-surface-2); box-shadow: 0 30px 60px -20px color-mix(in oklab, var(--kz-text-primary) 35%, transparent); animation: kz-pp-card 0.8s var(--kz-pp-ease) 3s both; }
+@keyframes kz-pp-card { from { opacity: 0; } }
 .kz-pp-finding { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.25rem 1.5rem; }
 .kz-pp-finding-title, .kz-clause-title { margin: 0; font-size: 1.125rem; font-weight: 600; line-height: 1.35; color: var(--kz-text-primary); }
 .kz-pp-finding-ref, .kz-clause-ref { margin: 0; font-size: 0.875rem; font-weight: 600; color: var(--kz-accent-text); }
@@ -213,16 +192,13 @@
   .kz-clause-panel { position: sticky; top: 7rem; }
 }
 
-/* The scenes: the tint shifts from one to the next, the device tilted until the hand or the focus comes. */
+/* The scenes: the tint shifts from one to the next, the device flat. */
 .kz-pp-scene { position: relative; color: var(--kz-text-primary); background: radial-gradient(70% 55% at 75% 50%, color-mix(in oklab, var(--kz-accent) 12%, transparent), transparent 70%), var(--kz-surface-0); }
 .kz-pp-scene[data-tint="2"] { background: radial-gradient(70% 55% at 25% 50%, color-mix(in oklab, var(--kz-accent-2) 14%, transparent), transparent 70%), var(--kz-surface-0); }
 .kz-pp-scene-grid { display: grid; align-items: center; gap: 2.5rem; max-width: var(--kz-page-max, 72rem); margin-inline: auto; padding: 5rem 1.25rem; }
 .kz-pp-scene-text { display: flex; flex-direction: column; gap: 0.75rem; }
 .kz-pp-scene-text p { margin: 0; max-width: 32ch; font-size: 1.125rem; color: var(--kz-text-secondary); }
-.kz-pp-device { transform: perspective(1600px) rotateY(var(--kz-pp-tilt, -7deg)) rotateX(3deg); transition: transform 0.6s var(--kz-pp-ease); }
-.kz-pp-scene[data-flip] .kz-pp-device { --kz-pp-tilt: 7deg; }
 .kz-pp-device[data-device="phone"] { width: 16rem; margin-inline: auto; }
-.kz-pp-device:focus-within { transform: perspective(1600px) rotateY(0) rotateX(0); }
 @media (min-width: 48rem) {
   .kz-pp-scene-grid { grid-template-columns: 1fr 1.5fr; padding-block: 7rem; }
   .kz-pp-scene[data-flip] .kz-pp-scene-text { order: 2; }
@@ -258,7 +234,6 @@
    pen line; in the hero the document shrinks to the lines around the finding, so the proof is in the first screen. */
 @media (max-width: 47.99rem) {
   .kz-pp-l-front { font-size: 12rem; bottom: -3rem; }
-  .kz-pp-moment > .kz-sheet { transform: rotateY(-6deg) rotateZ(1.5deg); }
   .kz-pp-moment .kz-sheet-line:not(:nth-last-child(-n + 2)) { display: none; }
   .kz-pp-card { position: relative; right: auto; top: auto; margin: -2.5rem 0 0 10%; }
   .kz-story-grid { display: block; padding-inline: 1rem; }
@@ -281,9 +256,7 @@
 /* Still: no motion, one plate per meaning, every final state shown. */
 @media (prefers-reduced-motion: reduce) {
   :is(.kz-pp, .kz-story, .kz-clause, .kz-depth, .kz-pp-scene, .kz-pp-limits, .kz-pp-closing) :is(*, *::before, *::after) { animation: none !important; transition: none !important; }
-  .kz-pp-l, .kz-pp-moment > .kz-sheet, .kz-pp-card { translate: none !important; }
-  .kz-pp-card { opacity: 1; transform: none; }
+  .kz-pp-card { opacity: 1; }
   .kz-sheet-line[data-flag] .kz-sheet-ink { background-size: 100% 45% !important; }
-  .kz-pp-device { transform: none; }
   .kz-story-pen { transform: none; }
 }

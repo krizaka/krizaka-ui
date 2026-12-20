@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 
 import Bands from "../../registry/examples/product-page/bands";
 import Fixture from "../../registry/examples/product-page/fixture";
@@ -14,9 +14,19 @@ import { CahierSheet, ClosingBand, ProductPage, type ProductScene, SceneList } f
 
 const base: ProductScene = { id: "a", title: "A", device: "none", poster: "p.jpg", sources: { mp4: "a.mp4" }, width: 16, height: 9 };
 
-function stubMotion(reduced: boolean) {
-  vi.stubGlobal("matchMedia", (media: string) => ({ matches: reduced && media.includes("reduce"), media, addEventListener() {}, removeEventListener() {} }));
+function stubMotion(reduced: boolean, phone = false) {
+  vi.stubGlobal("matchMedia", (media: string) => ({ matches: (reduced && media.includes("reduce")) || (phone && media.includes("max-width")), media, addEventListener() {}, removeEventListener() {} }));
 }
+
+const phoneScene: ProductScene = {
+  ...base,
+  id: "p",
+  device: "browser",
+  poster: "desktop.jpg",
+  sources: { mp4: "desktop.mp4" },
+  phone: { poster: "phone.jpg", sources: { mp4: "phone.mp4" }, width: 9, height: 19, alt: "The phone recording" },
+};
+const requested = (root: HTMLElement) => [...root.querySelectorAll("img, source, video")].map((n) => n.getAttribute("src") ?? n.getAttribute("poster") ?? "");
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -100,13 +110,81 @@ describe("ProductPage", () => {
     expect(container.querySelector(".kz-pp-hero-grid")?.hasAttribute("data-split")).toBe(false);
   });
 
-  it("is still under reduced motion: the story is its last plate and the hero's depth listens to nothing", () => {
+  it("is still under reduced motion: the story is its last plate", () => {
     stubMotion(true);
     const { container } = render(<Fixture />);
     expect(container.querySelector(".kz-story")?.getAttribute("data-tier")).toBe("still");
     expect(container.querySelector(".kz-story-stage")?.getAttribute("data-cues")).toBe("arrive read light attach decide");
-    expect(container.querySelector(".kz-depth")?.getAttribute("data-tier")).toBe("still");
-    expect(container.querySelector(".kz-depth")?.hasAttribute("data-live")).toBe(false);
+    expect(container.querySelector(".kz-pp-hero .kz-depth")).toBeNull();
+  });
+});
+
+describe("a scene's phone version", () => {
+  it("at 390 px uses the phone poster and sources in the phone frame and requests no desktop file", () => {
+    stubMotion(false, true);
+    const { container } = render(<SceneList scenes={[phoneScene]} />);
+    const urls = requested(container).join(" ");
+    expect(urls).toContain("phone.jpg");
+    expect(urls).toContain("phone.mp4");
+    expect(urls).not.toContain("desktop");
+    expect(container.querySelector("[data-device='phone']")).not.toBeNull();
+    expect(container.querySelector("[data-frame-field]")).toBeNull();
+    expect(screen.getByRole("img", { name: "The phone recording" })).toBeTruthy();
+  });
+
+  it("at 768 and 1440 px uses the desktop version and requests no phone file", () => {
+    stubMotion(false, false);
+    const { container } = render(<SceneList scenes={[phoneScene]} />);
+    const urls = requested(container).join(" ");
+    expect(urls).toContain("desktop.jpg");
+    expect(urls).toContain("desktop.mp4");
+    expect(urls).not.toContain("phone");
+    expect(container.querySelector("[data-frame-field]")).not.toBeNull();
+    expect(container.querySelector(".kz-pp-device > [data-device='phone']")).toBeNull();
+  });
+
+  it("without a phone version the focus excerpt is used, and without either the poster alone", () => {
+    stubMotion(false, true);
+    const { container } = render(<SceneList scenes={[{ ...base, device: "browser", focus: { x: 0.3, y: 0.4, zoom: 2 } }, { ...base, id: "b" }]} />);
+    const rows = container.querySelectorAll(".kz-pp-scene");
+    expect(rows[0]?.querySelector("[data-focus]")).not.toBeNull();
+    expect(rows[0]?.querySelector("[data-device='phone']")).toBeNull();
+    expect(rows[1]?.querySelector("[data-focus]")).toBeNull();
+    expect(requested(container).join(" ")).not.toContain("phone");
+  });
+});
+
+describe("nothing moves under the pointer", () => {
+  const css = readFileSync(join(import.meta.dirname, "..", "product-page.css"), "utf8");
+  const rule = (selector: string) => css.split("\n").filter((l) => l.startsWith(selector)).join("\n");
+
+  it("the hero has no pointer depth and its layers are fixed", () => {
+    stubMotion(false);
+    const { container } = render(<Fixture />);
+    expect(container.querySelector(".kz-pp-hero .kz-depth")).toBeNull();
+    const hero = container.querySelector(".kz-pp-hero") as HTMLElement;
+    fireEvent.pointerMove(hero, { clientX: 400, clientY: 300 });
+    expect(hero.innerHTML).not.toMatch(/--kz-px/);
+    expect(hero.querySelector("[style*='--kz-px']")).toBeNull();
+  });
+
+  it("no hover, active or pointer variable changes a transform, a shadow or a scale in the page's CSS", () => {
+    expect(css).not.toMatch(/--kz-p[xy]/);
+    expect(css).not.toMatch(/perspective\(/);
+    expect(css).not.toMatch(/\.kz-pp-[\w-]+:(hover|active)[^{]*\{[^}]*(transform|box-shadow|scale|translate)/);
+    expect(rule(".kz-pp-cta")).not.toMatch(/transform|scale|translate/);
+    expect(rule(".kz-pp-device")).not.toMatch(/rotate|perspective|transform/);
+    expect(rule(".kz-pp-moment")).not.toMatch(/rotate|preserve-3d/);
+  });
+
+  it("every action of the page is a Button drawn as a link", () => {
+    stubMotion(false);
+    const { container } = render(<Fixture />);
+    const actions = container.querySelectorAll(".kz-pp-actions a");
+    expect(actions.length).toBeGreaterThan(0);
+    for (const a of actions) {
+      expect(a.getAttribute("data-variant")).not.toBeNull();
+    }
   });
 });
 

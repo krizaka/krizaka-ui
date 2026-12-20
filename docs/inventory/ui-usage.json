@@ -2,8 +2,8 @@
   "generated": "2026-11-23",
   "package": {
     "name": "@krizaka/ui",
-    "version": "5.7.0",
-    "distMeasured": "packages/ui/dist (@krizaka/ui@5.7.0)"
+    "version": "5.10.0",
+    "distMeasured": "packages/ui/dist (@krizaka/ui@5.10.0)"
   },
   "consumers": [
     {
@@ -52,7 +52,7 @@
       "absent": false,
       "head": null,
       "sha": null,
-      "files": 190
+      "files": 195
     },
     {
       "name": "java-site",
@@ -4045,7 +4045,7 @@
       "budget": 1100,
       "tests": 7,
       "stories": 1,
-      "lastChange": "2026-12-09",
+      "lastChange": "2026-12-19",
       "created": "2026-10-17",
       "verdict": "keep",
       "why": "built on by shop"
@@ -4125,7 +4125,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 3045,
+      "sizeGzip": 3507,
       "budget": 2000,
       "tests": null,
       "stories": null,
@@ -4153,11 +4153,11 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 3025,
+      "sizeGzip": 3211,
       "budget": 2600,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-12-11",
+      "lastChange": "2026-12-20",
       "created": "2026-10-12",
       "verdict": "retire",
       "why": "no live importer, no paused importer, no filed need, no kept entry built on it"
@@ -4181,11 +4181,11 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 1545,
+      "sizeGzip": 1555,
       "budget": 1200,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-23",
+      "lastChange": "2026-12-11",
       "created": "2026-11-23",
       "verdict": "ask",
       "why": "unused, new (2026-11-23): its adoption issue?"
@@ -4233,7 +4233,6 @@
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
-        "product-page",
         "story-scroll"
       ],
       "issue": null,
@@ -6295,7 +6294,7 @@
       "budget": null,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-12-11",
+      "lastChange": "2026-12-20",
       "created": "2026-10-12",
       "verdict": "keep",
       "why": "1 live importer file(s)"
@@ -6359,11 +6358,11 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 94753,
+      "sizeGzip": 94730,
       "budget": 75000,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-20",
       "created": "2026-10-09",
       "verdict": "keep",
       "why": "44 live importer file(s)"
@@ -6389,7 +6388,7 @@
       "budget": 6000,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-20",
       "created": "2026-10-09",
       "verdict": "retire",
       "why": "no live importer, no paused importer, no filed need, no kept entry built on it"
@@ -6415,7 +6414,7 @@
       "budget": 900,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-20",
       "created": "2026-10-09",
       "verdict": "keep",
       "why": "a filed need (its repository left the organisation)"
@@ -6441,7 +6440,7 @@
       "budget": 2500,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-20",
       "created": "2026-10-09",
       "verdict": "retire",
       "why": "no live importer, no paused importer, no filed need, no kept entry built on it"
@@ -6470,7 +6469,7 @@
       "budget": 2000,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-20",
       "created": "2026-10-09",
       "verdict": "keep",
       "why": "4 live importer file(s)"
@@ -6496,7 +6495,7 @@
       "budget": 23000,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-20",
       "created": "2026-10-09",
       "verdict": "keep",
       "why": "a filed need (its repository left the organisation)"
@@ -6522,7 +6521,7 @@
       "budget": 13200,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-20",
       "created": "2026-10-09",
       "verdict": "keep",
       "why": "filed need folioviv#235"
@@ -6548,7 +6547,7 @@
       "budget": null,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-20",
       "created": "2026-10-09",
       "verdict": "retire",
       "why": "no live importer, no paused importer, no filed need, no kept entry built on it"
@@ -7702,7 +7701,7 @@
       "budget": null,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-10-29",
+      "lastChange": "2026-12-20",
       "created": "2026-10-13",
       "verdict": "keep",
       "why": "17 live importer file(s)"
