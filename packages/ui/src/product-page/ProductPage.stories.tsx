@@ -48,7 +48,9 @@ export const ScenesPhone: Story = {
   render: () => <ScenesExample />,
   parameters: { phone: true },
   play: async ({ canvasElement }) => {
-    if (!globalThis.matchMedia("(max-width: 47.99rem)").matches) return;
+    if (!globalThis.matchMedia("(max-width: 47.99rem)").matches) {
+      return;
+    }
     const canvas = within(canvasElement);
     await expect(canvas.getByAltText("The binder on a phone.")).toBeVisible();
     await expect(canvas.queryByAltText("The binder lists every document of the file.")).toBeNull();
@@ -61,7 +63,9 @@ export const ScenesPhone: Story = {
 export const ScenesDesktop: Story = {
   render: () => <ScenesExample />,
   play: async ({ canvasElement }) => {
-    if (globalThis.matchMedia("(max-width: 47.99rem)").matches) return;
+    if (globalThis.matchMedia("(max-width: 47.99rem)").matches) {
+      return;
+    }
     const canvas = within(canvasElement);
     await expect(canvas.getByAltText("The binder lists every document of the file.")).toBeVisible();
     await expect(canvas.queryByAltText("The binder on a phone.")).toBeNull();
