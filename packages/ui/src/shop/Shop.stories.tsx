@@ -66,6 +66,7 @@ export const SalonPage: Story = {
   render: () => <Page />,
   parameters: { viewportWidth: 1440 },
   play: async () => {
+    await expect(window.innerWidth).toBe(1440);
     await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
   },
 };
@@ -74,6 +75,7 @@ export const SalonPagePhone: Story = {
   render: () => <Page />,
   parameters: { phone: true, noOverflow: true },
   play: async () => {
+    await expect(window.innerWidth).toBe(390);
     await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
   },
 };
@@ -82,6 +84,7 @@ export const SalonPageTablet: Story = {
   render: () => <Page />,
   parameters: { viewportWidth: 768, noOverflow: true },
   play: async () => {
+    await expect(window.innerWidth).toBe(768);
     await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
   },
 };
@@ -92,6 +95,7 @@ export const SectionInNarrowContainer: Story = {
   render: () => <ContainerNarrow />,
   parameters: { viewportWidth: 1440 },
   play: async ({ canvasElement }) => {
+    await expect(window.innerWidth).toBe(1440);
     const list = canvasElement.querySelector("section ul") as HTMLElement;
     const columns = new Set([...list.children].map((li) => Math.round(li.getBoundingClientRect().left)));
     await expect(columns.size).toBe(1);
@@ -104,8 +108,12 @@ export const BookingStickyScrolled_: Story = {
   render: () => <BookingStickyScrolled />,
   parameters: { phone: true },
   play: async ({ canvasElement }) => {
+    await expect(window.innerWidth).toBe(390);
     window.scrollTo(0, document.documentElement.scrollHeight);
-    const bar = canvasElement.querySelector(".sticky") as HTMLElement;
-    await expect(Math.abs(bar.getBoundingClientRect().bottom - window.innerHeight)).toBeLessThanOrEqual(1);
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    await expect(window.scrollY).toBeGreaterThan(0);
+    const bar = (canvasElement.querySelector("[data-variant='sticky']") as HTMLElement).getBoundingClientRect();
+    await expect(bar.height).toBeGreaterThan(0);
+    await expect(Math.abs(bar.bottom - window.innerHeight)).toBeLessThanOrEqual(1);
   },
 };
