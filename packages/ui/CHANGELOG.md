@@ -1,5 +1,20 @@
 # @krizaka/ui
 
+## 5.11.0
+
+### Minor Changes
+
+- [#1184](https://github.com/krizaka/krizaka-ui/pull/1184) [`1c79936`](https://github.com/krizaka/krizaka-ui/commit/1c79936d705136d619386a513902faf7eff77321) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - Product page: a scene may carry an optional `phone` version (poster, sources, size, alt) that replaces the desktop one below 48 rem in the phone frame, and only the version shown is downloaded (`PhoneSwitch` in `@krizaka/ui/pausable-loop`). Nothing moves under the pointer any more: the hero's depth, the hover shadow, the press scale, the tilted frames and the perspective grid are gone, and the actions are `Button`s drawn as links.
+
+- [#1186](https://github.com/krizaka/krizaka-ui/pull/1186) [`bbf47b7`](https://github.com/krizaka/krizaka-ui/commit/bbf47b7da4f3f96ac487c3a4e22ce241f33a0e3a) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - Shop sections follow the width of their container, not of the window: each `.kz-shop-section` is a size container and its layout classes use container variants at the same widths (40, 48, 64 rem).
+
+### Patch Changes
+
+- [#1185](https://github.com/krizaka/krizaka-ui/pull/1185) [`0f0c07a`](https://github.com/krizaka/krizaka-ui/commit/0f0c07a5bcbac9ac1387fffd1efee6bf1ffda1b8) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - fix(native): `Screen` keeps a focused field above the keyboard on Android too (`behavior="padding"` on both platforms).
+- Updated dependencies []:
+  - @krizaka/tailwind@5.11.0
+  - @krizaka/tokens@5.11.0
+
 ## 5.10.0
 
 ### Minor Changes
