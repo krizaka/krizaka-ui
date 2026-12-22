@@ -24,6 +24,7 @@ export const meta = {
     examples: [
       { name: "cli", title: "Sovkora's CLI", description: "An article with its pages, breadcrumb, facts, contents and pager.", template: true, purpose: "explain", why: "A reader follows one article, always knowing where they are, what it covers and what comes next." },
       { name: "faq", title: "FAQ", description: "Questions as disclosures, each with a short answer, the contents beside them.", template: true, purpose: "explain", why: "A reader finds the one answer they came for without reading a page." },
+      { name: "sections", title: "Sections", description: "An article whose content sits in sections, with numbered steps.", template: true, purpose: "explain", why: "A reader follows steps in order, each section spaced like the prose around it." },
     ],
   },
 } satisfies ComponentMeta;
