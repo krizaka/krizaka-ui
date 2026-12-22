@@ -32,7 +32,7 @@ const specs = execFileSync("git", ["ls-files", "*.yaml", "*.yml"], { cwd: new UR
   .split("\n")
   .filter((file) => /(^|\/)(\.do|deploy)\/[^/]*\.ya?ml$/.test(file));
 
-test("no app spec of the repository builds with `corepack enable`", () => {
+test("no app spec of the repository builds with corepack enable", () => {
   assert.ok(specs.includes("apps/site/deploy/app.yaml"), "the site's app spec is found");
   for (const spec of specs) {
     assert.doesNotMatch(read(`../../../${spec}`), /corepack/, `${spec} must not call corepack`);
