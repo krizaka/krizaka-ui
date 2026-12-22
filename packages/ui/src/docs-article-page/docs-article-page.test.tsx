@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 
-import Sections from "../../registry/examples/docs-article-page/sections";
 import Example from "../../registry/examples/docs-article-page/cli";
+import Sections from "../../registry/examples/docs-article-page/sections";
 import { axeViolations } from "../test/axe";
 import { DocsArticlePage } from "./index";
 

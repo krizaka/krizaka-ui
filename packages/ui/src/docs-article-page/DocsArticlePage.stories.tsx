@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 
 import CliExample from "../../registry/examples/docs-article-page/cli";
-import SectionsExample from "../../registry/examples/docs-article-page/sections";
 import FaqExample from "../../registry/examples/docs-article-page/faq";
+import SectionsExample from "../../registry/examples/docs-article-page/sections";
 import { DocsArticlePage } from "./docs-article-page";
 
 /** Docs article page — a page template. Each story renders a named example, on a desktop and on a phone. */
