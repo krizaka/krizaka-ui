@@ -2,6 +2,7 @@
 // text input, the active option is pointed at by `aria-activedescendant`, the arrows walk the enabled options, Enter
 // picks, Escape closes. The caller renders the input and the options; this hook gives them their ARIA and keys.
 import * as React from "react";
+import { nextIndex } from "./roving";
 
 export type ListboxOptions = {
   /** How many options are shown. */
@@ -24,15 +25,10 @@ export function useListbox({ count, isDisabled = () => false, onPick, open, setO
   const active = open ? Math.min(chosen, count - 1) : -1;
   const optionId = (index: number) => `${id}-opt-${index}`;
 
-  const step = (from: number, delta: 1 | -1) => {
-    for (let i = 1; i <= count; i += 1) {
-      const next = (from + delta * i + count * 2) % count;
-      if (!isDisabled(next)) return next;
-    }
-    return -1;
-  };
-  const first = () => step(-1, 1);
-  const last = () => step(count, -1);
+  const move = (key: "ArrowDown" | "ArrowUp" | "Home" | "End", from: number) => nextIndex(key, from, count, { axis: "vertical", isDisabled }) ?? -1;
+  const step = (from: number, delta: 1 | -1) => move(delta > 0 ? "ArrowDown" : "ArrowUp", from);
+  const first = () => move("Home", -1);
+  const last = () => move("End", count);
 
   /** Keys of the text input. Returns `true` when the key was handled (the caller then does nothing else with it). */
   const onKeyDown = (event: React.KeyboardEvent): boolean => {

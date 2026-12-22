@@ -6,6 +6,7 @@ import * as React from "react";
 import { tv } from "tailwind-variants";
 
 import { BlockLink, type LinkComponent } from "../block-link";
+import { focusWithin } from "../roving";
 
 export const slotPicker = tv({
   slots: {
@@ -112,20 +113,6 @@ const addDays = (iso: string, days: number) => {
   return d.toISOString().slice(0, 10);
 };
 
-const focusables = (root: Element | null) => [...(root?.querySelectorAll<HTMLElement>("button:not(:disabled), a[href]") ?? [])];
-/** Arrows move focus inside one list of controls (`dir` -1/+1 on the arrows that follow the reading order). */
-function moveFocus(e: React.KeyboardEvent<HTMLElement>, keys: { prev: string[]; next: string[] }) {
-  let dir = 0;
-  if (keys.prev.includes(e.key)) dir = -1;
-  else if (keys.next.includes(e.key)) dir = 1;
-  if (!dir) return;
-  const items = focusables(e.currentTarget);
-  const at = items.indexOf(document.activeElement as HTMLElement);
-  if (at < 0) return;
-  e.preventDefault();
-  items[(at + dir + items.length) % items.length]?.focus();
-}
-
 /** Tappable free times by day: the day strip, then the day's chips (in parts of the day if asked) — links or toggles — and, with `week`, ← Today →. */
 export function SlotPicker({
   days,
@@ -190,7 +177,7 @@ export function SlotPicker({
   };
 
   const timeList = (slots: readonly PickerSlot[], name: string) => (
-    <ul className={s.times()} aria-label={name} onKeyDown={(e) => moveFocus(e, { prev: ["ArrowLeft", "ArrowUp"], next: ["ArrowRight", "ArrowDown"] })}>
+    <ul className={s.times()} aria-label={name} onKeyDown={(e) => focusWithin(e, { axis: "both", homeEnd: false })}>
       {slots.map((slot) => (
         <li key={slot.id}>
           {slot.href && !slot.disabled ? (
@@ -231,7 +218,7 @@ export function SlotPicker({
         <p className={s.empty()}>{emptyLabel}</p>
       ) : (
         <>
-          <div className={s.days()} role="group" aria-label={label} onKeyDown={(e) => moveFocus(e, { prev: ["ArrowLeft"], next: ["ArrowRight"] })}>
+          <div className={s.days()} role="group" aria-label={label} onKeyDown={(e) => focusWithin(e, { axis: "horizontal", homeEnd: false })}>
             {days.map((day) => (
               <button key={day.id} type="button" data-day="" aria-pressed={day.id === active.id} onClick={() => setDayId(day.id)} className={s.day()}>
                 <span className={s.dayName()}>{day.label}</span>

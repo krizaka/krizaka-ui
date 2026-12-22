@@ -12,6 +12,7 @@ import { tv } from "tailwind-variants";
 import { cn } from "../cn";
 import { ChevronGlyph } from "../glyphs";
 import type { BrandId } from "../marks/ProductLogo";
+import { focusWithin } from "../roving";
 
 export const railNav = tv({
   slots: {
@@ -115,21 +116,7 @@ function useWide() {
 }
 
 /** Moves the focus along the rail's items with the arrows (↑ ↓ on the rail, ← → on the tab bar; both always work), Home and End. */
-function moveFocus(event: React.KeyboardEvent<HTMLElement>) {
-  const keys: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
-  const step = keys[event.key];
-  if (step === undefined && event.key !== "Home" && event.key !== "End") return;
-  const items = [...event.currentTarget.querySelectorAll<HTMLElement>("[data-rail-item]")];
-  if (items.length === 0) return;
-  const here = items.findIndex((el) => el === document.activeElement || el.contains(document.activeElement));
-  let next: number;
-  if (event.key === "Home") next = 0;
-  else if (event.key === "End") next = items.length - 1;
-  else if (here < 0) next = step > 0 ? 0 : items.length - 1;
-  else next = (here + step + items.length) % items.length;
-  event.preventDefault();
-  items[next]?.focus();
-}
+const moveFocus = (event: React.KeyboardEvent<HTMLElement>) => focusWithin(event, { axis: "both", items: "[data-rail-item]" });
 
 /** The rail: a vertical column of icons on a desktop, a bottom tab bar on a phone. */
 export function RailNavRoot({

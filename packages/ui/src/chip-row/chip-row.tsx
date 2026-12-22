@@ -8,6 +8,7 @@ import { tv } from "tailwind-variants";
 
 import { TagMarker } from "../chip/tag-marker";
 import { chipVariants } from "../chip-link";
+import { focusWithin } from "../roving";
 
 export const chipRow = tv({
   slots: {
@@ -32,27 +33,13 @@ export type ChipRowProps = Omit<React.ComponentProps<"nav">, "aria-label"> & {
 };
 
 /** A scroll-snap row of chip links; wraps from `md`. Items: `ChipRow.Item`. */
-/** The chip a key moves to: Home and End are the ends, the arrows step one and stop at the ends. */
-function focusTarget(key: string, at: number, last: number): number {
-  if (key === "Home") return 0;
-  if (key === "End") return last;
-  return Math.min(last, Math.max(0, at + (key === "ArrowRight" ? 1 : -1)));
-}
-
 function ChipRowRoot({ label, hint, className, children, ...props }: Readonly<ChipRowProps>) {
   const id = React.useId();
   const list = React.useRef<HTMLUListElement>(null);
   const move = (event: React.KeyboardEvent<HTMLUListElement>) => {
-    const keys = ["ArrowLeft", "ArrowRight", "Home", "End"];
-    if (!keys.includes(event.key)) return;
-    const links = [...(list.current?.querySelectorAll<HTMLElement>("a[href],button:not([disabled])") ?? [])];
-    const at = links.indexOf(event.target as HTMLElement);
-    if (at < 0) return;
-    const last = links.length - 1;
-    const to = focusTarget(event.key, at, last);
-    event.preventDefault();
-    links[to]?.focus();
-    links[to]?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+    const to = focusWithin(event, { axis: "horizontal", wrap: false });
+    if (to === null) return;
+    (document.activeElement as HTMLElement | null)?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
   };
   return (
     <nav aria-label={label} aria-describedby={hint ? `${id}-hint` : undefined} className={s.root({ className })} {...props}>

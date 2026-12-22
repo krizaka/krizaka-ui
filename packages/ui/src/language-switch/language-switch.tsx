@@ -5,6 +5,7 @@ import * as React from "react";
 import { tv } from "tailwind-variants";
 
 import type { Language } from "./href";
+import { focusWithin } from "../roving";
 
 export const languageSwitch = tv({
   slots: {
@@ -105,16 +106,7 @@ export function LanguageSwitch({ label, current, languages, variant = "menu", li
           e.stopPropagation();
           close(true);
         }
-        if (open && (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Home" || e.key === "End")) {
-          e.preventDefault();
-          const all = links();
-          const at = all.indexOf(document.activeElement as HTMLElement);
-          const step = e.key === "ArrowDown" ? 1 : -1;
-          const stepped = (at + step + all.length) % all.length;
-          const edge = e.key === "End" ? all.length - 1 : stepped;
-          const next = e.key === "Home" ? 0 : edge;
-          all[next]?.focus();
-        }
+        if (open) focusWithin(e, { axis: "vertical", items: "[data-language]" });
       }}
       // Tab out of the switch closes it.
       onBlur={(e) => {
