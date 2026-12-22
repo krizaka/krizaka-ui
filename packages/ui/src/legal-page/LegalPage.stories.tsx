@@ -30,6 +30,6 @@ export const ClassMargin: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(getComputedStyle(canvas.getByText("Spaced.")).marginBottom).toBe("32px");
-    await expect(getComputedStyle(canvas.getByRole("list")).marginBottom).toBe("0px");
+    await expect(getComputedStyle(canvas.getByText("One").closest("ul") as Element).marginBottom).toBe("0px");
   },
 };
