@@ -28,6 +28,25 @@ describe("definitions and concepts", () => {
     assert.deepEqual(definitions(text), ["VideoCard", "TipModal", "buttonClass"]);
   });
 
+  it("skips a library factory called with a type argument, typed or not", () => {
+    assert.deepEqual(definitions("const Tabs = createBottomTabNavigator<TabParamList>();"), []);
+    assert.deepEqual(definitions("const Tabs = createBottomTabNavigator();"), []);
+    assert.deepEqual(definitions("const Stack = createNativeStackNavigator<Record<string, { id: number }>>();"), []);
+  });
+
+  it("still lists a real component named Tabs", () => {
+    assert.deepEqual(definitions("function Tabs() {}"), ["Tabs"]);
+  });
+
+  it("the report holds no Tabs duplicate for a typed navigator factory", () => {
+    const base = tree({
+      "products/verikora/apps/web/navigation/Tabs.tsx": "const Tabs = createBottomTabNavigator<TabParamList>();\nexport default Tabs;",
+    });
+    const report = inventory({ base });
+    const web = report.repos.find((r) => r.name === "verikora-web");
+    assert.deepEqual(web.findings.filter((f) => f.symbol === "Tabs"), []);
+  });
+
   it("gives a name to the most specific concept, by catalogue name or by suffix", () => {
     assert.equal(conceptOf("ConfirmIconButton").concept.id, "confirm");
     assert.equal(conceptOf("GlobalSearchModal").concept.id, "command");
