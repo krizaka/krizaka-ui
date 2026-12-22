@@ -37,9 +37,9 @@ import { buildReport } from "./docs-crawl-report.mjs";
 import {
   htmlDeclaresAnchor,
   isDeadLink,
-  isReservedExampleHost,
   isFailedResourceLine,
   isReactError,
+  isReservedExampleHost,
   isThirdPartyFrame,
   PERMISSIONS_POLICY,
   THIRD_PARTY_FRAME,
