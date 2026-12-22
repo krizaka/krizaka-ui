@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { nextIndex } from "./roving";
 
 const both = { axis: "both" } as const;

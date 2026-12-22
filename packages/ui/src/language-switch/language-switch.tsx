@@ -4,8 +4,8 @@
 import * as React from "react";
 import { tv } from "tailwind-variants";
 
-import type { Language } from "./href";
 import { focusWithin } from "../roving";
+import type { Language } from "./href";
 
 export const languageSwitch = tv({
   slots: {

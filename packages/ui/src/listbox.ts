@@ -2,6 +2,7 @@
 // text input, the active option is pointed at by `aria-activedescendant`, the arrows walk the enabled options, Enter
 // picks, Escape closes. The caller renders the input and the options; this hook gives them their ARIA and keys.
 import * as React from "react";
+
 import { nextIndex } from "./roving";
 
 export type ListboxOptions = {
