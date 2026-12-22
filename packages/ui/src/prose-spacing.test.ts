@@ -11,8 +11,12 @@ function componentsLayer(): string {
     let i = (m.index ?? 0) + m[0].length;
     const start = i;
     while (depth > 0 && i < css.length) {
-      if (css[i] === "{") depth += 1;
-      if (css[i] === "}") depth -= 1;
+      if (css[i] === "{") {
+        depth += 1;
+      }
+      if (css[i] === "}") {
+        depth -= 1;
+      }
       i += 1;
     }
     out.push(css.slice(start, i - 1));
