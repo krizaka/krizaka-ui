@@ -62,11 +62,30 @@ describe("finish", () => {
     expect(worse.problems[0]).toMatch(/^a11y a \(serious\): 3 > baseline 2; e\.g\. /);
     expect(finish(crawl(f("a", ".1"), f("a", ".2")), { baseline: path, update: true }).notes.join()).toContain("written");
 
-    const better = finish(crawl(f("a", ".1")), { baseline: path });
-    expect(better.problems).toEqual([]);
-    expect(better.notes.join()).toContain("--a11y-update");
     finish(crawl(f("a", ".1")), { baseline: path, update: true });
     expect(JSON.parse(readFileSync(path, "utf8")).rules.a.count).toBe(1);
+  });
+
+  it("a gain fails the check", () => {
+    const path = file();
+    writeFileSync(path, JSON.stringify({ app: "demo", rules: { a: { impact: "serious", count: 2 } } }));
+    const c = new A11yCollector("demo");
+    c.add({ route: "/", theme: "dark" }, [f("a", ".1")]);
+    const out = finish(c, { baseline: path, update: false, init: false });
+    expect(out.problems).toEqual(["a11y baseline too high, a: 2 -> 1 (rerun with --a11y-update to lower it)"]);
+    expect(JSON.parse(readFileSync(path, "utf8")).rules.a.count).toBe(2);
+  });
+
+  it("the update run lowers the baseline", () => {
+    const path = file();
+    writeFileSync(path, JSON.stringify({ app: "demo", rules: { a: { impact: "serious", count: 2 }, b: { impact: "minor", count: 1 } } }));
+    const c = new A11yCollector("demo");
+    c.add({ route: "/", theme: "dark" }, [f("a", ".1"), f("b", ".1", "minor"), f("b", ".2", "minor")]);
+    const out = finish(c, { baseline: path, update: true, init: false });
+    const rules = JSON.parse(readFileSync(path, "utf8")).rules;
+    expect(rules.a.count).toBe(1);
+    expect(rules.b.count).toBe(1);
+    expect(out.problems).toHaveLength(1);
   });
 
   it("reads the flags of the command line, and a missing baseline is empty", () => {
