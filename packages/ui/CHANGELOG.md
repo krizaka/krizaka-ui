@@ -1,5 +1,14 @@
 # @krizaka/ui
 
+## 5.11.1
+
+### Patch Changes
+
+- [#1191](https://github.com/krizaka/krizaka-ui/pull/1191) [`ae09357`](https://github.com/krizaka/krizaka-ui/commit/ae09357f90cd40c030aaa80b596ff16b5cef1253) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - fix(prose): headings, paragraphs and numbered steps keep their spacing inside `<section>`s of an article, and a margin class set by a product still wins.
+- Updated dependencies []:
+  - @krizaka/tailwind@5.11.1
+  - @krizaka/tokens@5.11.1
+
 ## 5.11.0
 
 ### Minor Changes
