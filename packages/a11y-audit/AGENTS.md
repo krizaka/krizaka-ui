@@ -14,6 +14,8 @@
 - Node only, no browser bundle; the page is typed structurally (`evaluate`), so `playwright` and `playwright-core` both fit.
 - Counting unit: one failing node per rule, route, theme and normalised selector (never per width). Changing it is breaking: every baseline moves.
 
+- **The ratchet runs both ways.** A plain run fails on a new violation and on a gain (a baseline higher than the count: it names the rule and both counts). `--a11y-update` rewrites the baseline with `lowered` (never raises, a new violation still fails); `--a11y-init` records today's counts once.
+
 ## 3. Quality gates
 
 - `pnpm turbo run check --filter=@krizaka/a11y-audit`: ESLint and `tsc`, tests (Vitest; the axe wrapper is proved in real Chromium, installed by `pretest`), build, size, publint + attw.
