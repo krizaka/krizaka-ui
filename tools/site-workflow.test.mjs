@@ -3,7 +3,10 @@
 // request and in the merge queue. The site's address is written once, in apps/site/lib/urls.ts: the workflows read it
 // through apps/site/scripts/site-url.mjs, never as a literal.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { chmodSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, it } from "node:test";
 
 const read = (name) => readFileSync(new URL(`../.github/workflows/${name}`, import.meta.url), "utf8");
@@ -32,6 +35,16 @@ describe("site.yml", () => {
 
   it("never passes NODE_OPTIONS through build-env: GitHub refuses it in $GITHUB_ENV (krizaka-internal#8013)", () => {
     assert.doesNotMatch(site, /build-env:[^\n]*NODE_OPTIONS/);
+  });
+
+  it("gives the build its 6 GB heap when the org workflow runs the command in bash (krizaka-internal#8013)", () => {
+    const command = site.match(/build-command: (.+)\n/)[1];
+    const bin = mkdtempSync(join(tmpdir(), "site-build-"));
+    writeFileSync(join(bin, "pnpm"), '#!/bin/sh\nprintf "%s" "$NODE_OPTIONS"\n');
+    chmodSync(join(bin, "pnpm"), 0o755);
+    const env = { PATH: `${bin}:/usr/bin:/bin`, BUILD_COMMAND: command };
+    const seen = execFileSync("bash", ["-euo", "pipefail", "-c", 'bash -euo pipefail -c "$BUILD_COMMAND"'], { env, encoding: "utf8" });
+    assert.equal(seen, "--max-old-space-size=6144");
   });
 
   it("takes the custom domain from the site's one address", () => {
