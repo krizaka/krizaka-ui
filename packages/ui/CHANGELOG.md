@@ -1,5 +1,22 @@
 # @krizaka/ui
 
+## 5.12.0
+
+### Minor Changes
+
+- [#1201](https://github.com/krizaka/krizaka-ui/pull/1201) [`84262a9`](https://github.com/krizaka/krizaka-ui/commit/84262a9aefbfa43106b352bb9ea85e996ec42ea4) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - The six marks of the 2026-12 family (krizaka-internal#7459): Krizaka (the quill and nib), Kridoc (the crane K), Krizaka Agents (the weaver's A, new id `agents` in `ProductLogo`, `ProductMark` and `MarkId`), Sovkora (the bird of the O), Verikora (the V bird) and Folioviv (the F hummingbird), each drawn from its chosen SVG on the web and on native, in light and in dark, with a small drawing below 32 px. The family frame (orbit, ring, halo, core) is gone; `animated` is now a slow breath of the whole mark. New prop `theme` (`"light" | "dark"`) pins one theme's colours; without it a mark follows the page's color-scheme. The native `neutral` prop no longer has an effect (deprecated). The release's brand export publishes the six marks at their stable CDN URLs (`brand/<id>/…`), `agents` included; the favicon is the small drawing. `BRAND.md` describes the new family.
+
+- [#1173](https://github.com/krizaka/krizaka-ui/pull/1173) [`ffbf0bb`](https://github.com/krizaka/krizaka-ui/commit/ffbf0bbf6f8ba65816aa391133a0d5f1c945e04d) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - Four work-page templates fed by props only: a list page on `DataTable` with its empty and error states, a detail page on `DetailLayout`, an empty page on `EmptyState` and an error page on `ErrorPage`.
+
+### Patch Changes
+
+- [#1199](https://github.com/krizaka/krizaka-ui/pull/1199) [`87d73d6`](https://github.com/krizaka/krizaka-ui/commit/87d73d684a6b7bb214c4641355ef6273d9115197) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - fix(site-footer): the every-site example links each developer site's « Source code » to its real repository (`siteById(id).repo`), not an address put together from the site's id that answers 404.
+
+- [#1200](https://github.com/krizaka/krizaka-ui/pull/1200) [`ce1c0ae`](https://github.com/krizaka/krizaka-ui/commit/ce1c0aeb72b26d1b480827efb85c6aa7e9eaa83d) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - fix(templates): the list page template wears `PageHeader` (the library's page title) and offers its create action in its empty state; the empty and error templates take the product's mark (`icon`, `mascot`); the detail template's status tone is `BadgeVariants["tone"]`; every page template that hands an event handler declares `"use client"`.
+- Updated dependencies [[`84262a9`](https://github.com/krizaka/krizaka-ui/commit/84262a9aefbfa43106b352bb9ea85e996ec42ea4)]:
+  - @krizaka/tokens@5.12.0
+  - @krizaka/tailwind@5.12.0
+
 ## 5.11.1
 
 ### Patch Changes
