@@ -1,10 +1,17 @@
 import { useId } from "react";
 
+import type { MarkTheme } from "./drawing";
+
 export interface MarkProps {
-  /** Width and height in pixels. */
+  /** Width and height in pixels; below 32 the mark draws its small drawing. */
   size?: number;
-  /** Orbit, pulse and shimmer. Off with `false`; always off under prefers-reduced-motion. */
+  /** A slow breath of the whole mark (a loader, a splash). Off with `false`; always off under prefers-reduced-motion. */
   animated?: boolean;
+  /**
+   * The colours of one theme, pinned (an export, an email, a surface that keeps one theme). Without it the mark follows
+   * the page: the color-scheme `@krizaka/tokens` sets on `:root`, `.theme-dark` and `.theme-light`.
+   */
+  theme?: MarkTheme;
   /** An accessible name (the mark becomes an image); without it the mark is decorative. */
   title?: string;
   className?: string;
@@ -20,21 +27,3 @@ export function useIds<K extends string>(prefix: string, keys: readonly K[]): Re
 }
 
 export const a11y = (title?: string) => (title ? { role: "img" as const, "aria-label": title } : { "aria-hidden": true as const });
-
-/** `#rrggbb` + an opacity → `#rrggbbaa` (a brand colour in a CSS shadow). */
-export const withAlpha = (hex: string, opacity: number) => `${hex}${Math.round(opacity * 255).toString(16).padStart(2, "0")}`;
-
-/**
- * The family's motion (web), for a mark whose classes start with `prefix`: `<prefix>-orbit` turns the dashed orbit and
- * its node, `<prefix>-core` makes the lit core breathe (a shadow in the brand colour). Still under prefers-reduced-motion.
- */
-export const familyMotion = (prefix: string, { spin, breath, color, low, high }: { spin: number; breath: number; color: string; low: number; high: number }) => `
-.${prefix}-orbit { transform-origin: 200px 200px; animation: ${prefix}-orbit ${spin}s linear infinite; }
-.${prefix}-core { transform-box: fill-box; transform-origin: center; animation: ${prefix}-core ${breath}s ease-in-out infinite; }
-@keyframes ${prefix}-orbit { to { transform: rotate(360deg); } }
-@keyframes ${prefix}-core {
-  0%, 100% { filter: drop-shadow(0 0 6px ${withAlpha(color, low)}); opacity: .92; }
-  50% { filter: drop-shadow(0 0 16px ${withAlpha(color, high)}); opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) { .${prefix}-orbit, .${prefix}-core { animation: none; } }
-`;

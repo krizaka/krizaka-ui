@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The brand exports of the Krizaka family and the default profile pictures, generated from the code of @krizaka/ui —
-// never drawn by hand: the marks and logos (KrizakaLogo, SovkoraLogo, VerikoraLogo, FoliovivLogo through
-// ProductLogo) rendered to SVG and PNG, the avatar and social-preview images composed from them, and the default avatars
+// never drawn by hand: the six marks of the family (ProductLogo: krizaka, kridoc, agents, sovkora, verikora, folioviv),
+// each theme in its own colours, rendered to SVG and PNG, the avatar and social-preview images composed from them, and the default avatars
 // of `@krizaka/ui/avatar` (defaultAvatarSvg) rendered to SVG and WebP. They are the media library of Bunny Storage:
 //
 //   brand/<brand>/…                       logo + mark, SVG, PNG 256/512/1024 on transparent, dark & light, avatar, social preview
@@ -35,7 +35,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const UI = resolve(HERE, "../packages/ui");
 const TOKENS_CSS = resolve(HERE, "../packages/tokens/dist/tokens.css");
 
-export const BRANDS = ["krizaka", "sovkora", "verikora", "folioviv", "kridoc"]; // kridoc: Kridoc, the managed storage (krizaka-internal#2035)
+export const BRANDS = ["krizaka", "sovkora", "verikora", "folioviv", "kridoc", "agents"]; // kridoc: Kridoc, the managed storage (krizaka-internal#2035); agents: Krizaka Agents (krizaka-internal#7459)
 export const THEMES = ["dark", "light"];
 export const LOGO_SIZES = [64, 256, 512, 1024];
 /** The stable public names (krizaka/krizaka-ui#217), on top of the library: lockup = the whole logo, favicon.svg, og-mark.png. */
@@ -56,14 +56,10 @@ export const STYLE_BLOCK = /<style>[\s\S]*?<\/style>/g;
 export const TOKEN_WITH_FALLBACK = /var\((--kz-[a-z0-9-]+),\s*color-mix\([^)]*\)\)/g;
 /** ` width="…"` or ` height="…"`: a size attribute, wherever it is. */
 export const SIZE_ATTRIBUTE = /\s(?:width|height)="[^"]*"/g;
+/** The opening tag of the file's root `<svg …>`: its own size is replaced, never the sizes inside (a mask's box). */
+export const ROOT_TAG = /^<svg\b[^>]*>/;
 /** ` aria-hidden="true"`: the marker React puts on a decorative logo. */
 export const ARIA_HIDDEN = / aria-hidden="true"/;
-/** The orbit of the logo: a `<circle>` with a dash pattern (open or self-closing). */
-export const DASHED_CIRCLE = /<circle\b[^>]*\bstroke-dasharray="[^"]*"[^>]*(?:\/>|><\/circle>)/g;
-/** The halo of the logo: a `<circle>` at 35 % opacity. */
-export const FAINT_CIRCLE = /<circle\b[^>]*\bopacity="\.35"[^>]*(?:\/>|><\/circle>)/g;
-/** `viewBox="x y w h"`: the four numbers are captured. */
-export const VIEW_BOX = /viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"/;
 /** The opening `<svg ` of a file. */
 export const SVG_OPEN = /^<svg /;
 /** The `<svg x="15%" y="15%" width="…" height="…"` the avatar nests; its pixel size is replaced. */
@@ -122,25 +118,7 @@ export function standalone(svg, tokens, size) {
       if (!tokens[name]) throw new Error(`the theme has no ${name}`);
       return hslToRgba(tokens[name]);
     })
-    .replace(SIZE_ATTRIBUTE, "")
-    .replace("<svg ", `<svg width="${size}" height="${size}" `)
-    .replace(ARIA_HIDDEN, "");
-}
-
-/**
- * The emblem alone, for the `mark` files: the logo's orbit and ring are cut by the crop into stray arcs at the corners,
- * so they go, and the viewBox gains a margin so a stroke never touches the edge of the image.
- */
-export function emblem(svg, margin = 0.06) {
-  return svg
-    .replace(DASHED_CIRCLE, "")
-    .replace(FAINT_CIRCLE, "")
-    .replace(VIEW_BOX, (_, x, y, w, h) => {
-      const [X, Y, W, H] = [x, y, w, h].map(Number);
-      const mx = W * margin;
-      const my = H * margin;
-      return `viewBox="${+(X - mx).toFixed(2)} ${+(Y - my).toFixed(2)} ${+(W + 2 * mx).toFixed(2)} ${+(H + 2 * my).toFixed(2)}"`;
-    });
+    .replace(ROOT_TAG, (root) => root.replace(SIZE_ATTRIBUTE, "").replace("<svg ", `<svg width="${size}" height="${size}" `).replace(ARIA_HIDDEN, ""));
 }
 
 /** The files of one brand folder, relative to `brand/<brand>/` (the contract of the library). */
@@ -240,9 +218,9 @@ export function assertDistinctMarks(files) {
   }
 }
 
-/** The official marks (the brand folder's `marques/svg`), kept as test fixtures: brand id → theme → file. */
-export const OFFICIAL_MARKS = { kridoc: { dark: "kridoc-embleme-sombre.svg", light: "kridoc-embleme-clair.svg" } };
-const OFFICIAL_DIR = resolve(HERE, "fixtures/brand-official");
+/** The chosen SVG of each mark and theme (krizaka-internal#3845), kept beside the code that draws it: brand id → theme → file. */
+export const OFFICIAL_MARKS = Object.fromEntries(BRANDS.map((id) => [id, { dark: `${id}-dark.svg`, light: `${id}-light.svg` }]));
+const OFFICIAL_DIR = resolve(UI, "src/marks/official");
 /** The shape data of an SVG: every path `d`, every circle `cx cy r`. */
 const SHAPE = /\sd="([^"]+)"|\scx="([^"]+)"\scy="([^"]+)"\sr="([^"]+)"/g;
 export const shapesOf = (svg) => [...svg.matchAll(SHAPE)].map((m) => m[1] ?? `${m[2]},${m[3]},${m[4]}`);
@@ -292,27 +270,29 @@ export async function build() {
   const k = await load();
   const out = new Map();
   const png = (svg, w, h = w) => k.sharp(Buffer.from(svg), { density: 384 }).resize(w, h, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
-  // ProductLogo draws every brand, Kridoc's crane included (mark C, krizaka-internal#3839).
-  const markup = (brand, size) => k.renderToStaticMarkup(k.react.createElement(k.ProductLogo, { id: brand, size, animated: false }));
+  // ProductLogo draws every mark of the family, in the colours of the theme it is pinned to (krizaka-internal#7459).
+  const markup = (brand, size, theme) => k.renderToStaticMarkup(k.react.createElement(k.ProductLogo, { id: brand, size, theme, animated: false }));
+  // A mark on the family's dark surface, full-bleed square (the platform rounds it): the account avatar, the tab icon.
+  const onInk = (mark, s) => `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 100 100"><rect width="100" height="100" fill="${INK}"/>${mark.replace(SVG_OPEN, '<svg x="15%" y="15%" ').replace(NESTED_MARK_BOX, '<svg x="15" y="15" width="70" height="70"')}</svg>`;
 
   for (const brand of BRANDS) {
     const dir = `brand/${brand}`;
     const svgs = {};
     for (const theme of THEMES) {
-      svgs[`logo-${theme}`] = standalone(markup(brand, 400), k.themes[theme], 400); // ≥ 48 px: the whole logo, orbit and halo
-      svgs[`mark-${theme}`] = standalone(emblem(markup(brand, 32)), k.themes[theme], 400); // < 48 px: the family's crop, the emblem alone
+      // The 2026-12 marks have no frame (no orbit, ring or halo): the logo and the mark are the same full drawing.
+      svgs[`logo-${theme}`] = standalone(markup(brand, 400, theme), k.themes[theme], 400);
+      svgs[`mark-${theme}`] = standalone(markup(brand, 400, theme), k.themes[theme], 400);
     }
     for (const [name, svg] of Object.entries(svgs)) {
       out.set(`${dir}/${name}.svg`, Buffer.from(`${svg}\n`));
       if (name.startsWith("logo-")) out.set(`${dir}/${name.replace("logo-", "lockup-")}.svg`, Buffer.from(`${svg}\n`));
       for (const size of LOGO_SIZES) out.set(`${dir}/${name}-${size}.png`, await png(svg, size));
     }
-    // The avatar of an account (GitHub, npm, social): the mark on the family's dark surface, full-bleed square — the platform rounds it.
-    const markDark = svgs["mark-dark"].replace(SVG_OPEN, '<svg x="15%" y="15%" ');
-    const avatarSvg = (s) => `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 100 100"><rect width="100" height="100" fill="${INK}"/>${markDark.replace(NESTED_MARK_BOX, '<svg x="15" y="15" width="70" height="70"')}</svg>`;
-    for (const s of AVATAR_SIZES) out.set(`${dir}/avatar-${s}.png`, await png(avatarSvg(s), s));
-    // favicon.svg: the emblem on the family's dark surface (legible in any tab); og-mark.png: the same, 1200×630 for Open Graph.
-    out.set(`${dir}/favicon.svg`, Buffer.from(`${avatarSvg(100).replace(SQUARE_100, "").replace("<rect ", '<rect rx="22" ')}\n`));
+    // The avatar of an account (GitHub, npm, social): the mark on the family's dark surface.
+    for (const s of AVATAR_SIZES) out.set(`${dir}/avatar-${s}.png`, await png(onInk(svgs["mark-dark"], s), s));
+    // favicon.svg: the small drawing (a tab shows it at 16 px) on the family's dark surface; og-mark.png: the mark, 1200×630 for Open Graph.
+    const smallDark = standalone(markup(brand, 16, "dark"), k.themes.dark, 400);
+    out.set(`${dir}/favicon.svg`, Buffer.from(`${onInk(smallDark, 100).replace(SQUARE_100, "").replace("<rect ", '<rect rx="22" ')}\n`));
     // The tab, home-screen and manifest icons of every site, from the same favicon.svg (krizaka-com: a site's icons are these files, never redrawn).
     const faviconSvg = out.get(`${dir}/favicon.svg`).toString();
     for (const [name, size] of FAVICON_PNGS) out.set(`${dir}/${name}`, await png(faviconSvg.replace("<svg ", `<svg width="${size}" height="${size}" `), size));
@@ -320,7 +300,7 @@ export async function build() {
     const ogMarkY = (OG.height - 360) / 2;
     const ogMarkEmbed = `<svg x="${ogMarkX}" y="${ogMarkY}" width="360" height="360"`;
     out.set(`${dir}/og-mark.png`, await png(`<svg xmlns="http://www.w3.org/2000/svg" width="${OG.width}" height="${OG.height}" viewBox="0 0 ${OG.width} ${OG.height}"><rect width="${OG.width}" height="${OG.height}" fill="${INK}"/>${svgs["mark-dark"].replace(LOGO_ROOT_400, ogMarkEmbed)}</svg>`, OG.width, OG.height));
-    // The social preview: the whole logo, large, on the dark surface lit by the brand's halo.
+    // The social preview: the whole logo, large, on the family's dark surface.
     const { width: W, height: H } = SOCIAL;
     const logo = svgs["logo-dark"].replace(LOGO_ROOT_400, `<svg x="${(W - 600) / 2}" y="${(H - 600) / 2}" width="600" height="600"`);
     out.set(`${dir}/social-preview-${W}x${H}.png`, await png(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${INK}"/>${logo}</svg>`, W, H));

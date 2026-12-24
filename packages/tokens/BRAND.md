@@ -69,28 +69,33 @@ Utilities (`@krizaka/tailwind`): `bg-accent`, `text-on-accent`, `text-fg-accent`
 
 ## 2. Marks — one family
 
-Krizaka and Sovkora share one mark grammar (2.0.0-beta.5; before and
-after in Storybook, *Brand/Evolution*):
+The family of 2026-12 (krizaka-internal#3845, chosen by the founder on 2026-12-20; shipped by krizaka-internal#7459 after
+his « A : les 6 maintenant » of 2026-12-22): **each animal is its letter**, drawn flat, with no frame — no orbit, ring,
+halo or core. Each mark has a light and a dark drawing (the same shapes, its own colours for each theme) and a **small
+drawing** for 16 and 24 px (heavier strokes, fewer details); from 32 px the full drawing.
 
-- a **400 × 400** frame, a **dashed orbit** (r 160) that turns, a **ring** (r 134), a halo in the brand colour;
-- **one bold emblem** (stroke 22 or solid shapes of the same weight) drawn as an *open* figure;
-- a **bright core** (Krizaka's blue core and node, Sovkora's core) that breathes;
-- below **48 px** the view box crops to the emblem and the halo is dropped (navigation, tab bars).
-
-| Mark | Emblem | Change and reason |
+| Mark | Drawing | Colours (light → dark) |
 | :-- | :-- | :-- |
-| Krizaka | An **ink** hexagonal shield, open at its upper-right vertex where a **blue node** breaks out, around a blue core. | Before: hairline strokes and five hard-coded blues that vanished below 48 px and did not crop. Now the weight, crop and grammar of the family; ink + one blue, the brand palette. |
-| Sovkora | Three **solid** hexagonal shards in the brand's orange gradient, orbiting a core. | Before: two grey outlines and one amber, 3.5-unit strokes — the mark read grey and thin next to the family. Same idea, now solid, with the family's crop. **2.1.0:** amber (`#b45309 → #f59e0b`, hues 26 → 38) becomes the brand's orange — deep orange `hsl(26 90.5% 37.1%)` #b45309 → orange `hsl(26 92% 45%)` #dc6509, one hue: the old light stop was the warning's hue and read at 2:1 on a light page; every stop now reads ≥ 3:1 on surfaces 0–2 in dark and light (a test). |
-| Verikora | **The watch**: the owl — the bird that reads documents and knows faces — as two lenses at the family stroke under **one calm brow** (two soft curves, never a sharp V: attentive, not stern), its pupils glancing down the line it reads; the pupils are the lit cores and breathe. One node, a page, rides the orbit. | New (5th product, 2026-10). Ink `hsl(232 50% 55%)` #5362c6 → indigo `hsl(248 50% 58%)` #6d5ec9, every stop ≥ 3:1 on surfaces 0–2 in dark and light (a test). **2026-10-17:** the page and magnifier (clip-art) gave way to the owl. |
-| Folioviv | **The cut log**: a **solid** forest-green log seen end-on, its year rings in light, cut at 45° by the beaver — the cut is the Krizaka chamfer, its fresh face in **copper** — and a copper heart that breathes: a shop built ring by ring. One node, a coin, rides the orbit. | New (2026-10). Forest `hsl(140 48% 34%)` and copper `hsl(22 60% 46%)`, each ≥ 3:1 on surfaces 0–2 in dark and light (a test), kept apart. Mascot: **the beaver**, the artisan. **2026-10-17:** the shop front (awning, windows, door) gave way to the cut log. |
+| Krizaka | A quill whose tip is a pen nib, with a red ink dot (`krizaka-a-nb2-1`, drawn thinner). | Two blues `#192649`, `#1e3e64` → `#5679b4`, `#7fa6d8`; the dot `#b7343a` → `#e3605f`. |
+| Kridoc | The crane K, lightly refined: the neck curving to the head, the beak open to the left, the two wings of the K. | Sapphire `#2c6ae8`, the lower wing `#2355ba`, in both themes. |
+| Krizaka Agents | The weaver is the A: its legs, its head and beak at the apex, its strand the crossbar, passing over the legs. | Gold `#8c6e21`, shade `#64501a` → `#c9a24a`, `#8c6e21`; the eye white → the page's dark. |
+| Sovkora | A long-beaked bird whose body closes into the O of sOvkora (`sovkora-b-nb2-1`). | Orange `#d56615`, deep `#a8480c` → `#ee7f2c`, `#c65f14`. |
+| Verikora | The V with a long-beaked bird (`verikora-pro-1`). | Ink `#2a2766`, indigo `#464eb9` → `#5258c4`, `#8189ee`. |
+| Folioviv | The F with a hummingbird, its beak pointing left from the top bar (`folioviv-nb2-1`). | Forest `#397849`, wing `#25582f` → `#5fae72`, `#3d8a50`. |
+
+The colours are the drawings' own, chosen with them: they live in each mark's geometry beside its shapes, never in a
+component, and `marks.test.tsx` holds every drawing — shapes and colours, light, dark and small — to its chosen SVG
+(`packages/ui/src/marks/official/`). On the web a mark follows the page's theme through `light-dark()` on the
+color-scheme the tokens set (`:root`, `.theme-dark`, `.theme-light`), or a pinned `theme`; on native, `useTheme().scheme`.
+`animated` is a slow breath of the whole mark (a loader, a splash), still under reduced motion. The brand palettes'
+`marks.<id>` gradients of `@krizaka/tokens` stay what they key (palettes, charts); the marks no longer read them.
 
 **`WuSamaMark`** (web, `@krizaka/ui`) is not a product's mark but the founder's byline mark — Oussama's nickname, Wu-sama: a gold W of five straight legs inside the Krizaka hexagon, split at its top and bottom vertices, a small ink node at the middle summit. It is **an original mark, inspired by, not derived from** the culture its name nods to: built from the hexagon's own measures (`wu-sama-geometry.ts`, with tests that pin them), never from the Wu-Tang Clan's registered logo (no bat-wing W, no curve, no black-and-yellow copy). Ink on the host's text role, one fixed mid-tone amber `hsl(40 94% 37%)` (≥ 3:1 on both themes' surfaces), no motion. The company and the official accounts keep `KrizakaLogo`.
 
-Web: `KrizakaLogo`, `SovkoraLogo`, `VerikoraLogo`, `FoliovivLogo`, `ProductLogo id` (`@krizaka/ui`). Native: `KrizakaMark`,
-`SovkoraMark`, `VerikoraMark`, `FoliovivMark`, `ProductMark id` (`@krizaka/ui/native`). The geometry is shared
-(`packages/ui/src/marks/*-geometry.ts`); the emblem gradients are **brand tokens** — `$extensions["com.krizaka"].mark` of
-each `src/brands/<id>.brand.json`, exported as `marks.<id>` (`@krizaka/tokens`, `/native`) — read by the geometry, never
-copied. A mark is the same in both themes: its stops are chosen to read on dark and light pages.
+Web: `KrizakaLogo`, `SovkoraLogo`, `VerikoraLogo`, `FoliovivLogo`, `ProductLogo id` (`@krizaka/ui`; `kridoc` and `agents`
+through `ProductLogo` only). Native: `KrizakaMark`, `SovkoraMark`, `VerikoraMark`, `FoliovivMark`, `ProductMark id`
+(`@krizaka/ui/native`). The geometry is shared (`packages/ui/src/marks/*-geometry.ts`); the CDN files
+(`brand/<id>/mark-{light,dark}.svg`, `tools/export-brand.mjs`) are rendered from it, each declared in `tools/brand-marks.json`.
 
 ## 3. Icons — the signature
 

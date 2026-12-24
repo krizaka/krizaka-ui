@@ -12,7 +12,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Orbit and breath on (they stop under prefers-reduced-motion). */
+/** The breath on (still under prefers-reduced-motion). */
 export const Animated: Story = {};
 
 /** Still: `animated={false}`. */
@@ -21,5 +21,5 @@ export const Still: Story = { args: { animated: false } };
 /** Named: an image for assistive technology. */
 export const WithTitle: Story = { args: { title: "Folioviv" } };
 
-/** The small size used in navigation. */
+/** The small size used in navigation: below 32 px, the mark's small drawing. */
 export const Small: Story = { args: { size: 24 } };

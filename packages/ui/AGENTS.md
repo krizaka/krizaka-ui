@@ -28,10 +28,10 @@
   (FlashList v2 and `@krizaka/query`: `List` + `useInfiniteList`, the app's QueryClient context) and `./native/form` (the forms of `./form` on the native fields; TanStack Form is a dependency); they import the
   platform through `@krizaka/ui/native` (one theme context). Jest and Storybook render them on stand-ins
   (`src/native/mocks`).
-- The **brand layer shared by every Krizaka product**: the animated marks (`KrizakaLogo`, `SovkoraLogo`,
-  `VerikoraLogo`, `FoliovivLogo`, `ProductLogo`; native `KrizakaMark`, `SovkoraMark`, `VerikoraMark`, `FoliovivMark`, `ProductMark`;
-  shared geometry (`marks/*-geometry.ts`, colours tested against the brand themes of `@krizaka/tokens`, see its
-  `BRAND.md`), and the **Krizaka motion signature** (`motion.css`, `./motion`: `MotionObserver` — reveal, off-screen
+- The **brand layer shared by every Krizaka product**: the six marks of the family (`KrizakaLogo`, `SovkoraLogo`,
+  `VerikoraLogo`, `FoliovivLogo`, `ProductLogo` with `kridoc` and `agents`; native `KrizakaMark`, `SovkoraMark`, `VerikoraMark`,
+  `FoliovivMark`, `ProductMark`); shared geometry (`marks/*-geometry.ts`, each held to its chosen SVG in `marks/official/`
+  by `marks/marks.test.tsx`, see `@krizaka/tokens`' `BRAND.md`), and the **Krizaka motion signature** (`motion.css`, `./motion`: `MotionObserver` — reveal, off-screen
   pause, settle, spotlight, magnetism — and `RotatingWord`; the section backdrop's layers; the loader glyph).
 - The **shop page family** (ADR-007, `krizaka-internal docs/adr/krizaka-ui/ADR-007-shop-composer.md`): `shop` (the document of a shop's public page — `shopPageSchema`, `defineSection`, `migrateShopPage`, the 13 section types and their variants, the starter documents, the frame `ShopFrame` / `ShopSection`, the page's half of the preview bridge), one server entry per section type (`shop/hero`, `shop/services` — **`menu`, the compact price board, is the default** —, `shop/booking`, `shop/gallery`, `shop/video`, `shop/reviews`, `shop/bulletin`, `shop/team`, `shop/visit`, `shop/story`, `shop/social`, `shop/faq`, `shop/policies`), `shop/map-gate` (client: the map behind a button on a phone), `shop/demo` (two fictional shops, demo data only) and `shop-composer` (client: our own editor — never imported by a public entry, a test says so). Sections receive resolved data and never fetch; a photo appears once per page; a platform's media and the map on a phone request nothing before a click. The look presets are data in `@krizaka/tokens` (`shop-presets`).
 - Nothing product-specific: a product's components live in its own design system (`@krizaka/sovkora-design-system`), which builds on this package.

@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { assertDistinctMarks, assertMarksDeclared, assertMarksOfficial, assertWritable, avatarFiles, brandFiles, brandIndex, BRANDS, DECLARED_MARKS, emblem, hslToRgba, OFFICIAL_MARKS, shapesOf, stalePaths, standalone, tokensOf } from "./export-brand.mjs";
+import { assertDistinctMarks, assertMarksDeclared, assertMarksOfficial, assertWritable, avatarFiles, brandFiles, brandIndex, BRANDS, DECLARED_MARKS, hslToRgba, OFFICIAL_MARKS, shapesOf, stalePaths, standalone, THEMES, tokensOf } from "./export-brand.mjs";
 
 test("reads the tokens of a theme block", () => {
   const css = ":root, .theme-dark {\n  --kz-text-primary: hsl(0 0% 96%); /* x */\n}\nhtml.light {\n  --kz-text-primary: hsl(240 6% 10%);\n}\n";
@@ -26,11 +26,12 @@ test("makes a rendered mark standalone: no stylesheet, no host token left", () =
   assert.throws(() => standalone(svg, {}, 400), /no --kz-border-default/);
 });
 
-test("cuts the orbit and ring from an emblem and pads its viewBox", () => {
-  const svg = '<svg viewBox="100 100 200 200"><circle stroke-dasharray="3 3" r="1"/><circle opacity=".35" r="2"/><path d="M0"/></svg>';
-  const out = emblem(svg);
-  assert.ok(!out.includes("<circle") && out.includes("<path"));
-  assert.ok(out.includes('viewBox="88 88 224 224"'));
+test("makes a mark standalone without touching the sizes inside it: a mask's box stays, or the cut hides the whole layer", () => {
+  const svg = '<svg width="32" height="32" viewBox="0 0 400 400" aria-hidden="true"><mask id="m" x="0" y="0" width="400" height="400"><rect width="400" height="400" fill="white"></rect></mask><g mask="url(#m)"><path d="M0 0"></path></g></svg>';
+  const out = standalone(svg, {}, 400);
+  assert.ok(out.startsWith('<svg width="400" height="400" viewBox="0 0 400 400">'), out.slice(0, 60));
+  assert.ok(out.includes('<mask id="m" x="0" y="0" width="400" height="400">'));
+  assert.ok(out.includes('<rect width="400" height="400" fill="white">'));
 });
 
 test("names the files of the library", () => {
@@ -57,11 +58,6 @@ test("brand/index.json lists every URL and the producing version", () => {
   assert.equal(assertWritable("brand/index.json"), "brand/index.json");
 });
 
-test("cuts the orbit and ring as React renders them (open and close tags)", () => {
-  const out = emblem('<svg viewBox="0 0 400 400"><circle r="1" stroke-dasharray="8 8" opacity=".6"></circle><circle r="2" opacity=".35"></circle><circle r="3"></circle></svg>');
-  assert.equal((out.match(/<circle/g) ?? []).length, 1);
-});
-
 test("names the files of the zone the export no longer produces (a brand that left)", () => {
   const files = new Map([["brand/krizaka/logo-dark.svg", Buffer.from("")], ["brand/manifest.json", Buffer.from("")]]);
   const listed = ["brand/retired/logo-dark.svg", "brand/krizaka/logo-dark.svg", "brand/manifest.json", "people/defaults/v1/retired/person-1.svg"];
@@ -73,19 +69,17 @@ test("names the files of the zone the export no longer produces (a brand that le
 import {
   ARIA_HIDDEN,
   BRAND_FOLDER,
-  DASHED_CIRCLE,
   ENV_LINE,
   EXTENSION,
-  FAINT_CIRCLE,
   FILE_NAME,
   HSL_ARGUMENTS,
   hslInside,
   isWritable,
   QUOTED_VALUE,
+  ROOT_TAG,
   SIZE_ATTRIBUTE,
   STYLE_BLOCK,
   TOKEN_WITH_FALLBACK,
-  VIEW_BOX,
 } from "./export-brand.mjs";
 
 test("hslInside cuts hsl( … ) and hsla( … ); HSL_ARGUMENTS reads hue, saturation, lightness and an optional alpha", () => {
@@ -120,8 +114,7 @@ test("the SVG edit patterns find what React writes", () => {
   assert.equal("var(--kz-ink, color-mix(in srgb, red, blue))".replace(TOKEN_WITH_FALLBACK, (_, name) => name), "--kz-ink");
   assert.equal('<rect width="4" height="5" x="1"/>'.replace(SIZE_ATTRIBUTE, ""), '<rect x="1"/>');
   assert.equal('<svg aria-hidden="true">'.replace(ARIA_HIDDEN, ""), "<svg>");
-  assert.equal('<circle r="1" stroke-dasharray="2 3"/><circle opacity=".35"></circle><circle r="2"/>'.replace(DASHED_CIRCLE, "").replace(FAINT_CIRCLE, ""), '<circle r="2"/>');
-  assert.deepEqual(VIEW_BOX.exec('<svg viewBox="-1 -2 34.5 36">')?.slice(1), ["-1", "-2", "34.5", "36"]);
+  assert.equal(ROOT_TAG.exec('<svg width="4" viewBox="0 0 4 4"><rect width="4"/></svg>')?.[0], '<svg width="4" viewBox="0 0 4 4">');
   assert.equal("logo-dark.png".replace(EXTENSION, ""), "logo-dark");
   });
 
@@ -146,14 +139,26 @@ test("two brands never publish the same mark: Kridoc wearing Folioviv's file is 
 });
 
 test("a published mark must carry every shape of its official file", () => {
-  const official = readFileSync(new URL("./fixtures/brand-official/kridoc-embleme-clair.svg", import.meta.url));
-  const files = new Map([["brand/kridoc/mark-light.svg", official], ["brand/kridoc/mark-dark.svg", official]]);
+  const official = readFileSync(new URL("../packages/ui/src/marks/official/kridoc-light.svg", import.meta.url));
+  const files = new Map(BRANDS.flatMap((id) => THEMES.map((theme) => [`brand/${id}/mark-${theme}.svg`, readFileSync(new URL(`../packages/ui/src/marks/official/${id}-${theme}.svg`, import.meta.url))])));
   assert.doesNotThrow(() => assertMarksOfficial(files));
   assert.ok(shapesOf(official.toString()).length >= 6);
   const orange = Buffer.from('<svg><path d="M0 0 L9 9"/></svg>');
-  assert.throws(() => assertMarksOfficial(new Map([...files, ["brand/kridoc/mark-light.svg", orange]])), /not the official kridoc-embleme-clair\.svg/);
+  assert.throws(() => assertMarksOfficial(new Map([...files, ["brand/kridoc/mark-light.svg", orange]])), /not the official kridoc-light\.svg/);
   assert.throws(() => assertMarksOfficial(new Map()), /is not published/);
-  assert.deepEqual(Object.keys(OFFICIAL_MARKS), ["kridoc"]);
+});
+
+test("the six marks of the family are published, light and dark, each against its chosen SVG (krizaka-internal#7459)", () => {
+  const six = ["agents", "folioviv", "kridoc", "krizaka", "sovkora", "verikora"];
+  assert.deepEqual([...BRANDS].sort(), six);
+  assert.deepEqual(Object.keys(OFFICIAL_MARKS).sort(), six);
+  for (const id of six) {
+    assert.deepEqual(OFFICIAL_MARKS[id], { dark: `${id}-dark.svg`, light: `${id}-light.svg` }, id);
+    for (const theme of THEMES) assert.ok(brandFiles().includes(`mark-${theme}.svg`));
+  }
+  // Light and dark differ wherever the chosen drawings do; Kridoc's crane is the one drawn alike in both.
+  for (const id of six.filter((x) => x !== "kridoc")) assert.notEqual(DECLARED_MARKS[id].light, DECLARED_MARKS[id].dark, id);
+  assert.equal(DECLARED_MARKS.kridoc.light, DECLARED_MARKS.kridoc.dark);
 });
 
 test("a published mark is the declared one: changed content, or a light and dark that became identical, is refused (krizaka-internal#4592)", () => {
