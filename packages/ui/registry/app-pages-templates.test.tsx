@@ -1,3 +1,6 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
@@ -82,5 +85,42 @@ describe("the work-page templates render from their props only", () => {
     await userEvent.click(screen.getByRole("button", { name: "Réessayer" }));
     expect(onRetry).toHaveBeenCalledTimes(1);
     expect(await axeViolations(container)).toEqual([]);
+  });
+
+  it("the list's empty state offers the create action, and the empty and error pages wear the product's mark", async () => {
+    const onCreate = vi.fn();
+    const list = render(<ListTemplate copy={listCopy} rows={[]} emptyIcon={<svg data-testid="owl" />} onCreate={onCreate} onRetry={vi.fn()} />);
+    const creates = screen.getAllByRole("button", { name: "Nouvelle facture" });
+    expect(creates).toHaveLength(2);
+    await userEvent.click(creates[1]!);
+    expect(onCreate).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId("owl")).toBeTruthy();
+    list.unmount();
+    const empty = render(<EmptyTemplate title="Aucune vidéo" description="Elles apparaissent ici." icon={<svg data-testid="beaver" />} action={{ label: "Publier", onAction: vi.fn() }} />);
+    expect(screen.getByTestId("beaver")).toBeTruthy();
+    empty.unmount();
+    render(<ErrorTemplate code="404" mascot={<svg data-testid="bird" />} title="Introuvable" text="Revenez à l'accueil." retry={{ label: "Réessayer", onAction: vi.fn() }} home={{ label: "Accueil", href: "#home" }} />);
+    expect(screen.getByTestId("bird")).toBeTruthy();
+  });
+});
+
+// krizaka-internal#6300 review of #1173: the list template hand-wrote its page title (a second title style beside
+// PageHeader's), and the detail template handed click handlers without « use client » (an App Router page refuses it).
+describe("every page template is built from the library and runs in a Next page", () => {
+  const dir = join(import.meta.dirname, "examples");
+  const templates = readdirSync(dir, { recursive: true })
+    .map(String)
+    .filter((file) => file.endsWith("-template.tsx"))
+    .map((file) => [file, readFileSync(join(dir, file), "utf8")] as const);
+
+  it("no template hand-writes its page title: the h1 comes from PageHeader, DetailLayout or ErrorPage", () => {
+    expect(templates.length).toBeGreaterThanOrEqual(7);
+    expect(templates.filter(([, code]) => /<h1[\s>]/.test(code)).map(([file]) => file)).toEqual([]);
+  });
+
+  it("a template that hands an event handler declares « use client »", () => {
+    const handing = templates.filter(([, code]) => /\bon[A-Z]\w*=\{/.test(code));
+    expect(handing.length).toBeGreaterThan(0);
+    expect(handing.filter(([, code]) => !code.startsWith('"use client";')).map(([file]) => file)).toEqual([]);
   });
 });

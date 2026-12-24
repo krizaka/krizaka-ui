@@ -1,4 +1,6 @@
-import { Badge } from "@krizaka/ui/badge";
+"use client";
+
+import { Badge, type BadgeVariants } from "@krizaka/ui/badge";
 import { Button } from "@krizaka/ui/button";
 import { DetailLayout, DetailSection } from "@krizaka/ui/detail-layout";
 
@@ -6,7 +8,7 @@ export interface DetailTemplateProps {
   back: { label: string; href: string };
   eyebrow: string;
   title: string;
-  status: { label: string; tone: "success" | "warning" | "danger" | "accent" | "neutral" };
+  status: { label: string; tone: NonNullable<BadgeVariants["tone"]> };
   meta: string;
   action: { label: string; onAction: () => void };
   sections: readonly { id: string; title: string; body: string }[];
