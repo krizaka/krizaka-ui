@@ -2,6 +2,7 @@
 
 import { Button } from "@krizaka/ui/button";
 import { ErrorPage } from "@krizaka/ui/error-page";
+import type * as React from "react";
 
 export interface ErrorTemplateProps {
   code: string;
@@ -9,13 +10,16 @@ export interface ErrorTemplateProps {
   text: string;
   retry: { label: string; onAction: () => void };
   home: { label: string; href: string };
+  /** The product's mascot beside the code. */
+  mascot?: React.ReactNode;
 }
 
 // TEMPLATE — an error page, from props only: what happened, a retry and a way back; never a dead end.
-export function ErrorTemplate({ code, title, text, retry, home }: Readonly<ErrorTemplateProps>) {
+export function ErrorTemplate({ code, title, text, retry, home, mascot }: Readonly<ErrorTemplateProps>) {
   return (
     <ErrorPage
       code={code}
+      mascot={mascot}
       title={title}
       text={text}
       actions={

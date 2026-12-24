@@ -3,6 +3,8 @@
 import { Button } from "@krizaka/ui/button";
 import { DataTable, type DataTableColumn } from "@krizaka/ui/data-table";
 import { EmptyState } from "@krizaka/ui/empty-state";
+import { PageHeader } from "@krizaka/ui/page-header";
+import type * as React from "react";
 
 export interface ListRow {
   id: string;
@@ -23,12 +25,14 @@ export interface ListTemplateProps {
   rows: readonly ListRow[];
   /** The request failed: the table says so, in place of the rows. */
   failed?: boolean;
+  /** The product's mark in the empty state (its mascot or icon). */
+  emptyIcon?: React.ReactNode;
   onCreate: () => void;
   onRetry: () => void;
 }
 
 // TEMPLATE — a list page, from props only: the title and its one primary action, the table, and its empty and error states.
-export function ListTemplate({ copy, rows, failed, onCreate, onRetry }: Readonly<ListTemplateProps>) {
+export function ListTemplate({ copy, rows, failed, emptyIcon, onCreate, onRetry }: Readonly<ListTemplateProps>) {
   const columns: DataTableColumn<ListRow>[] = [
     { id: "name", header: copy.columns.name, type: "title" },
     { id: "status", header: copy.columns.status, type: "status" },
@@ -40,13 +44,11 @@ export function ListTemplate({ copy, rows, failed, onCreate, onRetry }: Readonly
       <Button size="sm" variant="outline" onClick={onRetry}>{copy.error.retry}</Button>
     </div>
   ) : undefined;
+  const create = <Button variant="primary" size="sm" onClick={onCreate}>{copy.create}</Button>;
   return (
     <section className="flex w-full flex-col gap-4">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="m-0 text-xl font-semibold text-fg">{copy.title}</h1>
-        <Button variant="primary" size="sm" onClick={onCreate}>{copy.create}</Button>
-      </header>
-      <DataTable caption={copy.caption} rows={rows} columns={columns} getRowId={(r) => r.id} error={error} empty={<EmptyState title={copy.empty.title} description={copy.empty.description} />} />
+      <PageHeader title={copy.title} actions={create} />
+      <DataTable caption={copy.caption} rows={rows} columns={columns} getRowId={(r) => r.id} error={error} empty={<EmptyState icon={emptyIcon} title={copy.empty.title} description={copy.empty.description} action={create} />} />
     </section>
   );
 }

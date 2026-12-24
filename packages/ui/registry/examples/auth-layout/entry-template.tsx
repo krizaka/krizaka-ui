@@ -1,3 +1,5 @@
+"use client";
+
 import { AuthLayout } from "@krizaka/ui/auth-layout";
 import { Button } from "@krizaka/ui/button";
 import { Field, Input } from "@krizaka/ui/field";
