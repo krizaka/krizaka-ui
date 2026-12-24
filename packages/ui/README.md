@@ -437,7 +437,7 @@ import { Button, Card, Countdown, SovkoraMark } from "@krizaka/ui/native";
   </Card.Body>
 </Card.Root>
 
-<SovkoraMark size={72} title="Sovkora" neutral={theme.borderDefault} />
+<SovkoraMark size={72} title="Sovkora" />              // follows the theme; `theme="dark"` pins one
 ```
 
 The native stories (`Native/*`, rendering the `registry/examples/<name>/native` examples) render through
@@ -453,15 +453,16 @@ import { FoliovivLogo, KrizakaLogo, SovkoraLogo, ProductLogo, WuSamaMark, Veriko
 
 <SovkoraLogo size={36} />                       // decorative (aria-hidden)
 <KrizakaLogo size={48} title="Krizaka" />       // an image with an accessible name
-<ProductLogo id="sovkora" animated={false} />   // by id, still
-<VerikoraLogo size={32} />                      // Verikora: ink → indigo, the reading
-<FoliovivLogo size={32} />                       // Folioviv: forest → copper, the open shop
+<ProductLogo id="agents" animated={false} />    // by id (krizaka, kridoc, agents, sovkora, verikora, folioviv), still
+<ProductLogo id="kridoc" theme="light" />       // the light drawing's colours, whatever the page (an email, an export)
+<VerikoraLogo size={16} />                      // below 32 px: the mark's small drawing
 <WuSamaMark size={32} title="Wu-sama" />         // the founder's byline mark (a person, not a product): a gold W in the Krizaka hexagon
 ```
 
-Neutral strokes follow the host's `--kz-*` tokens when they exist (`--kz-border-strong`, `--kz-text-muted`…) and the
-text colour otherwise, so a mark reads on dark and light surfaces alike. Every instance has its own gradient ids.
-Motion stops with `animated={false}` and always under `prefers-reduced-motion`.
+The six marks of the family (krizaka-internal#7459) are flat drawings, each held to its chosen SVG. They follow the page's
+theme (`light-dark()` on the color-scheme of `@krizaka/tokens`), or the pinned `theme`. Every instance has its own mask
+ids. `animated` is a slow breath of the whole mark; it stops with `animated={false}` and always under
+`prefers-reduced-motion`.
 
 ## The motion signature
 

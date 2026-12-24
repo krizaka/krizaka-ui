@@ -436,7 +436,7 @@
         },
         "brand-marks": {
           "title": "Brand marks",
-          "description": "The four marks of the Krizaka family — drawn in code, animated, still under reduced motion."
+          "description": "The six marks of the Krizaka family — drawn in code, in light and dark, with a small drawing for the small sizes."
         },
         "i18n": {
           "title": "i18n",
@@ -748,10 +748,20 @@
         }
       },
       "brand": {
-        "intro": "The four marks of the Krizaka family, from @krizaka/ui. Each is drawn in code (no image to ship), animated when the page allows it, and still under reduced motion. A change to a mark is made in krizaka-ui, released, then adopted.",
+        "intro": "The six marks of the Krizaka family, from @krizaka/ui: each animal is its letter. Each is drawn in code (no image to ship), in the colours of the page's theme, with a small drawing for 16 and 24 px. A change to a mark is made in krizaka-ui, released, then adopted.",
         "mark": "{name}: the mark of {role}",
+        "names": {
+          "krizaka": "Krizaka",
+          "kridoc": "Kridoc",
+          "agents": "Krizaka Agents",
+          "sovkora": "Sovkora",
+          "verikora": "Verikora",
+          "folioviv": "Folioviv"
+        },
         "use": "Use the mark where the product is named: the header, the sign-in, the loader and the splash — never a copy, never a placeholder.",
         "krizaka": "the studio",
+        "kridoc": "the documents, filed and findable",
+        "agents": "the software agents",
         "sovkora": "the sovereign AI engine",
         "verikora": "the documents, read and checked",
         "folioviv": "the shop, run for less",

@@ -1,42 +1,43 @@
-import { marks } from "@krizaka/tokens/native";
+import type { MarkGeometry } from "./drawing";
 
 /**
- * The Folioviv mark's geometry — drawn by the web mark (FoliovivLogo) and the native one (FoliovivMark). The family's
- * grammar (packages/tokens/BRAND.md, "Marks"): 400×400 view box, dashed orbit and ring, a bold solid emblem, a lit core;
- * below 48 px the view box crops to the emblem.
- *
- * The emblem is **the cut log** (2026-10-17): a log seen end-on, its year rings in light, cut at 45° by the beaver —
- * the cut is the Krizaka chamfer, its fresh face in copper — and a copper heart that breathes: a shop built ring by
- * ring, year after year. Forest and copper stay **apart** (blended they turn brown): they are the two stops of the
- * brand's mark gradient (`marks.folioviv` of @krizaka/tokens), each ≥ 3:1 on the page surfaces of both themes.
- *
- * Literal geometry (no clip, so web and native draw the same thing): the log is a circle r 96 centred (194, 206) — set
- * off the centre so the cut log sits optically centred — minus the segment beyond the 45° chord at 70 from its centre;
- * the copper face is the band between that chord and a parallel one at 58, bounded by the circle.
+ * The Folioviv mark: the F with a hummingbird, its beak pointing left from the top bar — `folioviv-nb2-1` (founder,
+ * 2026-12-20). Forest green, the wing in the shade. Small: the middle bar a stroke, no wing.
+ * Its chosen SVGs: `official/folioviv-{light,dark}.svg` and `official/folioviv-small-{light,dark}.svg` (krizaka-internal#3845).
  */
-const forest = marks.folioviv[0]![1];
-/** The copper end: the cut, the heart, the halo and its breath. */
-const copper = marks.folioviv.at(-1)![1];
-
 export const FOLIOVIV = {
-  viewBox: "0 0 400 400",
-  croppedViewBox: "80 80 240 240",
-  center: 200,
-  forest,
-  copper,
-  log: "M197 110 L290 203 A96 96 0 1 1 197 110 Z",
-  /** The fresh face of the cut: a copper band along the chord. */
-  cut: "M197 110 L290 203 A96 96 0 0 1 289.1 219.1 L180.9 110.9 A96 96 0 0 1 197 110 Z",
-  /** The year rings, in light, inside the band. */
-  rings: { cx: 194, cy: 206, r: [52, 28], width: 7, opacity: 0.42 },
-  heart: { cx: 194, cy: 206, r: 16, inner: 5.4 },
-  highlight: "#fff7ed",
-  gradient: { x1: 110, y1: 300, x2: 290, y2: 100, stops: marks.folioviv },
-  /** A coin: one node on the orbit, that turns with it. */
-  node: { r: 9, at: [200, 40] as const },
-  glow: { color: copper, opacity: 0.16 },
-  pulse: { color: copper, low: 0.3, high: 0.65 },
-  motion: { spin: 32, breath: 3.8 },
-  orbit: { r: 160, dash: "8 8", width: 1.5 },
-  ring: { r: 134, width: 1 },
-} as const;
+  full: {
+    viewBox: "0 0 64 64",
+    layers: [
+      {
+        transform: "matrix(1.26 0 0 1.26 -8.3 -8.2)",
+        shapes: [
+          { d: "M30.15 47V22M31 16.9H47.4", stroke: "green", width: 6.6, cap: "round" },
+          { cx: 29.3, cy: 17.2, r: 3.9, fill: "green" },
+          { d: "M25.6 16.2L13.5 17.6L13.5 18.1L25.6 19Z", fill: "green", stroke: "green", width: 0.7, join: "round" },
+          { d: "M32.4 14.9Q35.3 16.6 35.9 20.3H33.5Q33.6 17 32.4 14.9Z", fill: "shade" },
+          { d: "M33 28.6H47.6Q47 31.4 44.2 31.8H37L42.6 33.1Q41.8 35.3 39.8 35.3H33Z", fill: "green", stroke: "green", width: 0.6, join: "round" },
+          { cx: 28.4, cy: 16.9, r: 1.15, fill: "eye" },
+        ],
+      },
+    ],
+  },
+  small: {
+    viewBox: "0 0 64 64",
+    layers: [
+      {
+        transform: "matrix(1.26 0 0 1.26 -8.3 -8.2)",
+        shapes: [
+          { d: "M30.15 47V22M31 16.9H47.4M33 31.6H45", stroke: "green", width: 6.6, cap: "round" },
+          { cx: 29.3, cy: 17.2, r: 4, fill: "green" },
+          { d: "M25.6 15.4L13.6 16.9L13.6 18.7L25.6 19.8Z", fill: "green", stroke: "green", width: 1.6, join: "round" },
+          { cx: 28.4, cy: 16.9, r: 1.5, fill: "eye" },
+        ],
+      },
+    ],
+  },
+  palette: {
+    light: { green: "#397849", shade: "#25582f", eye: "#ffffff" },
+    dark: { green: "#5fae72", shade: "#3d8a50", eye: "#ffffff" },
+  },
+} as const satisfies MarkGeometry<"green" | "shade" | "eye">;
