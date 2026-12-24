@@ -4,7 +4,8 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { CONSUMERS, PAUSED, carryFacts, pinnedHeads, rederive, readDecisions, budgets, checkBudgets, checkInventory, closureSize, decideAll, DOMAINS, domainBudgets, domainOf, entryOf, gitHead, locate, lowerBudgets, parseImports, restoredScan, toMarkdown, parseLimit, readMeta, readPriorAudit, verdict, walk } from "./usage-inventory.mjs";
+
+import { budgets, carryFacts, checkBudgets, checkInventory, closureSize, CONSUMERS, decideAll, domainBudgets, domainOf, DOMAINS, entryOf, gitHead, locate, lowerBudgets, parseImports, parseLimit, PAUSED, pinnedHeads, readDecisions, readMeta, readPriorAudit, rederive, restoredScan, toMarkdown, verdict, walk } from "./usage-inventory.mjs";
 
 test("parseImports finds every @krizaka/ui and @krizaka/motion specifier, and the names taken from the barrels", () => {
   const src = [
@@ -290,4 +291,39 @@ test("the workflow's App tokens read exactly the repositories of the cloned cons
   const cloned = [...new Set(CONSUMERS.filter((c) => c.repo).map((c) => c.repo))].sort();
   assert.ok(lists.length >= 2, "both token steps list their repositories");
   for (const list of lists) assert.deepEqual(list, cloned);
+});
+
+// krizaka-internal#6083: a refresh that retires an entry lowers its domain's sum; the job that regenerates the inventory
+// locks that gain in the same commit, so its pull request is born green (krizaka-ui#1135 was red from 2026-12-08 on it).
+const BUDGETS_UPDATE = "node tools/usage-inventory.mjs --budgets --update";
+const SIZE_BUDGETS = "packages/ui/size-budgets.json";
+/** One job of usage-inventory.yml, without its comments: what GitHub runs. */
+function inventoryJob(name) {
+  const yml = readFileSync(new URL("../.github/workflows/usage-inventory.yml", import.meta.url), "utf8");
+  const code = yml.split("\n").filter((line) => !line.trimStart().startsWith("#")).join("\n");
+  const start = code.indexOf(`\n  ${name}:\n`);
+  assert.ok(start >= 0, `the job ${name} exists`);
+  const next = code.indexOf("\n  branch:\n", start + 1);
+  return next > start ? code.slice(start, next) : code.slice(start);
+}
+/** The positions of the regeneration, of the budgets update and of the commit in a job, in that order. */
+function assertLocksTheGain(job, regenerate, stage) {
+  const regenerated = job.indexOf(regenerate);
+  const locked = job.indexOf(BUDGETS_UPDATE);
+  const staged = job.indexOf(stage);
+  assert.ok(regenerated >= 0, `the job runs ${regenerate}`);
+  assert.ok(locked > regenerated, "the budgets are lowered after the inventory is regenerated");
+  assert.ok(staged > locked, "and before the commit is staged");
+  const stageLine = job.slice(staged, job.indexOf("\n", staged));
+  assert.ok(stageLine.includes(SIZE_BUDGETS), `${SIZE_BUDGETS} is staged with the inventory: ${stageLine.trim()}`);
+}
+
+test("the weekly refresh locks a domain's gain after regenerating, in the same commit (--budgets --update, size-budgets.json staged)", () => {
+  assertLocksTheGain(inventoryJob("refresh"), "usage-inventory.mjs --latest --keep-local", "git add docs/inventory");
+});
+
+test("the branch mode locks the gain after regenerating and pushes size-budgets.json with the inventory", () => {
+  assertLocksTheGain(inventoryJob("branch"), "usage-inventory.mjs --keep-local", "git add docs/inventory/ui-usage.json");
+  const header = readFileSync(new URL("../.github/workflows/usage-inventory.yml", import.meta.url), "utf8").split("\non:")[0];
+  assert.ok(header.includes(SIZE_BUDGETS), "the header says which files the branch mode pushes");
 });
