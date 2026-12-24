@@ -26,9 +26,12 @@ describe("site.yml", () => {
 
   it("builds the export from the workspace root with a 6 GB heap", () => {
     assert.match(site, /package-manager: pnpm/);
-    assert.match(site, /build-command: pnpm turbo run build --filter=@krizaka\/site\.\.\./);
+    assert.match(site, /build-command: NODE_OPTIONS=--max-old-space-size=6144 pnpm turbo run build --filter=@krizaka\/site\.\.\./);
     assert.match(site, /output-dir: apps\/site\/out/);
-    assert.match(site, /build-env: NODE_OPTIONS=--max-old-space-size=6144/);
+  });
+
+  it("never passes NODE_OPTIONS through build-env: GitHub refuses it in $GITHUB_ENV (krizaka-internal#8013)", () => {
+    assert.doesNotMatch(site, /build-env:[^\n]*NODE_OPTIONS/);
   });
 
   it("takes the custom domain from the site's one address", () => {

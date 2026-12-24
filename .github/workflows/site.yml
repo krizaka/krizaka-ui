@@ -54,10 +54,10 @@ jobs:
       # The install of ci.yml and app.yaml: pnpm 10 runs only the build scripts the workspace allows, and the site's
       # postinstall (fumadocs-mdx) writes the .source/ the export reads.
       install-command: pnpm install --frozen-lockfile
-      build-command: pnpm turbo run build --filter=@krizaka/site...
+      # The 6 GB heap is set on the command: GitHub refuses NODE_OPTIONS written to $GITHUB_ENV (krizaka-internal#8013).
+      build-command: NODE_OPTIONS=--max-old-space-size=6144 pnpm turbo run build --filter=@krizaka/site...
       output-dir: apps/site/out
       cname: ${{ needs.address.outputs.host }}
-      build-env: NODE_OPTIONS=--max-old-space-size=6144
       timeout-minutes: 45
       expect-files: |
         404.html
