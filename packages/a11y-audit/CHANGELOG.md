@@ -1,5 +1,11 @@
 # @krizaka/a11y-audit
 
+## 0.3.0
+
+### Minor Changes
+
+- [#1195](https://github.com/krizaka/krizaka-ui/pull/1195) [`3854c5a`](https://github.com/krizaka/krizaka-ui/commit/3854c5aa37e8d662612898f71016a28fc5e7ad8d) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - A plain audit run now fails when the baseline is higher than the count (a gain), naming the rule and both counts; `--a11y-update` lowers it.
+
 ## 0.2.0
 
 ### Minor Changes
