@@ -28,6 +28,7 @@ export const meta = {
   web: {
     imports: ["EmptyState"],
     examples: [
+      { name: "empty-template", title: "Empty page from props", description: "What is empty, why, and the one thing to do next; every word is a prop.", template: true, purpose: "recover", why: "A person with nothing yet knows what to do next instead of facing a blank screen." },
       { name: "default", title: "Default", description: "An icon, a title and a line." },
       { name: "with-action", title: "With an action", description: "What to do next." },
       { name: "title-only", title: "Title only", description: "A search without result." },
