@@ -124,10 +124,11 @@ export function finish(collector: A11yCollector, options: FinishOptions): { prob
     notes.push(`a11y baseline written: ${options.baseline}`);
     return { problems: init ? [] : outcome.problems, notes };
   }
-  if (outcome.gains.length) notes.push(`a11y baseline can go down (rerun with --a11y-update): ${outcome.gains.join(", ")}`);
   const problems = outcome.problems.map((p) => {
     const rule = p.split(" ")[0] ?? "";
     return `a11y ${p}; e.g. ${collector.examples(rule, 3).join(" ; ")}`;
   });
+  // A baseline left higher than the count is a failure too: the gain is locked by `--a11y-update`, never left to drift.
+  for (const g of outcome.gains) problems.push(`a11y baseline too high, ${g} (rerun with --a11y-update to lower it)`);
   return { problems, notes };
 }
