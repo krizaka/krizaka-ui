@@ -7,7 +7,9 @@ import {
   CATEGORIES,
   componentOfPath,
   componentPageName,
+  failedRequestCounts,
   htmlDeclaresAnchor,
+  isCheckedLink,
   isDeadLink,
   isHarmlessClickError,
   isReactError,
@@ -199,4 +201,30 @@ test("tolerated: Instagram's login wall in an embed's frame; any other Instagram
 test("a reserved documentation host (RFC 2606) is a sample address, never crawled as a link", () => {
   for (const host of ["example.com", "www.example.org", "shop.example.net", "example.com:8080"]) assert.equal(isReservedExampleHost(new URL(`https://${host}/x`).hostname), true, host);
   for (const host of ["krizaka.com", "notexample.com", "example.com.evil.io"]) assert.equal(isReservedExampleHost(host), false, host);
+});
+
+test("a link to a sample host is never checked; another site's only with --external; our own always", () => {
+  const origin = "https://ui.krizaka.com";
+  assert.equal(isCheckedLink("https://ui.krizaka.com/components/button/", origin, false), true);
+  assert.equal(isCheckedLink("https://github.com/krizaka/krizaka-ui", origin, true), true);
+  assert.equal(isCheckedLink("https://github.com/krizaka/krizaka-ui", origin, false), false);
+  for (const href of ["https://example.com/facebook", "https://billing.example.net/portal"]) assert.equal(isCheckedLink(href, origin, true), false, href);
+});
+
+// krizaka-internal#2322: the scheduled crawls of 12-16 to 12-22 counted an RSC prefetch or a _next chunk that the CDN's QUIC
+// session or connection dropped (ERR_QUIC_PROTOCOL_ERROR, ERR_CONNECTION_CLOSED); the same address answered on a second try.
+test("a GET dropped by a transient network error is tried once more, and counts only when that try fails too", async () => {
+  const answers = (status) => async () => status;
+  for (const error of ["net::ERR_QUIC_PROTOCOL_ERROR", "net::ERR_CONNECTION_CLOSED"]) {
+    assert.equal(await failedRequestCounts("GET", error, answers(200)), false, `${error} then 200`);
+    assert.equal(await failedRequestCounts("GET", error, answers(503)), true, `${error} then 503`);
+    assert.equal(await failedRequestCounts("GET", error, answers("error: socket hang up")), true, `${error} then no answer`);
+  }
+});
+
+test("any other failed request counts at once, never tried again", async () => {
+  const never = async () => assert.fail("tried again");
+  assert.equal(await failedRequestCounts("GET", "net::ERR_NAME_NOT_RESOLVED", never), true);
+  assert.equal(await failedRequestCounts("POST", "net::ERR_QUIC_PROTOCOL_ERROR", never), true);
+  assert.equal(await failedRequestCounts("GET", undefined, never), true);
 });
