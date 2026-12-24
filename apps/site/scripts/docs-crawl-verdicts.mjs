@@ -97,6 +97,9 @@ export const isHarmlessClickError = (message) => HARMLESS_CLICK_ERRORS.some((par
 export const UNREACHABLE_HOST_ERRORS = ["ENOTFOUND", "certificate"];
 export const isUnreachableHost = (status) => UNREACHABLE_HOST_ERRORS.some((part) => status.includes(part));
 
+/** A host reserved for documentation (RFC 2606): an example's sample address, not a page to check. */
+export const isReservedExampleHost = (hostname) => /(^|\.)example\.(com|org|net)$/.test(hostname);
+
 /** Is a link dead? `status` is the HTTP status, or the error text when there was no answer. A host that cannot be reached is
     dead; on our own site any 4xx/5xx is; other sites often refuse a robot (403, 429, 999), so there only a 404/410 is. */
 export function isDeadLink(status, internal) {

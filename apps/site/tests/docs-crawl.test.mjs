@@ -11,6 +11,7 @@ import {
   isDeadLink,
   isHarmlessClickError,
   isReactError,
+  isReservedExampleHost,
   isThirdPartyFrame,
   isUnreachableHost,
   locsOfSitemap,
@@ -193,4 +194,9 @@ test("tolerated: Instagram's login wall in an embed's frame; any other Instagram
     "Refused to display 'https://www.instagram.com/' in a frame because it set 'X-Frame-Options' to 'deny'. (https://ui.krizaka.com/components/retro-tv/)",
   ])
     assert.equal(toleratedBy(text), null, text);
+});
+
+test("a reserved documentation host (RFC 2606) is a sample address, never crawled as a link", () => {
+  for (const host of ["example.com", "www.example.org", "shop.example.net", "example.com:8080"]) assert.equal(isReservedExampleHost(new URL(`https://${host}/x`).hostname), true, host);
+  for (const host of ["krizaka.com", "notexample.com", "example.com.evil.io"]) assert.equal(isReservedExampleHost(host), false, host);
 });

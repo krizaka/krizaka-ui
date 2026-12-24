@@ -39,6 +39,7 @@ import {
   isDeadLink,
   isFailedResourceLine,
   isReactError,
+  isReservedExampleHost,
   isThirdPartyFrame,
   PERMISSIONS_POLICY,
   THIRD_PARTY_FRAME,
@@ -239,7 +240,7 @@ async function main() {
   await Promise.all(Array.from({ length: Math.max(1, opts.concurrency) }, worker));
 
   // Links, once each, in parallel. Other sites often refuse a robot (403, 429, 999): only a 404/410 or an unresolvable host is dead there.
-  const hrefs = [...linkRefs.keys()].filter((h) => opts.external || new URL(h).origin === origin);
+  const hrefs = [...linkRefs.keys()].filter((h) => (opts.external || new URL(h).origin === origin) && !isReservedExampleHost(new URL(h).hostname));
   let cursor = 0;
   const checkWorker = async () => {
     while (cursor < hrefs.length) {
