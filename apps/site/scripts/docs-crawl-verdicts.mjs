@@ -97,8 +97,28 @@ export const isHarmlessClickError = (message) => HARMLESS_CLICK_ERRORS.some((par
 export const UNREACHABLE_HOST_ERRORS = ["ENOTFOUND", "certificate"];
 export const isUnreachableHost = (status) => UNREACHABLE_HOST_ERRORS.some((part) => status.includes(part));
 
-/** A host reserved for documentation (RFC 2606): an example's sample address, not a page to check. */
+/** The example.com, example.org and example.net names RFC 2606 reserves for documentation (and their subdomains): an
+    example's sample address, not a page to check. */
 export const isReservedExampleHost = (hostname) => /(^|\.)example\.(com|org|net)$/.test(hostname);
+
+/** Is this link one the crawl checks? Never a sample address (isReservedExampleHost); another site's only with `external`. */
+export function isCheckedLink(href, origin, external) {
+  const url = new URL(href);
+  return !isReservedExampleHost(url.hostname) && (external || url.origin === origin);
+}
+
+/** A network error a second try clears: the CDN dropped the QUIC session or the connection mid-crawl (an RSC prefetch, a
+    `_next` chunk; krizaka-internal#2322). */
+export const TRANSIENT_NETWORK_ERRORS = ["net::ERR_QUIC_PROTOCOL_ERROR", "net::ERR_CONNECTION_CLOSED"];
+
+/** Does a failed request count as a problem? A GET (safe to repeat) dropped by a transient network error is tried once more
+    (`retry` answers the HTTP status, or the error text when there was no answer) and counts only when that try fails too. */
+export async function failedRequestCounts(method, errorText, retry) {
+  const transient = method === "GET" && TRANSIENT_NETWORK_ERRORS.some((part) => errorText?.includes(part));
+  if (!transient) return true;
+  const status = await retry();
+  return typeof status === "string" || status >= 400;
+}
 
 /** Is a link dead? `status` is the HTTP status, or the error text when there was no answer. A host that cannot be reached is
     dead; on our own site any 4xx/5xx is; other sites often refuse a robot (403, 429, 999), so there only a 404/410 is. */
