@@ -4,7 +4,8 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { CONSUMERS, PAUSED, carryFacts, pinnedHeads, rederive, readDecisions, budgets, checkBudgets, checkInventory, closureSize, decideAll, DOMAINS, domainBudgets, domainOf, entryOf, gitHead, locate, lowerBudgets, parseImports, restoredScan, toMarkdown, parseLimit, readMeta, readPriorAudit, verdict, walk } from "./usage-inventory.mjs";
+
+import { budgets, carryFacts, checkBudgets, checkInventory, closureSize, CONSUMERS, decideAll, domainBudgets, domainOf, DOMAINS, entryOf, gitHead, locate, lowerBudgets, parseImports, parseLimit, PAUSED, pinnedHeads, readDecisions, readMeta, readPriorAudit, rederive, restoredScan, toMarkdown, verdict, walk } from "./usage-inventory.mjs";
 
 test("parseImports finds every @krizaka/ui and @krizaka/motion specifier, and the names taken from the barrels", () => {
   const src = [
