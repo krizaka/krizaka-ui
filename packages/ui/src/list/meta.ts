@@ -10,6 +10,7 @@ export const meta = {
   parity: { desktop: "web" },
   whenToUse: [
     "Sovkora's jobs, a story's viewers and tippers, a creator's payouts.",
+    "Whole sentences on a page (what a product promises, what it does not do): `variant=\"plain\"`.",
     "A long feed on a phone: sections by day, pull to refresh, swipe actions (React Native).",
   ],
   whenNotToUse: [
@@ -37,12 +38,14 @@ export const meta = {
       { name: "jobs", title: "Jobs", description: "Sovkora's jobs, each row opening its run, the status beside it." },
       { name: "selectable", title: "Selectable, compact", description: "A story's viewers, picked for a thank-you." },
       { name: "virtualized", title: "2,000 rows", description: "`virtualize`: only the rows in view are rendered." },
+      { name: "plain", title: "Whole sentences", description: "`variant=\"plain\"`: hairlines, no box, the reading size, nothing cut; a description, a detail and a link still work." },
     ],
   },
   native: {
     entry: "@krizaka/ui/native/list",
     imports: ["List", "useInfiniteList"],
     differences: [
+      "No `variant=\"plain\"`: whole sentences between hairlines belong to a page of a site.",
       "Its own entry, `@krizaka/ui/native/list` (FlashList, an optional peer); rows are rendered by `renderItem`, not described by `row`.",
       "`useInfiniteList` loads the next page near the end and refreshes on a pull, through @krizaka/query.",
     ],

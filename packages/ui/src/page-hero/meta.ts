@@ -3,7 +3,7 @@ import type { ComponentMeta } from "../meta";
 export const meta = {
   title: "Page hero",
   summary:
-    "The first screen of a page: the way back, an eyebrow, the `h1`, a lead, what follows them (facts, actions) and an aside (the page's bird) — on the brand's backdrop, painted at once.",
+    "The first screen of a page: the way back, an eyebrow, the `h1`, a lead, the state in a sentence, what follows them (facts, actions) and an aside (the page's bird) — on the brand's backdrop, painted at once.",
   status: "beta",
   category: "blocks",
   domain: "page-blocks",
@@ -21,6 +21,8 @@ export const meta = {
     "One sentence of lead: what the page gives the reader, not what it is.",
     "The eyebrow says where the reader is (`Open source · building block`); the title says the subject.",
     "Never reveal it: it is the page's largest paint. Put the bird in `aside`, facts or actions in the children.",
+    "An aside that illustrates the words (an answer, a screen) goes `asideOn=\"after\"`: on a phone the reader meets the title, the lead and the action first. A bird keeps the default.",
+    "`status` is one plain sentence (« Access is by invitation. »), never a badge.",
     "Set `--kz-hero-top` once to clear a fixed navigation bar.",
   ],
   accessibility: {
@@ -37,6 +39,8 @@ export const meta = {
     examples: [
       { name: "building-block", title: "A sub-page", description: "Back link, eyebrow, title, lead, facts under it and the page's bird beside it." },
       { name: "hub", title: "A hub", description: "`align=\"center\"` on the plain backdrop: a title alone." },
+      { name: "aside-after", title: "The aside after the words", description: "`asideOn=\"after\"`: title, lead, `status`, action, then the picture, on a phone too; two columns from 75rem." },
+      { name: "stack", title: "A column under the lead", description: "`stack`: the actions, then the facts, one under the other." },
     ],
   },
 } satisfies ComponentMeta;
