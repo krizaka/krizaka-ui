@@ -2,10 +2,10 @@
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { test } from "node:test";
 
-import { budgets, carryFacts, checkBudgets, checkInventory, closureSize, CONSUMERS, decideAll, domainBudgets, domainOf, DOMAINS, entryOf, gitHead, locate, lowerBudgets, parseImports, parseLimit, PAUSED, pinnedHeads, readDecisions, readMeta, readPriorAudit, rederive, restoredScan, toMarkdown, verdict, walk } from "./usage-inventory.mjs";
+import { budgets, builtOn, carryFacts, checkBudgets, checkInventory, clonePlan, closureSize, CONSUMERS, decideAll, domainBudgets, domainOf, DOMAINS, entryOf, gitHead, locate, lowerBudgets, parseImports, parseLimit, PAUSED, pinnedHeads, readDecisions, readMeta, readMockups, readPriorAudit, rederive, restoredScan, toMarkdown, verdict, walk } from "./usage-inventory.mjs";
 
 test("parseImports finds every @krizaka/ui and @krizaka/motion specifier, and the names taken from the barrels", () => {
   const src = [
@@ -91,8 +91,29 @@ test("verdict: use keeps, a merge or a deprecation wins, paused-only leaves the 
   assert.equal(verdict(row({ issue: "folioviv#260" }), { today }).verdict, "keep");
   assert.equal(verdict(row({ created: "2026-10-25" }), { today }).verdict, "ask");
   assert.equal(verdict(row({ domain: "cahier" }), { today }).verdict, "ask");
-  assert.equal(verdict(row({ importers: { "motion-lab": 1 }, live: 1 }), { today }).verdict, "ask", "the lab alone keeps nothing");
   assert.equal(verdict(row({}), { today }).verdict, "retire");
+});
+
+test("the lab alone keeps nothing", () => {
+  const seen = { importers: { "motion-lab": 1 }, live: 1 };
+  assert.deepEqual(verdict(row(seen), { today: "2026-10-28" }), { verdict: "retire", why: "used only by Krizaka Lab, which keeps nothing" });
+  assert.equal(verdict(row({ ...seen, domain: "cahier", created: "2026-10-27" }), { today: "2026-10-28" }).verdict, "retire", "neither the notebook look nor a recent date asks for it");
+});
+
+test("a merge without an importer is a removal", () => {
+  const gone = verdict(row({ name: "step-progress", mergeInto: "stepper" }), { today: "2026-10-28" });
+  assert.equal(gone.verdict, "retire");
+  assert.match(gone.why, /`stepper`/);
+  assert.equal(verdict(row({ mergeInto: "stepper", importers: { "motion-lab": 2 }, live: 2 }), { today: "2026-10-28" }).verdict, "retire", "the lab is no importer");
+  assert.equal(verdict(row({ mergeInto: "stepper", nativeUse: { folioviv: 1 }, live: 1 }), { today: "2026-10-28" }).verdict, "merge");
+});
+
+test("an approved mockup keeps an entry", () => {
+  const mockups = new Map([["toc", ["blog", "krizaka-com"]]]);
+  const opts = { mockups, decisions: new Map([["toc", { verdict: "retire", why: "a decision comes after" }]]), today: "2026-10-28" };
+  assert.deepEqual(verdict(row({ name: "toc" }), opts), { verdict: "keep", why: "an approved mockup draws it (blog, krizaka-com)" });
+  assert.equal(verdict(row({ name: "toc", importers: { blog: 2 }, live: 2 }), opts).why, "2 live importer file(s)", "live use comes first");
+  assert.equal(verdict(row({ name: "tabs" }), { mockups, today: "2026-10-28" }).verdict, "retire");
 });
 
 test("decideAll: « built on » keeps an entry only when what is built on it is kept", () => {
@@ -132,6 +153,35 @@ test("pinnedHeads: the commit each consumer had in the committed inventory is th
   const list = [{ name: "folioviv", repo: "folioviv" }, { name: "blog", repo: "krizaka-blog" }, { name: "ui-site", local: "/x" }];
   assert.deepEqual(pinnedHeads(list, prior), { folioviv: "a".repeat(40) });
   assert.deepEqual(pinnedHeads(list, null), {}, "no committed inventory: nothing pinned, the clone takes main");
+});
+
+test("every repository that imports the library is a consumer of the list", () => {
+  const read = Object.fromEntries(CONSUMERS.filter((c) => c.repo).map((c) => [c.name, c.sub ? `${c.repo}/${c.sub}` : c.repo]));
+  assert.deepEqual(read, {
+    verikora: "verikora",
+    folioviv: "folioviv",
+    kridoc: "kridoc",
+    "sovkora-web": "sovkora/apps/web",
+    "sovkora-mobile": "sovkora/apps/mobile",
+    "sovkora-desktop": "sovkora/apps/desktop",
+    "agents-console": "krizaka-agents/src/krizaka_agents/console/web/app",
+    "agents-site": "krizaka-agents-site/site",
+    "krizaka-com": "krizaka-com",
+    blog: "krizaka-blog",
+    "java-site": "krizaka-java/site",
+    "ts-site": "krizaka-ts/site",
+    "motion-lab": "krizaka-lab",
+  });
+});
+
+test("two consumers of one repository share its clone", () => {
+  const web = { name: "web", repo: "shop", sub: "apps/web" };
+  const phone = { name: "phone", repo: "shop", sub: "apps/mobile" };
+  const list = [web, phone, { name: "blog", repo: "blog" }, { name: "here", local: "/x" }];
+  const sha = "a".repeat(40);
+  assert.deepEqual(clonePlan(list, { web: sha }), [{ repo: "shop", want: sha }, { repo: "blog", want: "main" }], "a new consumer reads the commit its repository is pinned at");
+  assert.deepEqual(clonePlan([phone, web], { web: sha }), [{ repo: "shop", want: sha }], "in any order");
+  assert.deepEqual([locate(web, ["/cache"]), locate(phone, ["/cache"])], ["/cache/shop/apps/web", "/cache/shop/apps/mobile"]);
 });
 
 test("carryFacts: what this checkout cannot measure (no dist, shallow history) is carried from the committed row, never zeroed", () => {
@@ -270,7 +320,7 @@ test("a decision (docs/inventory/decisions.json) sets the verdict of an unused e
 test("the committed inventory is exactly what its own facts regenerate (no hand edit), and the weekly run moves the pins", () => {
   const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
   const inventory = JSON.parse(read("docs/inventory/ui-usage.json"));
-  assert.deepEqual(rederive({ inventory, markdown: read("docs/inventory/ui-usage.md"), decisions: readDecisions() }), []);
+  assert.deepEqual(rederive({ inventory, markdown: read("docs/inventory/ui-usage.md"), decisions: readDecisions(), mockups: readMockups() }), []);
   assert.match(read(".github/workflows/usage-inventory.yml"), /usage-inventory\.mjs --latest --keep-local/);
   assert.match(read(".github/workflows/usage-inventory.yml"), /fetch-depth: 0/);
 });
@@ -326,4 +376,121 @@ test("the branch mode locks the gain after regenerating and pushes size-budgets.
   assertLocksTheGain(inventoryJob("branch"), "usage-inventory.mjs --keep-local", "git add docs/inventory/ui-usage.json");
   const header = readFileSync(new URL("../.github/workflows/usage-inventory.yml", import.meta.url), "utf8").split("\non:")[0];
   assert.ok(header.includes(SIZE_BUDGETS), "the header says which files the branch mode pushes");
+});
+
+// krizaka-internal#8089: « built on » is read part by part: the native barrel re-exports everything, so it proves nothing.
+/** A repository on disk: `files` maps a path to its source. */
+function fixtureRepo(files) {
+  const root = mkdtempSync(join(tmpdir(), "inv-repo-"));
+  for (const [path, source] of Object.entries(files)) {
+    mkdirSync(dirname(join(root, path)), { recursive: true });
+    writeFileSync(join(root, path), source);
+  }
+  return root;
+}
+/** The verdict of each row of a fixture repository, its « built on » read from the sources. */
+function verdictsIn(files, rows) {
+  const root = fixtureRepo(files);
+  const deps = builtOn(root, rows.map((r) => ({ dir: r.name.startsWith("native") ? "native" : r.name.split("/")[0], meta: {}, ...r })));
+  const facts = rows.map((r) => row({ ...r, builtOnBy: [...(deps.get(r.name) ?? [])] }));
+  return Object.fromEntries(decideAll(facts, { today: "2026-10-28" }).map((r) => [r.name, r.verdict]));
+}
+const USED = { importers: { folioviv: 1 }, live: 1 };
+const BARREL = "packages/ui/src/native/index.ts";
+
+test("the native barrel alone keeps nothing", () => {
+  const files = {
+    [BARREL]: 'export { splitDuration } from "../countdown/core";\nexport { Countdown } from "./countdown";\nexport { Badge } from "./badge";',
+    "packages/ui/src/native/countdown.tsx": 'import { splitDuration } from "../countdown/core";',
+    "packages/ui/src/native/badge.tsx": 'import { tones } from "../recipes/native";',
+    "packages/ui/src/countdown/core.ts": "",
+    "packages/ui/src/badge/index.ts": "",
+    "packages/ui/src/recipes/native.ts": "",
+  };
+  const rows = [{ name: "native", ...USED }, { name: "countdown" }, { name: "badge", nativeUse: { folioviv: 2 }, live: 2 }, { name: "recipes" }];
+  assert.deepEqual(verdictsIn(files, rows), { native: "keep", countdown: "retire", badge: "keep", recipes: "keep" });
+});
+
+test("a native part a used one is built on stays", () => {
+  const files = {
+    [BARREL]: 'export { Screen } from "./screen";\nexport { TagChip } from "./tag-chip";',
+    "packages/ui/src/native/screen.tsx": 'import { PullToRefresh } from "./pull-to-refresh";',
+    "packages/ui/src/native/pull-to-refresh.tsx": "",
+    "packages/ui/src/native/fab.tsx": 'import { Glyph } from "./glyph";',
+    "packages/ui/src/native/glyph.tsx": "",
+    "packages/ui/src/native/tag-chip.tsx": 'import { markers } from "../markers/core";',
+    "packages/ui/src/markers/core.ts": "",
+    "packages/ui/src/chip/index.ts": "",
+  };
+  const rows = [
+    { name: "native:screen", kind: "native-only", ...USED },
+    { name: "native:pull-to-refresh", kind: "native-only" },
+    { name: "native:fab", kind: "native-only" },
+    { name: "native:glyph", kind: "native-only" },
+    { name: "chip", meta: { nativeImports: ["TagChip"] }, ...USED },
+    { name: "markers" },
+  ];
+  assert.deepEqual(verdictsIn(files, rows), { "native:screen": "keep", "native:pull-to-refresh": "keep", "native:fab": "retire", "native:glyph": "retire", chip: "keep", markers: "keep" });
+});
+
+test("the native twin of a kept web entry stays, unless a decision says otherwise", () => {
+  const rows = [row({ name: "video-player", ...USED }), row({ name: "native/video-player" }), row({ name: "native/vertical-video" }), row({ name: "vertical-video", builtOnBy: ["native/vertical-video"] })];
+  const of = (opts) => Object.fromEntries(decideAll(rows, { today: "2026-10-28", ...opts }).map((r) => [r.name, r.verdict]));
+  assert.deepEqual(of(), { "video-player": "keep", "native/video-player": "keep", "native/vertical-video": "retire", "vertical-video": "retire" });
+  assert.equal(of({ decisions: new Map([["native/video-player", { verdict: "retire", why: "deprecated" }]]) })["native/video-player"], "retire");
+});
+
+test("a sub-entry its own component imports is built on by it, and its index alone keeps nothing", () => {
+  const files = {
+    "packages/ui/src/nav-bar/index.ts": 'export * from "./me";\nexport * from "./edge";',
+    "packages/ui/src/nav-bar/session.tsx": 'import { meSchema } from "./me";',
+    "packages/ui/src/nav-bar/me.ts": "",
+    "packages/ui/src/nav-bar/edge.ts": "",
+  };
+  assert.deepEqual(verdictsIn(files, [{ name: "nav-bar", ...USED }, { name: "nav-bar/me" }, { name: "nav-bar/edge" }]), { "nav-bar": "keep", "nav-bar/me": "keep", "nav-bar/edge": "retire" });
+});
+
+test("a package of this repository keeps what it imports", () => {
+  const files = {
+    "packages/ui/src/stat/index.ts": "",
+    "packages/ui/package.json": '{ "name": "@krizaka/ui" }',
+    "packages/tailwind/package.json": '{ "name": "@krizaka/tailwind" }',
+    "packages/tailwind/index.css": '@import "@krizaka/ui/motion.css";',
+    "packages/charts/package.json": '{ "name": "@krizaka/charts" }',
+    "packages/charts/src/kpi.tsx": 'import { Stat } from "@krizaka/ui/stat";',
+    "packages/charts/src/kpi.test.tsx": 'import { Alert } from "@krizaka/ui/alert";',
+    "packages/charts/registry/examples/kpi/row.tsx": 'import { Alert } from "@krizaka/ui/alert";',
+  };
+  const rows = [{ name: "motion.css", kind: "css" }, { name: "stat" }, { name: "alert" }];
+  assert.deepEqual(verdictsIn(files, rows), { "motion.css": "keep", stat: "keep", alert: "retire" });
+  const committed = committedEntry("motion.css");
+  assert.deepEqual([committed.verdict, committed.why], ["keep", "built on by @krizaka/tailwind"]);
+});
+
+/** An entry of the committed list. */
+function committedEntry(name) {
+  const inventory = JSON.parse(readFileSync(new URL("../docs/inventory/ui-usage.json", import.meta.url), "utf8"));
+  return inventory.entries.find((e) => e.name === name);
+}
+
+test("what the phone app imports is kept", () => {
+  for (const name of ["native/media-picker", "native:media-picker", "native:action-sheet"]) {
+    const entry = committedEntry(name);
+    assert.equal(entry.verdict, "keep", name);
+    assert.ok(entry.importers["sovkora-mobile"] > 0, `${name}: Sovkora's phone app imports it`);
+  }
+});
+
+test("a decision to keep names its ticket", () => {
+  const kept = [...readDecisions()].filter(([, d]) => d.verdict === "keep");
+  assert.ok(kept.length > 0);
+  assert.deepEqual(kept.filter(([, d]) => !/\b[\w-]+#\d+/.test(d.why)).map(([name]) => name), []);
+});
+
+test("every entry of an approved mockup exists", () => {
+  const { exports } = JSON.parse(readFileSync(new URL("../packages/ui/package.json", import.meta.url), "utf8"));
+  const drawn = [...readMockups()];
+  assert.ok(drawn.length > 0);
+  assert.deepEqual(drawn.map(([name]) => name).filter((name) => !Object.hasOwn(exports, name === "." ? "." : `./${name}`)), []);
+  assert.deepEqual(drawn.filter(([, mockups]) => mockups.length === 0), [], "a line with no mockup left is deleted");
 });
