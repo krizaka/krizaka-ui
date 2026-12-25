@@ -28,7 +28,8 @@ export type Consumer = (typeof CONSUMERS)[number];
 interface InventoryEntry {
   pkg: string;
   name: string;
-  importers: Record<string, number>;
+  /** Files per consumer; a consumer that does not import the entry has no key. */
+  importers: Partial<Record<string, number>>;
   live: number;
   sizeGzip: number | null;
   budget: number | null;
