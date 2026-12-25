@@ -84,15 +84,16 @@ export const tabs = /* @__PURE__ */ tv({
     },
     described: { true: { trigger: "h-auto min-h-11 shrink flex-col items-start gap-1 whitespace-normal py-3 text-left" } },
     /*
-     * An orientation per width. `stacked`: the panel goes under the list below 64rem. `turns`: across on a phone, down from
-     * 64rem. On a phone, tabs with a second line first shrink and wrap their words; the list scrolls sideways, its light and
-     * rings kept inside, only once they can shrink no more (tabs without one never wrap: they scroll at once).
+     * A list that runs down from 64rem, by its direction `below` that. `vertical`: only the panel goes under it there.
+     * `horizontal`: the list turns. Across, tabs with a second line first shrink and wrap their words; the list scrolls
+     * sideways, its light and rings kept inside, only once they can shrink no more (tabs without one never wrap).
      * The server writes the phone's direction for every window: from 64rem the `lg:…horizontal` classes draw the vertical
-     * list all the same, so nothing moves at hydration, and the drawing is right without JavaScript.
+     * list all the same, so nothing moves at hydration, and the drawing is right without JavaScript. The light, placed by a
+     * script, waits for the direction in force.
      */
-    flow: {
-      stacked: { root: "max-lg:data-[orientation=vertical]:flex-col" },
-      turns: {
+    below: {
+      vertical: { root: "max-lg:data-[orientation=vertical]:flex-col" },
+      horizontal: {
         root: "lg:data-[orientation=horizontal]:flex-row",
         list: "max-lg:overflow-x-auto max-lg:overflow-y-hidden max-lg:[scrollbar-width:none] lg:data-[orientation=horizontal]:flex-col lg:data-[orientation=horizontal]:grid-flow-row",
         trigger: "max-lg:focus-visible:ring-inset",
@@ -102,18 +103,16 @@ export const tabs = /* @__PURE__ */ tv({
   compoundVariants: [
     // The words of a step start on the list's own edge, under the page's heading.
     { variant: "underline", described: true, class: { trigger: "data-[orientation=vertical]:-ml-3 data-[orientation=vertical]:pr-5" } },
-    { variant: "underline", described: true, flow: "turns", class: { trigger: "lg:data-[orientation=horizontal]:-ml-3 lg:data-[orientation=horizontal]:pr-5" } },
+    { variant: "underline", described: true, below: "horizontal", class: { trigger: "lg:data-[orientation=horizontal]:-ml-3 lg:data-[orientation=horizontal]:pr-5" } },
     {
       variant: "underline",
-      flow: "turns",
+      below: "horizontal",
       class: {
         list:
-          "max-lg:data-[orientation=horizontal]:before:bottom-0 lg:data-[orientation=horizontal]:border-b-0 lg:data-[orientation=horizontal]:border-r " +
-          "lg:data-[orientation=horizontal]:before:left-auto lg:data-[orientation=horizontal]:before:-right-px lg:data-[orientation=horizontal]:before:top-0 lg:data-[orientation=horizontal]:before:bottom-auto " +
-          "lg:data-[orientation=horizontal]:before:h-(--kz-ind-h) lg:data-[orientation=horizontal]:before:w-0.5 lg:data-[orientation=horizontal]:before:translate-x-0 lg:data-[orientation=horizontal]:before:translate-y-(--kz-ind-y)",
+          "max-lg:data-[orientation=horizontal]:before:bottom-0 lg:data-[orientation=horizontal]:border-b-0 lg:data-[orientation=horizontal]:border-r lg:data-[orientation=horizontal]:before:hidden",
         trigger:
-          "lg:data-[orientation=horizontal]:justify-start lg:data-[orientation=horizontal]:after:inset-x-auto lg:data-[orientation=horizontal]:after:-right-px " +
-          "lg:data-[orientation=horizontal]:after:inset-y-1.5 lg:data-[orientation=horizontal]:after:h-auto lg:data-[orientation=horizontal]:after:w-0.5",
+          "lg:data-[orientation=horizontal]:justify-start lg:data-[orientation=horizontal]:after:inset-y-1.5 lg:data-[orientation=horizontal]:after:-right-px lg:data-[orientation=horizontal]:after:w-0.5 " +
+          "lg:data-[orientation=horizontal]:after:left-auto lg:data-[orientation=horizontal]:after:h-auto",
       },
     },
   ],
@@ -169,10 +168,10 @@ export type TabsAdd = {
 export type TabsVariants = VariantProps<typeof tabs>;
 type Variant = NonNullable<TabsVariants["variant"]>;
 
-type Look = { variant: Variant; flow?: "stacked" | "turns" };
+type Direction = "horizontal" | "vertical";
+type Look = { variant: Variant; below?: Direction };
 const LookContext = /* @__PURE__ */ React.createContext<Look>({ variant: "underline" });
 
-type Direction = "horizontal" | "vertical";
 /** A direction on a phone (`base`), then down from 64rem (`lg`): the one turn the server's markup is drawn for. */
 export type TabsOrientation = { base: Direction; lg: "vertical" };
 
@@ -182,27 +181,6 @@ const subscribeWide = (notify: () => void) => {
   query?.addEventListener("change", notify);
   return () => query?.removeEventListener("change", notify);
 };
-
-/** The direction in force; the server's render is the phone's. One direction for every width never re-renders. */
-function useDirection(orientation: Direction | TabsOrientation | undefined): Direction | undefined {
-  const perWidth = typeof orientation === "object";
-  const wide = React.useSyncExternalStore(
-    subscribeWide,
-    () => perWidth && Boolean(wideWindow()?.matches),
-    () => false,
-  );
-  if (!perWidth) {
-    return orientation;
-  }
-  return wide ? orientation.lg : orientation.base;
-}
-
-function flowOf(orientation: Direction | TabsOrientation | undefined): Look["flow"] {
-  if (typeof orientation !== "object") {
-    return undefined;
-  }
-  return orientation.base === "horizontal" ? "turns" : "stacked";
-}
 
 export type TabsRootProps = Omit<React.ComponentProps<typeof TabsPrimitive.Root>, "orientation"> & {
   /**
@@ -222,11 +200,14 @@ export type TabsRootProps = Omit<React.ComponentProps<typeof TabsPrimitive.Root>
 /** `value`/`defaultValue` + `onValueChange`, `orientation` (horizontal by default), `variant` for the list. */
 export function TabsRoot({ variant = "underline", className, orientation, routeKey, routeValues, ...rest }: Readonly<TabsRootProps>) {
   const props = useRouteBinding(routeKey, routeValues, rest);
-  const flow = flowOf(orientation);
-  const look = React.useMemo(() => ({ variant, flow }), [variant, flow]);
+  const { base, lg }: Partial<TabsOrientation> = typeof orientation === "object" ? orientation : { base: orientation };
+  // The server's render is the phone's; one direction for every width never re-renders.
+  const wide = React.useSyncExternalStore(subscribeWide, () => Boolean(lg && wideWindow()?.matches), () => false);
+  const below = lg && base;
+  const look = React.useMemo(() => ({ variant, below }), [variant, below]);
   return (
     <LookContext.Provider value={look}>
-      <TabsPrimitive.Root data-variant={variant} orientation={useDirection(orientation)} className={tabs(look).root({ className })} {...props} />
+      <TabsPrimitive.Root data-variant={variant} orientation={wide ? lg : base} className={tabs(look).root({ className })} {...props} />
     </LookContext.Provider>
   );
 }
@@ -263,40 +244,22 @@ export type TabsTriggerProps = React.ComponentProps<typeof TabsPrimitive.Trigger
   description?: React.ReactNode;
 };
 
-export function TabsTrigger({ className, count, hue, style, description, asChild, children, "aria-describedby": describedBy, ...props }: Readonly<TabsTriggerProps>) {
+export function TabsTrigger({ className, count, hue, style, description, children, "aria-describedby": describedBy, ...props }: Readonly<TabsTriggerProps>) {
   const s = tabs({ ...React.useContext(LookContext), described: Boolean(description) });
   const lineId = React.useId();
-  // `asChild`: the host's own element is the tab, around the same content (anything but one element throws, as in Radix).
-  const host = asChild ? React.Children.only(children as React.ReactElement<React.PropsWithChildren>) : null;
-  const words = host ? host.props.children : children;
   const amount = <TabCount count={count} />;
-  const content = description ? (
-    <>
-      <span className={s.words()}>
-        {words}
-        {amount}
-      </span>
-      {/* Hidden, so the tab's name (and its panel's) is its words alone; read through `aria-describedby`. */}
-      <span id={lineId} aria-hidden className={s.line()}>
-        {description}
-      </span>
-    </>
-  ) : (
-    <>
-      {words}
-      {amount}
-    </>
-  );
+  // Always two children, never one fragment around them: Radix then refuses `asChild` aloud instead of losing the tab's role.
   return (
     <TabsPrimitive.Trigger
-      asChild={asChild}
       className={s.trigger({ className })}
       style={hueStyle(hue, style)}
       data-hue={hue}
-      aria-describedby={description ? [describedBy, lineId].filter(Boolean).join(" ") : describedBy}
+      aria-describedby={[describedBy, description && lineId].filter(Boolean).join(" ") || undefined}
       {...props}
     >
-      {host ? React.cloneElement(host, undefined, content) : content}
+      {description ? <span className={s.words()}>{children}{amount}</span> : children}
+      {/* The line is hidden, so the tab's name (and its panel's) is its words alone; read through `aria-describedby`. */}
+      {description ? <span id={lineId} aria-hidden className={s.line()}>{description}</span> : amount}
     </TabsPrimitive.Trigger>
   );
 }

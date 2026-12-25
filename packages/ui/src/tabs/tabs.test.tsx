@@ -206,36 +206,29 @@ describe("Tabs as a picker of steps", () => {
     expect((container.firstElementChild as HTMLElement).className).toContain("max-lg:data-[orientation=vertical]:flex-col");
   });
 
-  // The server says "horizontal" to every window. Whatever a vertical list wears by its attribute, `turns` wears from
+  // The server says "horizontal" to every window. Whatever a vertical list wears by its attribute, a list that turns wears from
   // 64rem by the width: the words, the rule and the mark do not move at hydration, and stay right without JavaScript.
+  // The light (`before:`) is a script's: hidden until the attribute says the direction in force.
   it.each(["underline", "segmented", "pills", "binder"] as const)("the server's markup already runs down from 64rem (%s)", (variant) => {
     const page = document.createElement("div");
     page.innerHTML = renderToStaticMarkup(steps({ base: "horizontal", lg: "vertical" }, undefined, variant));
     for (const part of page.querySelectorAll("[data-orientation]")) {
       const worn = part.className.split(" ");
-      const down = worn.filter((name) => name.startsWith("data-[orientation=vertical]:")).map((name) => name.replace("vertical", "horizontal"));
+      const down = worn.filter((name) => name.startsWith("data-[orientation=vertical]:") && !name.includes(":before:")).map((name) => name.replace("vertical", "horizontal"));
       expect(worn).toEqual(expect.arrayContaining(down.map((name) => `lg:${name}`)));
     }
     expect(page.querySelector("[role=tablist]")!.className).toContain("data-[orientation=vertical]:");
   });
 
-  it("a tab drawn by the host's element keeps its role, its count and its second line (asChild)", async () => {
-    const { container } = render(
-      <Tabs.Root routeKey="step" routeValues={["ask", "read"]}>
-        <Tabs.List aria-label="Steps">
-          <Tabs.Trigger asChild value="ask"><button type="button" id="host-tab">Ask</button></Tabs.Trigger>
-          <Tabs.Trigger asChild value="read" count={3} description="Each one with its source."><button type="button">Read</button></Tabs.Trigger>
-        </Tabs.List>
-        <Tabs.Content value="ask">The question</Tabs.Content>
-        <Tabs.Content value="read">The answers</Tabs.Content>
-      </Tabs.Root>,
+  it.each([undefined, "Each one with its source."])("refuses asChild aloud, rather than draw an element that is no tab (description: %s)", (description) => {
+    const silent = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const host = (
+      <Tabs.Root routeKey="step" routeValues={["ask"]}>
+        <Tabs.List aria-label="Steps"><Tabs.Trigger asChild value="ask" description={description}><a href="#ask">Ask</a></Tabs.Trigger></Tabs.List>
+      </Tabs.Root>
     );
-    expect(screen.getByRole("tab", { name: "Ask" }).id).toBe("host-tab");
-    const read = screen.getByRole("tab", { name: /^Read\s*3$/, description: "Each one with its source." });
-    await userEvent.setup().click(read);
-    expect(read.getAttribute("aria-selected")).toBe("true");
-    expect(container.querySelectorAll("button button")).toHaveLength(0);
-    expect(await axeViolations(container)).toEqual([]);
+    expect(() => render(host)).toThrow("failed to slot onto its children");
+    silent.mockRestore();
   });
 
   it("leaves tabs with one direction alone when the window changes", () => {

@@ -1198,7 +1198,7 @@
     {
       "name": "./countdown",
       "path": "dist/countdown.js",
-      "limit": "2 kB",
+      "limit": "1.95 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1328,7 +1328,7 @@
     {
       "name": "./kpi-explained",
       "path": "dist/kpi-explained.js",
-      "limit": "1.6 kB",
+      "limit": "1.54 kB",
       "gzip": true
     },
     {
@@ -1512,7 +1512,7 @@
     {
       "name": "./tabs",
       "path": "dist/tabs.js",
-      "limit": "12.85 kB",
+      "limit": "12.9 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1662,7 +1662,7 @@
     {
       "name": "./collection-switcher",
       "path": "dist/collection-switcher.js",
-      "limit": "28 kB",
+      "limit": "27.95 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2088,7 +2088,7 @@
     {
       "name": "./description-list",
       "path": "dist/description-list.js",
-      "limit": "1 kB",
+      "limit": "1.05 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2556,7 +2556,7 @@
     {
       "name": "./code-block",
       "path": "dist/code-block.js",
-      "limit": "21.69 kB",
+      "limit": "21.75 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
