@@ -37,7 +37,9 @@ describe("List", () => {
     const box = container.firstElementChild!.className.split(" ");
     expect(list.tagName).toBe("UL");
     expect(box).toEqual(expect.arrayContaining(["border-0", "bg-transparent"]));
-    for (const boxed of ["border", "bg-surface-1", "rounded-xl", "overflow-hidden"]) expect(box).not.toContain(boxed);
+    for (const boxed of ["border", "bg-surface-1", "rounded-xl", "overflow-hidden"]) {
+      expect(box).not.toContain(boxed);
+    }
     expect(list.className).toContain("divide-y");
     expect(list.className).toContain("border-y");
     expect(screen.getByText(sentence).className).toContain("text-body-lg");

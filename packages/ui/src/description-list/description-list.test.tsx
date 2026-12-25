@@ -37,7 +37,9 @@ describe("DescriptionList", () => {
       expect(name.nextElementSibling?.tagName).toBe("DD");
       expect(name.nextElementSibling?.textContent).toContain(details);
       // The reading size on both, and the colour beside it: neither class drops the other.
-      for (const cell of [name, name.nextElementSibling!]) expect(cell.className.split(" ")).toEqual(expect.arrayContaining(["text-body-md", "text-fg"]));
+      for (const cell of [name, name.nextElementSibling!]) {
+        expect(cell.className.split(" ")).toEqual(expect.arrayContaining(["text-body-md", "text-fg"]));
+      }
       expect(name.className).not.toContain("text-xs");
     }
     // A size container has no width of its own: in a column that fits its content (a hero's aside) the rows would collapse.

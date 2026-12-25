@@ -7,10 +7,16 @@ const STEPS = [
 ];
 
 // A picker of steps: `description` is a tab's second line; `orientation` per width puts the steps across on a phone and
-// down beside the panel from 64rem. The arrow keys follow. On a phone the line is said in the panel.
+// down beside the panel from 64rem. The arrow keys follow. On a phone the line is said in the panel. `routeKey` keeps the
+// open step in the URL (`?step=read`), so a link opens it.
 export default function TabsSteps() {
   return (
-    <Tabs.Root defaultValue="ask" orientation={{ base: "horizontal", lg: "vertical" }} className="w-full lg:gap-10">
+    <Tabs.Root
+      routeKey="step"
+      routeValues={STEPS.map((step) => step.id)}
+      orientation={{ base: "horizontal", lg: "vertical" }}
+      className="w-full lg:gap-10"
+    >
       <Tabs.List aria-label="How it works" className="lg:w-80">
         {STEPS.map((step) => (
           <Tabs.Trigger key={step.id} value={step.id} description={step.line}>

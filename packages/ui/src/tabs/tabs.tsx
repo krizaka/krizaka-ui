@@ -176,12 +176,16 @@ function useDirection(orientation: Direction | TabsOrientation | undefined): Dir
     () => perWidth && Boolean(wideWindow()?.matches),
     () => false,
   );
-  if (!perWidth) return orientation;
+  if (!perWidth) {
+    return orientation;
+  }
   return wide ? orientation.lg : orientation.base;
 }
 
 function flowOf(orientation: Direction | TabsOrientation | undefined): Look["flow"] {
-  if (typeof orientation !== "object") return undefined;
+  if (typeof orientation !== "object") {
+    return undefined;
+  }
   return orientation.base === "horizontal" && orientation.lg === "vertical" ? "turns" : "stacked";
 }
 

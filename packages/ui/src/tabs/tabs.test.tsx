@@ -140,12 +140,13 @@ describe("Tabs as a picker of steps", () => {
     vi.stubGlobal("matchMedia", vi.fn(() => query));
     return (next: boolean) => act(() => { wide = next; listeners.forEach((notify) => notify()); });
   }
-  afterEach(() => { vi.unstubAllGlobals(); });
+  // The open step lives in the URL, as on a page: each test starts from a clean one.
+  afterEach(() => { vi.unstubAllGlobals(); window.history.replaceState(null, "", "/"); });
 
-  const steps = (orientation?: React.ComponentProps<typeof Tabs.Root>["orientation"]) => (
-    <Tabs.Root defaultValue="ask" orientation={orientation}>
+  const steps = (orientation?: React.ComponentProps<typeof Tabs.Root>["orientation"], describedBy?: string) => (
+    <Tabs.Root routeKey="step" routeValues={["ask", "read"]} orientation={orientation}>
       <Tabs.List aria-label="Steps">
-        <Tabs.Trigger value="ask" description="Written as you would say it.">Ask</Tabs.Trigger>
+        <Tabs.Trigger value="ask" aria-describedby={describedBy} description="Written as you would say it.">Ask</Tabs.Trigger>
         <Tabs.Trigger value="read" description="Each one with its source." count={3}>Read</Tabs.Trigger>
       </Tabs.List>
       <Tabs.Content value="ask">The question</Tabs.Content>
@@ -169,10 +170,10 @@ describe("Tabs as a picker of steps", () => {
     render(
       <>
         <p id="host">Beta</p>
-        <Tabs.Root defaultValue="a"><Tabs.List aria-label="Steps"><Tabs.Trigger value="a" aria-describedby="host" description="A line.">A</Tabs.Trigger></Tabs.List></Tabs.Root>
+        {steps("vertical", "host")}
       </>,
     );
-    expect(screen.getByRole("tab", { name: "A", description: "Beta A line." })).toBeTruthy();
+    expect(screen.getByRole("tab", { name: "Ask", description: "Beta Written as you would say it." })).toBeTruthy();
   });
 
   it("the arrows follow the direction in force", async () => {
