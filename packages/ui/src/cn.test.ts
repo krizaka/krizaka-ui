@@ -37,4 +37,9 @@ describe("the preset's type sizes", () => {
       expect(cn("text-sm", size)).toBe(size);
     }
   });
+
+  it("lets a size replace the line height written before it, as it carries its own", () => {
+    expect(cn("leading-none", "text-body-sm")).toBe("text-body-sm");
+    expect(cn("text-body-sm", "leading-none")).toBe("text-body-sm leading-none");
+  });
 });
