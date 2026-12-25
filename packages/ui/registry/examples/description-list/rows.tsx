@@ -1,7 +1,7 @@
 import { DescriptionList } from "@krizaka/ui/description-list";
 
 // `layout="rows"`: a name then its sentence, between hairlines — questions, facts, properties. Beside each other when the
-// list has 36rem of room, one above the other under that.
+// list has the room for both, one above the other on a phone.
 export default function DescriptionListRows() {
   return (
     <DescriptionList

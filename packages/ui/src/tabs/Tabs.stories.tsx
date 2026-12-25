@@ -17,8 +17,8 @@ const meta = {
   title: "Primitives/Tabs",
   component: Tabs.Root,
   decorators: [
-    (Story) => (
-      <div className="w-[28rem] max-w-full">
+    (Story, { parameters }) => (
+      <div className={parameters.frame ?? "w-[28rem] max-w-full"}>
         <Story />
       </div>
     ),
@@ -36,7 +36,6 @@ export const Routes: Story = { render: () => <RoutesExample /> };
 // Binder dividers (#648): they scroll sideways in a narrow frame, the edges fading; at 360 px on a phone.
 export const Binder: Story = { render: () => <BinderExample /> };
 export const BinderPhone: Story = { render: () => <BinderExample />, parameters: { phone: true } };
-// Steps of two lines: down beside the panel from 64rem, across above it at a phone's 360 px (out of the 28rem frame).
-const wide = [(Story: React.ComponentType) => <div className="w-[56rem] max-w-full"><Story /></div>];
-export const Steps: Story = { render: () => <StepsExample />, decorators: wide, parameters: { viewportWidth: 1280 } };
+// Steps of two lines: down beside the panel from 64rem, across above it at a phone's 360 px.
+export const Steps: Story = { render: () => <StepsExample />, parameters: { viewportWidth: 1280, frame: "w-[60rem] max-w-full" } };
 export const Steps360: Story = { render: () => <StepsExample />, parameters: { viewportWidth: 360, noOverflow: true } };

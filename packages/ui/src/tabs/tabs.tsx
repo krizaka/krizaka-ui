@@ -24,7 +24,7 @@ export const tabs = /* @__PURE__ */ tv({
       "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40",
     content: "kz-tabs-panel min-w-0 flex-1 rounded-lg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring data-[state=inactive]:hidden",
     // A tab of two lines (`description`): its words, then the line. Across on a phone there is no room for the line.
-    words: "inline-flex items-center gap-2 font-display text-body-md lg:text-title-md",
+    words: "inline-flex items-center gap-2 font-display text-body-md font-semibold lg:text-title-md",
     line: "text-body-sm font-normal text-fg-secondary max-lg:group-data-[orientation=horizontal]/tabs:hidden",
   },
   variants: {

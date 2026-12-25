@@ -18,6 +18,6 @@ type Story = StoryObj;
 export const BuildingBlock: Story = { render: () => <BuildingBlockExample /> };
 export const Hub: Story = { render: () => <HubExample /> };
 // The aside after the words: two columns from 75rem, one under that, and the same order at a phone's 360 px.
-export const AsideAfter: Story = { render: () => <AsideAfterExample />, parameters: { viewportWidth: 1280 } };
+export const AsideAfter: Story = { render: () => <AsideAfterExample />, parameters: { viewportWidth: 1280, noOverflow: true } };
 export const AsideAfter360: Story = { render: () => <AsideAfterExample />, parameters: { viewportWidth: 360, noOverflow: true } };
 export const Stack: Story = { render: () => <StackExample /> };

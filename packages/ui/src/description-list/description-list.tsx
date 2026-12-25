@@ -28,12 +28,13 @@ export const descriptionList = tv({
         term: "",
         details: "mt-1 font-display text-lg font-bold tabular-nums",
       },
-      // The name beside its sentence from 36rem of room (the list's own width, not the window's), above it under that.
+      // The name beside its sentence while both have room (the sentence keeps 20rem), above it otherwise: the list's own
+      // width decides, not the window's. No container query: it would have no width of its own in a hero's aside.
       rows: {
-        root: "@container divide-y divide-border-default border-y border-border-default",
-        pair: "gap-x-6 py-4 @xl:grid @xl:grid-cols-[var(--kz-dl-term,12.5rem)_minmax(0,1fr)]",
-        term: "text-pretty text-body-md font-semibold text-fg",
-        details: "mt-1 max-w-[58ch] text-pretty text-body-md @xl:mt-0",
+        root: "divide-y divide-border-default border-y border-border-default",
+        pair: "flex flex-wrap gap-x-6 gap-y-1 py-4",
+        term: "grow basis-(--kz-dl-term,12.5rem) text-pretty text-body-md font-semibold text-fg",
+        details: "max-w-[58ch] grow-999 basis-80 text-pretty text-body-md",
         hint: "mt-1 text-body-sm",
       },
     },

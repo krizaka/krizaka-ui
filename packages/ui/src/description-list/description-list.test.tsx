@@ -40,6 +40,8 @@ describe("DescriptionList", () => {
       for (const cell of [name, name.nextElementSibling!]) expect(cell.className.split(" ")).toEqual(expect.arrayContaining(["text-body-md", "text-fg"]));
       expect(name.className).not.toContain("text-xs");
     }
+    // A size container has no width of its own: in a column that fits its content (a hero's aside) the rows would collapse.
+    expect(list.className).not.toContain("@container");
     expect(await axeViolations(container)).toEqual([]);
   });
 
