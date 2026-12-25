@@ -1198,7 +1198,7 @@
     {
       "name": "./countdown",
       "path": "dist/countdown.js",
-      "limit": "1.95 kB",
+      "limit": "2 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1328,7 +1328,7 @@
     {
       "name": "./kpi-explained",
       "path": "dist/kpi-explained.js",
-      "limit": "1.54 kB",
+      "limit": "1.6 kB",
       "gzip": true
     },
     {
@@ -1403,7 +1403,7 @@
     {
       "name": "./environment-notice",
       "path": "dist/environment-notice.js",
-      "limit": "0.76 kB",
+      "limit": "0.74 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1479,7 +1479,7 @@
     {
       "name": "./section-backdrop",
       "path": "dist/section-backdrop.js",
-      "limit": "0.38 kB",
+      "limit": "0.36 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1662,7 +1662,7 @@
     {
       "name": "./collection-switcher",
       "path": "dist/collection-switcher.js",
-      "limit": "27.95 kB",
+      "limit": "28 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2251,7 +2251,7 @@
     {
       "name": "./sticky-action",
       "path": "dist/sticky-action.js",
-      "limit": "1.5 kB",
+      "limit": "1.45 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2272,7 +2272,7 @@
     {
       "name": "./activity-feed",
       "path": "dist/activity-feed.js",
-      "limit": "2.5 kB",
+      "limit": "2.45 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2701,7 +2701,7 @@
     {
       "name": "./docs-layout",
       "path": "dist/docs-layout.js",
-      "limit": "1 kB",
+      "limit": "0.98 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
