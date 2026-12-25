@@ -104,6 +104,48 @@ describe("Page", () => {
     expect(screen.getByRole("link", { name: "All" })).toBeTruthy();
   });
 
+  it("sets the heading beside its content", async () => {
+    const { container } = render(
+      <Section id="limits" title="What it does not do" lead="Said before you ask." actions={<a href="#all">All limits</a>} layout="split">
+        <p>It never signs for you.</p>
+      </Section>,
+    );
+    const split = container.querySelector(".kz-section-split")!;
+    const [heading, content] = [...split.children];
+    expect(split.children).toHaveLength(2);
+    expect(heading!.contains(screen.getByRole("heading", { level: 2, name: "What it does not do" }))).toBe(true);
+    expect(content!.textContent).toBe("It never signs for you.");
+    expect(screen.getByRole("region", { name: "What it does not do" })).toBeTruthy();
+    const css = readFileSync(join(import.meta.dirname, "../blocks.css"), "utf8");
+    expect(css).toMatch(/@media \(min-width: 64rem\) \{\s*\.kz-section-split \{ grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1\.6fr\); \}/);
+    expect(await axeViolations(container)).toEqual([]);
+  });
+
+  it("splits only a section that has a title, and never by default", () => {
+    const { container } = render(
+      <>
+        <Section layout="split">alone</Section>
+        <Section id="a" title="Stacked">under</Section>
+      </>,
+    );
+    expect(container.querySelector(".kz-section-split")).toBeNull();
+  });
+
+  it("keeps the anchor of a section without a title", () => {
+    const { container } = render(
+      <>
+        <Section id="console">The recording</Section>
+        <Section id="limits" title="Limits">Four of them</Section>
+      </>,
+    );
+    const [bare, titled] = [...container.children] as HTMLElement[];
+    expect(bare!.id).toBe("console");
+    expect(bare!.hasAttribute("aria-labelledby")).toBe(false);
+    // With a title, the anchor stays where it was: on the heading, once.
+    expect(titled!.id).toBe("");
+    expect(screen.getByRole("heading", { name: "Limits" }).id).toBe("limits");
+  });
+
   it("reads backticks as code and lists facts", async () => {
     const { container } = render(
       <div>
