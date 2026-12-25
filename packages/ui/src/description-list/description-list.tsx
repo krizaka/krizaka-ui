@@ -1,8 +1,9 @@
 // Server-safe. Facts about one thing, as term and value: a job's details, a payout's breakdown, a profile. A real
-// `<dl>` (each pair in a `<div>`, as HTML allows): stacked, inline (term beside its value) or a grid of cards
-// (`KeyValueGrid`). Every word is a prop.
+// `<dl>` (each pair in a `<div>`, as HTML allows): stacked, inline (term beside its value), a grid of cards
+// (`KeyValueGrid`) or rows of sentences. Every word is a prop.
 import type * as React from "react";
-import { tv } from "tailwind-variants";
+
+import { tv } from "../tv";
 
 export const descriptionList = tv({
   slots: {
@@ -27,6 +28,14 @@ export const descriptionList = tv({
         term: "",
         details: "mt-1 font-display text-lg font-bold tabular-nums",
       },
+      // The name beside its sentence from 36rem of room (the list's own width, not the window's), above it under that.
+      rows: {
+        root: "@container divide-y divide-border-default border-y border-border-default",
+        pair: "gap-x-6 py-4 @xl:grid @xl:grid-cols-[var(--kz-dl-term,12.5rem)_minmax(0,1fr)]",
+        term: "text-pretty text-body-md font-semibold text-fg",
+        details: "mt-1 max-w-[58ch] text-pretty text-body-md @xl:mt-0",
+        hint: "mt-1 text-body-sm",
+      },
     },
   },
   defaultVariants: { layout: "stacked" },
@@ -46,11 +55,12 @@ export type DescriptionItem = {
 export type DescriptionListProps = Omit<React.ComponentProps<"dl">, "children"> & {
   /** The pairs, in reading order. */
   items: readonly DescriptionItem[];
-  /** stacked (default: a details panel) · inline (term left, value right: a receipt, a summary) · grid (cards). */
-  layout?: "stacked" | "inline" | "grid";
+  /** stacked (default: a details panel) · inline (term left, value right: a receipt, a summary) · grid (cards) · rows (a name then its
+   * sentence between hairlines, at the reading size: facts, questions, properties; `--kz-dl-term` sets the names' width, 12.5rem). */
+  layout?: "stacked" | "inline" | "grid" | "rows";
 };
 
-/** Term and value pairs — a job's details, a payout's breakdown — stacked, inline like a receipt, or as cards. */
+/** Term and value pairs — a job's details, a payout's breakdown — stacked, inline like a receipt, as cards, or as rows of sentences. */
 export function DescriptionList({ items, layout, className, ...props }: Readonly<DescriptionListProps>) {
   const s = descriptionList({ layout });
   return (
