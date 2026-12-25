@@ -100,7 +100,7 @@ export function SectionHeading({ id, eyebrow, number, title, lead, actions, leve
 }
 
 export type SectionProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> & {
-  /** The id of the title (and the anchor of the section). Required with a `title`. */
+  /** The anchor of the section: the id of its title (required with a `title`), or of the `section` itself without one. */
   id?: string;
   /** The heading's eyebrow. */
   eyebrow?: React.ReactNode;
@@ -122,6 +122,12 @@ export type SectionProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> & {
    * @default "start"
    */
   headingAlign?: "start" | "center";
+  /**
+   * `split`: from 64rem the heading beside its content (1 : 1.6), its actions under its lead; one column below, in the
+   * same order. For a section with a title.
+   * @default "stacked"
+   */
+  layout?: "stacked" | "split";
   /** The heading rises into place once (never on the first screen). */
   reveal?: boolean;
   /** A hairline above the section, inside the gutters: the transition between two sections of the same surface. */
@@ -153,6 +159,7 @@ export function Section({
   actions,
   headingSize,
   headingAlign,
+  layout,
   reveal,
   divider,
   spacing = "md",
@@ -164,13 +171,24 @@ export function Section({
   children,
   ...props
 }: Readonly<SectionProps>) {
+  const heading = title && <SectionHeading id={id} eyebrow={eyebrow} number={number} title={title} lead={lead} actions={actions} size={headingSize} align={headingAlign} reveal={reveal} />;
   const body = (
     <Page size={size} data-margin={margin ? "" : undefined}>
-      {title && <SectionHeading id={id} eyebrow={eyebrow} number={number} title={title} lead={lead} actions={actions} size={headingSize} align={headingAlign} reveal={reveal} />}
-      {children}
+      {heading && layout === "split" ? (
+        <div className="kz-section-split">
+          {heading}
+          <div>{children}</div>
+        </div>
+      ) : (
+        <>
+          {heading}
+          {children}
+        </>
+      )}
     </Page>
   );
   const shared = {
+    id: title ? undefined : id,
     "aria-labelledby": title && id ? id : undefined,
     "data-divider": divider ? "" : undefined,
     "data-spacing": spacing === "md" ? undefined : spacing,

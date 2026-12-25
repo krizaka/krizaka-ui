@@ -21,6 +21,14 @@ export type PageHeroProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> & {
   /** Beside the text, on the right (above it on a phone): the page's bird, an illustration. Decorative or labelled by you. */
   aside?: React.ReactNode;
   /**
+   * Where the aside goes on a phone: `before` the words (a page's bird), or `after` the title, the lead and the actions (a
+   * picture that illustrates them). With `after` the two columns start at 75rem, not at 720 px.
+   * @default "before"
+   */
+  asideOn?: "before" | "after";
+  /** The state of the product in one plain sentence, under the lead (`Access is by invitation.`): no badge, not announced. */
+  status?: React.ReactNode;
+  /**
    * The brand's backdrop behind the hero (the gradient, the dome; `grid` adds the perspective floor).
    * @default "grid"
    */
@@ -37,10 +45,15 @@ export type PageHeroProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> & {
   size?: PageSize;
   /** Under the lead: facts (`Facts`), actions (`ActionBar`), a search field. */
   children?: React.ReactNode;
+  /**
+   * Sets what follows the lead in a column; one wrapping row otherwise.
+   * @default false
+   */
+  stack?: boolean;
 };
 
-/** The first screen of a page: back link, eyebrow, `h1`, lead, what follows them (facts, actions) and an aside. */
-export function PageHero({ title, eyebrow, lead, back, linkAs, aside, backdrop = "grid", align = "start", size, className, children, ...props }: Readonly<PageHeroProps>) {
+/** The first screen of a page: back link, eyebrow, `h1`, lead, the state, what follows them (facts, actions) and an aside. */
+export function PageHero({ title, eyebrow, lead, back, linkAs, aside, asideOn, status, stack, backdrop = "grid", align = "start", size, className, children, ...props }: Readonly<PageHeroProps>) {
   const body = (
     <Page size={size}>
       <div className="kz-hero-text">
@@ -52,12 +65,17 @@ export function PageHero({ title, eyebrow, lead, back, linkAs, aside, backdrop =
         {eyebrow && <p className="kz-eyebrow">{eyebrow}</p>}
         <h1 className="kz-hero-title">{title}</h1>
         {lead && <p className="kz-hero-lead">{lead}</p>}
-        {children && <div className="kz-hero-extra">{children}</div>}
+        {status && <p className="kz-hero-status">{status}</p>}
+        {children && (
+          <div className="kz-hero-extra" data-stack={stack ? "" : undefined}>
+            {children}
+          </div>
+        )}
       </div>
       {aside && align === "start" && <div className="kz-hero-aside">{aside}</div>}
     </Page>
   );
-  const shared = { className: cn("kz-hero", className), "data-align": align === "start" ? undefined : align, ...props };
+  const shared = { className: cn("kz-hero", className), "data-align": align === "start" ? undefined : align, "data-aside-on": asideOn === "after" ? asideOn : undefined, ...props };
   if (backdrop === "none") return <header {...shared}>{body}</header>;
   return (
     <SectionBackdrop as="header" grid={backdrop === "grid"} {...shared}>

@@ -4,12 +4,13 @@ import { Slot, Tabs as TabsPrimitive } from "radix-ui";
 import * as React from "react";
 import { tv, type VariantProps } from "tailwind-variants";
 
-import { cn } from "../cn";
+import { cn, twMergeConfig } from "../cn";
 import { useRouteBinding } from "../router";
 import { useSlidingIndicator } from "../sliding-indicator";
 import { trimTrailingSlashes } from "../trim-trailing-slashes";
 
-export const tabs = tv({
+// Pure: an entry that never draws a tab (Markdown, through CodeBlock) does not carry these classes.
+export const tabs = /* @__PURE__ */ tv({
   slots: {
     root: "flex gap-4 data-[orientation=horizontal]:flex-col data-[orientation=vertical]:flex-row",
     // One light glides from the active tab to the next (`before:`, placed by useSlidingIndicator); until it is placed
@@ -22,6 +23,9 @@ export const tabs = tv({
       "inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap font-semibold transition-colors " +
       "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40",
     content: "kz-tabs-panel min-w-0 flex-1 rounded-lg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring data-[state=inactive]:hidden",
+    // A tab of two lines (`description`): its words, then the line. Across on a phone there is no room for the line.
+    words: "inline-flex items-center gap-2 font-display text-body-md font-semibold lg:text-title-md",
+    line: "text-body-sm font-normal text-fg-secondary max-lg:group-data-[orientation=horizontal]/tabs:hidden",
   },
   variants: {
     variant: {
@@ -49,6 +53,7 @@ export const tabs = tv({
           "min-h-8 rounded-lg px-3 py-1.5 text-xs text-fg-secondary hover:bg-surface-2 hover:text-fg " +
           "data-[state=active]:bg-accent data-[state=active]:text-on-accent data-[state=active]:shadow-sm data-[state=active]:hover:bg-accent " +
           "transition-colors group-data-[indicator=on]/tabs:data-[state=active]:bg-transparent group-data-[indicator=on]/tabs:data-[state=active]:shadow-none",
+        line: "text-inherit", // the active segment is a fill: the line reads in the segment's own ink
       },
       /* Pills that scroll sideways on a phone: a feed's sections. */
       pills: {
@@ -77,9 +82,42 @@ export const tabs = tv({
           "data-[state=active]:shadow-[0_1px_0_0_var(--kz-surface-1)] motion-reduce:transition-none",
       },
     },
+    described: { true: { trigger: "h-auto min-h-11 shrink flex-col items-start gap-1 whitespace-normal py-3 text-left" } },
+    /*
+     * A list that runs down from 64rem, by its direction `below` that. `vertical`: only the panel goes under it there.
+     * `horizontal`: the list turns. Across, tabs with a second line first shrink and wrap their words; the list scrolls
+     * sideways, its light and rings kept inside, only once they can shrink no more (tabs without one never wrap).
+     * The server writes the phone's direction for every window: from 64rem the `lg:…horizontal` classes draw the vertical
+     * list all the same, so nothing moves at hydration, and the drawing is right without JavaScript. The light, placed by a
+     * script, waits for the direction in force.
+     */
+    below: {
+      vertical: { root: "max-lg:data-[orientation=vertical]:flex-col" },
+      horizontal: {
+        root: "lg:data-[orientation=horizontal]:flex-row",
+        list: "max-lg:overflow-x-auto max-lg:overflow-y-hidden max-lg:[scrollbar-width:none] lg:data-[orientation=horizontal]:flex-col lg:data-[orientation=horizontal]:grid-flow-row",
+        trigger: "max-lg:focus-visible:ring-inset",
+      },
+    },
   },
+  compoundVariants: [
+    // The words of a step start on the list's own edge, under the page's heading.
+    { variant: "underline", described: true, class: { trigger: "data-[orientation=vertical]:-ml-3 data-[orientation=vertical]:pr-5" } },
+    { variant: "underline", described: true, below: "horizontal", class: { trigger: "lg:data-[orientation=horizontal]:-ml-3 lg:data-[orientation=horizontal]:pr-5" } },
+    {
+      variant: "underline",
+      below: "horizontal",
+      class: {
+        list:
+          "max-lg:data-[orientation=horizontal]:before:bottom-0 lg:data-[orientation=horizontal]:border-b-0 lg:data-[orientation=horizontal]:border-r lg:data-[orientation=horizontal]:before:hidden",
+        trigger:
+          "lg:data-[orientation=horizontal]:justify-start lg:data-[orientation=horizontal]:after:inset-y-1.5 lg:data-[orientation=horizontal]:after:-right-px lg:data-[orientation=horizontal]:after:w-0.5 " +
+          "lg:data-[orientation=horizontal]:after:left-auto lg:data-[orientation=horizontal]:after:h-auto",
+      },
+    },
+  ],
   defaultVariants: { variant: "underline" },
-});
+}, { twMergeConfig });
 
 /**
  * A divider's colour (`variant="binder"`): the brand's accent by default, or a role of the theme — every one reads at 3:1 or
@@ -130,9 +168,27 @@ export type TabsAdd = {
 export type TabsVariants = VariantProps<typeof tabs>;
 type Variant = NonNullable<TabsVariants["variant"]>;
 
-const VariantContext = React.createContext<Variant>("underline");
+type Direction = "horizontal" | "vertical";
+type Look = { variant: Variant; below?: Direction };
+const LookContext = /* @__PURE__ */ React.createContext<Look>({ variant: "underline" });
 
-export type TabsRootProps = React.ComponentProps<typeof TabsPrimitive.Root> & {
+/** A direction on a phone (`base`), then down from 64rem (`lg`): the one turn the server's markup is drawn for. */
+export type TabsOrientation = { base: Direction; lg: "vertical" };
+
+const wideWindow = () => globalThis.matchMedia?.("(min-width: 64rem)");
+const subscribeWide = (notify: () => void) => {
+  const query = wideWindow();
+  query?.addEventListener("change", notify);
+  return () => query?.removeEventListener("change", notify);
+};
+
+export type TabsRootProps = Omit<React.ComponentProps<typeof TabsPrimitive.Root>, "orientation"> & {
+  /**
+   * The list's direction, which the arrow keys follow: one for every width, or `{ base, lg }`, on a phone and from 64rem
+   * (`{ base: "horizontal", lg: "vertical" }`). Per width, the panel is under the list below 64rem, even a list that runs down.
+   * @default "horizontal"
+   */
+  orientation?: Direction | TabsOrientation;
   /** underline (the sections of a page) · segmented (a view switch) · pills (a feed's sections) · binder (dividers that organise collections, tags, statuses). */
   variant?: TabsVariants["variant"];
   /** Binds the active tab to this search parameter of the URL (`?tab=…`): the URL is the state. Without it the state is local — only for an ephemeral choice. */
@@ -142,12 +198,17 @@ export type TabsRootProps = React.ComponentProps<typeof TabsPrimitive.Root> & {
 };
 
 /** `value`/`defaultValue` + `onValueChange`, `orientation` (horizontal by default), `variant` for the list. */
-export function TabsRoot({ variant = "underline", className, routeKey, routeValues, ...rest }: Readonly<TabsRootProps>) {
+export function TabsRoot({ variant = "underline", className, orientation, routeKey, routeValues, ...rest }: Readonly<TabsRootProps>) {
   const props = useRouteBinding(routeKey, routeValues, rest);
+  const { base, lg }: Partial<TabsOrientation> = typeof orientation === "object" ? orientation : { base: orientation };
+  // The server's render is the phone's; one direction for every width never re-renders.
+  const wide = React.useSyncExternalStore(subscribeWide, () => Boolean(lg && wideWindow()?.matches), () => false);
+  const below = lg && base;
+  const look = React.useMemo(() => ({ variant, below }), [variant, below]);
   return (
-    <VariantContext.Provider value={variant}>
-      <TabsPrimitive.Root data-variant={variant} className={tabs({ variant }).root({ className })} {...props} />
-    </VariantContext.Provider>
+    <LookContext.Provider value={look}>
+      <TabsPrimitive.Root data-variant={variant} orientation={wide ? lg : base} className={tabs(look).root({ className })} {...props} />
+    </LookContext.Provider>
   );
 }
 
@@ -158,9 +219,10 @@ export type TabsListProps = React.ComponentProps<typeof TabsPrimitive.List> & {
 
 /** The tabs. Name it (`aria-label`) when no heading says what it switches. One light glides to the active tab. */
 export function TabsList({ className, add, ...props }: Readonly<TabsListProps>) {
-  const variant = React.useContext(VariantContext);
+  const look = React.useContext(LookContext);
+  const { variant } = look;
   const { ref } = useSlidingIndicator<HTMLDivElement>({ item: "[role=tab]", active: "[role=tab][data-state=active]" });
-  const list = <TabsPrimitive.List ref={ref} data-variant={variant} className={tabs({ variant }).list({ className: cn(add && "min-w-0 flex-1 border-b-0", className) })} {...props} />;
+  const list = <TabsPrimitive.List ref={ref} data-variant={variant} className={tabs(look).list({ className: cn(add && "min-w-0 flex-1 border-b-0", className) })} {...props} />;
   if (!add) return list;
   return (
     <div data-tabs-row="" className={cn("flex min-w-0 items-end", variant === "binder" && "border-b border-border-default")}>
@@ -175,14 +237,29 @@ export type TabsTriggerProps = React.ComponentProps<typeof TabsPrimitive.Trigger
   count?: number;
   /** `variant="binder"`: the divider's colour (the accent by default). */
   hue?: TabsHue;
+  /**
+   * A second line under the words (a step and what it does): the tab's accessible description; both lines wrap. Not drawn
+   * across on a phone, where there is no room: say it in the panel too.
+   */
+  description?: React.ReactNode;
 };
 
-export function TabsTrigger({ className, count, hue, style, children, ...props }: Readonly<TabsTriggerProps>) {
-  const variant = React.useContext(VariantContext);
+export function TabsTrigger({ className, count, hue, style, description, children, "aria-describedby": describedBy, ...props }: Readonly<TabsTriggerProps>) {
+  const s = tabs({ ...React.useContext(LookContext), described: Boolean(description) });
+  const lineId = React.useId();
+  const amount = <TabCount count={count} />;
+  // Always two children, never one fragment around them: Radix then refuses `asChild` aloud instead of losing the tab's role.
   return (
-    <TabsPrimitive.Trigger className={tabs({ variant }).trigger({ className })} style={hueStyle(hue, style)} data-hue={hue} {...props}>
-      {children}
-      <TabCount count={count} />
+    <TabsPrimitive.Trigger
+      className={s.trigger({ className })}
+      style={hueStyle(hue, style)}
+      data-hue={hue}
+      aria-describedby={[describedBy, description && lineId].filter(Boolean).join(" ") || undefined}
+      {...props}
+    >
+      {description ? <span className={s.words()}>{children}{amount}</span> : children}
+      {/* The line is hidden, so the tab's name (and its panel's) is its words alone; read through `aria-describedby`. */}
+      {description ? <span id={lineId} aria-hidden className={s.line()}>{description}</span> : amount}
     </TabsPrimitive.Trigger>
   );
 }
@@ -217,7 +294,7 @@ interface NavState {
   current: string;
   variant: Variant;
 }
-const NavContext = React.createContext<NavState | null>(null);
+const NavContext = /* @__PURE__ */ React.createContext<NavState | null>(null);
 
 export type TabsNavProps = Omit<React.ComponentProps<"nav">, "children"> & {
   /** A « + » button after the tabs (`variant="binder"`: « + Intercalaire »). */

@@ -1126,13 +1126,13 @@
     {
       "name": "./native (bundled into the app by Metro, never downloaded: a regression guard, not a budget)",
       "path": "dist/native.js",
-      "limit": "75 kB",
+      "limit": "74.41 kB",
       "gzip": true
     },
     {
       "name": "./cn (the shared runtime: clsx + tailwind-variants and its merge engine)",
       "path": "dist/cn.js",
-      "limit": "14 kB",
+      "limit": "13.96 kB",
       "gzip": true
     },
     {
@@ -1308,7 +1308,7 @@
     {
       "name": "./glossary-term",
       "path": "dist/glossary-term.js",
-      "limit": "19.05 kB",
+      "limit": "19.08 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1403,7 +1403,7 @@
     {
       "name": "./environment-notice",
       "path": "dist/environment-notice.js",
-      "limit": "0.8 kB",
+      "limit": "0.74 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1479,7 +1479,7 @@
     {
       "name": "./section-backdrop",
       "path": "dist/section-backdrop.js",
-      "limit": "0.4 kB",
+      "limit": "0.36 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1512,7 +1512,7 @@
     {
       "name": "./tabs",
       "path": "dist/tabs.js",
-      "limit": "12.3 kB",
+      "limit": "12.9 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1582,7 +1582,7 @@
     {
       "name": "./radio-group",
       "path": "dist/radio-group.js",
-      "limit": "12.7 kB",
+      "limit": "12.75 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1622,7 +1622,7 @@
     {
       "name": "./proposal (composes Button, Badge and ConfirmButton; krizaka-ui#673)",
       "path": "dist/proposal.js",
-      "limit": "5 kB",
+      "limit": "5.02 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1652,7 +1652,7 @@
     {
       "name": "./entity-header",
       "path": "dist/entity-header.js",
-      "limit": "39.7 kB",
+      "limit": "39.77 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1738,7 +1738,7 @@
     {
       "name": "./number-ticker",
       "path": "dist/number-ticker.js",
-      "limit": "1.1 kB",
+      "limit": "0.97 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1768,7 +1768,7 @@
     {
       "name": "./engine-flow",
       "path": "dist/engine-flow.js",
-      "limit": "2.7 kB",
+      "limit": "2.73 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1778,7 +1778,7 @@
     {
       "name": "./comparison-table",
       "path": "dist/comparison-table.js",
-      "limit": "1.5 kB",
+      "limit": "1.39 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1788,7 +1788,7 @@
     {
       "name": "./step-showcase",
       "path": "dist/step-showcase.js",
-      "limit": "3.3 kB",
+      "limit": "3.34 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1870,7 +1870,7 @@
       "name": "./data-table: the toolbar (FilterBar on Radix DropdownMenu, SearchField, the columns menu, the export)",
       "path": "dist/data-table.js",
       "import": "{ DataTableFilters, DataTableColumnsMenu, DataTableExport }",
-      "limit": "44.2 kB",
+      "limit": "44.24 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1890,7 +1890,7 @@
     {
       "name": "./filter-bar",
       "path": "dist/filter-bar.js",
-      "limit": "35.45 kB",
+      "limit": "35.48 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1918,7 +1918,7 @@
     {
       "name": "./text-style",
       "path": "dist/text-style.js",
-      "limit": "41.4 kB",
+      "limit": "41.44 kB",
       "gzip": true
     },
     {
@@ -1962,7 +1962,7 @@
     {
       "name": "./date-picker",
       "path": "dist/date-picker.js",
-      "limit": "35 kB",
+      "limit": "34.87 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2088,7 +2088,7 @@
     {
       "name": "./description-list",
       "path": "dist/description-list.js",
-      "limit": "1 kB",
+      "limit": "1.05 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2169,7 +2169,7 @@
     {
       "name": "./wall",
       "path": "dist/wall.js",
-      "limit": "2.9 kB",
+      "limit": "2.79 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2179,7 +2179,7 @@
     {
       "name": "./cover-hero",
       "path": "dist/cover-hero.js",
-      "limit": "2 kB",
+      "limit": "1.9 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2251,7 +2251,7 @@
     {
       "name": "./sticky-action",
       "path": "dist/sticky-action.js",
-      "limit": "1.5 kB",
+      "limit": "1.45 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2261,7 +2261,7 @@
     {
       "name": "./rail-nav",
       "path": "dist/rail-nav.js",
-      "limit": "3 kB",
+      "limit": "3.04 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2272,7 +2272,7 @@
     {
       "name": "./activity-feed",
       "path": "dist/activity-feed.js",
-      "limit": "2.5 kB",
+      "limit": "2.45 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2338,9 +2338,9 @@
       ]
     },
     {
-      "name": "./page (adds the measured fact, 1.82 kB measured; krizaka-ui#2308)",
+      "name": "./page (adds the measured fact, krizaka-ui#2308, and the split layout: 1.92 kB measured)",
       "path": "dist/page.js",
-      "limit": "1.83 kB",
+      "limit": "1.93 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2350,7 +2350,7 @@
     {
       "name": "./page-hero",
       "path": "dist/page-hero.js",
-      "limit": "1.2 kB",
+      "limit": "1.28 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2360,7 +2360,7 @@
     {
       "name": "./card-grid",
       "path": "dist/card-grid.js",
-      "limit": "0.8 kB",
+      "limit": "0.82 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2380,7 +2380,7 @@
     {
       "name": "./argument-card (bundles Facts, which gained the measured fact, 1.68 kB measured; krizaka-ui#2308)",
       "path": "dist/argument-card.js",
-      "limit": "1.7 kB",
+      "limit": "1.73 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2470,7 +2470,7 @@
     {
       "name": "./doodle",
       "path": "dist/doodle.js",
-      "limit": "1.5 kB",
+      "limit": "1.55 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2480,7 +2480,7 @@
     {
       "name": "./speed-lines",
       "path": "dist/speed-lines.js",
-      "limit": "1 kB",
+      "limit": "1.02 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2510,7 +2510,7 @@
     {
       "name": "./site-cahier // 2026-11-18: carries the footer rows, 17 → 17.4 kB (krizaka-internal#3562)",
       "path": "dist/site-cahier.js",
-      "limit": "17.4 kB",
+      "limit": "17.33 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2540,7 +2540,7 @@
     {
       "name": "./markdown (TanStack Markdown; the code blocks are ./code-block)",
       "path": "dist/markdown.js",
-      "limit": "17.45 kB",
+      "limit": "16.45 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2556,7 +2556,7 @@
     {
       "name": "./code-block",
       "path": "dist/code-block.js",
-      "limit": "21.1 kB",
+      "limit": "21.75 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2701,7 +2701,7 @@
     {
       "name": "./docs-layout",
       "path": "dist/docs-layout.js",
-      "limit": "1 kB",
+      "limit": "0.98 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2711,7 +2711,7 @@
     {
       "name": "./docs-nav",
       "path": "dist/docs-nav.js",
-      "limit": "1 kB",
+      "limit": "0.96 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2721,7 +2721,7 @@
     {
       "name": "./choice-grid",
       "path": "dist/choice-grid.js",
-      "limit": "2.2 kB",
+      "limit": "2.24 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2741,7 +2741,7 @@
     {
       "name": "./stage-banner",
       "path": "dist/stage-banner.js",
-      "limit": "0.6 kB",
+      "limit": "0.58 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2771,7 +2771,7 @@
     {
       "name": "./product-page",
       "path": "dist/product-page.js",
-      "limit": "2.6 kB",
+      "limit": "2.59 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2783,7 +2783,7 @@
     {
       "name": "./story-scroll",
       "path": "dist/story-scroll.js",
-      "limit": "1.2 kB",
+      "limit": "1.18 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2794,7 +2794,7 @@
     {
       "name": "./clause-demo",
       "path": "dist/clause-demo.js",
-      "limit": "1.1 kB",
+      "limit": "1.05 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2816,7 +2816,7 @@
     {
       "name": "./landing-page",
       "path": "dist/landing-page.js",
-      "limit": "0.9 kB",
+      "limit": "0.81 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2827,7 +2827,7 @@
     {
       "name": "./docs-hub-page",
       "path": "dist/docs-hub-page.js",
-      "limit": "1 kB",
+      "limit": "0.88 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2838,7 +2838,7 @@
     {
       "name": "./docs-article-page",
       "path": "dist/docs-article-page.js",
-      "limit": "0.6 kB",
+      "limit": "0.56 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2893,7 +2893,7 @@
     {
       "name": "./legal-page",
       "path": "dist/legal-page.js",
-      "limit": "0.5 kB",
+      "limit": "0.44 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2926,7 +2926,7 @@
     {
       "name": "./map/sheet",
       "path": "dist/map/sheet.js",
-      "limit": "1.05 kB",
+      "limit": "1.07 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2937,7 +2937,7 @@
     {
       "name": "./map/pin",
       "path": "dist/map/pin.js",
-      "limit": "1.2 kB",
+      "limit": "1.25 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2948,7 +2948,7 @@
     {
       "name": "./map/cards",
       "path": "dist/map/cards.js",
-      "limit": "1.4 kB",
+      "limit": "1.43 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2972,7 +2972,7 @@
     {
       "name": "./native/map",
       "path": "dist/native/map.js",
-      "limit": "13.2 kB",
+      "limit": "13.1 kB",
       "gzip": true,
       "ignore": [
         "react-native",
@@ -3026,7 +3026,7 @@
     {
       "name": "./tag-selector",
       "path": "dist/tag-selector.js",
-      "limit": "13.77 kB",
+      "limit": "13.82 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3087,7 +3087,7 @@
       "name": "./genui: GenUiStream (A2UI v0.9 validator, store, surface, base catalog with DataTable) // 2026-10-29: carries the DataTable split for Sonar S3776; +800 B accepted by the CTO; win back in #861",
       "path": "dist/genui.js",
       "import": "{ GenUiStream, baseGenUiCatalog }",
-      "limit": "55.2 kB",
+      "limit": "55.23 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
