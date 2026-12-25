@@ -1,6 +1,8 @@
 import { themes } from "@krizaka/tokens/native";
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import type * as React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 
 import BinderExample from "../../registry/examples/tabs/binder";
 import { axeViolations } from "../test/axe";
@@ -127,6 +129,88 @@ describe("Tabs", () => {
     expect(videoPanel.className).toContain("data-[state=inactive]:hidden");
     expect(imagePanel.getAttribute("data-state")).toBe("inactive");
     expect(imagePanel.className).toContain("data-[state=inactive]:hidden");
+  });
+});
+
+describe("Tabs as a picker of steps", () => {
+  /** A window whose width the test decides: `wide` answers every `min-width` query, `set` tells the listeners. */
+  function fakeWidth(wide: boolean) {
+    const listeners = new Set<() => void>();
+    const query = { get matches() { return wide; }, addEventListener: (_: string, notify: () => void) => listeners.add(notify), removeEventListener: (_: string, notify: () => void) => listeners.delete(notify) };
+    vi.stubGlobal("matchMedia", vi.fn(() => query));
+    return (next: boolean) => act(() => { wide = next; listeners.forEach((notify) => notify()); });
+  }
+  afterEach(() => { vi.unstubAllGlobals(); });
+
+  const steps = (orientation?: React.ComponentProps<typeof Tabs.Root>["orientation"]) => (
+    <Tabs.Root defaultValue="ask" orientation={orientation}>
+      <Tabs.List aria-label="Steps">
+        <Tabs.Trigger value="ask" description="Written as you would say it.">Ask</Tabs.Trigger>
+        <Tabs.Trigger value="read" description="Each one with its source." count={3}>Read</Tabs.Trigger>
+      </Tabs.List>
+      <Tabs.Content value="ask">The question</Tabs.Content>
+      <Tabs.Content value="read">The answers</Tabs.Content>
+    </Tabs.Root>
+  );
+  const focused = () => document.activeElement?.getAttribute("role") === "tab" && screen.getAllByRole("tab").indexOf(document.activeElement as HTMLElement);
+
+  it("a tab can carry a second line", async () => {
+    const { container } = render(steps("vertical"));
+    // The words name the tab, the line describes it: neither is said twice, and the count stays in the name.
+    const ask = screen.getByRole("tab", { name: "Ask", description: "Written as you would say it." });
+    expect(screen.getByRole("tab", { name: /^Read\s*3$/, description: "Each one with its source." })).toBeTruthy();
+    expect(screen.getByRole("tabpanel", { name: "Ask" })).toBeTruthy();
+    expect(ask.className).toContain("whitespace-normal");
+    expect(ask.className).not.toContain("whitespace-nowrap");
+    expect(await axeViolations(container)).toEqual([]);
+  });
+
+  it("keeps a description the host already gave", () => {
+    render(
+      <>
+        <p id="host">Beta</p>
+        <Tabs.Root defaultValue="a"><Tabs.List aria-label="Steps"><Tabs.Trigger value="a" aria-describedby="host" description="A line.">A</Tabs.Trigger></Tabs.List></Tabs.Root>
+      </>,
+    );
+    expect(screen.getByRole("tab", { name: "A", description: "Beta A line." })).toBeTruthy();
+  });
+
+  it("the arrows follow the direction in force", async () => {
+    const resize = fakeWidth(false);
+    const user = userEvent.setup();
+    render(steps({ base: "horizontal", lg: "vertical" }));
+    const list = screen.getByRole("tablist");
+    expect(list.getAttribute("aria-orientation")).toBe("horizontal");
+    await user.tab();
+    await user.keyboard("{ArrowDown}");
+    expect(focused()).toBe(0);
+    await user.keyboard("{ArrowRight}");
+    expect(focused()).toBe(1);
+    resize(true);
+    expect(list.getAttribute("aria-orientation")).toBe("vertical");
+    await user.keyboard("{ArrowRight}");
+    expect(focused()).toBe(1);
+    await user.keyboard("{ArrowUp}");
+    expect(focused()).toBe(0);
+    resize(false);
+    expect(list.getAttribute("aria-orientation")).toBe("horizontal");
+  });
+
+  it("is drawn in the phone's direction by the server, and keeps the panel under a list that runs down", () => {
+    expect(renderToStaticMarkup(steps({ base: "horizontal", lg: "vertical" }))).toContain('aria-orientation="horizontal"');
+    fakeWidth(false);
+    const { container } = render(steps({ base: "vertical", lg: "vertical" }));
+    expect(screen.getByRole("tablist").getAttribute("aria-orientation")).toBe("vertical");
+    expect((container.firstElementChild as HTMLElement).className).toContain("max-lg:data-[orientation=vertical]:flex-col");
+  });
+
+  it("leaves tabs with one direction alone when the window changes", () => {
+    const resize = fakeWidth(false);
+    const { container } = render(<Example orientation="vertical" />);
+    const before = container.innerHTML;
+    resize(true);
+    expect(container.innerHTML).toBe(before);
+    expect(before).not.toContain("max-lg:");
   });
 });
 

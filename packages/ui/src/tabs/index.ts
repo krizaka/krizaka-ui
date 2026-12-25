@@ -12,6 +12,7 @@ export {
   TabsNavLink,
   type TabsNavLinkProps,
   type TabsNavProps,
+  type TabsOrientation,
   TabsRoot,
   type TabsRootProps,
   TabsTrigger,
