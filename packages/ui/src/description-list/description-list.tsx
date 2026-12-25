@@ -12,6 +12,7 @@ export const descriptionList = tv({
     term: "text-xs font-semibold text-fg-secondary",
     details: "m-0 min-w-0 break-words text-sm text-fg",
     hint: "mt-0.5 block text-xs text-fg-secondary",
+    sentence: "max-w-[58ch]", // `rows` only
   },
   variants: {
     layout: {
@@ -30,11 +31,13 @@ export const descriptionList = tv({
       },
       // The name beside its sentence while both have room (the sentence keeps 20rem), above it otherwise: the list's own
       // width decides, not the window's. No container query: it would have no width of its own in a hero's aside.
+      // The cell of the sentence takes all the spare room and only the sentence inside it stops at 58 characters: a cell that
+      // stopped there would hand the rest to the name, which would no longer be `--kz-dl-term` wide.
       rows: {
         root: "divide-y divide-border-default border-y border-border-default",
         pair: "flex flex-wrap gap-x-6 gap-y-1 py-4",
         term: "grow basis-(--kz-dl-term,12.5rem) text-pretty text-body-md font-semibold text-fg",
-        details: "max-w-[58ch] grow-999 basis-80 text-pretty text-body-md",
+        details: "grow-999 basis-80 text-pretty text-body-md",
         hint: "mt-1 text-body-sm",
       },
     },
@@ -66,15 +69,20 @@ export function DescriptionList({ items, layout, className, ...props }: Readonly
   const s = descriptionList({ layout });
   return (
     <dl className={s.root({ className })} {...props}>
-      {items.map((item, i) => (
-        <div key={item.id ?? (typeof item.term === "string" ? item.term : i)} className={s.pair()}>
-          <dt className={s.term()}>{item.term}</dt>
-          <dd className={s.details()}>
+      {items.map((item, i) => {
+        const said = (
+          <>
             {item.details}
             {item.hint ? <span className={s.hint()}>{item.hint}</span> : null}
-          </dd>
-        </div>
-      ))}
+          </>
+        );
+        return (
+          <div key={item.id ?? (typeof item.term === "string" ? item.term : i)} className={s.pair()}>
+            <dt className={s.term()}>{item.term}</dt>
+            <dd className={s.details()}>{layout === "rows" ? <div className={s.sentence()}>{said}</div> : said}</dd>
+          </div>
+        );
+      })}
     </dl>
   );
 }

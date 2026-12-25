@@ -143,8 +143,9 @@ describe("Tabs as a picker of steps", () => {
   // The open step lives in the URL, as on a page: each test starts from a clean one.
   afterEach(() => { vi.unstubAllGlobals(); window.history.replaceState(null, "", "/"); });
 
-  const steps = (orientation?: React.ComponentProps<typeof Tabs.Root>["orientation"], describedBy?: string) => (
-    <Tabs.Root routeKey="step" routeValues={["ask", "read"]} orientation={orientation}>
+  type RootProps = React.ComponentProps<typeof Tabs.Root>;
+  const steps = (orientation?: RootProps["orientation"], describedBy?: string, variant?: RootProps["variant"]) => (
+    <Tabs.Root routeKey="step" routeValues={["ask", "read"]} orientation={orientation} variant={variant}>
       <Tabs.List aria-label="Steps">
         <Tabs.Trigger value="ask" aria-describedby={describedBy} description="Written as you would say it.">Ask</Tabs.Trigger>
         <Tabs.Trigger value="read" description="Each one with its source." count={3}>Read</Tabs.Trigger>
@@ -203,6 +204,38 @@ describe("Tabs as a picker of steps", () => {
     const { container } = render(steps({ base: "vertical", lg: "vertical" }));
     expect(screen.getByRole("tablist").getAttribute("aria-orientation")).toBe("vertical");
     expect((container.firstElementChild as HTMLElement).className).toContain("max-lg:data-[orientation=vertical]:flex-col");
+  });
+
+  // The server says "horizontal" to every window. Whatever a vertical list wears by its attribute, `turns` wears from
+  // 64rem by the width: the words, the rule and the mark do not move at hydration, and stay right without JavaScript.
+  it.each(["underline", "segmented", "pills", "binder"] as const)("the server's markup already runs down from 64rem (%s)", (variant) => {
+    const page = document.createElement("div");
+    page.innerHTML = renderToStaticMarkup(steps({ base: "horizontal", lg: "vertical" }, undefined, variant));
+    for (const part of page.querySelectorAll("[data-orientation]")) {
+      const worn = part.className.split(" ");
+      const down = worn.filter((name) => name.startsWith("data-[orientation=vertical]:")).map((name) => name.replace("vertical", "horizontal"));
+      expect(worn).toEqual(expect.arrayContaining(down.map((name) => `lg:${name}`)));
+    }
+    expect(page.querySelector("[role=tablist]")!.className).toContain("data-[orientation=vertical]:");
+  });
+
+  it("a tab drawn by the host's element keeps its role, its count and its second line (asChild)", async () => {
+    const { container } = render(
+      <Tabs.Root routeKey="step" routeValues={["ask", "read"]}>
+        <Tabs.List aria-label="Steps">
+          <Tabs.Trigger asChild value="ask"><button type="button" id="host-tab">Ask</button></Tabs.Trigger>
+          <Tabs.Trigger asChild value="read" count={3} description="Each one with its source."><button type="button">Read</button></Tabs.Trigger>
+        </Tabs.List>
+        <Tabs.Content value="ask">The question</Tabs.Content>
+        <Tabs.Content value="read">The answers</Tabs.Content>
+      </Tabs.Root>,
+    );
+    expect(screen.getByRole("tab", { name: "Ask" }).id).toBe("host-tab");
+    const read = screen.getByRole("tab", { name: /^Read\s*3$/, description: "Each one with its source." });
+    await userEvent.setup().click(read);
+    expect(read.getAttribute("aria-selected")).toBe("true");
+    expect(container.querySelectorAll("button button")).toHaveLength(0);
+    expect(await axeViolations(container)).toEqual([]);
   });
 
   it("leaves tabs with one direction alone when the window changes", () => {
