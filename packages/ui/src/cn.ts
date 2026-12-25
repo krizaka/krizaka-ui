@@ -1,23 +1,11 @@
 import { type ClassValue, clsx } from "clsx";
 import { cnMerge, type TWMergeConfig } from "tailwind-variants";
 
-/** The preset's type scale (`--text-*` of packages/tailwind/index.css; the test reads the names there). */
-const TYPE_SIZES = [
-  "display-2xl",
-  "display-xl",
-  "display-lg",
-  "display-md",
-  "display-sm",
-  "title-lg",
-  "title-md",
-  "body-lg",
-  "body-md",
-  "body-sm",
-  "caption",
-  "overline",
-  "mono-md",
-  "mono-sm",
-];
+/**
+ * A step of the preset's type scale (`--text-*` of packages/tailwind/index.css; the test reads the names there): told by its
+ * end, not listed, because every entry of the package carries this line.
+ */
+const isTypeSize = (step: string) => /(xl|lg|md|sm|caption|overline)$/.test(step);
 
 /**
  * The preset's own utilities, told to the merge engine: the material (BRAND.md §6: `bg-sheen`, `bg-fill-shade`,
@@ -28,7 +16,7 @@ const TYPE_SIZES = [
 export const twMergeConfig: TWMergeConfig = {
   extend: {
     classGroups: {
-      "font-size": [{ text: TYPE_SIZES }],
+      "font-size": [{ text: [isTypeSize] }],
       "bg-image": ["bg-sheen", "bg-fill-shade", "bg-halo"],
       shadow: ["shadow-raised", "shadow-floating", "shadow-overlay", "shadow-glow", "shadow-glow-lg"],
       "inset-shadow": ["inset-shadow-edge", "inset-shadow-edge-fill", "inset-shadow-well"],

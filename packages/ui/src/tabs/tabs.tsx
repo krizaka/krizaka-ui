@@ -2,15 +2,15 @@
 // the roving focus (arrows, Home, End) and automatic activation: this file only holds the three looks.
 import { Slot, Tabs as TabsPrimitive } from "radix-ui";
 import * as React from "react";
-import { type VariantProps } from "tailwind-variants";
+import { tv, type VariantProps } from "tailwind-variants";
 
-import { cn } from "../cn";
+import { cn, twMergeConfig } from "../cn";
 import { useRouteBinding } from "../router";
 import { useSlidingIndicator } from "../sliding-indicator";
 import { trimTrailingSlashes } from "../trim-trailing-slashes";
-import { tv } from "../tv";
 
-export const tabs = tv({
+// Pure: an entry that never draws a tab (Markdown, through CodeBlock) does not carry these classes.
+export const tabs = /* @__PURE__ */ tv({
   slots: {
     root: "flex gap-4 data-[orientation=horizontal]:flex-col data-[orientation=vertical]:flex-row",
     // One light glides from the active tab to the next (`before:`, placed by useSlidingIndicator); until it is placed
@@ -85,8 +85,8 @@ export const tabs = tv({
     described: { true: { trigger: "h-auto min-h-11 shrink flex-col items-start gap-1 whitespace-normal py-3 text-left" } },
     /*
      * An orientation per width. `stacked`: the panel goes under the list below 64rem. `turns` (across on a phone, down from
-     * 64rem) also scrolls the list sideways when it does not fit, its underline and rings kept inside; the `lg:…horizontal`
-     * classes only show before hydration, when the server's phone direction meets a wide window: nothing jumps.
+     * 64rem) also scrolls the list sideways when it does not fit, its light and rings kept inside; the `lg:…horizontal`
+     * classes only act before hydration, when the server's phone direction meets a wide window: nothing jumps.
      */
     flow: {
       stacked: { root: "max-lg:data-[orientation=vertical]:flex-col" },
@@ -100,14 +100,10 @@ export const tabs = tv({
   compoundVariants: [
     // The words of a step start on the list's own edge, under the page's heading.
     { variant: "underline", described: true, class: { trigger: "data-[orientation=vertical]:-ml-3 data-[orientation=vertical]:pr-5" } },
-    {
-      variant: "underline",
-      flow: "turns",
-      class: { list: "max-lg:data-[orientation=horizontal]:before:bottom-0 lg:data-[orientation=horizontal]:border-b-0", trigger: "max-lg:data-[orientation=horizontal]:after:bottom-0" },
-    },
+    { variant: "underline", flow: "turns", class: { list: "max-lg:data-[orientation=horizontal]:before:bottom-0" } },
   ],
   defaultVariants: { variant: "underline" },
-});
+}, { twMergeConfig });
 
 /**
  * A divider's colour (`variant="binder"`): the brand's accent by default, or a role of the theme — every one reads at 3:1 or
@@ -159,17 +155,17 @@ export type TabsVariants = VariantProps<typeof tabs>;
 type Variant = NonNullable<TabsVariants["variant"]>;
 
 type Look = { variant: Variant; flow?: "stacked" | "turns" };
-const LookContext = React.createContext<Look>({ variant: "underline" });
+const LookContext = /* @__PURE__ */ React.createContext<Look>({ variant: "underline" });
 
 type Direction = "horizontal" | "vertical";
 /** A direction on a phone (`base`) and one from 64rem (`lg`). */
 export type TabsOrientation = { base: Direction; lg: Direction };
 
-const WIDE = "(min-width: 64rem)";
+const wideWindow = () => globalThis.matchMedia?.("(min-width: 64rem)");
 const subscribeWide = (notify: () => void) => {
-  const query = globalThis.matchMedia?.(WIDE);
-  query?.addEventListener?.("change", notify);
-  return () => query?.removeEventListener?.("change", notify);
+  const query = wideWindow();
+  query?.addEventListener("change", notify);
+  return () => query?.removeEventListener("change", notify);
 };
 
 /** The direction in force; the server's render is the phone's. One direction for every width never re-renders. */
@@ -177,7 +173,7 @@ function useDirection(orientation: Direction | TabsOrientation | undefined): Dir
   const perWidth = typeof orientation === "object";
   const wide = React.useSyncExternalStore(
     subscribeWide,
-    () => perWidth && (globalThis.matchMedia?.(WIDE).matches ?? false),
+    () => perWidth && Boolean(wideWindow()?.matches),
     () => false,
   );
   if (!perWidth) return orientation;
@@ -251,12 +247,7 @@ export type TabsTriggerProps = React.ComponentProps<typeof TabsPrimitive.Trigger
 export function TabsTrigger({ className, count, hue, style, description, children, "aria-describedby": describedBy, ...props }: Readonly<TabsTriggerProps>) {
   const s = tabs({ ...React.useContext(LookContext), described: Boolean(description) });
   const lineId = React.useId();
-  const words = (
-    <>
-      {children}
-      <TabCount count={count} />
-    </>
-  );
+  const amount = <TabCount count={count} />;
   return (
     <TabsPrimitive.Trigger
       className={s.trigger({ className })}
@@ -267,14 +258,20 @@ export function TabsTrigger({ className, count, hue, style, description, childre
     >
       {description ? (
         <>
-          <span className={s.words()}>{words}</span>
+          <span className={s.words()}>
+            {children}
+            {amount}
+          </span>
           {/* Hidden, so the tab's name (and its panel's) is its words alone; read through `aria-describedby`. */}
           <span id={lineId} aria-hidden className={s.line()}>
             {description}
           </span>
         </>
       ) : (
-        words
+        <>
+          {children}
+          {amount}
+        </>
       )}
     </TabsPrimitive.Trigger>
   );
@@ -310,7 +307,7 @@ interface NavState {
   current: string;
   variant: Variant;
 }
-const NavContext = React.createContext<NavState | null>(null);
+const NavContext = /* @__PURE__ */ React.createContext<NavState | null>(null);
 
 export type TabsNavProps = Omit<React.ComponentProps<"nav">, "children"> & {
   /** A « + » button after the tabs (`variant="binder"`: « + Intercalaire »). */
