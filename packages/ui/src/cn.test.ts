@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import { cn } from "./cn";
 
 describe("cn", () => {
@@ -18,5 +21,20 @@ describe("the material", () => {
     expect(cn("bg-surface-2 bg-sheen")).toBe("bg-surface-2 bg-sheen");
     expect(cn("data-[selected]:bg-accent data-[selected]:bg-fill-shade")).toBe("data-[selected]:bg-accent data-[selected]:bg-fill-shade");
     expect(cn("shadow-raised inset-shadow-edge", "shadow-glow")).toBe("inset-shadow-edge shadow-glow");
+  });
+});
+
+describe("the preset's type sizes", () => {
+  // The names come from the preset itself: a size added there and forgotten in cn.ts fails here.
+  const preset = readFileSync(join(import.meta.dirname, "../../tailwind/index.css"), "utf8");
+  const sizes = [...new Set([...preset.matchAll(/--text-([a-z0-9]+(?:-[a-z0-9]+)*): var\(--kz-type-/g)].map((match) => `text-${match[1]}`))];
+
+  it("keeps a type size beside a text colour", () => {
+    expect(sizes).toEqual(expect.arrayContaining(["text-body-sm", "text-caption", "text-display-2xl", "text-mono-sm"]));
+    for (const size of sizes) {
+      expect(cn(size, "text-fg")).toBe(`${size} text-fg`);
+      expect(cn("text-fg", size)).toBe(`text-fg ${size}`);
+      expect(cn("text-sm", size)).toBe(size);
+    }
   });
 });

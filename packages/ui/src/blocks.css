@@ -653,10 +653,19 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
 }
 .kz-hero-lead { margin: 16px 0 0; max-width: 680px; font-size: clamp(15px, 1.9vw, 17.5px); line-height: 1.7; color: var(--kz-text-secondary); }
 .kz-hero-extra { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.kz-hero-extra[data-stack] { flex-direction: column; align-items: flex-start; }
+/* The state of the product (« access by invitation »): a sentence in the page's own type, never a badge. */
+.kz-hero-status { margin: 12px 0 0; max-width: 680px; font-size: var(--kz-type-body-sm-size); line-height: var(--kz-type-body-sm-line-height); color: var(--kz-text-secondary); text-wrap: pretty; }
 .kz-hero-aside { display: flex; justify-content: flex-end; }
 @media (max-width: 720px) {
   .kz-hero > .kz-frame { grid-template-columns: minmax(0, 1fr); }
   .kz-hero-aside { order: -1; justify-content: flex-start; }
+}
+/* `asideOn="after"`: the aside keeps its place after the words, and the second column waits for a title that holds beside it. */
+.kz-hero[data-aside-on="after"] .kz-hero-aside { order: 0; }
+@media (max-width: 74.999rem) {
+  .kz-hero[data-aside-on="after"] > .kz-frame { grid-template-columns: minmax(0, 1fr); }
+  .kz-hero[data-aside-on="after"] .kz-hero-aside { justify-content: flex-start; }
 }
 
 /* ─── CardGrid: one column on a phone, cells of a row share their height ─── */
@@ -1340,6 +1349,8 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
 @media (prefers-reduced-motion: reduce) { .kz-tpl-collection { transition: none !important; transform: none !important; } }
 .kz-tpl-promise { margin-top: 32px; }
 .kz-hero[data-align="center"] .kz-hero-extra { justify-content: center; }
+.kz-hero[data-align="center"] .kz-hero-extra[data-stack] { align-items: center; }
+.kz-hero[data-align="center"] .kz-hero-status { margin-inline: auto; }
 .kz-tpl-stack { display: grid; gap: 14px; min-width: 0; align-content: start; }
 .kz-tpl-h2 { font-size: clamp(1.15rem, 2.2vw, 1.4rem); max-width: none; }
 .kz-tpl-flush .kz-frame { --kz-gutter: 0px; }
