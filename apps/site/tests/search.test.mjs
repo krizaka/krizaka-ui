@@ -4,9 +4,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { SHOWN_COMPONENTS } from "../lib/shown-components.ts";
-import { foundPages, namesWith } from "../lib/search-results.ts";
 import { ALIASES, componentSearchContents, tokenSearchContents } from "../lib/search-extra.ts";
+import { foundPages, namesWith } from "../lib/search-results.ts";
+import { SHOWN_COMPONENTS } from "../lib/shown-components.ts";
 
 const registry = (name) => JSON.parse(readFileSync(new URL(`../node_modules/@krizaka/ui/registry/${name}.json`, import.meta.url), "utf8"));
 const index = JSON.parse(readFileSync(new URL("../node_modules/@krizaka/ui/registry/index.json", import.meta.url), "utf8"));

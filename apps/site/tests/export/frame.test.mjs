@@ -18,11 +18,11 @@ const LOCALES = Object.keys(WORDS);
 const LINK_PATHS = ["/installation/", "/foundations/tokens/", "/components/", "/packages/tailwind/"];
 const LOST = { en: "/en/nowhere/", fr: "/fr/nulle-part/" };
 
-/** Runs `use` on a page opened at `path` by a fresh visitor. */
-async function onPage(path, options, use) {
+/** Runs `check` on a page opened at `path` by a fresh visitor. */
+async function onPage(path, options, check) {
   const page = await visit(options);
   await page.goto(BASE + path, { waitUntil: "load" });
-  await use(page);
+  await check(page);
   await page.context().close();
 }
 
