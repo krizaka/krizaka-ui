@@ -43,7 +43,7 @@ export async function SiteFooterView({ locale, wide = false }: Readonly<{ locale
       }}
     >
       <FamilyStrip words={words} />
-      <nav aria-label={words.library} className="col-span-full min-w-0">
+      <nav aria-label={words.library} className="col-span-full w-full">
         <ul className="m-0 flex list-none flex-wrap gap-x-6 gap-y-0 p-0">
           {own.map((link) => (
             <li key={link.href}>

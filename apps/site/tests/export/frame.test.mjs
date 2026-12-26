@@ -163,6 +163,9 @@ test("the footer is the one of the boards", async () => {
       for (const own of w.own) {assert.ok(text.includes(own), `${locale}: ${own}`);}
       assert.ok(text.includes(`v${JSON.parse(readFileSync(new URL("../../node_modules/@krizaka/ui/package.json", import.meta.url), "utf8")).version}`), `${locale}: the version`);
       assert.ok(text.includes(org.company.legalName) && text.includes(org.company.city), `${locale}: the legal line`);
+      await page.setViewportSize({ width: 768, height: 900 });
+      const line = await footer.locator("[data-family-strip]").boundingBox();
+      assert.ok(line.x < 40 && line.x + line.width > 728, `${locale}: the hairline goes from edge to edge on a tablet`);
       assert.ok(!text.includes(org.company.neq), `${locale}: the company's number is on the pages that must hold it`);
       assert.doesNotMatch(text, /Lab\b/, locale);
       assert.deepEqual((await linksOf(footer)).filter(([, href]) => href.startsWith(`/${locale}/`)).map(([, href]) => href), [`/${locale}/changelog/`, `/${locale}/changelog/`], `${locale}: the notes and the version`);

@@ -19,7 +19,7 @@ const LINK = `${ITEM} rounded-sm text-fg-secondary no-underline hover:text-fg fo
 
 export function FamilyStrip({ words }: Readonly<{ words: TranslationDictionary["site"]["footer"] }>) {
   return (
-    <nav aria-label={words.family} className="col-span-full -mt-6 min-w-0 border-t border-border-default pt-6 pb-2 max-lg:pb-5" data-family-strip="">
+    <nav aria-label={words.family} className="col-span-full -mt-6 w-full border-t border-border-default pt-6 pb-2 max-lg:pb-5" data-family-strip="">
       <ul className="m-0 flex list-none flex-wrap gap-x-7 gap-y-0 p-0">
         {marked.map((member) => (
           <li key={member.id}>
