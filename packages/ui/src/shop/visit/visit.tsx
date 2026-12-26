@@ -32,7 +32,9 @@ export type VisitSectionProps = Omit<React.ComponentProps<"section">, "title"> &
 
 /** The areas in words: what a phone reads before, or without, the map. */
 function Areas({ areas, label }: Readonly<{ areas: readonly string[]; label?: string }>) {
-  if (areas.length === 0) return null;
+  if (areas.length === 0) {
+    return null;
+  }
   return (
     <ul aria-label={label} className="m-0 flex list-none flex-wrap gap-2 p-0">
       {areas.map((name) => (

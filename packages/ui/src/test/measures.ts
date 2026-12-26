@@ -41,7 +41,9 @@ export async function expectThumbTargets(elements: Iterable<Element>) {
 export async function expectOneRow(...elements: readonly Element[]) {
   for (const [i, el] of elements.entries()) {
     const before = elements[i - 1];
-    if (!before) continue;
+    if (!before) {
+      continue;
+    }
     await expect(box(el).left).toBeGreaterThanOrEqual(box(before).right);
     await expect(Math.min(box(el).bottom, box(before).bottom)).toBeGreaterThan(Math.max(box(el).top, box(before).top));
   }

@@ -37,7 +37,9 @@ const LiveMap = React.lazy(async () => {
 /** Rendered beside the map, so its effect runs once the map is there: the button's press leads the focus to the map, by its name. */
 function LeadFocus({ to, frame }: Readonly<{ to: boolean; frame: React.RefObject<HTMLDivElement | null> }>) {
   React.useEffect(() => {
-    if (to) frame.current?.querySelector<HTMLElement>("section")?.focus();
+    if (to) {
+      frame.current?.querySelector<HTMLElement>("section")?.focus();
+    }
   }, [to, frame]);
   return null;
 }
@@ -51,13 +53,19 @@ export function MapGate({ label, center, zoom = 14, places, showLabel, map, clas
   // The frame is `display: none` in a narrow section until it is opened, so it is never « seen » there: one CSS rule decides,
   // by the section's own width, and the server draws the same thing.
   React.useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return;
+    if (typeof IntersectionObserver === "undefined") {
+      return;
+    }
     const observer = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
+      if (!entries.some((entry) => entry.isIntersecting)) {
+        return;
+      }
       setWanted(true);
       observer.disconnect();
     }, { rootMargin: "50% 0px" });
-    if (frame.current) observer.observe(frame.current);
+    if (frame.current) {
+      observer.observe(frame.current);
+    }
     return () => observer.disconnect();
   }, []);
   return (

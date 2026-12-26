@@ -146,7 +146,9 @@ export function BookingSection({ variant = "strip", times = [], label, emptyLabe
       </ShopSection>
     );
   }
-  if (times.length === 0 && !emptyLabel) return null;
+  if (times.length === 0 && !emptyLabel) {
+    return null;
+  }
   return (
     <ShopSection aria-label={label} data-variant="strip" className={className} {...props}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-border-default bg-surface-1 p-3 @min-[40rem]:px-4">
