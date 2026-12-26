@@ -21,13 +21,14 @@ export const meta = {
   ],
   accessibility: {
     keyboard: [],
-    notes: ["A plain container (a client component since `hideWhileVisible`): the action inside keeps its own role and name; while hidden the bar is `inert` and `aria-hidden`. In `phone` mode it is not rendered from `md` up (`display: none`); in `task` mode it stays, with the `summary` (the total) read before the action."],
+    notes: ["A plain container (a client component since `hideWhileVisible`): the action inside keeps its own role and name; while hidden the bar is `inert` and `aria-hidden`. In `phone` mode it is not rendered from `md` up (`display: none`); in `task` mode it stays. A `summary` (the next free time, the total) is read before the action."],
   },
   related: ["cover-hero", "button", "action-bar"],
   web: {
     imports: ["StickyAction"],
     examples: [
       { name: "phone", title: "Phone", description: "A scrolling page with its one action stuck to the bottom edge." },
+      { name: "phone-summary", title: "Phone, with a summary", description: "What the action is about at its left (the next free time), on one row down to 360 px." },
       { name: "hide-while-visible", title: "Hidden while the page's own action shows", description: "`hideWhileVisible=\"#hero-book\"`: the bar appears only once the hero's button has scrolled away." },
     ],
   },

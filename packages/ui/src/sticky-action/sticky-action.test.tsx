@@ -21,6 +21,23 @@ describe("StickyAction", () => {
   });
 });
 
+describe("StickyAction phone mode with a summary (krizaka-internal#7386)", () => {
+  it("puts the summary at the left of the action, on one row, still a phone's bar", async () => {
+    const { container } = render(
+      <StickyAction summary="Next: Monday 9:30" data-testid="bar">
+        <a href="#book">Book</a>
+      </StickyAction>,
+    );
+    const bar = screen.getByTestId("bar");
+    expect(bar.className).toContain("md:hidden");
+    const row = bar.firstElementChild!;
+    expect(row.className).toMatch(/(^| )flex( |$)/);
+    expect(row.className).not.toContain("flex-col");
+    expect([...row.children].map((el) => el.textContent)).toEqual(["Next: Monday 9:30", "Book"]);
+    expect(await axeViolations(container)).toEqual([]);
+  });
+});
+
 describe("StickyAction task mode", () => {
   it("stays on every width and reads the total before the action", async () => {
     const { container } = render(

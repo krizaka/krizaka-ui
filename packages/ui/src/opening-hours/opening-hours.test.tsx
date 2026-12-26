@@ -32,6 +32,18 @@ describe("OpeningHours", () => {
     expect(container.querySelector("summary [data-open]")!.getAttribute("data-open")).toBe("false");
   });
 
+  it("says closed once on the row when the shop is closed all day (krizaka-internal#7387)", () => {
+    const { container, rerender } = render(<OpeningHours label="Hours" days={days} today="sun" status={{ open: false, label: "Closed", detail: "opens Monday at 8 am" }} />);
+    const row = () => container.querySelector("summary")!.textContent!;
+    expect(row().match(/closed/gi)).toHaveLength(1);
+    expect(row()).toContain("opens Monday at 8 am");
+    // the word inside a longer state counts too; hours that are not the state's word stay
+    rerender(<OpeningHours label="Hours" days={days} today="sun" status={{ open: false, label: "Closed today" }} />);
+    expect(row().match(/closed/gi)).toHaveLength(1);
+    rerender(<OpeningHours label="Hours" days={days} today="mon" status={{ open: false, label: "Closed" }} />);
+    expect(row()).toContain("8 am – 5 pm");
+  });
+
   it("shows no hours on the row when today is not named", () => {
     const { container } = render(<OpeningHours label="Hours" days={days} status={{ open: false, label: "Closed" }} />);
     expect(container.querySelector("summary")!.textContent).not.toContain("8 am");

@@ -12,6 +12,7 @@ import * as React from "react";
 
 import type { BrandId } from "../marks/ProductLogo";
 import { type AccountLinkId, framePlaces, type FrameSection, orderAccountLinks } from "./contract";
+import { type AppFrameHelp, HeaderHelp, MenuHelp } from "./help-entry";
 import { navVocabulary, type NavWords } from "./vocabulary";
 
 export interface AppFrameAccountLink {
@@ -63,10 +64,12 @@ export interface AppFrameProps {
   currentId?: string;
   /** Who is signed in, the places under their avatar and Sign out. */
   account: AppFrameAccount;
-  /** The one primary action of the app (« Check a document »). */
+  /** The one primary action of the app (« Check a document »): one short word or an icon on a phone, where longer words end in an ellipsis. */
   primary?: React.ReactNode;
   /** The search (⌘K): opens the app's command palette. */
   search?: { label: string; onOpen: () => void };
+  /** The product's help: « ? » in the top bar at every width and a row of the account menu, both in a new tab. Absent: neither. */
+  help?: AppFrameHelp;
   /** Notifications: an `AppHeaderCount`, or the trigger of the host's popover. */
   notifications?: React.ReactNode;
   /** Chips beside the name (`Dev`, `Local · Sovereign`). */
@@ -88,7 +91,7 @@ export interface AppFrameProps {
   /** The rail's accessible name. Defaults to the product's name. */
   label?: string;
   /**
-   * `true`: every control of the frame (the rail's places and mark, the home link, the search, the account) is at least
+   * `true`: every control of the frame (the rail's places and mark, the home link, the search, the help, the account) is at least
    * 44 x 44 px, the touch-target floor of WCAG 2.5.5 and of the page audit's `smallTargets`. Off by default so a product
    * adopts it with its own visual baselines; the rail's places grow from 40 to 44 px on a desktop.
    * @default false
@@ -100,7 +103,7 @@ export interface AppFrameProps {
 const TOUCH = {
   item: "md:h-11",
   mark: "flex min-h-11 min-w-11 items-center justify-center",
-  home: "min-h-11",
+  home: "min-h-11 min-w-11",
   search: "h-11 w-11",
   account: "min-h-11 min-w-11",
 } as const;
@@ -116,7 +119,7 @@ function useFrameTheme(theme: AppFrameProps["theme"]): AppFrameTheme | null {
 
 /** The signed-in frame: sections, account and the primary action in; the rail, the top bar and the account menu out. */
 export function AppFrame({
-  name, mark, headerMark, homeHref, accent, sections, currentId, account, primary, search, notifications, chips, variant = "app", language, theme, locale = "en", words, linkAs: Link, children, label, touchTargets = false,
+  name, mark, headerMark, homeHref, accent, sections, currentId, account, primary, search, help, notifications, chips, variant = "app", language, theme, locale = "en", words, linkAs: Link, children, label, touchTargets = false,
 }: Readonly<AppFrameProps>) {
   const w = { ...navVocabulary(locale), ...words };
   const admin = variant === "admin";
@@ -165,6 +168,7 @@ export function AppFrame({
             </>
           }
           search={search && <AppHeaderSearch label={search.label} onOpen={search.onOpen} className={touch("search")} />}
+          actions={help && <HeaderHelp {...help} words={w} touch={touchTargets} />}
           notifications={notifications}
           primary={primary}
           account={
@@ -180,7 +184,9 @@ export function AppFrame({
               language={language && { label: w.language, value: language.value, options: language.options, onChange: language.onChange }}
               theme={frameTheme ? { label: w.theme, value: frameTheme.value, options: MODES.map((value) => ({ value, label: modeLabels[value] })), onChange: (value) => frameTheme.onChange(value as Mode) } : undefined}
               signOut={{ label: w.signOut, onSelect: account.onSignOut }}
-            />
+            >
+              {help && <MenuHelp {...help} words={w} />}
+            </AccountMenu>
           }
         />
         {children}

@@ -19,6 +19,10 @@ describe("the shop page document", () => {
     expect(r.ok ? [] : r.issues).toEqual([]);
   });
 
+  it.each(Object.entries(shopStarters))("%s says its services second (krizaka-internal#7387)", (_name, doc) => {
+    expect(doc.sections.slice(0, 2).map((s) => s.type)).toEqual(["hero", "services"]);
+  });
+
   it("knows the 13 section types of the ADR, each with a default variant first", () => {
     expect(SECTION_TYPES).toEqual(["hero", "services", "booking", "gallery", "video", "reviews", "bulletin", "team", "visit", "story", "social", "faq", "policies"]);
     expect(sectionDefinition("services").defaultVariant).toBe("menu");

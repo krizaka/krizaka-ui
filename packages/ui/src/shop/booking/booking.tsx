@@ -32,7 +32,7 @@ export type BookingSectionProps = Omit<React.ComponentProps<"section">, "title">
   times?: readonly BookingTime[];
   /** `strip`: the group's name (`Next free times`). */
   label: string;
-  /** `strip`: said when no time is free. */
+  /** `strip`: said when no time is free. Without it and without a time the strip draws nothing. */
   emptyLabel?: string;
   /** The booking page (`All times →`, `Book`). */
   href: string;
@@ -46,11 +46,11 @@ export type BookingSectionProps = Omit<React.ComponentProps<"section">, "title">
   /** `closing`: the shop's mark, when there is no photo. Decorative (hidden from assistive technology). */
   mark?: React.ReactNode;
   /**
-   * `closing`: the next free time (`Tomorrow 9 am`). On a closed day it is the next opening's. Absent, the call is the
-   * title and the primary action alone: never an empty box.
+   * `closing` and `sticky`: the next free time (`Tomorrow 9 am`). On a closed day it is the next opening's. Absent, the
+   * call is its action alone: never an empty box.
    */
   nextTime?: BookingTime;
-  /** `closing`: the words before the time (`Next free time`). */
+  /** `closing` and `sticky`: the words before the time (`Next free time`). */
   nextTimeLabel?: string;
   /** `closing`: « Call » or « Directions ». */
   secondary?: BookingSecondary;
@@ -111,33 +111,13 @@ function ClosingCall({ title, body, photo, mark, nextTime, nextTimeLabel, second
   );
 }
 
-/** The way to book: the next free times, a closing call, or the phone bar. */
-export function BookingSection({ variant = "strip", times = [], label, emptyLabel, href, actionLabel, title, body, linkAs, hideWhileVisible, photo, mark, nextTime, nextTimeLabel, secondary, className, ...props }: Readonly<BookingSectionProps>) {
-  const action = (size: "md" | "lg") => (
-    <BlockLink href={href} linkAs={linkAs} className={cn(buttonVariants({ variant: "primary", size }), "no-underline")}>
-      {actionLabel}
-    </BlockLink>
-  );
-  if (variant === "sticky") {
-    return (
-      <StickyAction hideWhileVisible={hideWhileVisible} data-variant="sticky" className={className} {...(props as object)}>
-        <BlockLink href={href} linkAs={linkAs} className={cn(buttonVariants({ variant: "primary", size: "lg" }), "w-full justify-center no-underline")}>
-          {actionLabel}
-        </BlockLink>
-      </StickyAction>
-    );
-  }
-  if (variant === "closing") {
-    return <ClosingCall title={title ?? label} body={body} photo={photo} mark={mark} nextTime={nextTime} nextTimeLabel={nextTimeLabel} secondary={secondary} href={href} actionLabel={actionLabel} linkAs={linkAs} className={className} {...props} />;
-  }
-  if (variant === "panel") {
-    return (
-      <ShopSection aria-label={typeof title === "string" ? title : label} data-variant="panel" className={className} {...props}>
-        <CtaPanel title={title ?? label} body={body}>
-          {action("lg")}
-        </CtaPanel>
-      </ShopSection>
-    );
+type BookingStripProps = Omit<React.ComponentProps<"section">, "title"> & Pick<ShopSectionProps, "mascot"> &
+  Pick<BookingSectionProps, "label" | "emptyLabel" | "href" | "actionLabel" | "linkAs"> & { times: readonly BookingTime[] };
+
+/** The next free times on one line; with no time and no words for it, nothing: never an empty box. */
+function BookingStrip({ times, label, emptyLabel, href, actionLabel, linkAs, className, ...props }: Readonly<BookingStripProps>) {
+  if (times.length === 0 && !emptyLabel) {
+    return null;
   }
   return (
     <ShopSection aria-label={label} data-variant="strip" className={className} {...props}>
@@ -162,4 +142,42 @@ export function BookingSection({ variant = "strip", times = [], label, emptyLabe
       </div>
     </ShopSection>
   );
+}
+
+/** The way to book: the next free times, a closing call, or the phone bar. */
+export function BookingSection({ variant = "strip", times = [], label, emptyLabel, href, actionLabel, title, body, linkAs, hideWhileVisible, photo, mark, nextTime, nextTimeLabel, secondary, className, ...props }: Readonly<BookingSectionProps>) {
+  const action = (size: "md" | "lg") => (
+    <BlockLink href={href} linkAs={linkAs} className={cn(buttonVariants({ variant: "primary", size }), "no-underline")}>
+      {actionLabel}
+    </BlockLink>
+  );
+  if (variant === "sticky") {
+    // The link beside it books: the time is said, it is not a second target in a thumb's reach.
+    const summary = nextTime ? (
+      <>
+        {nextTimeLabel ? <span className="block text-[13px] font-normal text-fg-secondary">{nextTimeLabel}</span> : null}
+        {nextTime.label}
+      </>
+    ) : undefined;
+    return (
+      <StickyAction summary={summary} hideWhileVisible={hideWhileVisible} data-variant="sticky" className={className} {...(props as object)}>
+        <BlockLink href={href} linkAs={linkAs} className={cn(buttonVariants({ variant: "primary", size: "lg" }), "no-underline", !summary && "w-full")}>
+          {actionLabel}
+        </BlockLink>
+      </StickyAction>
+    );
+  }
+  if (variant === "closing") {
+    return <ClosingCall title={title ?? label} body={body} photo={photo} mark={mark} nextTime={nextTime} nextTimeLabel={nextTimeLabel} secondary={secondary} href={href} actionLabel={actionLabel} linkAs={linkAs} className={className} {...props} />;
+  }
+  if (variant === "panel") {
+    return (
+      <ShopSection aria-label={typeof title === "string" ? title : label} data-variant="panel" className={className} {...props}>
+        <CtaPanel title={title ?? label} body={body}>
+          {action("lg")}
+        </CtaPanel>
+      </ShopSection>
+    );
+  }
+  return <BookingStrip times={times} label={label} emptyLabel={emptyLabel} href={href} actionLabel={actionLabel} linkAs={linkAs} className={className} {...props} />;
 }

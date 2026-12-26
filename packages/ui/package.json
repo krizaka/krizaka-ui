@@ -1,6 +1,6 @@
 {
   "name": "@krizaka/ui",
-  "version": "5.13.0",
+  "version": "5.14.0",
   "description": "The Krizaka front-end platform's components: the primitives (button, card, dialog, toast, menu, field, tabs, chip, switch, slider, command palette, theme, countdown…) on the semantic --kz-* tokens, the animated marks (Krizaka, Sovkora, Verikora, Folioviv) and the motion signature — web and /native.",
   "keywords": [
     "krizaka",
@@ -989,7 +989,7 @@
     "build": "node -e \"const fs=require('node:fs');fs.rmSync('dist',{recursive:true,force:true});for(const f of fs.readdirSync('registry/examples',{recursive:true}))if(/\\.(js|d\\.ts)$/.test(f))fs.rmSync('registry/examples/'+f)\" && node scripts/build-js.mjs && node -e \"require('node:fs').copyFileSync('src/motion.css','dist/motion.css');require('node:fs').copyFileSync('src/blocks.css','dist/blocks.css');require('node:fs').copyFileSync('src/story.css','dist/story.css');require('node:fs').copyFileSync('src/product-page.css','dist/product-page.css')\" && node scripts/build-registry.mjs && node scripts/build-catalog.mjs",
     "lint": "eslint . --max-warnings 0 && tsc --noEmit --noUnusedParameters --noFallthroughCasesInSwitch --noImplicitReturns",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --coverage && jest --coverage",
+    "test": "vitest run --coverage && jest --coverage ${VITEST_MAX_WORKERS:+--maxWorkers=$VITEST_MAX_WORKERS}",
     "size": "size-limit && node ../../tools/usage-inventory.mjs --budgets",
     "publint": "publint && attw --pack . --profile esm-only --exclude-entrypoints ./motion.css ./blocks.css ./story.css ./product-page.css ./tailwind.css ./catalog.json && node scripts/consumer.mjs && node scripts/native-dist.mjs && node scripts/shell-chunks.mjs",
     "prepublishOnly": "pnpm run build"
@@ -997,7 +997,7 @@
   "peerDependencies": {
     "@krizaka/architecture": ">=0.3.0",
     "@krizaka/query": ">=0.4.0",
-    "@krizaka/tailwind": ">=5.13.0",
+    "@krizaka/tailwind": ">=5.14.0",
     "@maplibre/maplibre-react-native": ">=11",
     "@shopify/flash-list": ">=2",
     "expo-camera": ">=16",
@@ -1018,7 +1018,7 @@
     "@jest/globals": "30.5.2",
     "@krizaka/architecture": "0.4.0",
     "@krizaka/config": "^0.30.0",
-    "@krizaka/org": "^1.14.1",
+    "@krizaka/org": "^1.15.0",
     "@krizaka/query": "workspace:*",
     "@maplibre/maplibre-react-native": "11.5.0",
     "@react-native/babel-preset": "0.86.3",
@@ -1930,7 +1930,7 @@
     {
       "name": "./language-switch/server",
       "path": "dist/language-switch/server.js",
-      "limit": "1 kB",
+      "limit": "0.6 kB",
       "gzip": true
     },
     {
@@ -2004,7 +2004,7 @@
     {
       "name": "./reviews",
       "path": "dist/reviews.js",
-      "limit": "6 kB",
+      "limit": "5.2 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3120,7 +3120,7 @@
     {
       "name": "./shop/services",
       "path": "dist/shop/services.js",
-      "limit": "3 kB",
+      "limit": "3.1 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3131,7 +3131,7 @@
     {
       "name": "./shop/booking",
       "path": "dist/shop/booking.js",
-      "limit": "2.4 kB",
+      "limit": "2.5 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3278,7 +3278,7 @@
     {
       "name": "./shop/map-gate",
       "path": "dist/shop/map-gate.js",
-      "limit": "1.5 kB",
+      "limit": "1.6 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3289,7 +3289,7 @@
     {
       "name": "./app-frame",
       "path": "dist/app-frame.js",
-      "limit": "2.3 kB",
+      "limit": "2.7 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3319,7 +3319,7 @@
     {
       "name": "./shop-composer",
       "path": "dist/shop-composer.js",
-      "limit": "25.5 kB",
+      "limit": "26 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",

@@ -202,6 +202,13 @@ describe("Map", () => {
   });
 });
 
+describe("the zoom buttons", () => {
+  it.each(["Zoom in", "Zoom out"])("« %s » is a 44 px target, a thumb's (krizaka-internal#7386)", (name) => {
+    render(<Map label="Pick-up points" center={[-73.58, 45.52]} />);
+    expect(screen.getByRole("button", { name }).className.split(" ")).toEqual(expect.arrayContaining(["h-11", "w-11"]));
+  });
+});
+
 describe("the wheel scrolls the page, not the map (krizaka-internal#2329)", () => {
   const mounted = async (props: Partial<React.ComponentProps<typeof Map>> = {}) => {
     lastOptions = undefined;

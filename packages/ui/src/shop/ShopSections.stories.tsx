@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import BulletinBanner from "../../registry/examples/shop/bulletin-banner";
 import BulletinBoard from "../../registry/examples/shop/bulletin-board";
@@ -15,9 +16,11 @@ import TeamCards from "../../registry/examples/shop/team-cards";
 import TeamRow from "../../registry/examples/shop/team-row";
 import VideoShorts from "../../registry/examples/shop/video-shorts";
 import VideoTv from "../../registry/examples/shop/video-tv";
+import VisitAreas from "../../registry/examples/shop/visit-areas";
 import VisitCard from "../../registry/examples/shop/visit-card";
 import VisitMap from "../../registry/examples/shop/visit-map";
 import VisitSplit from "../../registry/examples/shop/visit-split";
+import { expectInScreen, expectRingInSight, expectThumbTargets } from "../test/measures";
 
 /** Shop page, the rest of the catalogue (U2). Each story renders a named example of the registry. */
 const meta = { title: "Primitives/ShopSections", parameters: { layout: "fullscreen" } } satisfies Meta;
@@ -44,6 +47,51 @@ export const SocialFacade_: Story = { name: "Social · facade", render: () => <S
 export const Faq_: Story = { name: "Questions", render: () => <Faq /> };
 export const Policies_: Story = { name: "Policies", render: () => <Policies /> };
 export const VisitMapPhone: Story = { name: "Visit · map (phone)", render: () => <VisitMap />, parameters: { phone: true, noOverflow: true } };
+
+/** On a phone: the names, one button, and no map (krizaka-internal#7387). */
+export const VisitAreasPhone: Story = {
+  name: "Visit · the areas in words (phone)",
+  render: () => <VisitAreas />,
+  parameters: { phone: true, noOverflow: true },
+  play: async ({ canvasElement }) => {
+    await expect(window.innerWidth).toBe(390);
+    const canvas = within(canvasElement);
+    const names = within(canvas.getByRole("list", { name: "Areas served" })).getAllByRole("listitem");
+    await expect(names).toHaveLength(3);
+    await expectInScreen(names);
+    await expectThumbTargets(canvas.getAllByRole("button"));
+    await expect(canvas.getAllByRole("button")).toHaveLength(1);
+    await expect(canvasElement.querySelector("[data-map-frame]")!.getBoundingClientRect().height).toBe(0);
+    await expect(canvasElement.querySelector("[data-live]")).toBeNull();
+  },
+};
+/** The keyboard opens the map: the focus goes to it, and its ring is seen whole around the frame that clips the map (WCAG 2.4.7). */
+export const VisitAreasKeyboard: Story = {
+  name: "Visit · the map opened by the keyboard (phone)",
+  render: () => <VisitAreas />,
+  parameters: { phone: true, noOverflow: true, screenshot: false },
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole("button", { name: "Show the map" });
+    const frame = canvasElement.querySelector("[data-map-frame]")!;
+    await expect(getComputedStyle(frame).outlineStyle).toBe("none");
+    await userEvent.tab();
+    await expect(document.activeElement).toBe(button);
+    await userEvent.keyboard("{Enter}");
+    await waitFor(() => expect(document.activeElement).toBe(frame.querySelector("section")), { timeout: 10000 });
+    await expect(document.activeElement!.matches(":focus-visible")).toBe(true);
+    await expectRingInSight(frame);
+  },
+};
+/** From 40 rem: the map's frame is there at once, 300 px high at most, and the button is gone. */
+const mapAtMost300 = (width: number): Story["play"] => async ({ canvasElement }) => {
+  await expect(window.innerWidth).toBe(width);
+  const frame = canvasElement.querySelector("[data-map-frame]")!.getBoundingClientRect();
+  await expect(frame.height).toBeGreaterThan(0);
+  await expect(frame.height).toBeLessThanOrEqual(300);
+  await expect(within(canvasElement).queryByRole("button", { name: "Show the map" })).toBeNull();
+};
+export const VisitAreasTablet: Story = { name: "Visit · the areas in words (tablet)", render: () => <VisitAreas />, parameters: { viewportWidth: 768, screenshot: false }, play: mapAtMost300(768) };
+export const VisitAreasLaptop: Story = { name: "Visit · the areas in words (laptop)", render: () => <VisitAreas />, parameters: { viewportWidth: 1440, screenshot: false }, play: mapAtMost300(1440) };
 export const ReviewsSummaryCardsPhone: Story = { name: "Reviews · score and cards (phone)", render: () => <ReviewsSummaryCards />, parameters: { phone: true, noOverflow: true } };
 export const FaqPhone: Story = { name: "Questions (phone)", render: () => <Faq />, parameters: { phone: true, noOverflow: true } };
 export const BulletinBoardPhone: Story = { name: "Bulletin · board (phone)", render: () => <BulletinBoard />, parameters: { phone: true, noOverflow: true } };
