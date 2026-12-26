@@ -156,6 +156,14 @@
       "types": "./dist/agenda.d.ts",
       "import": "./dist/agenda.js"
     },
+    "./beta/list-shift": {
+      "types": "./dist/beta/list-shift.d.ts",
+      "import": "./dist/beta/list-shift.js"
+    },
+    "./beta/step-transition": {
+      "types": "./dist/beta/step-transition.d.ts",
+      "import": "./dist/beta/step-transition.js"
+    },
     "./quota-meter": {
       "types": "./dist/quota-meter.d.ts",
       "import": "./dist/quota-meter.js"
@@ -1361,6 +1369,26 @@
       "name": "./agenda",
       "path": "dist/agenda.js",
       "limit": "1.46 kB",
+      "gzip": true,
+      "ignore": [
+        "tailwind-variants",
+        "clsx"
+      ]
+    },
+    {
+      "name": "./beta/list-shift",
+      "path": "dist/beta/list-shift.js",
+      "limit": "2.5 kB",
+      "gzip": true,
+      "ignore": [
+        "tailwind-variants",
+        "clsx"
+      ]
+    },
+    {
+      "name": "./beta/step-transition",
+      "path": "dist/beta/step-transition.js",
+      "limit": "1.5 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",

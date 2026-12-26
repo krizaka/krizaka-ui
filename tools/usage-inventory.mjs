@@ -240,6 +240,7 @@ function between(text, start, open, close) {
 export function readMeta(text) {
   const str = (field) => new RegExp(`^ {2}${field}: "([^"]*)"`, "m").exec(text)?.[1] ?? null;
   const deprecation = between(text, "\n  deprecated: {", "{", "}");
+  const trial = between(text, "\n  trial: {", "{", "}");
   const nativeBlock = text.indexOf("\n  native: {");
   const nativeImports = nativeBlock < 0 ? null : between(text.slice(nativeBlock), "imports:", "[", "]");
   return {
@@ -251,6 +252,8 @@ export function readMeta(text) {
     platforms: str("platforms"),
     deprecatedUse: deprecation ? (/\buse: "([^"]+)"/.exec(deprecation)?.[1] ?? null) : null,
     nativeImports: nativeImports ? [...nativeImports.matchAll(/"([^"]+)"/g)].map((m) => m[1]) : [],
+    // A trial of the beta path (docs/agents.md § 3.0): the day it is judged.
+    ...(trial ? { reviewBy: /\breviewBy: "([^"]+)"/.exec(trial)?.[1] ?? null } : {}),
   };
 }
 
@@ -332,6 +335,11 @@ const stripExt = (name) => {
   return dot > 0 ? name.slice(0, dot) : name;
 };
 
+/** A trial has its own entry and its own folder: `beta/list-shift`. */
+const isTrial = (name) => name.startsWith("beta/");
+/** The folder of src/ an entry or a file belongs to: the first segment, two for a trial. */
+const folderOf = (path) => path.split("/").slice(0, isTrial(path) ? 2 : 1).join("/");
+
 /** The last change and the first commit (YYYY-MM-DD) of each top item under `dir` of this repository, in one git pass. */
 function history(dir) {
   const last = new Map();
@@ -347,7 +355,7 @@ function history(dir) {
     if (line.startsWith("@")) date = line.slice(1);
     else if (line.startsWith(dir + "/")) {
       const rest = line.slice(dir.length + 1);
-      const top = rest.includes("/") ? rest.split("/")[0] : stripExt(rest);
+      const top = rest.includes("/") ? folderOf(rest) : stripExt(rest);
       if (!last.has(top)) last.set(top, date);
       first.set(top, date); // newest first: the last date seen is the first commit
     }
@@ -412,6 +420,10 @@ function reasonToStay(e, kept, usedSubs) {
   return web && kept.has(web) ? `the native twin of \`${web}\`, which is kept (parity)` : null;
 }
 
+/** A trial nobody imports yet waits for its product until its review date (docs/agents.md § 3.0). */
+const trialVerdict = (reviewBy, today) =>
+  today <= reviewBy ? { verdict: "keep", why: `a trial until ${reviewBy}` } : { verdict: "retire", why: `a trial past its review date (${reviewBy}), with no importer` };
+
 /**
  * The proposed verdict of an entry, from its facts (ADR-008 §2), given the entries already kept (`kept`): « built on »
  * keeps an entry only when the entry built on it is itself kept (ADR-006 §7 rule c). In this order: a live import, an
@@ -422,6 +434,9 @@ export function verdict(e, { kept = new Set(), usedSubs = new Set(), mockups = n
   if (e.mergeInto) return mergeVerdict(e, real);
   if (e.status === "deprecated") return { verdict: "retire", why: "already deprecated (#674), removed in 4.0" };
   if (real > 0) return { verdict: "keep", why: `${real} live importer file(s)` };
+  if (e.reviewBy) {
+    return trialVerdict(e.reviewBy, today);
+  }
   const drawnIn = mockups.get(e.name);
   if (drawnIn) return { verdict: "keep", why: `an approved mockup draws it (${drawnIn.join(", ")})` };
   const decided = decisions.get(e.name);
@@ -561,11 +576,11 @@ function packageEdges(root, keys) {
 
 /**
  * « Built on »: for each entry or folder of the package, the entries (by folder, or by native part) and the packages of
- * this repository that import it.
+ * this repository that import it. A trial is not counted: it may leave, so it keeps nothing.
  */
 export function builtOn(root, rows) {
   const srcDir = join(root, "packages/ui/src");
-  const dirs = readdirSync(srcDir).filter((d) => d !== "native" && statSync(join(srcDir, d)).isDirectory());
+  const dirs = readdirSync(srcDir).filter((d) => d !== "native" && d !== "beta" && statSync(join(srcDir, d)).isDirectory());
   const keys = new Set(rows.map((r) => (r.name === "." ? "." : `./${r.name}`)));
   const known = new Set([...dirs, ...rows.map((r) => r.name)]);
   const dependents = new Map();
@@ -594,12 +609,18 @@ function nativeCount(scan, names) {
   return n;
 }
 
+/** The folders of src/ that are a component's: a trial's is `beta/<name>`. */
+function componentDirs(srcDir) {
+  const inside = (dir) => readdirSync(join(srcDir, dir)).filter((d) => statSync(join(srcDir, dir, d)).isDirectory());
+  return [...inside("."), ...(existsSync(join(srcDir, "beta")) ? inside("beta").map((d) => `beta/${d}`) : [])];
+}
+
 function entryRow(key, srcDir) {
   const name = key === "." ? "." : key.slice(2);
-  const dir = name.split("/")[0].replace(/\.css$/, "");
+  const dir = folderOf(name).replace(/\.css$/, "");
   const metaPath = name === "cn" ? join(srcDir, "cn.meta.ts") : join(srcDir, dir, "meta.ts");
   const meta = existsSync(metaPath) ? readMeta(readFileSync(metaPath, "utf8")) : {};
-  const sub = name.includes("/");
+  const sub = name !== dir && name.includes("/");
   return { name, dir, meta: sub ? {} : meta, parentCategory: sub ? (meta.category ?? null) : null, kind: name.endsWith(".css") ? "css" : "entry" };
 }
 
@@ -663,6 +684,7 @@ function describe(r, ctx) {
     // The registry says it (`domain` in meta.ts, ADR-008 §3); a sub-entry takes its parent's.
     domain: r.meta.domain ?? domainOf(r.name, r.meta.category, r.parentCategory),
     adoption: r.meta.adoption ?? null,
+    ...(r.meta.reviewBy ? { reviewBy: r.meta.reviewBy } : {}),
     ...usage(r, ctx.consumers, ctx.paused),
     builtOnBy: builtOnBy(r, ctx.deps),
     issue: ctx.prior.issues.get(r.name) ?? null,
@@ -740,7 +762,7 @@ export function buildInventory(opts) {
   const motionPkg = opts.motion && existsSync(join(opts.motion, "package.json")) ? readJson(join(opts.motion, "package.json")) : null;
   const motionKeys = new Set(Object.keys(motionPkg?.exports ?? { ".": 1 }));
   const srcDir = join(uiDir, "src");
-  const dirs = readdirSync(srcDir).filter((d) => statSync(join(srcDir, d)).isDirectory());
+  const dirs = componentDirs(srcDir);
   const dist = join(uiDir, "dist");
   const rows = collectRows(keys, srcDir);
   const consumers = opts.consumers.map((c) => scanConsumer(c, keys, motionKeys, opts.prior, opts.restoreLocal));
@@ -893,7 +915,7 @@ export function rederive({ inventory, markdown, decisions = new Map(), mockups =
   return problems;
 }
 
-const STATIC_FACTS = ["domain", "status", "category", "title", "adoption", "builtOnBy", "issue", "mergeInto", "budget", "tests", "stories"];
+const STATIC_FACTS = ["domain", "status", "reviewBy", "category", "title", "adoption", "builtOnBy", "issue", "mergeInto", "budget", "tests", "stories"];
 
 /** The facts of the registry itself (no consumer, no dist, no git history), recomputed and compared with the committed rows. */
 function staticProblems(inventory) {
@@ -901,7 +923,7 @@ function staticProblems(inventory) {
   const pkg = readJson(join(uiDir, "package.json"));
   const keys = new Set(Object.keys(pkg.exports));
   const srcDir = join(uiDir, "src");
-  const dirs = readdirSync(srcDir).filter((d) => statSync(join(srcDir, d)).isDirectory());
+  const dirs = componentDirs(srcDir);
   const rows = collectRows(keys, srcDir);
   const none = { last: new Map(), first: new Map() };
   const ctx = {
@@ -925,7 +947,7 @@ function staticProblems(inventory) {
 
 /** The domain and adoption rules of one registry row against its inventory row (undefined when the row is new). */
 function rowProblems(r, row) {
-  const { domain, adoption, status, title } = r.meta;
+  const { domain, adoption, status, title, reviewBy } = r.meta;
   const experimental = status === "experimental";
   const problems = [];
   const hasOwnMeta = r.kind === "entry" && !r.name.includes("/") && !r.name.endsWith(".css") && r.name !== "." && title;
@@ -933,7 +955,10 @@ function rowProblems(r, row) {
   if (domain && !(domain in DOMAINS)) problems.push(`${r.name}: \`${domain}\` is not one of the thirteen domains`);
   if (experimental && !/^[\w.-]+#\d+$/.test(adoption ?? "")) problems.push(`${r.name}: experimental, so it names its first consumer's issue (\`adoption: "<repo>#<n>"\`)`);
   if (!experimental && adoption) problems.push(`${r.name}: only an experimental entry has an \`adoption\` issue`);
-  if (!row && !(experimental && adoption)) problems.push(`${r.name}: missing from docs/inventory/ui-usage.json (run \`pnpm inventory:usage\`), unless it is experimental with an adoption issue`);
+  // New: an experimental entry says who waits for it, a trial until when; the next inventory adds their row.
+  if (!row && !(experimental && adoption) && !reviewBy) {
+    problems.push(`${r.name}: missing from docs/inventory/ui-usage.json (run \`pnpm inventory:usage\`), unless it is experimental with an adoption issue`);
+  }
   if (row && domain && row.domain !== domain) problems.push(`${r.name}: the inventory says \`${row.domain}\`, its meta.ts says \`${domain}\` (run \`pnpm inventory:usage\`)`);
   return problems;
 }
@@ -942,13 +967,17 @@ const BUDGETS_FILE = "packages/ui/size-budgets.json";
 
 /**
  * The size budget of each domain (ADR-008 §5): the sum of the size-limit rows of its entries that stay (verdict keep or
- * ask; an entry not in the inventory yet counts, so a new one has to fit). Bytes.
+ * ask; an entry not in the inventory yet counts, so a new one has to fit). A trial has its own row and no part here: no
+ * stable entry carries it (docs/agents.md § 3.0). Bytes.
  */
 export function domainBudgets({ rows, inventory, sizeLimit }) {
   const verdicts = new Map(inventory.entries.map((e) => [e.name, e.verdict]));
   const domains = new Map(rows.map((r) => [r.name, r.meta.domain ?? domainOf(r.name, r.meta.category, r.parentCategory)]));
   const out = Object.fromEntries(Object.keys(DOMAINS).map((d) => [d, 0]));
   for (const [entry, bytes] of budgets(sizeLimit)) {
+    if (isTrial(entry)) {
+      continue;
+    }
     const domain = domains.get(entry);
     const verdict = verdicts.get(entry);
     if (!domain || verdict === "retire" || verdict === "merge" || verdict === "leave-core") continue;

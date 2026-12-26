@@ -4,6 +4,8 @@
 import * as React from "react";
 import { tv } from "tailwind-variants";
 
+import { arriveMark } from "../arrive-mark";
+
 export const agenda = tv({
   slots: {
     root: "m-0 flex list-none flex-col p-0",
@@ -57,6 +59,12 @@ export type AgendaItem = {
   status?: React.ReactNode;
   /** An address for the row (the app's URL state, `?appointment=…`); rendered with `linkAs`. */
   href?: string;
+  /**
+   * It has just changed: its row washes once (motion.css). A number counts its changes, and each new one washes again.
+   * Without `ListShift` around the agenda, a marked row that is put back or changes place can wash again. The selected row
+   * has its own colour: its wash shows beside its content only.
+   */
+  changed?: boolean | number;
 };
 
 export type AgendaLabels = {
@@ -129,7 +137,7 @@ export function Agenda<T extends AgendaItem>({ items, locale = "en-US", timeZone
     );
     const common = { className: s.main(), "data-selected": selectedId === item.id, "data-current": begun && !over, "aria-current": selectedId === item.id ? ("true" as const) : undefined };
     return (
-      <li key={item.id} className={s.item()}>
+      <li key={item.id} className={s.item()} {...arriveMark(item.changed)}>
         {item.href ? (
           <Link href={item.href} {...common}>
             {inner}
@@ -161,7 +169,7 @@ export function Agenda<T extends AgendaItem>({ items, locale = "en-US", timeZone
   if (lineBefore === sorted.length) rows.push(nowLine);
 
   return (
-    <ol aria-label={label} className={s.root({ className })}>
+    <ol aria-label={label} className={s.root({ className })} data-kz-arrival="flash">
       {rows}
     </ol>
   );

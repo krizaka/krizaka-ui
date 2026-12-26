@@ -111,6 +111,25 @@ product's identity or domain?"* → level 2. Otherwise → level 3. Only levels 
 - Every published package passes `publint` and `@arethetypeswrong/cli` and stays under its `size-limit` budget.
 - Conventional Commits; `main` is protected (pull request + required CI, squash merge only). Never push to `main`.
 
+## 3.0 The beta path: a trial, never a forgotten component
+
+The one place where these rules are written (krizaka-ts follows them the day it has a trial).
+
+- **The path is the contract.** A trial ships in the same package and version as `@krizaka/ui/beta/<name>` (source:
+  `packages/ui/src/beta/<name>/`). It may change or leave in a minor. No stable entry imports or re-exports it. `status: "beta"` on a
+  stable path is another thing: that component stays, only its API may still move.
+- **Only what will be used.** Its `meta.ts` has a `trial` block: `screen` (the product and the screen), `issue`, `owner` (a team) and
+  `reviewBy` (at most 90 days away).
+- **Three ways out.** On its date, the check goes red for everybody until somebody **promotes** it (its own stable entry: used in a
+  product, tested, accessible, both themes, reduced motion, weight measured), **reworks** it (a new date, the reason on its
+  issue) or **removes** it.
+- **Its weight is its own**: one `size-limit` row, `./beta/<name>`, outside the budget of its domain. A map, a canvas or WebGL loads on demand.
+- **Documented and tested like a component**: meta, examples (`registry/examples/beta/<name>/`), stories, unit tests. The build writes the
+  trials to `registry/beta.json`, apart from the components; the catalogue of the coding agents says for which screen and until when.
+- **To add one**: the folder, its line in `exports` and in `size-limit` (`packages/ui/package.json`), its line in the trials' build of
+  `tsup.config.ts`, a changeset. Guards: `packages/ui/scripts/registry.test.mjs` (rules in `scripts/beta.mjs`), `tools/usage-inventory.mjs`
+  (kept until its date, even with no importer).
+
 ## 3.1 Documentation site — the code drives ui.krizaka.com
 
 - **ui.krizaka.com is `apps/site`**: Next.js (App Router, `output: "export"`) + Fumadocs, built from the **workspace

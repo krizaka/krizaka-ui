@@ -1082,10 +1082,18 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
 /* ─── Toc: sticky beside the content on a wide screen, a row of chips on a phone ─── */
 .kz-toc-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px; align-items: start; }
 .kz-toc-aside { position: sticky; top: var(--kz-anchor-offset, 96px); padding-top: 4px; }
-.kz-toc ol { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 2px; border-left: 1px solid var(--kz-border-default); }
+.kz-toc ol { position: relative; margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 2px; border-left: 1px solid var(--kz-border-default); }
 .kz-toc a { position: relative; display: flex; align-items: center; min-height: 34px; padding: 4px 0 4px 14px; font-size: 13.5px; font-weight: 600; text-decoration: none; color: var(--kz-text-secondary); transition: color 0.2s; }
 .kz-toc a:hover, .kz-toc a[aria-current] { color: var(--kz-text-primary); }
 .kz-toc a[aria-current]::before { content: ""; position: absolute; left: -1px; top: 6px; bottom: 6px; width: 2px; border-radius: 2px; background: var(--kz-hue, var(--kz-accent)); }
+/* One mark for the list, hung on the link being read: it slides from one to the next. Without anchor positioning, each link draws its own. */
+@supports (anchor-scope: all) {
+  .kz-toc ol { anchor-scope: --kz-toc-read; }
+  .kz-toc a[aria-current] { anchor-name: --kz-toc-read; }
+  .kz-toc a[aria-current]::before { content: none; }
+  .kz-toc ol::before { content: ""; position: absolute; position-anchor: --kz-toc-read; left: -1px; top: calc(anchor(top) + 6px); bottom: calc(anchor(bottom) + 6px); width: 2px; border-radius: 2px; background: var(--kz-hue, var(--kz-accent));
+    transition: top var(--kz-motion-duration-base, 220ms) var(--kz-motion-ease-out, ease-out), bottom var(--kz-motion-duration-base, 220ms) var(--kz-motion-ease-out, ease-out); }
+}
 .kz-toc a:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); outline-offset: 2px; }
 .kz-toc-main { min-width: 0; }
 @media (max-width: 1023px) {
@@ -1096,12 +1104,13 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
   .kz-toc ol { margin: 0; display: flex; gap: 8px; width: max-content; border: 0; }
   .kz-toc a { min-height: 36px; padding: 0 14px; border-radius: 999px; white-space: nowrap; background: var(--kz-surface-1); border: 1px solid var(--kz-border-default); }
   .kz-toc a[aria-current] { border-color: var(--kz-hue, var(--kz-accent)); }
-  .kz-toc a[aria-current]::before { display: none; }
+  .kz-toc a[aria-current]::before, .kz-toc ol::before { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .kz-block-card, .kz-link-card-cta svg, .kz-arg-more svg, .kz-arg-panel > summary svg, .kz-actions [data-tip]::after { transition: none !important; }
   .kz-link-card:hover .kz-link-card-cta svg, .kz-arg-more:hover svg { transform: none !important; }
+  .kz-toc ol::before { transition: none; }
   .kz-quote-bird { animation: none !important; }
 }
 

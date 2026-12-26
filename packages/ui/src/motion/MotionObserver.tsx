@@ -2,7 +2,12 @@ import { useEffect } from "react";
 
 /** What gets `data-offscreen` while out of view: its animations pause (motion.css). */
 const SCOPES = ".kz-backdrop, [data-motion-scope], main > section, main > header, footer";
-const REVEAL = "[data-reveal]:not(.kz-in)";
+const REVEAL = "[data-reveal]:not(.kz-in, [data-revealed])";
+/** Marks an element as seen: `data-revealed` keeps it visible (React owns the classes, and writes the whole list again when one changes), `kz-in` is what a page draws with. */
+const show = (el: Element) => {
+  el.setAttribute("data-revealed", "");
+  el.classList.add("kz-in");
+};
 /** How long after `load` the first screen's loops wait before they start (LCP first). */
 const SETTLE_MS = 1200;
 
@@ -51,7 +56,7 @@ export function MotionObserver({ settle = true, pauseOffscreen = true }: Readonl
           (entries) => {
             for (const entry of entries) {
               if (!entry.isIntersecting) continue;
-              entry.target.classList.add("kz-in");
+              show(entry.target);
               revealIo!.unobserve(entry.target);
             }
           },
@@ -66,7 +71,7 @@ export function MotionObserver({ settle = true, pauseOffscreen = true }: Readonl
         )
       : null;
 
-    const reveal = (el: Element) => (revealIo ? revealIo.observe(el) : el.classList.add("kz-in"));
+    const reveal = (el: Element) => (revealIo ? revealIo.observe(el) : show(el));
     const watch = (scope: ParentNode) => {
       scope.querySelectorAll(REVEAL).forEach(reveal);
       if (scopeIo) scope.querySelectorAll(SCOPES).forEach((el) => scopeIo.observe(el));

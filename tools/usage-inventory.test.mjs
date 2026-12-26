@@ -96,6 +96,30 @@ test("verdict: use keeps, a merge or a deprecation wins, paused-only leaves the 
   assert.equal(verdict(row({}), { today }).verdict, "retire");
 });
 
+test("a beta nobody imports yet is kept until its review date, then it goes", () => {
+  const beta = (over) => row({ name: "beta/wave", created: "2026-12-26", reviewBy: "2027-03-20", ...over });
+  const on = (today, over) => verdict(beta(over), { today });
+  assert.equal(on("2027-03-19").verdict, "keep");
+  assert.match(on("2027-03-20").why, /trial until 2027-03-20/);
+  assert.equal(on("2027-03-21").verdict, "retire");
+  assert.match(on("2027-03-21").why, /review date/);
+  assert.equal(on("2027-03-21", USED).verdict, "keep", "a trial in use is kept: the registry test asks for its review");
+});
+
+test("a beta has its own row, read in its own folder, and it keeps nothing it is built on", () => {
+  const root = fixtureRepo({
+    "packages/ui/src/beta/wave/wave.tsx": 'import { Button } from "../../button";',
+    "packages/ui/src/button/button.tsx": "",
+  });
+  assert.deepEqual([...builtOn(root, [{ name: "beta/wave", meta: {} }, { name: "button", meta: {} }])], []);
+  assert.equal(readMeta('export const meta = {\n  title: "Wave",\n  trial: { screen: "Folioviv", issue: "krizaka-internal#1", owner: "ui-builder", reviewBy: "2027-03-20" },\n};').reviewBy, "2027-03-20");
+});
+
+test("checkInventory lets a new beta wait for the next inventory: its trial says who answers for it", () => {
+  const fresh = { name: "beta/wave", kind: "entry", meta: { title: "Wave", domain: "feedback", status: "beta", reviewBy: "2027-03-20" } };
+  assert.deepEqual(checkInventory({ inventory: { entries: [] }, rows: [fresh] }), []);
+});
+
 test("the lab alone keeps nothing", () => {
   const seen = { importers: { "motion-lab": 1 }, live: 1 };
   assert.deepEqual(verdict(row(seen), { today: "2026-10-28" }), { verdict: "retire", why: "used only by Krizaka Lab, which keeps nothing" });
@@ -269,7 +293,8 @@ test("parseLimit reads the number and the unit without a regex, and refuses the 
 
 test("domainBudgets sums the size-limit rows of the entries that stay, per domain", () => {
   const row = (name, domain) => ({ name, kind: "entry", meta: { domain, category: "actions" } });
-  const rows = [row("button", "foundations"), row("card", "foundations"), row("old", "foundations"), row("field", "forms"), row("fresh", "forms")];
+  // A beta has its own size row and no room in its domain: no stable entry carries it.
+  const rows = [row("button", "foundations"), row("card", "foundations"), row("old", "foundations"), row("field", "forms"), row("fresh", "forms"), row("beta/wave", "forms")];
   const inventory = { entries: [{ name: "button", verdict: "keep" }, { name: "card", verdict: "ask" }, { name: "old", verdict: "retire" }, { name: "field", verdict: "keep" }] };
   const sizeLimit = [
     { name: "./button", limit: "2 kB" },
@@ -277,6 +302,7 @@ test("domainBudgets sums the size-limit rows of the entries that stay, per domai
     { name: "./old", limit: "9 kB" },
     { name: "./field", limit: "4 kB" },
     { name: "./fresh", limit: "1 kB" },
+    { name: "./beta/wave", limit: "7 kB" },
   ];
   const sums = domainBudgets({ rows, inventory, sizeLimit });
   assert.equal(sums.foundations, 5000);
