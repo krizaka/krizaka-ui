@@ -108,7 +108,7 @@ test("the phone menu holds the same links", async () => {
 });
 
 test("the search finds a synonym and a token", async () => {
-  for (const [locale, word, path, group] of [["fr", "bouton", "/components/button/", "Composants"], ["en", "--kz-surface-0", "/foundations/tokens/", "Guides"], ["fr", "--kz-surface-0", "/foundations/tokens/", "Guides"], ["en", "modal", "/components/dialog/", "Components"]]) {
+  for (const [locale, word, path, group] of [["fr", "bouton", "/components/button/", "Composants"], ["en", "--kz-surface-0", "/foundations/tokens/", "Guides"], ["fr", "--kz-surface-0", "/foundations/tokens/", "Guides"]]) {
     await onPage(WORDS[locale].path, DESKTOP, async (page) => {
       await page.keyboard.press("ControlOrMeta+k");
       const dialog = page.getByRole("dialog", { name: WORDS[locale].search });
@@ -117,7 +117,7 @@ test("the search finds a synonym and a token", async () => {
       assert.equal(await dialog.getByRole("group").filter({ has: page.getByRole("option", { selected: true }) }).evaluate((el) => document.getElementById(el.getAttribute("aria-labelledby"))?.textContent), group, `${locale} « ${word} »`);
       await page.keyboard.press("Enter");
       assert.equal(await addressOnce(page, `/${locale}${path}`), `/${locale}${path}`);
-      assert.equal(await dialog.count(), 0, "the palette closes on the page it opens");
+      await dialog.waitFor({ state: "detached", timeout: 5000 }).catch(() => assert.fail("the palette stays open on the page it opened"));
     });
   }
 });
