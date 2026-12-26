@@ -135,15 +135,16 @@ test("the sitemap: each <loc> is trimmed, one word, no markup inside", () => {
   assert.deepEqual(locsOfSitemap("<LOC>https://a.b/</LOC>"), []);
 });
 
-test("component pages: /components/<name> and its French twin, not deeper, not elsewhere", () => {
-  for (const [path, name] of [["/components/button/", "button"], ["/components/button", "button"], ["/fr/components/map/", "map"]]) assert.equal(componentPageName(path), name, path);
-  for (const path of ["/", "/fr", "/components", "/components/", "/components//", "/components/x/code", "/fr/fr/components/x", "components/x/"])
+test("component pages: /en/components/<name> and its French twin, not deeper, not elsewhere", () => {
+  for (const [path, name] of [["/en/components/button/", "button"], ["/en/components/button", "button"], ["/fr/components/map/", "map"], ["/components/button/", "button"]]) assert.equal(componentPageName(path), name, path);
+  for (const path of ["/", "/fr", "/en", "/en/components/", "/en/fr/components/x", "/components", "/components/", "/components//", "/components/x/code", "/fr/fr/components/x", "components/x/"])
     assert.equal(componentPageName(path), null, path);
 });
 
 test("the component of a docs path, for the report", () => {
   assert.equal(componentOfPath("/components/x/y"), "x");
   assert.equal(componentOfPath("/fr/components/x/"), "x");
+  assert.equal(componentOfPath("/en/components/x/"), "x");
   for (const path of ["/", "/fr/", "/templates/x", "components/x", "/frx/components/x", "/components//x"]) assert.equal(componentOfPath(path), null, path);
   const failures = [
     { page: "/components/x/", category: "dead-link" },

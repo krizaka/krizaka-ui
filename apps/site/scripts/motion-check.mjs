@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /* The flock's motion, checked in a real browser: with motion allowed its birds are really animating and two of them glance
    at each other; with `prefers-reduced-motion: reduce` nothing moves at all — no running animation, no glance, no flight.
-   Usage: node scripts/motion-check.mjs --base http://localhost:4600 [--playwright <path>] [--page /components/flock/] */
+   Usage: node scripts/motion-check.mjs --base http://localhost:4600 [--playwright <path>] [--page /en/components/flock/] */
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 
 const args = process.argv.slice(2);
 const flag = (n, d) => (args.includes(n) ? args[args.indexOf(n) + 1] : d);
 const base = flag("--base", "http://localhost:4600").replace(/\/$/, "");
-const path = flag("--page", "/components/flock/");
+const path = flag("--page", "/en/components/flock/");
 const { chromium } = createRequire(import.meta.url)(flag("--playwright", "playwright"));
 
 const state = (page) =>

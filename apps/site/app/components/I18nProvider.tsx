@@ -6,7 +6,7 @@ import { type ReactNode,useCallback, useMemo } from "react";
 
 import type { TranslationDictionary } from "@/lib/i18n";
 import { type Locale, LOCALES } from "@/lib/locales";
-import { localePath } from "@/lib/urls";
+import { barePath, localePath } from "@/lib/urls";
 
 /* ─── The active catalogue, handed down by the server ───
    The locale layout resolves the dictionary (getDictionary) and passes ONLY that one to @krizaka/i18n/react, bound
@@ -28,11 +28,10 @@ export function I18nProvider({ children, locale, messages }: Readonly<{ children
   const pathname = usePathname();
   const router = useRouter();
 
-  // English has no prefix, French lives under /fr (lib/urls.ts): the same page in the other language. The two
+  // Each language lives under its prefix (lib/urls.ts): the same page in the other language. The two
   // languages have their own root layout (<html lang>), so Next.js makes the switch a full navigation.
   const setLocale = useCallback((l: Locale) => {
-    const bare = (pathname ?? "/").replace(/^\/fr(?=\/|$)/, "") || "/";
-    const target = localePath(l, bare);
+    const target = localePath(l, barePath(pathname ?? "/"));
     router.push(`${target}${globalThis.location.hash}`);
   }, [pathname, router]);
 
