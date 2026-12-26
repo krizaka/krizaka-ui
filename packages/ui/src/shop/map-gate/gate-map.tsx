@@ -2,12 +2,12 @@
 
 // What the gate opens on, in a file of its own: it is the only one that imports the map, and it is asked for only when a map
 // is drawn (`loadGateMap` in map-gate.tsx).
-import { Map as LiveMap, RadiusCircle, StaticMap, useMap } from "@krizaka/ui/map";
+import { Map as LiveMap, Marker, RadiusCircle, StaticMap, useMap } from "@krizaka/ui/map";
 import * as React from "react";
 
 import { cn } from "../../cn";
 import { project } from "../../map/geo";
-import { boundsOf, outlineOf, type ServedArea, viewOf } from "./area-view";
+import { around, type Bounds, boundsOf, outlineOf, type ServedArea, viewOf } from "./area-view";
 import type { MapGateProps } from "./map-gate";
 
 const W = 320;
@@ -58,28 +58,46 @@ function AreaName({ name, center: [lng, lat] }: Readonly<ServedArea>) {
   return null;
 }
 
-/** The view fits the areas, whatever the size of the frame. */
-function FitAreas({ areas }: Readonly<{ areas: readonly ServedArea[] }>) {
+/** The view holds these bounds, whatever the size of the frame. */
+function Fit({ bounds: [[west, south], [east, north]], padding, maxZoom }: Readonly<{ bounds: Bounds; padding?: number; maxZoom?: number }>) {
   const { map } = useMap();
   React.useEffect(() => {
-    map?.fitBounds(boundsOf(areas), { animate: false });
-  }, [map, areas]);
+    map?.fitBounds([[west, south], [east, north]], { animate: false, padding, maxZoom });
+  }, [map, west, south, east, north, padding, maxZoom]);
   return null;
+}
+
+/** Half a marker and its halo, so a place on the edge of the view is whole. */
+const PLACE_ROOM = 24;
+
+/** The places of the still, on the live map: several are all in view, a single one keeps the host's centre and zoom. */
+function Places({ places, zoom }: Readonly<{ places: NonNullable<MapGateProps["places"]>; zoom: number }>) {
+  return (
+    <>
+      {places.length > 1 && <Fit bounds={around(places.map((place) => place.position))} padding={PLACE_ROOM} maxZoom={zoom} />}
+      {places.map((place) => <Marker key={place.position.join()} {...place} />)}
+    </>
+  );
 }
 
 export type GateMapProps = Pick<MapGateProps, "label" | "zoom" | "places" | "areas" | "language" | "map"> & { center: NonNullable<MapGateProps["center"]> };
 
-export default function GateMap({ label, center, zoom = 14, places, areas = [], language, map }: Readonly<GateMapProps>) {
+export default function GateMap({ label, center, zoom = 14, places = [], areas = [], language, map }: Readonly<GateMapProps>) {
   const className = map?.className ?? "h-full w-full";
   if (areas.length === 0) {
-    return <LiveMap label={label} center={center} zoom={zoom} lang={language} fallback={<StaticMap label={label} center={center} zoom={zoom} places={places} />} {...map} className={className} />;
+    return (
+      <LiveMap label={label} center={center} zoom={zoom} lang={language} fallback={<StaticMap label={label} center={center} zoom={zoom} places={places} />} {...map} className={className}>
+        <Places places={places} zoom={zoom} />
+        {map?.children}
+      </LiveMap>
+    );
   }
   const view = viewOf(boundsOf(areas), W, H);
   // One name says it all, once: what the map shows, then the areas.
   const name = `${label} (${new Intl.ListFormat(language, { type: "unit" }).format(areas.map((area) => area.name))})`;
   return (
     <LiveMap label={name} center={view.center} zoom={view.zoom - ENGINE_TILE} lang={language} controls={false} fallback={<AreasStill areas={areas} />} {...map} className={className}>
-      <FitAreas areas={areas} />
+      <Fit bounds={boundsOf(areas)} />
       {areas.map((area) => (
         <React.Fragment key={area.name}>
           <RadiusCircle center={area.center} radius={area.radiusMeters} />

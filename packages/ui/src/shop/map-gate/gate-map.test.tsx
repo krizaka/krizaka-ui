@@ -7,7 +7,7 @@ import { axeViolations } from "../../test/axe";
 
 // The engine: a MapLibre stand-in that records what the areas ask of it, as in map.test.tsx (happy-dom has no WebGL).
 type Bounds = [[number, number], [number, number]];
-const asked = vi.hoisted(() => ({ style: undefined as unknown, layers: [] as { type: string; paint: Record<string, unknown> }[], bounds: [] as unknown[], names: [] as string[] }));
+const asked = vi.hoisted(() => ({ style: undefined as unknown, layers: [] as { type: string; paint: Record<string, unknown> }[], bounds: [] as unknown[], names: [] as string[], points: [] as unknown[] }));
 vi.mock("maplibre-gl", () => {
   class FakeMap {
     sources: Record<string, object> = {};
@@ -34,7 +34,7 @@ vi.mock("maplibre-gl", () => {
   }
   class FakeMarker {
     constructor(options: { element: HTMLElement }) { asked.names.push(options.element.textContent!); }
-    setLngLat() { return this; }
+    setLngLat(at: unknown) { asked.points.push(at); return this; }
     addTo() { return this; }
     remove() {}
   }
@@ -51,7 +51,7 @@ const areas = [
 ] as const satisfies readonly { name: string; center: readonly [number, number]; radiusMeters: number }[];
 
 beforeEach(() => {
-  Object.assign(asked, { style: undefined, layers: [], bounds: [], names: [] });
+  Object.assign(asked, { style: undefined, layers: [], bounds: [], names: [], points: [] });
   vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({} as never);
 });
 
@@ -84,6 +84,17 @@ describe("the areas on the gate's map (krizaka-internal#8240)", () => {
     }
     expect((spare.west + spare.east) / width).toBeLessThanOrEqual(0.25);
     expect((spare.south + spare.north) / height).toBeLessThanOrEqual(0.25);
+  });
+
+  it("gives the live map the places of its preview: each on the map, and in the list a screen reader hears", async () => {
+    const places = areas.map(({ name, center }) => ({ position: center, label: name }));
+    const { rerender } = render(<GateMap label="Map" center={[-73.58, 45.48]} places={places} language="en" />);
+    await waitFor(() => expect(asked.points).toEqual(places.map((place) => place.position)));
+    expect(screen.getAllByRole("listitem").map((item) => item.textContent)).toEqual(places.map((place) => place.label));
+    // All in view, however close the host's zoom is.
+    expect(asked.bounds).toEqual([[[-73.5866, 45.4772], [-73.5618, 45.4908]]]);
+    rerender(<GateMap label="Map" center={[-73.58, 45.48]} places={places} language="en" map={{ children: <p>The host's own layer</p> }} />);
+    expect(screen.getByText("The host's own layer")).toBeTruthy();
   });
 
   it("has one name, which lists the areas", async () => {

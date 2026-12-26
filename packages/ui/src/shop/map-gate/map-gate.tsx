@@ -21,7 +21,7 @@ export type MapGateProps = {
   center?: StaticMapProps["center"];
   /** @default 14; with `areas` the view is fitted to them */
   zoom?: number;
-  /** Places drawn on the still (the map's stand-in without WebGL) and listed in its name. */
+  /** Places drawn on the map and on its still (the stand-in without WebGL): several are all in view. With `areas`, the areas are drawn instead. */
   places?: Exclude<StaticMapProps["places"], undefined>;
   /**
    * The areas the shop serves: each a circle on the ground, filled and named, the view fitted to them all. The map's
