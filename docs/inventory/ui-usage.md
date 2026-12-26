@@ -124,7 +124,7 @@ an entry with itself over time, not with its budget).
 | `page-header` | Navigation & shell | stable | Yo 13 Ak 14 | — | — | 0.6 / 1.0 | 1 | 1 | 2026-11-15 | **keep** | 27 live importer file(s) |
 | `pagination` | Navigation & shell | beta | ui 1 | — | 1 | 2.8 / 2.0 | 1 | 2 | 2026-11-15 | **keep** | 1 live importer file(s) |
 | `platform-bar` | Navigation & shell | experimental | — | — | — | 0.9 / 0.8 | 1 | 1 | 2026-11-15 | **keep** | filed need krizaka-internal#7390, krizaka-internal#7391 |
-| `rail-nav` | Navigation & shell | beta | — | — | 1 | 5.7 / 3.1 | 1 | 1 | 2026-12-26 | **keep** | built on by app-frame |
+| `rail-nav` | Navigation & shell | beta | — | — | 1 | 5.8 / 3.1 | 1 | 1 | 2026-12-26 | **keep** | built on by app-frame |
 | `settings-layout` | Navigation & shell | beta | Yo 7 Ak 11 Kd 1 Oz 8 | — | 2 | 6.2 / 5.8 | 1 | 2 | 2026-11-29 | **keep** | 27 live importer file(s) |
 | `site-footer` | Navigation & shell | beta | Yo 4 Ak 5 Kd 1 Oz 3 agents 1 www 3 blog 1 ui 1 java 1 ts 1 motion 1 | — | 3 | 12.5 / 11.7 | 4 | 1 | 2026-11-29 | **keep** | 21 live importer file(s) |
 | `split-view` | Navigation & shell | beta | Ak 1 | — | — | 0.8 / 1.0 | 1 | 1 | 2026-11-15 | **keep** | 1 live importer file(s) |
@@ -202,7 +202,7 @@ an entry with itself over time, not with its budget).
 | `shop/team` | Commerce | — | Ak 1 | — | 1 | 0.7 / 1.5 | 8 | 3 | 2026-12-26 | **keep** | 1 live importer file(s) |
 | `shop/video` | Commerce | — | Ak 1 | — | 1 | 0.8 / 1.5 | 8 | 3 | 2026-12-26 | **keep** | 1 live importer file(s) |
 | `shop/visit` | Commerce | — | Ak 1 | — | 1 | 0.9 / 1.5 | 8 | 3 | 2026-12-26 | **keep** | 1 live importer file(s) |
-| `slot-picker` | Commerce | beta | Ak 2 | — | — | 3.3 / 4.0 | 1 | 1 | 2026-12-26 | **keep** | 2 live importer file(s) |
+| `slot-picker` | Commerce | beta | Ak 2 | — | — | 3.4 / 4.0 | 1 | 1 | 2026-12-26 | **keep** | 2 live importer file(s) |
 | `usage` | Commerce | experimental | — | — | — | 7.3 / 5.0 | 1 | 1 | 2026-11-15 | **keep** | filed need krizaka-internal#853 |
 | `account-menu` | Identity & people | beta | Yo 2 Ak 1 Kd 1 | — | 1 | 5.7 / 4.2 | 1 | 1 | 2026-11-14 | **keep** | 4 live importer file(s) |
 | `account-settings` | Identity & people | beta | Yo 7 Ak 3 Kd 1 | — | 1 | 19.6 / — | 3 | 1 | 2026-12-11 | **keep** | 11 live importer file(s) |
