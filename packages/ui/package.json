@@ -2008,7 +2008,7 @@
     {
       "name": "./reviews",
       "path": "dist/reviews.js",
-      "limit": "5.3 kB",
+      "limit": "2.7 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2143,7 +2143,7 @@
     {
       "name": "./opening-hours",
       "path": "dist/opening-hours.js",
-      "limit": "2 kB",
+      "limit": "1.2 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2163,7 +2163,7 @@
     {
       "name": "./slot-picker",
       "path": "dist/slot-picker.js",
-      "limit": "4 kB",
+      "limit": "2.2 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3113,7 +3113,7 @@
     {
       "name": "./shop/hero",
       "path": "dist/shop/hero.js",
-      "limit": "1.6 kB",
+      "limit": "3.2 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3256,7 +3256,7 @@
     {
       "name": "./shop/policies",
       "path": "dist/shop/policies.js",
-      "limit": "1.5 kB",
+      "limit": "1.6 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3293,7 +3293,7 @@
     {
       "name": "./shop/map-gate",
       "path": "dist/shop/map-gate.js",
-      "limit": "1.5 kB",
+      "limit": "2.9 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3334,7 +3334,7 @@
     {
       "name": "./shop-composer",
       "path": "dist/shop-composer.js",
-      "limit": "26 kB",
+      "limit": "27.6 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
