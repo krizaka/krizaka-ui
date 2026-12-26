@@ -51,6 +51,7 @@ export const meta = {
       { name: "playlist-crossfade", title: "Playlist, crossfade", description: "`transition=\"crossfade\"`: one programme dissolves into the next." },
       { name: "playlist-slide", title: "Playlist, slide", description: "`transition=\"slide\"`: the next programme pushes the last one out." },
       { name: "facade", title: "A platform's reel behind a facade", description: "`children`: an `EmbedFacade` on the screen, nothing loaded until the click." },
+      { name: "on-demand", title: "Loaded on demand", description: "`ShopTv` (`@krizaka/ui/shop/tv`): the television's file arrives only where one is drawn, its place held meanwhile." },
     ],
   },
 } satisfies ComponentMeta;
