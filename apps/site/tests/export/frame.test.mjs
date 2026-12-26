@@ -179,6 +179,7 @@ test("the 404 speaks the reader's language", async () => {
       assert.deepEqual(await page.locator("h1:visible").allInnerTexts(), [w.missing], path);
       assert.equal(await page.getByRole("link", { name: w.back }).evaluate((a) => a.pathname), `/${locale}/components/`);
       assert.equal(await page.locator(".kz-site-bar:visible").count(), 1);
+      assert.equal(await page.locator('link[rel="preload"][as="font"]').count(), 2, "the two faces, for a visit that starts here");
       assert.ok(await page.locator(".kz-site-bar:visible").getByRole("link", { name: w.links[0] }).isVisible());
       assert.ok((await page.getByRole("contentinfo").innerText()).includes(w.own[0]));
       // The palette of the language shown answers the keys, alone.
