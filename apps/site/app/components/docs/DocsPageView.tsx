@@ -69,6 +69,10 @@ export function DocsPageView({ locale, slug = [] }: Readonly<{ locale: Locale; s
   );
 }
 
+/** The contents of a page on a phone: a navigation, where Fumadocs draws a second `<header>` of the document (axe:
+    landmark-no-duplicate-banner). */
+const tocPopover = (t: ReturnType<typeof getDictionary>) => ({ container: { role: "navigation", "aria-label": t.docs.chrome.onThisPage } });
+
 async function PageBody({ locale, page }: { locale: Locale; page: Page }) {
   const t = getDictionary(locale);
   const { title, description } = pageText(page, t);
@@ -78,7 +82,7 @@ async function PageBody({ locale, page }: { locale: Locale; page: Page }) {
   if (component) {
     const Notes = "body" in page.data ? page.data.body : undefined;
     return (
-      <DocsPage toc={componentToc(component, t, Boolean(Notes))}>
+      <DocsPage tableOfContentPopover={tocPopover(t)} toc={componentToc(component, t, Boolean(Notes))}>
         <DocsTitle>{title}</DocsTitle>
         <DocsDescription>
           <InlineCode text={getRegistryItem(component).summary} />
@@ -93,7 +97,7 @@ async function PageBody({ locale, page }: { locale: Locale; page: Page }) {
   // A functional domain (ADR-008 §7): what belongs, the owner rule, the budget and the entries.
   if (domain) {
     return (
-      <DocsPage toc={[{ title: t.docs.domainPage.entries, url: "#entries", depth: 2 }]}>
+      <DocsPage tableOfContentPopover={tocPopover(t)} toc={[{ title: t.docs.domainPage.entries, url: "#entries", depth: 2 }]}>
         <DocsTitle>{title}</DocsTitle>
         <DocsDescription>{description}</DocsDescription>
         <DocsBody>
@@ -122,7 +126,7 @@ async function PageBody({ locale, page }: { locale: Locale; page: Page }) {
     };
     const toc = foundationToc();
     return (
-      <DocsPage toc={toc} full={purpose !== null || foundation === MOBILE_PAGE}>
+      <DocsPage tableOfContentPopover={tocPopover(t)} toc={toc} full={purpose !== null || foundation === MOBILE_PAGE}>
         <DocsTitle>{title}</DocsTitle>
         <DocsDescription>{description}</DocsDescription>
         <DocsBody>
@@ -134,7 +138,7 @@ async function PageBody({ locale, page }: { locale: Locale; page: Page }) {
 
   const MDX = page.data.body;
   return (
-    <DocsPage toc={page.data.toc} full={page.data.full}>
+    <DocsPage tableOfContentPopover={tocPopover(t)} toc={page.data.toc} full={page.data.full}>
       <DocsTitle>{title}</DocsTitle>
       <DocsDescription>{description}</DocsDescription>
       <DocsBody>

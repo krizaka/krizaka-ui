@@ -242,6 +242,7 @@
       }
     },
     "chrome": {
+      "nav": "Documentation",
       "onThisPage": "Sur cette page",
       "noHeadings": "Aucun titre",
       "nextPage": "Suivant",
