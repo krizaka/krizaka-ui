@@ -11,37 +11,47 @@ const LANGUAGES = ["en", "fr"] as const;
 /** `/components` → `/en/components/`, as the static host serves it. */
 const addressOf = (language: string, path: string) => (path === "/" ? `/${language}/` : `/${language}${path}/`);
 
+/** What a link to a page shows when it is shared or found: its title, its description and its card, as its head writes them. */
+function cardOf(html: string): string {
+  const [head = ""] = html.split("</head>", 1);
+  const title = /<title>[^<]*<\/title>/.exec(head)?.[0] ?? "<title>Krizaka UI</title>";
+  const metas = (head.match(/<meta [^>]*>/g) ?? []).filter((meta) => /="(?:description"|og:|twitter:)/.test(meta));
+  return title + metas.join("");
+}
+
 /** The words are for a reader whose browser follows neither the script nor the refresh. */
 const document = (head: string, body: string) =>
-  `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light dark"><title>Krizaka UI</title>${head}</head><body>${body}</body></html>\n`;
+  `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light dark">${head}</head><body>${body}</body></html>\n`;
 
 /** A page that sends to `to` and keeps the query and the anchor: the script wins over the refresh, which cannot carry them. */
-function redirectPage(siteUrl: string, to: string): string {
+function redirectPage(siteUrl: string, to: string, card: string): string {
   return document(
-    `<link rel="canonical" href="${siteUrl}${to}"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace("${to}" + location.search + location.hash)</script>`,
+    `${card}<link rel="canonical" href="${siteUrl}${to}"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace("${to}" + location.search + location.hash)</script>`,
     `<p><a href="${to}">${siteUrl}${to}</a></p>`,
   );
 }
 
 /** The door at `/`: French for a browser whose first language is French, else English. */
-function doorPage(siteUrl: string): string {
+function doorPage(siteUrl: string, card: string): string {
   return document(
-    String.raw`<link rel="canonical" href="${siteUrl}/en/"><noscript><meta http-equiv="refresh" content="0; url=/en/"></noscript><script>location.replace((/^fr\b/i.test((navigator.languages || [])[0] || navigator.language) ? "/fr/" : "/en/") + location.search + location.hash)</script>`,
+    String.raw`${card}<link rel="canonical" href="${siteUrl}/en/"><noscript><meta http-equiv="refresh" content="0; url=/en/"></noscript><script>location.replace((/^fr\b/i.test((navigator.languages || [])[0] || navigator.language) ? "/fr/" : "/en/") + location.search + location.hash)</script>`,
     `<p><a href="/en/" lang="en">English</a> · <a href="/fr/" lang="fr">Français</a></p>`,
   );
 }
 
 const fileOf = (path: string) => `${path.slice(1)}/index.html`;
 
-/** The files to add to an export: `paths` are its English pages without their language (`/`, `/components/button`). */
-export function redirectFiles(siteUrl: string, paths: readonly string[], retired: Readonly<Record<string, string>> = RETIRED): Map<string, string> {
-  const files = new Map([["index.html", doorPage(siteUrl)]]);
+/** The files to add to an export: `paths` are its English pages without their language (`/`, `/components/button`); `pageAt` reads the
+    HTML of a page of the export by its address, so an old address is shared with the card of the page it leads to. */
+export function redirectFiles(siteUrl: string, paths: readonly string[], pageAt: (address: string) => string, retired: Readonly<Record<string, string>> = RETIRED): Map<string, string> {
+  const leadTo = (address: string) => redirectPage(siteUrl, address, cardOf(pageAt(address)));
+  const files = new Map([["index.html", doorPage(siteUrl, cardOf(pageAt("/en/")))]]);
   for (const path of paths) {
-    if (path !== "/") {files.set(fileOf(path), redirectPage(siteUrl, addressOf("en", path)));}
+    if (path !== "/") {files.set(fileOf(path), leadTo(addressOf("en", path)));}
   }
   for (const [path, replacement] of Object.entries(retired)) {
-    files.set(fileOf(path), redirectPage(siteUrl, addressOf("en", replacement)));
-    for (const language of LANGUAGES) {files.set(fileOf(`/${language}${path}`), redirectPage(siteUrl, addressOf(language, replacement)));}
+    files.set(fileOf(path), leadTo(addressOf("en", replacement)));
+    for (const language of LANGUAGES) {files.set(fileOf(`/${language}${path}`), leadTo(addressOf(language, replacement)));}
   }
   return files;
 }

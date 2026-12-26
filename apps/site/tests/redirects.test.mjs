@@ -50,6 +50,17 @@ test("the root is a door: it reads the browser's language, and holds a link to e
   for (const language of ["en", "fr"]) assert.match(door, new RegExp(`<a href="/${language}/" lang="${language}">`));
 });
 
+test("a redirect holds the title, the description and the share card of its page, and nothing else of its head", () => {
+  const head = (title) => `<html><head><title>${title}</title><meta name="description" content="What ${title} is"/><link rel="stylesheet" href="/a.css"/><meta property="og:image" content="https://ui.krizaka.com/og.png"/><meta name="twitter:card" content="summary_large_image"/><meta name="robots" content="index"/></head><body><title>an icon</title></body></html>`;
+  const read = exported({ "en/index.html": head("Home"), "fr/index.html": head("Accueil"), "en/components/button/index.html": head("Button") }, { "/old": "/" });
+  for (const [file, title] of [["index.html", "Home"], ["components/button/index.html", "Button"], ["en/old/index.html", "Home"], ["fr/old/index.html", "Accueil"]]) {
+    const html = read(file);
+    assert.ok(html.includes(`<title>${title}</title><meta name="description" content="What ${title} is"/><meta property="og:image" content="https://ui.krizaka.com/og.png"/><meta name="twitter:card" content="summary_large_image"/>`), html);
+    assert.equal(html.split("<title>").length, 2, "one title");
+    assert.doesNotMatch(html, /stylesheet|robots/);
+  }
+});
+
 test("a real file is never overwritten", () => {
   const read = exported({ ...HOME, "en/mobile/index.html": "Mobile", "mobile/index.html": "written by Next", "index.html": "written by Next" });
   assert.equal(read("mobile/index.html"), "written by Next");
@@ -57,7 +68,7 @@ test("a real file is never overwritten", () => {
 });
 
 test("a retired page leads to its replacement in both languages", () => {
-  const read = exported({ ...HOME, "en/components/index.html": "catalogue" }, { "/templates/act": "/components" });
+  const read = exported({ ...HOME, "en/components/index.html": "catalogue", "fr/components/index.html": "catalogue" }, { "/templates/act": "/components" });
   assertLeadsTo(read("templates/act/index.html"), "/en/components/");
   assertLeadsTo(read("en/templates/act/index.html"), "/en/components/");
   assertLeadsTo(read("fr/templates/act/index.html"), "/fr/components/");

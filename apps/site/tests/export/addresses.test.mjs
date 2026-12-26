@@ -88,7 +88,24 @@ test("a missing address shows the site's 404", async () => {
   assert.equal(response.status(), 404);
   assert.match(await page.locator("body").innerText(), /404/);
   assert.equal(await response.text(), readExport("404.html"));
+  assert.equal(await page.locator("main:visible a").getAttribute("href"), "/en/components/", "and a way back");
   await page.context().close();
+});
+
+test("the feed's entries keep the names their subscribers already hold", () => {
+  const feed = readExport("changelog/feed.xml");
+  const guids = [...feed.matchAll(/<guid isPermaLink="true">([^<]+)<\/guid>/g)].map(([, guid]) => guid);
+  assert.equal(guids.length, feed.split("<item>").length - 1);
+  assert.deepEqual(guids.filter((guid) => !guid.startsWith(`${SITE}/changelog/#`)), []);
+});
+
+test("an old address is shared with the card of its page", () => {
+  const cardOf = (file) => [...readExport(file).matchAll(/<title>[^<]*<\/title>|<meta (?:name="(?:description|twitter:[^"]+)"|property="og:[^"]+") content="[^"]*"/g)].map(([tag]) => tag);
+  for (const path of ["", "components/button/", "installation/"]) {
+    const card = cardOf(`${path}index.html`);
+    assert.ok(card.some((tag) => tag.includes('"og:image"')), `/${path} has a picture`);
+    assert.deepEqual(card, cardOf(`en/${path}index.html`), `/${path}`);
+  }
 });
 
 test("no address repeats its language", () => {
