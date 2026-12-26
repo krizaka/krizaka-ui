@@ -200,15 +200,14 @@ describe("@krizaka/tailwind", () => {
     /** Every rule that touches a scroll bar, with the at-rules around it, outermost first. */
     const bars: { selector: string; within: string[]; body: string }[] = [];
     postcss.parse(css).walkRules((r) => {
-      const body = r.nodes.map(String).join("; ");
-      if (!/scrollbar/.test(r.selector + body.replace(/var\([^)]*\)/g, "")) || r.selector === ":root, .theme-dark") {
+      if (!r.selector.includes("::-webkit-scrollbar") && !r.nodes.some((n) => n.type === "decl" && n.prop.startsWith("scrollbar-"))) {
         return;
       }
       const within: string[] = [];
       for (let p = r.parent; p?.type === "atrule"; p = p.parent as typeof p) {
         within.unshift(`@${(p as postcss.AtRule).name} ${(p as postcss.AtRule).params}`);
       }
-      bars.push({ selector: r.selector, within, body });
+      bars.push({ selector: r.selector, within, body: r.nodes.map(String).join("; ") });
     });
     const find = (test: (r: (typeof bars)[number]) => boolean) => bars.filter(test);
 
