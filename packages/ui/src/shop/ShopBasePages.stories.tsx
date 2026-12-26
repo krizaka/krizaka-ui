@@ -7,9 +7,13 @@ import GalleryTilesExample from "../../registry/examples/shop/gallery-tiles";
 import MenuIncludedExample from "../../registry/examples/shop/menu-included";
 import ReviewsCardsExample from "../../registry/examples/shop/reviews-cards";
 import StoryCardExample from "../../registry/examples/shop/story-card";
-import { expectInScreen } from "../test/measures";
+import { expectInScreen, expectReadWhole } from "../test/measures";
 import { BasePage } from "./base-page";
+import { demoReviews } from "./demo";
+import { ShopFrame } from "./frame";
+import { ReviewsSection } from "./reviews";
 import type { BaseStarterId } from "./starters";
+import { StorySection } from "./story";
 
 /** The base page of a shop in its three trade orders (krizaka-internal#8243), each as a product draws it, with the booking card beside it (krizaka-internal#8245). */
 const meta = { title: "Primitives/ShopBasePages", parameters: { layout: "fullscreen" } } satisfies Meta;
@@ -163,6 +167,28 @@ export const FocusAboveTheBar: Story = {
     }
     await expect(seen).toEqual(controls);
     window.scrollTo(0, 0);
+  },
+};
+
+/** A client's or the owner's text is anything: an address with no space in it stays in its card, on the narrowest phone. */
+const LONG = "https://example.com/" + "a-very-long-address-without-a-space".repeat(4).replaceAll("-", "");
+export const LongWordsPhone: Story = {
+  name: "A word longer than the card (360)",
+  render: () => (
+    <ShopFrame>
+      <ReviewsSection variant="cards" title="Reviews" summary={demoReviews.summary} reviews={[{ ...demoReviews.reviews[0]!, text: LONG, author: LONG, service: LONG, reply: { label: "Answer", author: LONG, text: LONG } }]} />
+      <StorySection variant="card" title="Who comes to your door" owner={{ name: LONG, role: LONG }} body={LONG} />
+    </ShopFrame>
+  ),
+  parameters: { viewportWidth: 360, noOverflow: true, screenshot: false },
+  play: async ({ canvasElement }) => {
+    await expect(window.innerWidth).toBe(360);
+    const texts = [...canvasElement.querySelectorAll("blockquote, figcaption > *, .kz-review-reply p, [data-variant='card'] p")];
+    await expect(texts).toHaveLength(9);
+    for (const text of texts) {
+      await expectReadWhole(text, text.closest(".shadow-raised")!);
+    }
+    await expectInScreen(texts);
   },
 };
 

@@ -40,6 +40,32 @@ describe("the composer's commands", () => {
     expect(own.sections[0]!.variant).toBe("poster");
   });
 
+  it("starts from another order: a section it does not have leaves the page, with its words and photos, and undo brings it back (krizaka-internal#8243)", () => {
+    const page = start();
+    const own: ShopPage = {
+      ...page,
+      sections: [
+        ...page.sections.map((s) => (s.type === "gallery" ? { ...s, settings: { ...s.settings, source: "pick" }, blocks: [{ key: "b_1", type: "photo", settings: { mediaId: "m1" } }] } as ShopPage["sections"][number] : s)),
+        { key: "s_faq", type: "faq", variant: "list", settings: {}, blocks: [{ key: "b_q", type: "question", settings: { question: { fr: "Où ?" }, answer: { fr: "Ici." } } }] },
+      ],
+    };
+    const next = applyCommand(own, { type: "startFrom", starter: shopStarters.baseAdvice });
+    const left = own.sections.filter((s) => !next.sections.some((n) => n.type === s.type)).map((s) => s.type);
+    expect(left).toEqual(["gallery", "faq"]);
+    expect(JSON.stringify(next)).not.toContain("m1");
+    expect(undo(run(createHistory(own), { type: "startFrom", starter: shopStarters.baseAdvice })).present).toEqual(own);
+  });
+
+  it("starts from another order: the closing call keeps its own title, the phone bar takes none, a strip does not replace a call (krizaka-internal#8243)", () => {
+    const titled = (sections: ShopPage["sections"]): ShopPage => ({ ...start(), sections: sections.map((s) => (s.type === "booking" ? { ...s, text: { title: { fr: s.key } } } : s)) });
+    const bookings = (own: ShopPage) => applyCommand(own, { type: "startFrom", starter: shopStarters.baseStudio }).sections.filter((s) => s.type === "booking").map((s) => [s.variant, s.text?.title]);
+    const all = start().sections;
+    expect(bookings(titled(all))).toEqual([["next", { fr: "s_book" }], ["sticky", undefined]]);
+    expect(bookings(titled(all.filter((s) => s.key !== "s_book")))).toEqual([["next", { fr: "s_times" }], ["sticky", undefined]]);
+    const bar = { ...all.at(-1)!, key: "s_bar", variant: "sticky" } as ShopPage["sections"][number];
+    expect(bookings(titled([all[0]!, bar]))).toEqual([["next", undefined], ["sticky", { fr: "s_bar" }]]);
+  });
+
   it("keeps the hero first: nothing moves above it, a second hero is refused, a new hero goes first", () => {
     const page = start();
     expect(keys(applyCommand(page, { type: "moveSection", key: "s_services", to: 0 }))[0]).toBe("s_hero");

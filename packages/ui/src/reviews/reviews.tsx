@@ -53,6 +53,25 @@ export function ReviewSummary({ score, count, distribution, minCount = 1, scoreT
   );
 }
 
+export type ReviewReplyProps = {
+  /** What it is ("Réponse du salon"). */
+  label: string;
+  /** Who answers. */
+  author: string;
+  /** The answer, its line breaks kept. */
+  text: string;
+};
+
+/** The owner's public answer, indented under the review it answers: `ReviewCard` draws it, and so does a card of the host's own. */
+export function ReviewReply({ label, author, text }: Readonly<ReviewReplyProps>) {
+  return (
+    <div className="kz-review-reply">
+      <p className="kz-review-reply-label">{label} · {author}</p>
+      <p className="kz-review-reply-text">{text}</p>
+    </div>
+  );
+}
+
 export interface ReviewCardProps extends Omit<React.ComponentProps<"article">, "children"> {
   /** First name and initial ("Camille L."). */
   author: string;
@@ -69,7 +88,7 @@ export interface ReviewCardProps extends Omit<React.ComponentProps<"article">, "
   /** The review. */
   text: string;
   /** The owner's reply, indented under the review. */
-  reply?: { label: string; author: string; text: string };
+  reply?: ReviewReplyProps;
 }
 
 const STAR = "M8 1.6l1.9 4.1 4.5.5-3.3 3 .9 4.4L8 11.4 4 13.6l.9-4.4-3.3-3 4.5-.5Z";
@@ -95,12 +114,7 @@ export function ReviewCard({ author, date, dateTime, service, rating, ratingText
         </p>
       </header>
       <p className="kz-review-text">{text}</p>
-      {reply && (
-        <div className="kz-review-reply">
-          <p className="kz-review-reply-label">{reply.label} · {reply.author}</p>
-          <p className="kz-review-reply-text">{reply.text}</p>
-        </div>
-      )}
+      {reply && <ReviewReply {...reply} />}
     </article>
   );
 }

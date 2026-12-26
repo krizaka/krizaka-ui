@@ -74,19 +74,18 @@ function Mosaic({ photos }: Readonly<{ photos: readonly ShopGalleryPhoto[] }>) {
 
 /** The grid follows the count: one photo is large, two stand side by side, more start with a large one on a phone when none is left alone. */
 function Tiles({ photos }: Readonly<{ photos: readonly ShopGalleryPhoto[] }>) {
-  const alone = photos.length === 1;
-  const pairs = photos.length === 2 || photos.length === 4;
+  const columns = photos.length === 4 ? 2 : Math.min(photos.length, 3);
   return (
-    <ul className={cn("m-0 grid list-none grid-cols-2 gap-2 p-0 @min-[40rem]:gap-3", !pairs && "@min-[40rem]:grid-cols-3")}>
+    <ul className={cn("m-0 grid list-none grid-cols-2 gap-2 p-0 @min-[40rem]:gap-3", columns !== 2 && "@min-[40rem]:grid-cols-3")}>
       {photos.map((p, i) => {
         const large = i === 0 && photos.length % 2 === 1;
         return (
-          <li key={p.id} className={cn(large && "col-span-2", large && !alone && "@min-[40rem]:col-span-1")}>
+          <li key={p.id} className={cn(large && "col-span-2", large && columns > 1 && "@min-[40rem]:col-span-1")}>
             <Photo
               photo={p.photo}
               ratio={large ? "3/2" : "1/1"}
-              sizes={large ? "(min-width: 40rem) 32rem, 100vw" : "(min-width: 40rem) 16rem, 50vw"}
-              className={alone ? "@min-[40rem]:aspect-video" : "@min-[40rem]:aspect-[4/3]"}
+              sizes={`(min-width: 64rem) ${48 / columns}rem, (min-width: 40rem) ${Math.round(100 / columns)}vw, ${large ? 100 : 50}vw`}
+              className={columns === 1 ? "@min-[40rem]:aspect-video" : "@min-[40rem]:aspect-[4/3]"}
             />
           </li>
         );

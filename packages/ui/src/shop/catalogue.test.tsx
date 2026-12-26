@@ -646,6 +646,27 @@ describe("the booking card beside the page (krizaka-internal#8245)", () => {
     expect(container.querySelector("hr, h2, ul, p")).toBeNull();
   });
 
+  it("draws the week without an empty title when the product names none", async () => {
+    const { container } = render(<main><BookingCard label="Book" href="#services" actionLabel="Book" hours={demoPets.hours} /></main>);
+    expect(within(container).getAllByRole("listitem")).toHaveLength(7);
+    expect(container.querySelector("h2")).toBeNull();
+    expect(container.querySelector("div:empty")).toBeNull();
+    expect(await axeViolations(container)).toEqual([]);
+  });
+
+  it.each(["identity", "poster", "split", "banner", "tv"] as const)("hero · %s: its actions are marked, so the page does not say them twice beside the card", (variant) => {
+    const { container } = render(<HeroSection variant={variant} title="Pattes" actions={<a href="#services">Book</a>} />);
+    expect(container.querySelector("[data-hero-actions]")!.textContent).toBe("Book");
+    expect(render(<HeroSection variant={variant} title="Pattes" />).container.querySelector("[data-hero-actions]")).toBeNull();
+  });
+
+  it("when the card says every answer, the hero's own list is marked whole: no empty box beside the card", () => {
+    const answers = [{ id: "when", term: "When", value: "Monday 9:30", onCard: true }];
+    const marked = (list: typeof answers | { id: string; term: string; value: string }[]) => render(<HeroSection variant="identity" title="Pattes" answers={list} />).container.querySelector("dl")!.hasAttribute("data-on-card");
+    expect(marked(answers)).toBe(true);
+    expect(marked([{ id: "where", term: "Where", value: "At your door" }, ...answers])).toBe(false);
+  });
+
   it("ShopFrame puts it after the page's own content, and without it draws the page as before", () => {
     const { container, rerender } = render(<ShopFrame aside={card}><p>The page</p></ShopFrame>);
     const frame = container.firstElementChild!;
@@ -685,6 +706,15 @@ describe("the base page's cards (krizaka-internal#8243)", () => {
     expect(tiles(0).innerHTML).toBe("");
   });
 
+  it("gallery · tiles asks for a photo as wide as its column: one, two or three to a row", () => {
+    const wide = (n: number) => photos(n).map((p) => ({ ...p, photo: { ...p.photo, srcSet: `${p.photo.src} 800w` } }));
+    const sizes = (n: number) => [...new Set([...render(<GallerySection variant="tiles" title="Photos" label="Photos" photos={wide(n)} />).container.querySelectorAll("img")].map((img) => img.getAttribute("sizes")))];
+    expect(sizes(1)).toEqual(["(min-width: 64rem) 48rem, (min-width: 40rem) 100vw, 100vw"]);
+    expect(sizes(2)).toEqual(["(min-width: 64rem) 24rem, (min-width: 40rem) 50vw, 50vw"]);
+    expect(sizes(4)).toEqual(sizes(2));
+    expect(sizes(3)).toEqual(["(min-width: 64rem) 16rem, (min-width: 40rem) 33vw, 100vw", "(min-width: 64rem) 16rem, (min-width: 40rem) 33vw, 50vw"]);
+  });
+
   it.each(["mosaic", "filmstrip", "wall", "grid", "tiles"] as const)("gallery · %s: with no photo no empty section is drawn", (variant) => {
     expect(render(<GallerySection variant={variant} title="Photos" label="Photos" photos={[]} />).container.innerHTML).toBe("");
   });
@@ -708,6 +738,16 @@ describe("the base page's cards (krizaka-internal#8243)", () => {
     expect(within(container).getAllByText("5 out of 5")).toHaveLength(2);
     expect(container.querySelectorAll("figure")).toHaveLength(2);
     expect(render(<ReviewsSection variant="cards" title="Reviews" summary={{ ...summary, count: 2 }} reviews={reviewList} />).container.innerHTML).toBe("");
+  });
+
+  it("reviews · cards keeps the owner's public answer, under the review it answers", async () => {
+    const answered = [{ ...reviewList[0]!, reply: { label: "The shop's answer", author: "Maude", text: "Thank you!" } }, reviewList[1]!];
+    const { container } = render(<main><ReviewsSection variant="cards" title="Reviews" summary={summary} reviews={answered} /></main>);
+    const replies = [...container.querySelectorAll(".kz-review-reply")];
+    expect(replies.map((el) => el.textContent)).toEqual(["The shop's answer · MaudeThank you!"]);
+    expect(replies[0]!.closest("figure")).toBeNull();
+    expect(replies[0]!.parentElement!.textContent).toContain(reviewList[0]!.text);
+    expect(await axeViolations(container)).toEqual([]);
   });
 });
 

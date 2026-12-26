@@ -27,7 +27,7 @@ export type BookingCardProps = Omit<React.ComponentProps<"section">, "children">
   phone?: { label: string; href: string };
   /** The week. Without a day neither the hours nor their title are drawn. */
   hours?: readonly OpeningDay[];
-  /** The title of the week (`Hours`). */
+  /** The title of the week (`Hours`), and the name of its list. Absent, the week has no title. */
   hoursLabel?: string;
   /** The id of today's day. */
   today?: string;
@@ -63,15 +63,17 @@ export function BookingCard({ label, nextTime, nextTimeLabel, price, href, actio
       {hours.length > 0 && (
         <>
           {RULE}
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="m-0 font-display text-[15px] font-bold leading-tight text-fg">{hoursLabel}</h2>
-            {status && (
-              <p className="m-0 inline-flex items-center gap-1.5 text-[13px] leading-tight text-fg-secondary">
-                <span aria-hidden data-open={status.open} className="h-2 w-2 shrink-0 rounded-full bg-fg-muted data-[open=true]:bg-fg-success" />
-                {status.label}{status.detail && <> · {status.detail}</>}
-              </p>
-            )}
-          </div>
+          {(hoursLabel || status) && (
+            <div className="flex items-center justify-between gap-2">
+              {hoursLabel && <h2 className="m-0 font-display text-[15px] font-bold leading-tight text-fg">{hoursLabel}</h2>}
+              {status && (
+                <p className="m-0 inline-flex items-center gap-1.5 text-[13px] leading-tight text-fg-secondary">
+                  <span aria-hidden data-open={status.open} className="h-2 w-2 shrink-0 rounded-full bg-fg-muted data-[open=true]:bg-fg-success" />
+                  {status.label}{status.detail && <> · {status.detail}</>}
+                </p>
+              )}
+            </div>
+          )}
           <WeekHours days={hours} today={today} label={hoursLabel} className="text-sm [&>li]:py-[3px]" />
         </>
       )}

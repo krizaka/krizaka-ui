@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 
 import { axeViolations } from "../test/axe";
-import { ReviewCard, ReviewSummary } from "./index";
+import { ReviewCard, ReviewReply, ReviewSummary } from "./index";
 
 const summary = {
   score: 4.8,
@@ -74,6 +74,12 @@ describe("ReviewCard (krizaka-ui#606)", () => {
     expect(reply.textContent).toContain("Réponse du salon");
     expect(reply.textContent).toContain("Maëlle");
     expect(reply.textContent).toContain("Merci Camille !");
+  });
+
+  it("draws the owner's reply alone as the card does, for a card of the host's own", () => {
+    const reply = { label: "Réponse du salon", author: "Maëlle", text: "Merci Camille !" };
+    const inCard = render(<ReviewCard {...card} reply={reply} />).container.querySelector(".kz-review-reply")!;
+    expect(render(<ReviewReply {...reply} />).container.innerHTML).toBe(inCard.outerHTML);
   });
 
   it("has no reply block without a reply, and fills the stars to the rating", () => {

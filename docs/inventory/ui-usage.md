@@ -22,7 +22,7 @@ an entry with itself over time, not with its budget).
 | Feedback & overlays | 13 | 25.7 | 112.9 |
 | Geolocation & maps | 5 | 24.5 | 34.1 |
 | Media | 10 | 49.0 | 59.9 |
-| Commerce | 30 | 128.6 | 120.3 |
+| Commerce | 30 | 128.9 | 120.3 |
 | Identity & people | 7 | 35.0 | 13.6 |
 | Abuse protection | 1 | 5.9 | 5.0 |
 | Conversation & AI | 7 | 74.4 | 36.7 |
@@ -184,22 +184,22 @@ an entry with itself over time, not with its budget).
 | `reviews` | Commerce | beta | Ak 1 | — | 1 | 4.4 / 2.6 | 1 | 1 | 2026-11-14 | **keep** | 1 live importer file(s) |
 | `service-card` | Commerce | beta | — | — | 1 | 8.1 / 3.0 | 1 | 1 | 2026-11-29 | **keep** | built on by shop |
 | `shop` | Commerce | beta | Ak 10 ui 1 | — | 1 | 7.2 / 4.3 | 10 | 4 | 2026-12-26 | **keep** | 11 live importer file(s) |
-| `shop-composer` | Commerce | beta | Ak 1 | — | — | 36.2 / 29.4 | 3 | 1 | 2026-12-26 | **keep** | 1 live importer file(s) |
+| `shop-composer` | Commerce | beta | Ak 1 | — | — | 36.4 / 29.6 | 3 | 1 | 2026-12-26 | **keep** | 1 live importer file(s) |
 | `shop-gallery` | Commerce | experimental | Ak 1 | — | — | 2.8 / 6.0 | 1 | 1 | 2026-11-15 | **keep** | 1 live importer file(s) |
 | `shop/booking` | Commerce | — | Ak 3 | — | 2 | 2.8 / 3.5 | 10 | 4 | 2026-12-26 | **keep** | 3 live importer file(s) |
 | `shop/bulletin` | Commerce | — | Ak 1 | — | 1 | 0.7 / 1.3 | 10 | 4 | 2026-12-26 | **keep** | 1 live importer file(s) |
 | `shop/demo` | Commerce | — | — | — | 2 | 3.2 / 3.0 | 10 | 4 | 2026-12-26 | **keep** | built on by shop, shop-composer |
 | `shop/faq` | Commerce | — | Ak 1 | — | 1 | 0.9 / 1.4 | 10 | 4 | 2026-12-26 | **keep** | 1 live importer file(s) |
-| `shop/gallery` | Commerce | — | Ak 1 | — | 2 | 1.8 / 2.3 | 10 | 4 | 2026-12-26 | **keep** | 1 live importer file(s) |
+| `shop/gallery` | Commerce | — | Ak 1 | — | 2 | 1.9 / 2.4 | 10 | 4 | 2026-12-26 | **keep** | 1 live importer file(s) |
 | `shop/hero` | Commerce | — | Ak 1 | — | 2 | 3.0 / 3.2 | 10 | 4 | 2026-12-26 | **keep** | 1 live importer file(s) |
 | `shop/look` | Commerce | — | — | — | 1 | 1.0 / 2.2 | 10 | 4 | 2026-12-26 | **keep** | built on by shop-composer |
 | `shop/map-gate` | Commerce | — | — | — | 2 | 1.6 / 3.5 | 10 | 4 | 2026-12-26 | **keep** | built on by shop, shop-composer |
 | `shop/policies` | Commerce | — | Ak 1 | — | 2 | 1.0 / 1.6 | 10 | 4 | 2026-12-26 | **keep** | 1 live importer file(s) |
-| `shop/reviews` | Commerce | — | Ak 1 | — | 2 | 1.4 / 1.9 | 10 | 4 | 2026-12-26 | **keep** | 1 live importer file(s) |
+| `shop/reviews` | Commerce | — | Ak 1 | — | 2 | 1.5 / 2.0 | 10 | 4 | 2026-12-26 | **keep** | 1 live importer file(s) |
 | `shop/services` | Commerce | — | Ak 1 | — | 2 | 2.5 / 3.2 | 10 | 4 | 2026-12-26 | **keep** | 1 live importer file(s) |
 | `shop/social` | Commerce | — | Ak 1 | — | 1 | 0.8 / 1.3 | 10 | 4 | 2026-12-26 | **keep** | 1 live importer file(s) |
 | `shop/story` | Commerce | — | Ak 1 | — | 2 | 0.9 / 1.4 | 10 | 4 | 2026-12-26 | **keep** | 1 live importer file(s) |
-| `shop/team` | Commerce | — | Ak 1 | — | 2 | 0.7 / 1.3 | 10 | 4 | 2026-12-26 | **keep** | 1 live importer file(s) |
+| `shop/team` | Commerce | — | Ak 1 | — | 2 | 0.7 / 1.2 | 10 | 4 | 2026-12-26 | **keep** | 1 live importer file(s) |
 | `shop/tv` | Commerce | — | — | — | 1 | 0.4 / 0.6 | 10 | 4 | 2026-12-26 | **keep** | built on by shop-composer |
 | `shop/video` | Commerce | — | Ak 1 | — | 1 | 0.8 / 1.4 | 10 | 4 | 2026-12-26 | **keep** | 1 live importer file(s) |
 | `shop/visit` | Commerce | — | Ak 1 | — | 2 | 1.1 / 1.5 | 10 | 4 | 2026-12-26 | **keep** | 1 live importer file(s) |
@@ -234,7 +234,7 @@ an entry with itself over time, not with its budget).
 | `code-block` | Page blocks & templates | beta | Yo 1 Oz 3 www 4 blog 1 ui 3 java 1 ts 1 motion 6 cockpit 2 | — | 3 | 7.3 / 21.8 | 1 | 1 | 2026-12-03 | **keep** | 16 live importer file(s) |
 | `comparison-table` | Page blocks & templates | beta | blog 1 java 1 | — | — | 1.9 / 1.4 | 1 | 1 | 2026-11-15 | **keep** | 2 live importer file(s) |
 | `contact-page` | Page blocks & templates | beta | — | — | — | 0.5 / 0.4 | 1 | 1 | 2026-11-15 | **retire** | no live importer, no paused importer, no filed need, no kept entry built on it |
-| `cover-hero` | Page blocks & templates | beta | — | — | 1 | 4.0 / 1.9 | 1 | 1 | 2026-12-09 | **keep** | built on by shop |
+| `cover-hero` | Page blocks & templates | beta | — | — | 1 | 4.1 / 1.9 | 1 | 1 | 2026-12-09 | **keep** | built on by shop |
 | `cta-panel` | Page blocks & templates | beta | www 3 ui 1 ts 1 | — | 2 | 0.8 / 0.5 | 1 | 1 | 2026-11-15 | **keep** | 5 live importer file(s) |
 | `decision-list` | Page blocks & templates | beta | www 1 | — | — | 1.9 / 1.0 | 1 | 1 | 2026-11-15 | **keep** | 1 live importer file(s) |
 | `docs-article-page` | Page blocks & templates | beta | Yo 1 Ak 1 Oz 1 | — | — | 0.7 / 0.6 | 1 | 1 | 2026-12-22 | **keep** | 3 live importer file(s) |

@@ -49,7 +49,7 @@ function Text({ title, eyebrow, lead: leadText, facts, actions }: Readonly<Pick<
       <h1 className={titleClass}>{title}</h1>
       {leadText && <p className={lead}>{leadText}</p>}
       {facts && <div className="flex flex-wrap items-center gap-2">{facts}</div>}
-      {actions && <div className="flex flex-wrap items-center gap-3 pt-1">{actions}</div>}
+      {actions && <div data-hero-actions="" className="flex flex-wrap items-center gap-3 pt-1">{actions}</div>}
     </div>
   );
 }
@@ -118,7 +118,7 @@ export function HeroSection({ variant = "poster", title, eyebrow, lead: leadText
             <ShopSign as="h1" variant="neon">{title}</ShopSign>
             {leadText && <p className={lead}>{leadText}</p>}
             {facts && <div className="flex flex-wrap items-center gap-2">{facts}</div>}
-            {actions && <div className="flex flex-wrap items-center gap-3 pt-1">{actions}</div>}
+            {actions && <div data-hero-actions="" className="flex flex-wrap items-center gap-3 pt-1">{actions}</div>}
           </div>
           {tv && <div className="mx-auto w-56 @min-[48rem]:w-full"><ShopTv {...tv} /></div>}
         </div>

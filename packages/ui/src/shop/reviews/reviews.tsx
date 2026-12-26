@@ -2,7 +2,7 @@
 // reviews; `quote` — one large review; `strip` — the score as one line (a hero's fact); `cards` — the score in one large line, then
 // the reviews, their words first. Nothing is drawn under the host's
 // `minCount` of verified reviews: a shop with two reviews shows none (the composer says why).
-import { ReviewCard, type ReviewCardProps, ReviewSummary, type ReviewSummaryProps } from "@krizaka/ui/reviews";
+import { ReviewCard, type ReviewCardProps, ReviewReply, ReviewSummary, type ReviewSummaryProps } from "@krizaka/ui/reviews";
 import * as React from "react";
 
 import { cn } from "../../cn";
@@ -29,20 +29,23 @@ export type ReviewsSectionProps = Omit<React.ComponentProps<"section">, "title">
 
 const STARS = [1, 2, 3, 4, 5];
 
-/** `cards`: what a client wrote, first; then the score, who, and for which service. */
+/** `cards`: what a client wrote, first; then the score, who, and for which service; the owner's answer under it. */
 function ReviewWords({ review: r }: Readonly<{ review: ShopReview }>) {
   return (
-    <figure className="m-0 grid content-between gap-3 rounded-xl border border-border-default bg-surface-1 p-4 shadow-raised">
-      <blockquote className="m-0 text-base leading-normal text-fg">{r.text}</blockquote>
-      <figcaption className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-fg-secondary">
-        <span className="inline-flex gap-px text-fg-warning">
-          {STARS.slice(0, Math.round(r.rating)).map((n) => <StarGlyph key={n} className="h-3.5 w-3.5" />)}
-          <span className="sr-only">{r.ratingText}</span>
-        </span>
-        <strong className="font-semibold text-fg">{r.author}</strong>
-        {r.service && <span>{r.service}</span>}
-      </figcaption>
-    </figure>
+    <div className="flex flex-col gap-3 rounded-xl border border-border-default bg-surface-1 p-4 shadow-raised wrap-anywhere">
+      <figure className="m-0 grid grow content-between gap-3">
+        <blockquote className="m-0 text-base leading-normal text-fg">{r.text}</blockquote>
+        <figcaption className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-fg-secondary">
+          <span className="inline-flex gap-px text-fg-warning">
+            {STARS.slice(0, Math.round(r.rating)).map((n) => <StarGlyph key={n} className="h-3.5 w-3.5" />)}
+            <span className="sr-only">{r.ratingText}</span>
+          </span>
+          <strong className="font-semibold text-fg">{r.author}</strong>
+          {r.service && <span>{r.service}</span>}
+        </figcaption>
+      </figure>
+      {r.reply && <ReviewReply {...r.reply} />}
+    </div>
   );
 }
 

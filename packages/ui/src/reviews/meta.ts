@@ -19,7 +19,7 @@ export const meta = {
   bestPractices: [
     "The host computes the score (a Bayesian average of the verified reviews) and formats every word: `scoreText`, `countText`, `summaryText`, `starText`, the dates.",
     "Set `minCount` (the shop's minimum): `ReviewSummary` renders nothing under it, so a new shop shows no score rather than a lonely « 5,0 ».",
-    "Show only verified reviews and say so (« 27 avis vérifiés »); the owner's reply is a `reply`, never an edit of the review.",
+    "Show only verified reviews and say so (« 27 avis vérifiés »); the owner's reply is a `reply` (a `ReviewReply` under a card of your own), never an edit of the review.",
     "Three cards and a link to all of them, not a wall of text.",
   ],
   accessibility: {
@@ -32,7 +32,7 @@ export const meta = {
   },
   related: ["meter", "specimen-tag", "grade-stamp", "description-list"],
   web: {
-    imports: ["ReviewSummary", "ReviewCard"],
+    imports: ["ReviewSummary", "ReviewCard", "ReviewReply"],
     examples: [
       { name: "summary", title: "The score", description: "A stamp, the verified count, five meters and the text equivalent." },
       { name: "card", title: "A review", description: "First name and initial, the month, the service, the words and the owner's indented reply." },

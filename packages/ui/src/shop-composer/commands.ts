@@ -24,7 +24,7 @@ export type Command =
   | { type: "setDensity"; density: "compact" | "airy" | undefined }
   /** A whole look (`look-*`): the variants of the sections, nothing of their content (`applyLook`). */
   | { type: "applyLook"; look: ShopLookLike }
-  /** Another order of the page (a starter): its sections, its preset and density. What the owner chose and wrote in a section of a type it keeps stays. */
+  /** Another order of the page (a starter): its sections, its preset and density. A section it also has keeps what the owner chose and wrote; any other section leaves the page, with its words and photos (undo brings it back). */
   | { type: "startFrom"; starter: ShopPage }
   /** The accent within the look's tested list. */
   | { type: "setAccent"; accent: string | undefined }
@@ -127,11 +127,15 @@ const setDensity: Handler<"setDensity"> = (page, cmd) => (page.density === cmd.d
 
 const applyLookCmd: Handler<"applyLook"> = (page, cmd) => applyLook(page, cmd.look);
 
+/** The phone bar is its own part of a page; the closing call is every other booking section, a strip of times the last choice. */
+const isBooking = (s: Section, variant: "sticky" | "strip") => s.type === "booking" && s.variant === variant;
+
 const startFrom: Handler<"startFrom"> = (page, { starter }) => {
-  const kept = [...page.sections];
+  let kept: readonly Section[] = page.sections;
   const sections = starter.sections.map((section) => {
-    const at = kept.findIndex((s) => s.type === section.type);
-    const [own] = at < 0 ? [] : kept.splice(at, 1);
+    const same = kept.filter((s) => s.type === section.type && isBooking(s, "sticky") === isBooking(section, "sticky"));
+    const own = same.find((s) => !isBooking(s, "strip")) ?? same[0];
+    kept = kept.filter((s) => s !== own);
     // The starter's place and drawing; the owner's settings, words and items.
     return own ? ({ ...own, key: section.key, variant: section.variant, settings: { ...section.settings, ...own.settings } } as Section) : section;
   });

@@ -27,7 +27,7 @@ export function StorySection({ variant = "quote", title, quote, body, owner, act
   return (
     <ShopSection title={title} className={className} data-variant={variant} {...props}>
       {variant === "card" && (
-        <div className="grid gap-3.5 rounded-xl border border-border-default bg-surface-1 p-4 shadow-raised @min-[40rem]:p-5">
+        <div className="grid gap-3.5 rounded-xl border border-border-default bg-surface-1 p-4 shadow-raised wrap-anywhere @min-[40rem]:p-5">
           {owner && (
             <div className="flex items-center gap-3.5">
               <Avatar src={owner.photo} alt="" fallback={owner.name.slice(0, 1)} size="lg" className="border border-border-default bg-accent-soft [&>span]:font-display [&>span]:text-[1.375rem] [&>span]:font-extrabold [&>span]:text-fg-accent" />
