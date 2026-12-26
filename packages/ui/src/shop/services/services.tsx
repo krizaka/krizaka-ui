@@ -1,7 +1,7 @@
 // Server-safe: no hook. The services of a shop (ADR-007 §3). `menu` — the compact price board, the default of every preset:
-// one row per service (an optional 56 px square thumbnail of the service's own photo, the name, « Popular », a dotted leader,
-// the price in tabular figures, the duration and one line, a « Choose » button that names the service), grouped by category
-// under a lower-case typewriter note, in one column beside an `aside` (a plain block, never a landmark) or in two. `cards` (4:3, six at most), `index` (the
+// one row per service on a card (an optional 56 px square thumbnail of the service's own photo, the whole name, « Popular »,
+// the price in tabular figures, the duration, two lines at most of description), the row being one link that names the
+// service (« Choose Short cut »), grouped by category under a lower-case typewriter note, in one column beside an `aside` (a plain block, never a landmark) or in two. `cards` (4:3, six at most), `index` (the
 // Cahier's stamped cards), `carousel` (a snap strip, phone first). The section receives resolved services; it never fetches.
 import { Badge } from "@krizaka/ui/badge";
 import { buttonVariants } from "@krizaka/ui/button";
@@ -10,6 +10,7 @@ import * as React from "react";
 
 import { BlockLink, type LinkComponent } from "../../block-link";
 import { cn } from "../../cn";
+import { ChevronGlyph } from "../../glyphs";
 import type { ShopPhoto } from "../frame";
 import { ShopSection } from "../frame";
 import { SHOP_LIMITS } from "../limits";
@@ -29,7 +30,7 @@ export type ShopService = {
   duration?: string;
   /** `Up to 5 dogs`. */
   capacity?: string;
-  /** One line: what it is (truncated in the menu). */
+  /** What it is, in one line (the menu draws two lines at most). */
   description?: string;
   /** What is included, one short line each (cards and index). */
   included?: readonly string[];
@@ -56,7 +57,7 @@ export type ServicesSectionProps = Omit<React.ComponentProps<"section">, "title"
   columns?: 1 | 2;
   /** `menu`: the hours, the team and the address, beside the list from `lg` (sticky), below it on a phone. */
   aside?: React.ReactNode;
-  /** The button's words (`Choose`); its accessible name is « Choose Short cut ». */
+  /** The action's words (`Choose`); its accessible name is « Choose Short cut ». */
   chooseLabel: string;
   /** « Popular ». */
   popularLabel: string;
@@ -66,7 +67,7 @@ export type ServicesSectionProps = Omit<React.ComponentProps<"section">, "title"
   linkAs?: LinkComponent;
 };
 
-const GROUP_NOTE = "m-0 font-mono text-[13px] lowercase text-fg-secondary";
+const GROUP_NOTE = "m-0 mb-1.5 font-mono text-[13px] lowercase text-fg-secondary";
 
 function groupsOf(services: readonly ShopService[], by: "category" | "none") {
   if (by === "none") return [{ name: undefined as string | undefined, items: services }];
@@ -80,39 +81,36 @@ function groupsOf(services: readonly ShopService[], by: "category" | "none") {
   return groups;
 }
 
+// The whole row is the link: it lies over the row, so the touch lands anywhere, and its words name the service. What the
+// eye reads (« Choose » from 40 rem, a chevron on a phone) is decorative: one link, said once.
 function MenuRow({ service, chooseLabel, popularLabel, linkAs }: Readonly<{ service: ShopService; chooseLabel: string; popularLabel: string; linkAs?: LinkComponent }>) {
   const facts = [service.duration, service.capacity].filter(Boolean).join(" · ");
   return (
-    <li className="flex items-center gap-3 border-b border-border-subtle py-2.5 last:border-b-0" data-service={service.id}>
+    <li
+      className="relative flex min-h-14 items-start gap-3 border-t border-border-default px-4 py-3.5 first:rounded-t-xl first:border-t-0 last:rounded-b-xl has-[a:hover]:bg-surface-2 @min-[40rem]:items-center @min-[40rem]:gap-5 @min-[40rem]:px-5"
+      data-service={service.id}
+    >
       {service.photo && (
         <Photo photo={service.photo} ratio="1/1" sizes="56px" className="h-12 w-12 shrink-0 rounded-md @min-[40rem]:h-14 @min-[40rem]:w-14" />
       )}
-      <div className="min-w-0 flex-1">
-        <div className="flex items-baseline gap-2">
-          <h3 className="m-0 shrink truncate text-[15px] font-semibold leading-tight text-fg">{service.name}</h3>
-          {service.popular && <Badge tone="accent" size="sm" className="hidden shrink-0 self-center @min-[40rem]:inline-flex">{popularLabel}</Badge>}
-          <span aria-hidden className="min-w-4 flex-1 -translate-y-0.5 border-b border-dotted border-border-control" />
-          <span className="shrink-0 whitespace-nowrap text-[15px] font-bold tabular-nums text-fg">
-            {service.priceFrom && <span className="mr-1 text-xs font-medium text-fg-secondary">{service.priceFrom}</span>}
-            {service.price}
-          </span>
-        </div>
-        <p className="m-0 mt-0.5 truncate text-[13px] leading-snug text-fg-secondary">
-          {service.popular && <Badge tone="accent" size="sm" className="mr-1.5 @min-[40rem]:hidden">{popularLabel}</Badge>}
-          <span className="font-mono tabular-nums">{facts}</span>
-          {facts && service.description && <span aria-hidden> · </span>}
-          {service.description}
-        </p>
+      <div className="min-w-0 flex-1 text-sm leading-snug text-fg-secondary">
+        <h3 className="m-0 inline break-words text-base font-bold leading-tight text-fg">{service.name}</h3>
+        {service.popular && <Badge tone="accent" size="sm" className="ml-1.5 align-text-bottom">{popularLabel}</Badge>}
+        {facts && <p className="m-0 mt-0.5 tabular-nums">{facts}</p>}
+        {service.description && <p className="m-0 mt-1 line-clamp-2">{service.description}</p>}
       </div>
+      <p className="m-0 shrink-0 whitespace-nowrap text-base font-bold leading-tight tabular-nums text-fg">
+        {service.priceFrom && <span className="mr-1 text-xs font-medium text-fg-secondary">{service.priceFrom}</span>}
+        {service.price}
+      </p>
       {service.href && (
-        <BlockLink
-          href={service.href}
-          linkAs={linkAs}
-          aria-label={`${chooseLabel} ${service.name}`}
-          className={cn(buttonVariants({ variant: "secondary", size: "md" }), "min-h-11 shrink-0 no-underline")}
-        >
-          {chooseLabel}
-        </BlockLink>
+        <>
+          <ChevronGlyph aria-hidden className="h-5 w-5 shrink-0 -rotate-90 text-fg-muted @min-[40rem]:hidden" />
+          <span aria-hidden className={cn(buttonVariants({ variant: "secondary", size: "md" }), "hidden min-h-11 @min-[40rem]:inline-flex")}>{chooseLabel}</span>
+          <BlockLink href={service.href} linkAs={linkAs} className="absolute inset-0 rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
+            <span className="sr-only">{`${chooseLabel} ${service.name}`}</span>
+          </BlockLink>
+        </>
       )}
     </li>
   );
@@ -124,9 +122,9 @@ function Menu({ services, groupBy, columns, aside, chooseLabel, popularLabel, li
   const list = (
     <div className={cn("grid gap-x-12", !aside && columns === 2 && "@min-[64rem]:grid-cols-2")}>
       {groups.map((g, i) => (
-        <div key={g.name ?? i} className="mb-3 min-w-0 last:mb-0">
+        <div key={g.name ?? i} className="mb-5 min-w-0 last:mb-0">
           {g.name && <p className={GROUP_NOTE} id={`${uid}-grp-${i}`}>{g.name}</p>}
-          <ul aria-label={g.name ? undefined : listLabel} aria-labelledby={g.name ? `${uid}-grp-${i}` : undefined} className="m-0 list-none p-0">
+          <ul aria-label={g.name ? undefined : listLabel} aria-labelledby={g.name ? `${uid}-grp-${i}` : undefined} className="m-0 list-none rounded-xl border border-border-default bg-surface-1 p-0 shadow-raised">
             {g.items.map((s) => (
               <MenuRow key={s.id} service={s} chooseLabel={chooseLabel} popularLabel={popularLabel} linkAs={linkAs} />
             ))}

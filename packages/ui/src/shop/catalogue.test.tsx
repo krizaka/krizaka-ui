@@ -144,13 +144,44 @@ describe("services · menu", () => {
     expect(screen.getAllByRole("listitem")).toHaveLength(5);
   });
 
-  it("names the service in each button, so « Choose » is never ambiguous", () => {
-    render(<ServicesSection title="Services" services={demoSalon.services} chooseLabel="Choose" popularLabel="Popular" />);
-    for (const s of demoSalon.services) {
-      const link = screen.getByRole("link", { name: `Choose ${s.name}` });
-      expect(link.textContent).toBe("Choose");
-      expect(link.getAttribute("href")).toBe(s.href);
+  it("makes the whole row one link that names its service, with nothing to report by axe (krizaka-internal#7386)", async () => {
+    const { container } = render(<ServicesSection title="Services" services={demoSalon.services} chooseLabel="Choose" popularLabel="Popular" />);
+    const rows = screen.getAllByRole("listitem");
+    demoSalon.services.forEach((s, i) => {
+      const links = within(rows[i]!).getAllByRole("link");
+      expect(links).toHaveLength(1);
+      expect(links[0]!.textContent).toBe(`Choose ${s.name}`);
+      expect(links[0]!.getAttribute("href")).toBe(s.href);
+      // the link covers the row: the touch lands anywhere on it
+      expect(links[0]!.className.split(" ")).toEqual(expect.arrayContaining(["absolute", "inset-0"]));
+      expect(rows[i]!.className.split(" ")).toContain("relative");
+    });
+    expect(await axeViolations(container)).toEqual([]);
+  });
+
+  it("never cuts a name: a 45-character service wraps (krizaka-internal#7386)", () => {
+    const name = "Promenade en groupe au parc et au canal 60 min";
+    expect(name.length).toBeGreaterThanOrEqual(45);
+    render(<ServicesSection title="Services" services={[{ ...demoSalon.services[0]!, name }]} chooseLabel="Choose" popularLabel="Popular" />);
+    const heading = screen.getByRole("heading", { level: 3, name });
+    for (let el: HTMLElement | null = heading; el && el.tagName !== "LI"; el = el.parentElement) {
+      expect(el.className).not.toMatch(/truncate|line-clamp|whitespace-nowrap|overflow-hidden/);
     }
+  });
+
+  it("puts the duration, then the description on their own lines, in the text face, two lines at most", () => {
+    render(<ServicesSection title="Services" services={demoPets.services} chooseLabel="Choose" popularLabel="Popular" />);
+    expect(screen.getByText("30 min · 1 dog").className).toContain("tabular-nums");
+    expect(screen.getByText("30 min · 1 dog").className).not.toContain("font-mono");
+    expect(screen.getByText("A loop of the block and a drink of water").className).toContain("line-clamp-2");
+  });
+
+  it("shows « Choose » from 40 rem and a chevron on a phone, both decorative", () => {
+    render(<ServicesSection title="Services" services={[demoSalon.services[0]!]} chooseLabel="Choose" popularLabel="Popular" />);
+    const row = screen.getByRole("listitem");
+    const choose = within(row).getByText("Choose", { selector: "span[aria-hidden]" });
+    expect(choose.className.split(" ")).toEqual(expect.arrayContaining(["hidden", "@min-[40rem]:inline-flex"]));
+    expect(row.querySelector("svg[aria-hidden]")!.getAttribute("class")).toContain("@min-[40rem]:hidden");
   });
 
   it("draws a thumbnail only for a service that has its own photo", () => {
@@ -167,8 +198,7 @@ describe("services · menu", () => {
 
   it("marks « Popular » only where the data says so, and « from » before a varying price", () => {
     render(<ServicesSection title="Services" services={demoSalon.services} chooseLabel="Choose" popularLabel="Popular" />);
-    // drawn twice (beside the name from `sm`, in the line below on a phone): one of the two is `display: none` at any width
-    expect(screen.getAllByText("Popular")).toHaveLength(2);
+    expect(screen.getAllByText("Popular")).toHaveLength(1);
     expect(screen.getAllByText("from")).toHaveLength(2);
   });
 
@@ -234,6 +264,48 @@ describe("booking", () => {
     expect(screen.getAllByRole("link")).toHaveLength(5);
     rerender(<BookingSection label="Next free times" times={[]} emptyLabel="Nothing free this week" href="#book" actionLabel="All times" />);
     expect(screen.getByText("Nothing free this week")).toBeTruthy();
+  });
+
+  it("strip: with no time and no empty label it draws nothing, never an empty box (krizaka-internal#7386)", () => {
+    const { container } = render(<BookingSection label="Next free times" times={[]} href="#book" actionLabel="Book" />);
+    expect(container.innerHTML).toBe("");
+  });
+
+  it("sticky: says the next free time at the left of the action, on one row (krizaka-internal#7386)", async () => {
+    const { container } = render(<BookingSection variant="sticky" label="Book" href="#book" actionLabel="Book" nextTime={{ id: "t", label: "Monday 9:30 am", href: "#t" }} nextTimeLabel="Next free time" />);
+    const text = container.textContent!;
+    expect(text.indexOf("Next free time")).toBeLessThan(text.indexOf("Monday 9:30 am"));
+    expect(text.indexOf("Monday 9:30 am")).toBeLessThan(text.lastIndexOf("Book"));
+    expect(screen.getByRole("link", { name: "Book" }).className.split(" ")).not.toContain("w-full");
+    expect(await axeViolations(container)).toEqual([]);
+  });
+
+  it("sticky: without a next time the action keeps the whole width", () => {
+    render(<BookingSection variant="sticky" label="Book" href="#book" actionLabel="Book" />);
+    expect(screen.getByRole("link", { name: "Book" }).className.split(" ")).toContain("w-full");
+  });
+});
+
+describe("visit · the areas in words (krizaka-internal#7387)", () => {
+  const areas = ["Saint-Henri", "Griffintown", "Pointe-Saint-Charles"];
+
+  it("draws the names as one list in every variant, before the map", async () => {
+    for (const variant of ["card", "map", "split"] as const) {
+      const { container, unmount } = render(<VisitSection variant={variant} title="Areas served" {...hoursProps(demoPets)} map={mapProps} areas={areas} areasLabel="Areas" />);
+      const list = screen.getByRole("list", { name: "Areas" });
+      expect(within(list).getAllByRole("listitem").map((li) => li.textContent), variant).toEqual(areas);
+      const button = screen.queryByRole("button", { name: "Show the map" });
+      if (button) expect(list.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING, variant).toBeTruthy();
+      expect(await axeViolations(container)).toEqual([]);
+      unmount();
+    }
+  });
+
+  it("map: with names and no place to draw, it says the areas and holds no map and no hours", () => {
+    render(<VisitSection variant="map" title="Areas served" {...hoursProps(demoPets)} areas={areas} areasLabel="Areas" />);
+    expect(screen.getByRole("list", { name: "Areas" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Show the map" })).toBeNull();
+    expect(document.querySelector("details")).toBeNull();
   });
 });
 
@@ -319,12 +391,10 @@ describe("third parties load on a click, never before (Law 25)", () => {
     expect(links.container.querySelector("iframe, script, img")).toBeNull();
   });
 
-  it("visit · map draws a still and a button, and requests nothing from a map server until it is asked (a phone)", () => {
-    noMotion(); // matchMedia answers « no »: a phone
+  it("visit · map draws a button and no map, and requests nothing from a map server until it is asked (a phone)", () => {
     const { container } = render(<VisitSection variant="map" title="Visit" {...hoursProps(demoSalon)} map={mapProps} />);
     noThirdParty(container.innerHTML);
     expect(container.querySelector("canvas, .maplibregl-map")).toBeNull();
-    expect(container.querySelector("[role=img]")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Show the map" })).toBeTruthy();
     expect(container.innerHTML).not.toMatch(/pmtiles|b-cdn\.net\/maps/i);
   });

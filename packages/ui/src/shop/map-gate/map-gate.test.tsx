@@ -1,39 +1,81 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-// The live map needs WebGL; the gate's job is the box around it. The stand-in shows the class the gate gives the map.
-vi.mock("@krizaka/ui/map", () => ({
-  Map: ({ className }: { className?: string }) => <div data-testid="live" className={className} />,
-  StaticMap: () => <div data-testid="still" />,
-}));
+import { axeViolations } from "../../test/axe";
+
+// The live map needs WebGL; the gate's job is the box around it. The factory runs when a file asks for the map: the spy says when.
+const imported = vi.hoisted(() => vi.fn());
+vi.mock("@krizaka/ui/map", () => {
+  imported();
+  return {
+    Map: ({ label, className }: { label: string; className?: string }) => <section aria-label={label} tabIndex={0} data-testid="live" className={className} />,
+    StaticMap: () => <div data-testid="still" />,
+  };
+});
 
 import { MapGate } from "./index";
 
-const props = { label: "Where", center: [-73.58, 45.48] as [number, number], showLabel: "Show the map" };
+const props = { label: "Areas served", center: [-73.58, 45.48] as [number, number], showLabel: "Show the map" };
 
-function wide(matches: boolean) {
-  window.matchMedia = ((query: string) => ({ matches, media: query, addEventListener: () => {}, removeEventListener: () => {} })) as unknown as typeof window.matchMedia;
-}
+let see: () => void;
+beforeEach(() => {
+  see = () => undefined;
+  // The frame is seen when the section is wide enough to show it and it nears the screen: on a phone it is `display: none`, never seen.
+  vi.stubGlobal("IntersectionObserver", class {
+    constructor(cb: IntersectionObserverCallback) { see = () => act(() => cb([{ isIntersecting: true }] as IntersectionObserverEntry[], this as never)); }
+    observe = vi.fn();
+    disconnect = vi.fn();
+  });
+});
+afterEach(() => vi.unstubAllGlobals());
 
-describe("the map gate gives the live map a box (folioviv#488)", () => {
-  it("fills the aspect-ratio frame: the live map is `absolute inset-0` inside, so without a height of its own it draws as an empty 0 px box", () => {
-    wide(true);
+describe("the map gate", () => {
+  // First on purpose: a module is imported once per file, so the spy is only silent before any map was drawn.
+  it("asks for no map file on a phone until its one button is pressed, then the map opens under it and takes the focus by its name (krizaka-internal#7387)", async () => {
+    const { container } = render(<MapGate {...props} />);
+    const button = screen.getByRole("button", { name: "Show the map" });
+    expect(screen.getAllByRole("button")).toHaveLength(1);
+    expect(button.getAttribute("aria-expanded")).toBe("false");
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(imported).not.toHaveBeenCalled();
+    expect(screen.queryByTestId("live")).toBeNull();
+
+    fireEvent.click(button);
+    const live = await screen.findByRole("region", { name: "Areas served" });
+    expect(imported).toHaveBeenCalledTimes(1);
+    expect(button.getAttribute("aria-expanded")).toBe("true");
+    expect(button.compareDocumentPosition(live) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(document.activeElement).toBe(live);
+    expect(await axeViolations(container)).toEqual([]);
+
+    // It closes again, and opening it once more gives the focus back to the map.
+    fireEvent.click(button);
+    expect(button.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(button);
+    expect(document.activeElement).toBe(live);
+  });
+
+  it("draws the live map when its frame is seen, without taking the focus: a wide section shows it, a phone hides the frame", async () => {
     render(<MapGate {...props} />);
-    const live = screen.getByTestId("live");
+    expect(screen.queryByTestId("live")).toBeNull();
+    see();
+    const live = await screen.findByTestId("live");
+    expect(document.activeElement).toBe(document.body);
+    const frame = live.closest("[data-map-frame]")!;
+    expect(frame.className.split(" ")).toEqual(expect.arrayContaining(["hidden", "data-[open]:block", "@min-[40rem]:block"]));
+  });
+
+  it("fills its frame: the live map is `absolute inset-0` inside, so without a height of its own it draws as an empty 0 px box (folioviv#488)", async () => {
+    render(<MapGate {...props} />);
+    see();
+    const live = await screen.findByTestId("live");
     expect(live.className).toContain("h-full");
     expect(live.className).toContain("w-full");
   });
 
-  it("lets the host's own class on the map win", () => {
-    wide(true);
-    render(<MapGate {...props} map={{ className: "h-80" }} />);
-    expect(screen.getByTestId("live").className).toBe("h-80");
-  });
-
-  it("shows the still and the button on a phone, no live map", () => {
-    wide(false);
-    render(<MapGate {...props} />);
-    expect(screen.queryByTestId("live")).toBeNull();
-    expect(screen.getByRole("button", { name: "Show the map" })).toBeTruthy();
+  it("lets the host's own class on the map win", async () => {
+    render(<MapGate {...props} map={{ className: "h-40" }} />);
+    see();
+    expect((await screen.findByTestId("live")).className).toBe("h-40");
   });
 });

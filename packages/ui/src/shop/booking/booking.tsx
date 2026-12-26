@@ -32,7 +32,7 @@ export type BookingSectionProps = Omit<React.ComponentProps<"section">, "title">
   times?: readonly BookingTime[];
   /** `strip`: the group's name (`Next free times`). */
   label: string;
-  /** `strip`: said when no time is free. */
+  /** `strip`: said when no time is free. Without it and without a time the strip draws nothing. */
   emptyLabel?: string;
   /** The booking page (`All times →`, `Book`). */
   href: string;
@@ -46,11 +46,11 @@ export type BookingSectionProps = Omit<React.ComponentProps<"section">, "title">
   /** `closing`: the shop's mark, when there is no photo. Decorative (hidden from assistive technology). */
   mark?: React.ReactNode;
   /**
-   * `closing`: the next free time (`Tomorrow 9 am`). On a closed day it is the next opening's. Absent, the call is the
-   * title and the primary action alone: never an empty box.
+   * `closing` and `sticky`: the next free time (`Tomorrow 9 am`). On a closed day it is the next opening's. Absent, the
+   * call is its action alone: never an empty box.
    */
   nextTime?: BookingTime;
-  /** `closing`: the words before the time (`Next free time`). */
+  /** `closing` and `sticky`: the words before the time (`Next free time`). */
   nextTimeLabel?: string;
   /** `closing`: « Call » or « Directions ». */
   secondary?: BookingSecondary;
@@ -119,9 +119,16 @@ export function BookingSection({ variant = "strip", times = [], label, emptyLabe
     </BlockLink>
   );
   if (variant === "sticky") {
+    // The link beside it books: the time is said, it is not a second target in a thumb's reach.
+    const summary = nextTime ? (
+      <>
+        {nextTimeLabel ? <span className="block text-[13px] font-normal text-fg-secondary">{nextTimeLabel}</span> : null}
+        {nextTime.label}
+      </>
+    ) : undefined;
     return (
-      <StickyAction hideWhileVisible={hideWhileVisible} data-variant="sticky" className={className} {...(props as object)}>
-        <BlockLink href={href} linkAs={linkAs} className={cn(buttonVariants({ variant: "primary", size: "lg" }), "w-full justify-center no-underline")}>
+      <StickyAction summary={summary} hideWhileVisible={hideWhileVisible} data-variant="sticky" className={className} {...(props as object)}>
+        <BlockLink href={href} linkAs={linkAs} className={cn(buttonVariants({ variant: "primary", size: "lg" }), "no-underline", !summary && "w-full")}>
           {actionLabel}
         </BlockLink>
       </StickyAction>
@@ -139,6 +146,7 @@ export function BookingSection({ variant = "strip", times = [], label, emptyLabe
       </ShopSection>
     );
   }
+  if (times.length === 0 && !emptyLabel) return null;
   return (
     <ShopSection aria-label={label} data-variant="strip" className={className} {...props}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-border-default bg-surface-1 p-3 @min-[40rem]:px-4">
