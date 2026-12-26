@@ -46,7 +46,7 @@ export type OpeningStatus = {
 export type OpeningHoursProps = Omit<React.ComponentProps<"details">, "children"> & {
   /** The week, in reading order. */
   days: readonly OpeningDay[];
-  /** The id of today's day: its row is marked (`aria-current="date"`) and its hours show on the closed row. */
+  /** The id of today's day: its row is marked (`aria-current="date"`) and its hours show on the folded row (unless they repeat `status.label`: « Closed » is said once). */
   today?: string;
   /** Open or closed right now, in words. */
   status: OpeningStatus;
@@ -56,7 +56,9 @@ export type OpeningHoursProps = Omit<React.ComponentProps<"details">, "children"
 
 /** The weekly hours in one row — open now, closes at… — that unfolds into the week, today highlighted. */
 export function OpeningHours({ days, today, status, label, className, ...props }: Readonly<OpeningHoursProps>) {
-  const todayHours = days.find((d) => d.id === today)?.hours;
+  const hours = days.find((d) => d.id === today)?.hours;
+  // Closed all day: the day's hours are the state's own word, and the row says it once.
+  const todayHours = hours && !status.open && status.label.toLowerCase().includes(hours.toLowerCase()) ? undefined : hours;
   return (
     <details className={s.root({ className })} {...props}>
       <summary className={s.summary()}>
