@@ -18,7 +18,7 @@
   --kz-border-strong: hsl(110 25% 92% / 0.20); /* Contour au survol, focus non clavier */
   --kz-border-control: var(--kz-border-strong); /* Contour d'un champ, d'une case, d'un interrupteur. Cahier : le contour fort. Registre produit : ≥ 3:1 sur les surfaces 0–2 (WCAG 1.4.11), car son filet de carte (1,16:1) ne suffit jamais à un champ */
   --kz-border-hover: var(--kz-border-strong); /* Contour d'une carte interactive au survol (le registre produit le passe à l'accent, 22 %) */
-  --kz-scrollbar: hsl(140 5% 45%); /* Le curseur d'une barre de défilement, sur une piste transparente (≥ 3:1 sur chaque surface ; le registre produit prend border-control). Un ton moyen : Chromium le renforce sous le pointeur, il affaiblirait une encre */
+  --kz-scrollbar: hsl(140 5% 45%); /* Curseur d'une barre de défilement, ≥ 3:1. Un ton moyen : Chromium le renforce sous le pointeur, il affaiblirait une encre */
 
   /* Texte */
   --kz-text-primary: hsl(105 17% 93%); /* La craie (sombre), l'encre bleue (clair) */
@@ -105,7 +105,7 @@ html.light {
   --kz-border-subtle: hsl(212 49% 24% / 0.10); /* Séparateur discret */
   --kz-border-default: hsl(212 49% 24% / 0.17); /* Contour de carte, de champ */
   --kz-border-strong: hsl(212 49% 24% / 0.28); /* Contour au survol, focus non clavier */
-  --kz-scrollbar: hsl(212 10% 51%); /* Le curseur d'une barre de défilement, sur une piste transparente (≥ 3:1 sur chaque surface ; le registre produit prend border-control). Un ton moyen : Chromium le renforce sous le pointeur, il affaiblirait une encre */
+  --kz-scrollbar: hsl(212 10% 51%); /* Curseur d'une barre de défilement, ≥ 3:1. Un ton moyen : Chromium le renforce sous le pointeur, il affaiblirait une encre */
   --kz-text-primary: hsl(212 49% 22%); /* La craie (sombre), l'encre bleue (clair) */
   --kz-text-secondary: hsl(212 22% 32%); /* Texte d'appui, libellés */
   --kz-text-muted: hsl(212 14% 36%); /* Métadonnées, placeholders, désactivé (≥ 4.5:1 sur chaque surface, texte courant inclus) */
@@ -168,7 +168,7 @@ html.light {
   --kz-border-strong: hsl(212 49% 24% / 0.28); /* Contour au survol, focus non clavier */
   --kz-border-control: var(--kz-border-strong); /* Contour d'un champ, d'une case, d'un interrupteur. Cahier : le contour fort. Registre produit : ≥ 3:1 sur les surfaces 0–2 (WCAG 1.4.11), car son filet de carte (1,16:1) ne suffit jamais à un champ */
   --kz-border-hover: var(--kz-border-strong); /* Contour d'une carte interactive au survol (le registre produit le passe à l'accent, 22 %) */
-  --kz-scrollbar: hsl(212 10% 51%); /* Le curseur d'une barre de défilement, sur une piste transparente (≥ 3:1 sur chaque surface ; le registre produit prend border-control). Un ton moyen : Chromium le renforce sous le pointeur, il affaiblirait une encre */
+  --kz-scrollbar: hsl(212 10% 51%); /* Curseur d'une barre de défilement, ≥ 3:1. Un ton moyen : Chromium le renforce sous le pointeur, il affaiblirait une encre */
   --kz-text-primary: hsl(212 49% 22%); /* La craie (sombre), l'encre bleue (clair) */
   --kz-text-secondary: hsl(212 22% 32%); /* Texte d'appui, libellés */
   --kz-text-muted: hsl(212 14% 36%); /* Métadonnées, placeholders, désactivé (≥ 4.5:1 sur chaque surface, texte courant inclus) */

@@ -92,7 +92,7 @@
   "scrollbar": {
     "$type": "color",
     "$value": "hsl(140 5% 45%)",
-    "$description": "Le curseur d'une barre de défilement, sur une piste transparente (≥ 3:1 sur chaque surface ; le registre produit prend border-control). Un ton moyen : Chromium le renforce sous le pointeur, il affaiblirait une encre",
+    "$description": "Curseur d'une barre de défilement, ≥ 3:1. Un ton moyen : Chromium le renforce sous le pointeur, il affaiblirait une encre",
     "$extensions": {
       "com.krizaka": {
         "light": "hsl(212 10% 51%)"
