@@ -4,4 +4,5 @@
  * the menu), and the shared vocabulary and rules it is built on (also in `@krizaka/ui/app-frame/server`). Client.
  */
 export { AppFrame, type AppFrameAccount, type AppFrameAccountLink, type AppFrameLanguage, type AppFrameProps, type AppFrameTheme } from "./app-frame";
+export type { AppFrameHelp } from "./help-entry";
 export * from "./server";
