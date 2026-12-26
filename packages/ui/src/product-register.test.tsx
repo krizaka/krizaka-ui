@@ -140,11 +140,11 @@ describe("the product register: contrast (WCAG 2.x)", () => {
     }
   });
 
-  // Chromium shifts a scroll bar's thumb by 1.8 under the pointer, towards black or white, whichever is the farther from it.
+  // Chromium shifts a scroll bar's thumb by 1.8 under the pointer, towards white or its dark grey, whichever is the farther.
   it.each(MODES)("%s: the thumb of a scroll bar is the control border, and the pointer makes it stronger", (mode) => {
     expect(decl("--kz-scrollbar")).toBe("var(--kz-border-control)");
     const thumb = color("--kz-border-control", mode);
-    const [away, toPage] = mode === "light" ? [parse("#000000"), parse("#ffffff")] : [parse("#ffffff"), parse("#000000")];
+    const [away, toPage] = mode === "light" ? [parse("#202124"), parse("#ffffff")] : [parse("#ffffff"), parse("#202124")];
     expect(ratio(thumb, away)).toBeGreaterThan(ratio(thumb, toPage));
   });
 

@@ -100,7 +100,7 @@ under every product override.
 | `--kz-border-subtle` | `borderSubtle` | Quiet separator | `hsl(0 0% 100% / 0.06)` | `hsl(240 6% 0% / 0.06)` |
 | `--kz-border-default` | `borderDefault` | Card and field outline | `hsl(0 0% 100% / 0.10)` | `hsl(240 6% 0% / 0.10)` |
 | `--kz-border-strong` | `borderStrong` | Hover outline, non-keyboard focus | `hsl(0 0% 100% / 0.16)` | `hsl(240 6% 0% / 0.16)` |
-| `--kz-scrollbar` | `scrollbar` | The thumb of a scroll bar (≥ 3:1 on every surface; the product register takes `border-control`). The bar itself is a rule of `@krizaka/tailwind` | `hsl(140 5% 45%)` | `hsl(212 10% 50%)` |
+| `--kz-scrollbar` | `scrollbar` | The thumb of a scroll bar (≥ 3:1 on every surface; the product register takes `border-control`). The bar itself is a rule of `@krizaka/tailwind` | `hsl(140 5% 45%)` | `hsl(212 10% 51%)` |
 | `--kz-text-primary` | `textPrimary` | Headings, body text (≥ 4.5:1 on every surface): chalk, ink | `hsl(105 17% 93%)` | `hsl(212 49% 22%)` |
 | `--kz-text-secondary` | `textSecondary` | Supporting text, labels (≥ 4.5:1 on every surface) | `hsl(240 4% 64%)` | `hsl(240 4% 41%)` |
 | `--kz-text-muted` | `textMuted` | Metadata, placeholders, disabled (≥ 3:1 on every surface) | `hsl(240 4% 47%)` | `hsl(240 4% 52%)` |

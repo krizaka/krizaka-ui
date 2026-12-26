@@ -95,7 +95,7 @@
     "$description": "Le curseur d'une barre de défilement, sur une piste transparente (≥ 3:1 sur chaque surface ; le registre produit prend border-control). Un ton moyen : Chromium le renforce sous le pointeur, il affaiblirait une encre",
     "$extensions": {
       "com.krizaka": {
-        "light": "hsl(212 10% 50%)"
+        "light": "hsl(212 10% 51%)"
       }
     }
   },
