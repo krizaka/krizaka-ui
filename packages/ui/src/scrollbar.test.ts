@@ -9,7 +9,9 @@ const SRC = import.meta.dirname;
 function sources(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name);
-    if (statSync(path).isDirectory()) return sources(path);
+    if (statSync(path).isDirectory()) {
+      return sources(path);
+    }
     return /\.(css|tsx?)$/.test(name) && !/\.(test|stories)\.tsx?$|meta\.ts$/.test(name) ? [path] : [];
   });
 }

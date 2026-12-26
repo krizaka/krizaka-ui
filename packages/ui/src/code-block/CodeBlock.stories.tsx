@@ -36,7 +36,9 @@ export const Scrolls: Story = {
   ),
   play: async ({ canvasElement }) => {
     const [wide, narrow] = canvasElement.querySelectorAll("pre");
-    if (!wide || !narrow) throw new Error("the story draws two samples");
+    if (!wide || !narrow) {
+      throw new Error("the story draws two samples");
+    }
     const bar = getComputedStyle(wide);
     await expect(bar.scrollbarWidth).toBe("thin");
     await expect(bar.scrollbarColor).toMatch(/^rgb\(\d+, \d+, \d+\) rgba\(0, 0, 0, 0\)$/);

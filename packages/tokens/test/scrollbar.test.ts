@@ -14,7 +14,9 @@ type Mode = "dark" | "light";
 
 function token(name: string, mode: Mode) {
   const found = (tokens as { name: string; dark: string; light?: string }[]).find((t) => t.name === name);
-  if (!found) throw new Error(`no token ${name}`);
+  if (!found) {
+    throw new Error(`no token ${name}`);
+  }
   return parseColor(mode === "light" ? (found.light ?? found.dark) : found.dark);
 }
 const DARK_GREY = parseColor("#202124"); // Chromium's dark end
@@ -22,7 +24,9 @@ const WHITE = parseColor("#ffffff");
 
 describe("--kz-scrollbar, the thumb of every scroll bar", () => {
   it.each(["dark", "light"] as const)("%s: is at least 3:1 at rest on every surface", (mode) => {
-    for (const n of [0, 1, 2, 3]) expect(contrast(token("scrollbar", mode), token(`surface-${n}`, mode)), `surface-${n}`).toBeGreaterThanOrEqual(3);
+    for (const n of [0, 1, 2, 3]) {
+      expect(contrast(token("scrollbar", mode), token(`surface-${n}`, mode)), `surface-${n}`).toBeGreaterThanOrEqual(3);
+    }
   });
 
   it.each([["dark", WHITE, DARK_GREY], ["light", DARK_GREY, WHITE]] as const)("%s: gets stronger, never weaker, under the pointer", (mode, away, toPage) => {

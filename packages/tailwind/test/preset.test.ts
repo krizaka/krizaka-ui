@@ -201,9 +201,13 @@ describe("@krizaka/tailwind", () => {
     const bars: { selector: string; within: string[]; body: string }[] = [];
     postcss.parse(css).walkRules((r) => {
       const body = r.nodes.map(String).join("; ");
-      if (!/scrollbar/.test(r.selector + body.replace(/var\([^)]*\)/g, "")) || r.selector === ":root, .theme-dark") return;
+      if (!/scrollbar/.test(r.selector + body.replace(/var\([^)]*\)/g, "")) || r.selector === ":root, .theme-dark") {
+        return;
+      }
       const within: string[] = [];
-      for (let p = r.parent; p && p.type === "atrule"; p = p.parent as typeof p) within.unshift(`@${(p as postcss.AtRule).name} ${(p as postcss.AtRule).params}`);
+      for (let p = r.parent; p?.type === "atrule"; p = p.parent as typeof p) {
+        within.unshift(`@${(p as postcss.AtRule).name} ${(p as postcss.AtRule).params}`);
+      }
       bars.push({ selector: r.selector, within, body });
     });
     const find = (test: (r: (typeof bars)[number]) => boolean) => bars.filter(test);
@@ -217,19 +221,25 @@ describe("@krizaka/tailwind", () => {
     it("leaves the system's own bar alone in forced colours", () => {
       const drawn = find((r) => !/scrollbar-width: none/.test(r.body));
       expect(drawn.length).toBeGreaterThan(0);
-      for (const r of drawn) expect(r.within, r.selector).toContain("@media not (forced-colors: active)");
+      for (const r of drawn) {
+        expect(r.within, r.selector).toContain("@media not (forced-colors: active)");
+      }
     });
 
     it("keeps a bar hidden on purpose hidden: the rule is in the base layer, under every utility and component", () => {
       const [hidden] = find((r) => r.selector === ".\\[scrollbar-width\\:none\\]");
       expect(hidden?.within[0]).toBe("@layer utilities");
-      for (const r of find((x) => x !== hidden)) expect(r.within[0], r.selector).toBe("@layer base");
+      for (const r of find((x) => x !== hidden)) {
+        expect(r.within[0], r.selector).toBe("@layer base");
+      }
     });
 
     it("draws ::-webkit-scrollbar only where the standard colour is missing and `scrollbar-width: none` still hides", () => {
       const legacy = find((r) => r.selector.includes("::-webkit-scrollbar"));
       expect(legacy.map((r) => r.selector)).toEqual(["::-webkit-scrollbar", "::-webkit-scrollbar-thumb", "::-webkit-scrollbar-thumb:hover"]);
-      for (const r of legacy) expect(r.within).toContain("@supports (scrollbar-width: none) and (not (scrollbar-color: auto))");
+      for (const r of legacy) {
+        expect(r.within).toContain("@supports (scrollbar-width: none) and (not (scrollbar-color: auto))");
+      }
       expect(find((r) => r.selector === "*")[0]?.within).toContain("@supports (scrollbar-color: auto)");
     });
   });
