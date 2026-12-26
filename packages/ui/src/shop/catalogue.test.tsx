@@ -529,7 +529,10 @@ describe("hero · identity (krizaka-internal#8246)", () => {
 
   it("with no cover: the band is the shop's initials and no image is requested", () => {
     const { container } = render(<HeroSection variant="identity" title="Pattes de Saint-Henri" />);
-    expect(container.querySelector("[data-band=initials]")!.textContent).toBe("PS");
+    const band = container.querySelector("[data-band=initials]")!;
+    expect(band.querySelector("[data-initials=PS]")!.className).toContain("after:content-[attr(data-initials)]");
+    // A drawing, pale on purpose: drawn by the style sheet, it is no text to read, to select or to measure.
+    expect(band.textContent).toBe("");
     expect(container.querySelectorAll("img, image, video, source, [style*='url(']")).toHaveLength(0);
   });
 

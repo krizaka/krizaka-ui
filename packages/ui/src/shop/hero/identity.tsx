@@ -56,7 +56,8 @@ function Band({ cover, focus, initials }: Readonly<{ cover?: ShopPhoto; focus: "
   }
   return (
     <div data-band="initials" aria-hidden className={cn(BAND, "h-22 border-b border-border-default bg-accent-soft @min-[40rem]:h-32")}>
-      <span className="absolute -bottom-[.3em] -right-[.04em] select-none font-display text-[8.5rem] font-extrabold leading-none tracking-[-.06em] text-accent opacity-13 @min-[40rem]:text-[13rem]">{initials}</span>
+      {/* A drawing, not text: the name is the title's, and the mark says the same initials at full contrast. */}
+      <span data-initials={initials} className="absolute -bottom-[.3em] -right-[.04em] font-display text-[8.5rem] font-extrabold leading-none tracking-[-.06em] text-accent opacity-13 after:content-[attr(data-initials)] @min-[40rem]:text-[13rem]" />
     </div>
   );
 }
