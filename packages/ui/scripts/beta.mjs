@@ -37,7 +37,7 @@ export function trialProblems(name, trial, today) {
 }
 
 const isBeta = (path) => path.startsWith("beta/");
-const SPECIFIER = /(?:from|import)\s*\(?\s*"([^"]+)"/g;
+const SPECIFIER = /(?:from|import)[\s(]*"([^"]+)"/g;
 /** `../beta/x` or `@krizaka/ui/beta/x`. */
 const namesBeta = (specifier) => specifier.startsWith("@krizaka/ui/beta/") || (specifier.startsWith(".") && specifier.includes("/beta/"));
 

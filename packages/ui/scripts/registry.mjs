@@ -56,8 +56,15 @@ export function betaNames() {
 export const componentNames = () => [...primitiveNames(), ...nativeOnlyNames()].sort((a, b) => a.localeCompare(b));
 
 /** The `meta.ts` of a component (src/meta.ts): a web primitive's or a trial's beside its source, a native-only one's in src/native/meta. */
-export const metaFileOf = (name) =>
-  name.startsWith("beta/") || primitiveNames().includes(name) ? join(SRC, name === "cn" ? "cn.meta.ts" : join(name, "meta.ts")) : join(NATIVE, "meta", `${name}.ts`);
+export function metaFileOf(name) {
+  if (name === "cn") {
+    return join(SRC, "cn.meta.ts");
+  }
+  if (name.startsWith("beta/") || primitiveNames().includes(name)) {
+    return join(SRC, name, "meta.ts");
+  }
+  return join(NATIVE, "meta", `${name}.ts`);
+}
 
 /** Reads a component's documentation: plain data in erasable TypeScript, imported by Node (type stripping). */
 export async function readMeta(name) {
