@@ -26,7 +26,7 @@ function redirectPage(siteUrl: string, to: string): string {
 /** The door at `/`: French for a browser whose first language is French, else English. */
 function doorPage(siteUrl: string): string {
   return document(
-    `<link rel="canonical" href="${siteUrl}/en/"><noscript><meta http-equiv="refresh" content="0; url=/en/"></noscript><script>location.replace((/^fr\\b/i.test((navigator.languages || [])[0] || navigator.language) ? "/fr/" : "/en/") + location.search + location.hash)</script>`,
+    String.raw`<link rel="canonical" href="${siteUrl}/en/"><noscript><meta http-equiv="refresh" content="0; url=/en/"></noscript><script>location.replace((/^fr\b/i.test((navigator.languages || [])[0] || navigator.language) ? "/fr/" : "/en/") + location.search + location.hash)</script>`,
     `<p><a href="/en/" lang="en">English</a> · <a href="/fr/" lang="fr">Français</a></p>`,
   );
 }

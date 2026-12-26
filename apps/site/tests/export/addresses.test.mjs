@@ -19,9 +19,11 @@ test("the root opens the reader's language", async () => {
 });
 
 test("the root opens English, and offers both, without script", async () => {
+  const links = [...readExport("index.html").matchAll(/<a href="([^"]+)" lang="([^"]+)">/g)].map(([, href, language]) => [language, href]);
+  assert.deepEqual(links, [["en", "/en/"], ["fr", "/fr/"]]);
   const page = await visit({ locale: "fr-CA", javaScriptEnabled: false });
   await page.goto(`${BASE}/`);
-  await page.waitForURL(`${BASE}/en/`);
+  assert.equal(await addressOnce(page, "/en/"), "/en/");
   await page.context().close();
 });
 
