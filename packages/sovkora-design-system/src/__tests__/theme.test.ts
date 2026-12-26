@@ -137,6 +137,11 @@ describe("theme.css — Sovkora Orange", () => {
     // The focus ring stands out from the page (non-text contrast).
     expect(contrast(role(t, "ring"), role(t, "surface-0"))).toBeGreaterThanOrEqual(3);
   });
+
+  it.each(Object.keys(themes))("shows the platform's scroll bar in %s: its thumb is at least 3:1 on the surfaces 0 to 2", (name) => {
+    const t = themes[name];
+    for (const surface of ["surface-0", "surface-1", "surface-2"]) expect(contrast(role(t, "scrollbar"), role(t, surface)), surface).toBeGreaterThanOrEqual(3);
+  });
 });
 
 describe("theme.css — mechanism", () => {
@@ -144,6 +149,10 @@ describe("theme.css — mechanism", () => {
     const code = theme.replace(/\/\*[\s\S]*?\*\//g, "");
     const imports = [...code.matchAll(/@import\s+"([^"]+)"/g)].map(([, path]) => path);
     expect(imports).toEqual(["@krizaka/tailwind", "@krizaka/ui/tailwind.css", "@krizaka/tokens/brands/sovkora.css"]);
+  });
+
+  it("draws no scroll bar of its own: the platform's rule is the one of the family (krizaka-internal#8511)", () => {
+    expect(theme).not.toMatch(/scrollbar/);
   });
 
   it("declares no variant and no `.dark` theme: dark on :root, html.light, html.theme-<name>", () => {

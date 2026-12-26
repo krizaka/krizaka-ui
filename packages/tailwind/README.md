@@ -65,6 +65,13 @@ Opacity modifiers work on every colour: `bg-surface-1/70`, `shadow-accent/20`.
 The preset also sets the Tailwind v3 border rendering (`border` draws `--kz-border-default`, not `currentColor`),
 the pointer cursor on enabled buttons, and the placeholder colour (`--kz-text-muted`).
 
+### The scroll bar
+
+One for every site and product: thin, on a transparent track, its thumb in `--kz-scrollbar`. The preset puts it on every
+element, so an app writes no `scrollbar-*` and no `::-webkit-scrollbar` of its own. A region that hides its bar on purpose says
+`[scrollbar-width:none]`; `::-webkit-scrollbar { display: none }` alone no longer hides it. In forced colours the system
+draws its bar.
+
 ## The rule
 
 > **`light:` and `dark:` are for illustrations. A theme is a set of tokens.**

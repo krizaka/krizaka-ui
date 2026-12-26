@@ -420,7 +420,6 @@ svg[data-kz-icon="ExternalIcon"] {
    session stays out of sight (never a flash of it before it is typed) — and shows anyway after 2.5 s if they never do. */
 .kz-replay-screen {
   height: calc(var(--kz-replay-rows, 18) * 1lh + 1.5rem);
-  scrollbar-width: thin;
 }
 .kz-replay-caret {
   display: inline-block;
@@ -610,7 +609,7 @@ svg[data-kz-icon="ExternalIcon"] {
   .kz-loader-trace:not([stroke-dasharray]) { stroke-dashoffset: -8; }
   [data-reveal] { opacity: 1; transform: none; filter: none; clip-path: none; transition: none; }
   /* The band stands still and scrolls by hand; its copy goes. */
-  .kz-band > .kz-band-viewport { overflow-x: auto; scrollbar-width: thin; }
+  .kz-band > .kz-band-viewport { overflow-x: auto; }
   .kz-band-copy { display: none !important; }
   .kz-count-digit > span { transition: none; }
   [data-kz-arrive], tr:has([data-kz-arrive]), li:has(> [data-kz-arrive]), .kz-grow svg { animation: none !important; }

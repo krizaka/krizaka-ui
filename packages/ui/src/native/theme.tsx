@@ -20,6 +20,7 @@ export type Theme = {
   readonly borderStrong: string;
   readonly borderControl: string;
   readonly borderHover: string;
+  readonly scrollbar: string;
   readonly textTitle: string;
   readonly textPrimary: string;
   readonly textSecondary: string;

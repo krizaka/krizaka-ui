@@ -257,28 +257,6 @@ pre,
 }
 
 /* ═══════════════════════════════════════════════════
-   SCROLLBARS — Ultra-thin, themed (4px)
-   ═══════════════════════════════════════════════════ */
-
-::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--kz-text-muted);
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--kz-text-secondary);
-}
-
-/* ═══════════════════════════════════════════════════
    KEYFRAMES — Motion System (purposeful only)
    ═══════════════════════════════════════════════════ */
 
