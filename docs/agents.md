@@ -145,8 +145,12 @@ The one place where these rules are written (krizaka-ts follows them the day it 
   copies the native screenshots (git-ignored); `--check` (in `lint`) fails on an incomplete registry.
 - **Written in `apps/site/content/docs`** (MDX, English): Get started (`/`, `/installation`, `/theming`), the prose of
   `/foundations/{tokens,motion}` and the packages without UI (`/packages/<name>`). Titles, descriptions and the chrome are
-  messages (`apps/site/messages/{en,fr}.json`, checked by `krizaka-i18n check`). English at `/`, French under `/fr`.
-- **Addresses** live in `apps/site/lib/urls.ts` (tested). The old `www.krizaka.com/docs/ui/*` answer 308 to them from
+  messages (`apps/site/messages/{en,fr}.json`, checked by `krizaka-i18n check`). English under `/en`, French under `/fr`;
+  the paths above are written without their language.
+- **Addresses** live in `apps/site/lib/urls.ts` (tested). Until December 2026 English was at the root: `scripts/write-redirects.mjs`
+  runs after `next build` and gives each of those addresses a small file that leads to its `/en` page (`lib/redirects.ts`; a page
+  that leaves the site gets a line in `RETIRED`). `apps/site/tests/export/*.test.mjs` are the tests of the built export: CI runs
+  them at the end of `scripts/home-geometry.mjs`. The old `www.krizaka.com/docs/ui/*` answer 308 to them from
   krizaka.com (same map, in krizaka-com `lib/ui-redirects.ts`). The sidebar's groups and the inventory ("why is this
   component here") are `lib/ui-ia.ts` and `lib/ui-inventory.ts`, guarded by `tests/docs-ia.test.mjs`; `lib/ui-usage.json`
   is refreshed by hand (`pnpm --filter @krizaka/site ui:usage`).
@@ -155,7 +159,7 @@ The one place where these rules are written (krizaka-ts follows them the day it 
   `.github/workflows/site.yml` (the org's `pages-site.yml`: its check job builds the export on every pull request and in
   the merge queue, its deploy job publishes it from `main`). DigitalOcean App Platform (app `krizaka-ui-site`,
   `apps/site/deploy/app.yaml`) serves it until the Pages site is proven and the DNS moves. The workflows read the
-  site's address from `apps/site/lib/urls.ts` (`scripts/site-url.mjs`). No server: what needs one (redirects, a proxy)
+  site's address from `apps/site/lib/urls.ts` (`scripts/site-url.mjs`). No server: what needs one (a proxy, a header)
   does not belong here.
 - **Never an empty map**: the maps read their tiles from the CDN cross-origin; until it answers with CORS headers, a map
   example shows its photograph (`lib/map-snapshots.json`, `MapGate`) and turns live once the tiles can be read. Retake the

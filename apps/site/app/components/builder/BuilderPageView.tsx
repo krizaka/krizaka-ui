@@ -12,7 +12,7 @@ import { absoluteUrl, localePath } from "@/lib/urls";
 import { JsonLd } from "../JsonLd";
 import { BuilderDemoLoader } from "./BuilderDemoLoader";
 
-/* /builder and /fr/builder: the live demo of Krizaka UI Builder. The page's words and the way to get the package are
+/* /en/builder and /fr/builder: the live demo of Krizaka UI Builder. The page's words and the way to get the package are
    server-rendered; the editor is a lazy client chunk (BuilderDemoLoader). */
 
 export function builderMetadata(locale: Locale): Metadata {

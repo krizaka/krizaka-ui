@@ -18,7 +18,7 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   // The examples of the registries are shipped as source (.tsx) next to their compiled modules.
   transpilePackages: ["@krizaka/ui", "@krizaka/charts"],
-  // One 404 page for the two root layouts (English at /, French under /fr).
+  // One 404 page for the two root layouts (English under /en, French under /fr).
   experimental: { globalNotFound: true },
 };
 

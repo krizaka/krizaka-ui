@@ -17,7 +17,7 @@ import { usePathname } from "next/navigation";
 
 import { LOCALES } from "@/lib/locales";
 import { KRIZAKA_UI_REPO_URL } from "@/lib/site";
-import { BUILDER_PATH, localePath } from "@/lib/urls";
+import { barePath, BUILDER_PATH, localePath } from "@/lib/urls";
 
 import { useSearchContext } from "./docs/fumadocs/client";
 import { useI18n } from "./I18nProvider";
@@ -36,8 +36,8 @@ export function SiteBar({ version }: Readonly<{ version: string }>) {
   const b = t.site.bar;
   const { theme, toggleTheme } = useSiteTheme();
   const { setOpenSearch } = useSearchContext();
-  const path = (usePathname() ?? "/").replace(/^\/fr(?=\/|$)/, "") || "/";
-  // The same page in each language (English at the root, French under /fr), each named in its own language.
+  const path = barePath(usePathname() ?? "/");
+  // The same page in each language (each under its prefix), each named in its own language.
   const language = { label: b.language, current: locale, languages: LOCALES.map((code) => ({ code, name: languageNames[code] ?? code, href: localePath(code, path) })) };
 
   return (

@@ -23,11 +23,11 @@ import { PlatformsDoc } from "./PlatformsDoc";
 import { TemplatesDoc, templatesToc } from "./TemplatesDoc";
 import { TypographyDoc, typographyToc } from "./TypographyDoc";
 
-/* Every page of ui.krizaka.com, in one language: the routes (app/(en)/[[...slug]], app/(fr)/fr/[[...slug]]) only say
+/* Every page of ui.krizaka.com, in one language: the routes (app/(en)/en/(docs)/[...slug], app/(fr)/fr/(docs)/[...slug]) only say
    which language and which page. */
 
 /** Every page's slugs but the home's, for generateStaticParams (the same pages in both languages). The home has its own
-    route (app/(en)/page.tsx, HomePageView): a route ships the client code of every component its pages may render, so the
+    route (app/(en)/en/(docs)/page.tsx, HomePageView): a route ships the client code of every component its pages may render, so the
     home no longer carries the component pages' and the docs' code, nor they the home's. */
 export function docsStaticParams(locale: Locale) {
   return getSource(locale)

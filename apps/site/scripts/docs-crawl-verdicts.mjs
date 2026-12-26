@@ -128,11 +128,14 @@ export function isDeadLink(status, internal) {
   return status === 404 || status === 410;
 }
 
-/** The name of a component page (`/components/button/`, `/fr/components/button`), or null. Deeper paths are not component pages. */
+/** The language a path may start with. */
+const LANGUAGES = new Set(["en", "fr"]);
+
+/** The name of a component page (`/en/components/button/`, `/fr/components/button`), or null. Deeper paths are not component pages. */
 export function componentPageName(path) {
   if (!path.startsWith("/")) return null;
   const parts = path.split("/").slice(1);
-  if (parts[0] === "fr") parts.shift();
+  if (LANGUAGES.has(parts[0])) parts.shift();
   if (parts[0] !== "components" || !parts[1]) return null;
   const rest = parts.slice(2);
   const isPage = rest.length === 0 || (rest.length === 1 && rest[0] === "");
@@ -142,7 +145,7 @@ export function componentPageName(path) {
 export function componentOfPath(path) {
   const parts = path.split("/");
   if (parts[0] !== "" || parts.length < 2) return null;
-  const at = parts[1] === "fr" ? 2 : 1;
+  const at = LANGUAGES.has(parts[1]) ? 2 : 1;
   return parts[at] === "components" && parts[at + 1] ? parts[at + 1] : null;
 }
 
