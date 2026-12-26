@@ -1,6 +1,6 @@
 // Server-safe (the map is a client island). How to come and when (ADR-007 §3): `card` — the hours, the address and a call;
 // `map` — the place on a map (on a phone behind a button), the address under it; `split` — the hours beside the map. The
-// hours are the shop's own, the status is its own words: the section draws them, it never reads the clock.
+// areas served are said in words first, in every variant: the map only illustrates them. The hours are the shop's own, the status is its own words: the section draws them, it never reads the clock.
 import { type OpeningDay, OpeningHours, type OpeningStatus } from "@krizaka/ui/opening-hours";
 import { MapGate, type MapGateProps } from "@krizaka/ui/shop/map-gate";
 import * as React from "react";
@@ -22,13 +22,32 @@ export type VisitSectionProps = Omit<React.ComponentProps<"section">, "title"> &
   address?: string;
   /** `tel:` target and its text; `showPhone: false` of the document leaves both out. */
   phone?: { href: string; label: string };
-  /** `map` and `split`: the place. Without it these draw as a `card`. */
+  /** The names of the areas served (`Saint-Henri`): a list, always drawn, so the areas read without a map. */
+  areas?: readonly string[];
+  /** The accessible name of that list (`Areas served`). */
+  areasLabel?: string;
+  /** `map` and `split`: the place. Without it `split` draws as a `card`, and so does `map` unless it has `areas` to say. */
   map?: Omit<MapGateProps, "className">;
 };
 
+/** The areas in words: what a phone reads before, or without, the map. */
+function Areas({ areas, label }: Readonly<{ areas: readonly string[]; label?: string }>) {
+  if (areas.length === 0) {
+    return null;
+  }
+  return (
+    <ul aria-label={label} className="m-0 flex list-none flex-wrap gap-2 p-0">
+      {areas.map((name) => (
+        <li key={name} className="rounded-full bg-accent-soft px-3 py-1 text-[15px] font-semibold leading-snug text-fg-accent">{name}</li>
+      ))}
+    </ul>
+  );
+}
+
 /** Where and when: hours, address, call, and the place on a map. */
-export function VisitSection({ variant = "card", title, hours, today, status, hoursLabel, address, phone, map, className, ...props }: Readonly<VisitSectionProps>) {
-  const details = (
+export function VisitSection({ variant = "card", title, hours, today, status, hoursLabel, address, phone, areas = [], areasLabel, map, className, ...props }: Readonly<VisitSectionProps>) {
+  const places = <Areas areas={areas} label={areasLabel} />;
+  const details = (address || phone) && (
     <div className="flex flex-col gap-2 text-sm text-fg-secondary">
       {address && <p className="m-0">{address}</p>}
       {phone && (
@@ -39,24 +58,27 @@ export function VisitSection({ variant = "card", title, hours, today, status, ho
     </div>
   );
   const opening = <OpeningHours label={hoursLabel} days={hours} today={today} status={status} />;
-  const drawn: VisitVariant = map ? variant : "card";
+  const drawn: VisitVariant = map || (variant === "map" && areas.length > 0) ? variant : "card";
   return (
     <ShopSection title={title} className={className} data-variant={drawn} {...props}>
       {drawn === "card" && (
         <div className="grid max-w-xl gap-3">
+          {places}
           {opening}
           {details}
         </div>
       )}
       {drawn === "map" && (
         <div className="grid gap-3">
-          <MapGate {...map!} />
+          {places}
+          {map && <MapGate {...map} />}
           {details}
         </div>
       )}
       {drawn === "split" && (
         <div className="grid items-start gap-4 @min-[48rem]:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] @min-[48rem]:gap-8">
           <div className="grid gap-3">
+            {places}
             {opening}
             {details}
           </div>

@@ -2,7 +2,7 @@ import { ShopFrame } from "@krizaka/ui/shop";
 import { demoMap, demoSalon as shop } from "@krizaka/ui/shop/demo";
 import { VisitSection } from "@krizaka/ui/shop/visit";
 
-// Visit · card: hours, address and a call; the map shows as a still until it is asked for on a phone.
+// Visit · card: hours, address and a call; no map.
 export default function ShopVisitCard() {
   return (
     <ShopFrame>

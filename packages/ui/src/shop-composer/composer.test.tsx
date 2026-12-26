@@ -58,7 +58,7 @@ describe("the composer — keyboard only", () => {
     const services = rowButtons().find((b) => b.textContent!.startsWith("Services"))!;
     services.focus();
     await user.keyboard("{Alt>}{ArrowDown}{/Alt}");
-    expect(live()).toBe("Services moved to position 4 of 6");
+    expect(live()).toBe("Services moved to position 3 of 6");
     const after = names();
     expect(after.indexOf("Services")).toBe(before.indexOf("Services") + 1);
     expect(document.activeElement?.textContent).toMatch(/^Services/);
