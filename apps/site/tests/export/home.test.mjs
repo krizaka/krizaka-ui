@@ -31,13 +31,13 @@ test("the sections come in the order of the boards", async () => {
       const titles = await page.locator("main > header h1, main > section h2").allInnerTexts();
       assert.deepEqual(titles.map((title) => title.replace(/\s+/g, " ").trim()), [w.hero.title.join(" "), w.showcase.title, w.install.title, w.packages.title, w.rules.title, w.limits.title, w.closing.title], locale);
       assert.equal(await page.locator("main > *").count(), 7);
-      const versions = await page.locator("#packages dl dt, #packages dl dd span").allInnerTexts();
+      const versions = await page.locator('[aria-labelledby="packages"] dt, [aria-labelledby="packages"] dd span').allInnerTexts();
       for (const [at, id] of Object.keys(w.packages.rows).entries()) {
         const { name, version } = json(`../../packages/${id}/package.json`);
         assert.deepEqual(versions.slice(2 * at, 2 * at + 2), [name, w.packages.version.replace("{version}", version)], locale);
       }
-      assert.equal(await page.locator("#rules li").count(), 4);
-      assert.equal(await page.locator("#limits li").count(), 3);
+      assert.equal(await page.locator('[aria-labelledby="rules"] li').count(), 4);
+      assert.equal(await page.locator('[aria-labelledby="limits"] li').count(), 3);
       assert.equal(await page.locator("#shown ~ * .theme-light button, #shown ~ * .theme-dark button").count(), 2, "the first example is in the HTML, in both boxes");
     });
   }
