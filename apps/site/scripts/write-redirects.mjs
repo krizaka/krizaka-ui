@@ -3,7 +3,7 @@
    page a file at its three addresses, and `/` its door (lib/redirects.ts says what is in them). The feed is copied, not redirected:
    a feed reader follows no HTML. A file Next wrote is never touched. Tested by tests/redirects.test.mjs.
    Usage: node scripts/write-redirects.mjs   (from apps/site) */
-import { copyFileSync, existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -25,7 +25,8 @@ function englishPaths(out) {
 
 /** Writes the files that are not there yet, and says how many. */
 export function writeRedirects(out, retired = RETIRED) {
-  const missing = [...redirectFiles(SITE_URL, englishPaths(out), retired)].filter(([file]) => !existsSync(path.join(out, file)));
+  const pageAt = (address) => readFileSync(path.join(out, address, PAGE), "utf8");
+  const missing = [...redirectFiles(SITE_URL, englishPaths(out), pageAt, retired)].filter(([file]) => !existsSync(path.join(out, file)));
   for (const [file, html] of missing) {
     mkdirSync(path.dirname(path.join(out, file)), { recursive: true });
     writeFileSync(path.join(out, file), html);
