@@ -72,7 +72,8 @@ function Mosaic({ photos }: Readonly<{ photos: readonly ShopGalleryPhoto[] }>) {
   );
 }
 
-/** The grid follows the count: one photo is large, two stand side by side, more start with a large one on a phone when none is left alone. */
+/** The grid follows the count: one photo is large, two stand side by side, more start with a large one on a phone when none is left alone. The browser measures the column
+ * (`auto`: a third narrower beside a booking card); one that cannot takes the widest page, 72 rem. */
 function Tiles({ photos }: Readonly<{ photos: readonly ShopGalleryPhoto[] }>) {
   const columns = photos.length === 4 ? 2 : Math.min(photos.length, 3);
   return (
@@ -84,7 +85,7 @@ function Tiles({ photos }: Readonly<{ photos: readonly ShopGalleryPhoto[] }>) {
             <Photo
               photo={p.photo}
               ratio={large ? "3/2" : "1/1"}
-              sizes={`(min-width: 64rem) ${48 / columns}rem, (min-width: 40rem) ${Math.round(100 / columns)}vw, ${large ? 100 : 50}vw`}
+              sizes={`auto, (min-width: 72rem) ${72 / columns}rem, (min-width: 40rem) ${Math.round(100 / columns)}vw, ${large ? 100 : 50}vw`}
               className={columns === 1 ? "@min-[40rem]:aspect-video" : "@min-[40rem]:aspect-[4/3]"}
             />
           </li>

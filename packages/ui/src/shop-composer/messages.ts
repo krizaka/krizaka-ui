@@ -164,7 +164,7 @@ export const defaultShopComposerMessages: ShopComposerMessages = {
   publish: "Publish",
   startFrom: {
     action: "Start from",
-    what: "Choose how clients meet you. Sections the new page also has keep your words and photos; the others leave. You can undo.",
+    what: "Choose how clients meet you. Your words and photos stay in one section of each kind the new page has; the others leave. You can undo.",
     announce: "The page now follows: {name}",
     pages: {
       baseAtHome: { name: "You go to them", description: "The areas you serve and who comes, before the photos." },

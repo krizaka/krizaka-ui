@@ -9,6 +9,7 @@ import { applyCommand, type Command } from "./commands";
 import { diffPages } from "./diff";
 import { canRedo, canUndo, createHistory, HISTORY_LIMIT, redo, run, undo } from "./history";
 import { newKey } from "./keys";
+import { defaultShopComposerMessages } from "./messages";
 
 const start = (): ShopPage => structuredClone(savedSalon);
 const keys = (p: ShopPage) => p.sections.map((s) => s.key);
@@ -54,6 +55,37 @@ describe("the composer's commands", () => {
     expect(left).toEqual(["gallery", "faq"]);
     expect(JSON.stringify(next)).not.toContain("m1");
     expect(undo(run(createHistory(own), { type: "startFrom", starter: shopStarters.baseAdvice })).present).toEqual(own);
+  });
+
+  it("starts from another order: of two sections of one type, the shown one stays with its title and photo, never the hidden one (krizaka-internal#8243)", () => {
+    const page = start();
+    const own: ShopPage = {
+      ...page,
+      sections: [
+        page.sections[0]!,
+        { key: "s_hours", type: "visit", variant: "card", settings: { showPhone: false }, disabled: true },
+        { key: "s_zones", type: "visit", variant: "map", settings: { showPhone: false }, text: { title: { fr: "Où je viens" } } },
+        { key: "s_gallery", type: "gallery", variant: "grid", settings: { source: "all", texture: "plaster" }, disabled: true },
+        { key: "s_wall", type: "gallery", variant: "wall", settings: { source: "pick", texture: "plaster" }, blocks: [{ key: "b_1", type: "photo", settings: { mediaId: "m1" } }] },
+      ],
+    };
+    const from = (page_: ShopPage) => applyCommand(page_, { type: "startFrom", starter: shopStarters.baseStudio }).sections;
+    const kept = (type: string) => from(own).filter((s) => s.type === type);
+    expect(kept("visit")).toEqual([expect.objectContaining({ variant: "split", text: { title: { fr: "Où je viens" } } })]);
+    expect(kept("gallery")).toEqual([expect.objectContaining({ variant: "tiles", blocks: [expect.objectContaining({ settings: { mediaId: "m1" } })] })]);
+    expect(from(own).filter((s) => s.disabled)).toEqual([]);
+    // Hidden on purpose, and the only one of its type: still hidden.
+    const hidden = { ...own, sections: own.sections.filter((s) => s.key !== "s_wall") };
+    expect(from(hidden).filter((s) => s.disabled).map((s) => s.type)).toEqual(["gallery"]);
+  });
+
+  it("starts from another order: of two shown galleries the first stays, the other leaves, as the dialog says (krizaka-internal#8243)", () => {
+    const gallery = (key: string, mediaId: string): ShopPage["sections"][number] => ({ key, type: "gallery", variant: "wall", settings: { source: "pick", texture: "plaster" }, blocks: [{ key: `b_${mediaId}`, type: "photo", settings: { mediaId } }] });
+    const next = applyCommand({ ...start(), sections: [start().sections[0]!, gallery("s_1", "m1"), gallery("s_2", "m2")] }, { type: "startFrom", starter: shopStarters.baseStudio });
+    expect(next.sections.filter((s) => s.type === "gallery")).toHaveLength(1);
+    expect(JSON.stringify(next)).toContain("m1");
+    expect(JSON.stringify(next)).not.toContain("m2");
+    expect(defaultShopComposerMessages.startFrom!.what).toContain("one section of each kind");
   });
 
   it("starts from another order: the closing call keeps its own title, the phone bar takes none, a strip does not replace a call (krizaka-internal#8243)", () => {

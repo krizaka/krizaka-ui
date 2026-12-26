@@ -706,13 +706,13 @@ describe("the base page's cards (krizaka-internal#8243)", () => {
     expect(tiles(0).innerHTML).toBe("");
   });
 
-  it("gallery · tiles asks for a photo as wide as its column: one, two or three to a row", () => {
+  it("gallery · tiles asks for a photo as wide as its column: the browser measures it, or takes it from the widest page: one, two or three to a row", () => {
     const wide = (n: number) => photos(n).map((p) => ({ ...p, photo: { ...p.photo, srcSet: `${p.photo.src} 800w` } }));
     const sizes = (n: number) => [...new Set([...render(<GallerySection variant="tiles" title="Photos" label="Photos" photos={wide(n)} />).container.querySelectorAll("img")].map((img) => img.getAttribute("sizes")))];
-    expect(sizes(1)).toEqual(["(min-width: 64rem) 48rem, (min-width: 40rem) 100vw, 100vw"]);
-    expect(sizes(2)).toEqual(["(min-width: 64rem) 24rem, (min-width: 40rem) 50vw, 50vw"]);
+    expect(sizes(1)).toEqual(["auto, (min-width: 72rem) 72rem, (min-width: 40rem) 100vw, 100vw"]);
+    expect(sizes(2)).toEqual(["auto, (min-width: 72rem) 36rem, (min-width: 40rem) 50vw, 50vw"]);
     expect(sizes(4)).toEqual(sizes(2));
-    expect(sizes(3)).toEqual(["(min-width: 64rem) 16rem, (min-width: 40rem) 33vw, 100vw", "(min-width: 64rem) 16rem, (min-width: 40rem) 33vw, 50vw"]);
+    expect(sizes(3)).toEqual(["auto, (min-width: 72rem) 24rem, (min-width: 40rem) 33vw, 100vw", "auto, (min-width: 72rem) 24rem, (min-width: 40rem) 33vw, 50vw"]);
   });
 
   it.each(["mosaic", "filmstrip", "wall", "grid", "tiles"] as const)("gallery · %s: with no photo no empty section is drawn", (variant) => {
@@ -746,6 +746,8 @@ describe("the base page's cards (krizaka-internal#8243)", () => {
     const replies = [...container.querySelectorAll(".kz-review-reply")];
     expect(replies.map((el) => el.textContent)).toEqual(["The shop's answer · MaudeThank you!"]);
     expect(replies[0]!.closest("figure")).toBeNull();
+    // The client's own line breaks, as `summary-cards` keeps them.
+    expect(container.querySelector("blockquote")!.classList.contains("whitespace-pre-wrap")).toBe(true);
     expect(replies[0]!.parentElement!.textContent).toContain(reviewList[0]!.text);
     expect(await axeViolations(container)).toEqual([]);
   });

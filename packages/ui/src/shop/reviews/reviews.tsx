@@ -19,7 +19,7 @@ export type ReviewsSectionProps = Omit<React.ComponentProps<"section">, "title">
   title: React.ReactNode;
   /** The score and its distribution, with the words that name them (the stamp's, the count's, the meters'). */
   summary: Omit<ReviewSummaryProps, "minCount" | "className" | "style">;
-  /** The reviews the host chose (`best` or `latest`), in order: two or three are drawn. */
+  /** The reviews the host chose (`best` or `latest`), in order: two or three are drawn. `cards` does not draw the `date`. */
   reviews: readonly ShopReview[];
   /** How many reviews are drawn beside the stamp. @default 2 */
   count?: 1 | 2 | 3;
@@ -34,7 +34,7 @@ function ReviewWords({ review: r }: Readonly<{ review: ShopReview }>) {
   return (
     <div className="flex flex-col gap-3 rounded-xl border border-border-default bg-surface-1 p-4 shadow-raised wrap-anywhere">
       <figure className="m-0 grid grow content-between gap-3">
-        <blockquote className="m-0 text-base leading-normal text-fg">{r.text}</blockquote>
+        <blockquote className="m-0 whitespace-pre-wrap text-base leading-normal text-fg">{r.text}</blockquote>
         <figcaption className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-fg-secondary">
           <span className="inline-flex gap-px text-fg-warning">
             {STARS.slice(0, Math.round(r.rating)).map((n) => <StarGlyph key={n} className="h-3.5 w-3.5" />)}
