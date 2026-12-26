@@ -70,8 +70,10 @@ test("the sitemap lists the pages, not the redirects", () => {
 test("the language switch keeps the page", async () => {
   const page = await visit({ viewport: { width: 1280, height: 900 } });
   await page.goto(`${BASE}/en/components/button/`);
+  const bar = page.locator(".kz-site-bar");
   for (const [name, path, lang] of [[/français/i, "/fr/components/button/", "fr"], [/english/i, "/en/components/button/", "en"]]) {
-    await page.locator(".kz-site-bar").getByRole("link", { name }).first().click();
+    await bar.getByRole("button", { name: /^lang/i }).click();
+    await bar.getByRole("link", { name }).click();
     assert.equal(await addressOnce(page, path), path);
     assert.equal(await page.locator("html").getAttribute("lang"), lang);
   }
