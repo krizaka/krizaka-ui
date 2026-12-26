@@ -100,12 +100,11 @@ test("a field missing in a nested block is listed with the nested path", () => {
 // The page's surroundings: listed, lazy, nothing stored.
 const source = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
 
-test("the sitemap, the llms.txt, the search and the home list /builder", () => {
+test("the sitemap, the llms.txt and the search list /builder", () => {
   assert.match(source("app/sitemap.ts"), /"\/builder"/);
   assert.match(source("lib/llms.ts"), /\/builder/);
   assert.match(source("lib/urls.ts"), /BUILDER_PATH = "\/builder"/);
   assert.match(source("lib/search-index.ts"), /page\(BUILDER_PATH, builder\)/);
-  assert.match(source("app/components/landing/Landing.tsx"), /localePath\(locale, BUILDER_PATH\)/);
 });
 
 test("the editor is a lazy, client-only chunk: no server module imports it", () => {

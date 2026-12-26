@@ -66,11 +66,11 @@ for (const theme of ["dark", "light"]) {
           }
         }
         for (const pre of document.querySelectorAll("main pre")) {
-          if (pre.closest(".kz-preview-stage, .kz-land-stage, .kz-catalog-live")) continue;
+          if (pre.closest(".kz-preview-stage, .kz-catalog-live")) continue;
           if (pre.scrollWidth > pre.clientWidth + 1) issues.push(`a line of code cut at the edge of its block: ${pre.textContent.trim().slice(0, 40)}`);
         }
         // Text hidden under an overlay: a copy button (or any absolutely placed control) over the lines of its code block.
-        const blocks = new Set([...document.querySelectorAll("main pre")].filter((pre) => !pre.closest(".kz-preview-stage, .kz-land-stage, .kz-catalog-live")).map((pre) => pre.closest("figure") ?? pre.parentElement));
+        const blocks = new Set([...document.querySelectorAll("main pre")].filter((pre) => !pre.closest(".kz-preview-stage, .kz-catalog-live")).map((pre) => pre.closest("figure") ?? pre.parentElement));
         for (const block of blocks) {
           const overlays = [...block.querySelectorAll("button, [role=button]")]
             .filter((b) => ["absolute", "fixed", "sticky"].includes(getComputedStyle(b.closest("[class*=absolute]") ?? b).position))
@@ -92,7 +92,7 @@ for (const theme of ["dark", "light"]) {
           }
           if (hidden) issues.push(`text hidden under an overlay in a code block: ${hidden}`);
         }
-        for (const stage of document.querySelectorAll(".kz-preview-stage, .kz-land-stage, .kz-catalog-live")) {
+        for (const stage of document.querySelectorAll(".kz-preview-stage, .kz-catalog-live")) {
           if (getComputedStyle(stage).overflowX === "visible" && stage.scrollWidth > stage.clientWidth + 1) issues.push(`an example wider than its frame (${stage.scrollWidth} > ${stage.clientWidth})`);
         }
         for (const canvas of document.querySelectorAll("canvas")) {
@@ -112,7 +112,7 @@ for (const theme of ["dark", "light"]) {
         if (home) {
           for (const el of document.querySelectorAll("main *")) {
             const o = getComputedStyle(el).overflowX;
-            if ((o === "auto" || o === "scroll") && el.scrollWidth > el.clientWidth + 1 && !el.closest("pre, figure.shiki, [data-rehype-pretty-code-figure], .kz-land-install")) {
+            if ((o === "auto" || o === "scroll") && el.scrollWidth > el.clientWidth + 1 && !el.closest("pre, figure.shiki, [data-rehype-pretty-code-figure]")) {
               issues.push(`a sideways scroller on the home: <${el.tagName.toLowerCase()} class="${String(el.className).slice(0, 60)}">`);
             }
           }

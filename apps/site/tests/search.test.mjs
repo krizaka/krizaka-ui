@@ -6,7 +6,6 @@ import { test } from "node:test";
 
 import { ALIASES, componentSearchContents, tokenSearchContents } from "../lib/search-extra.ts";
 import { foundPages, namesWith } from "../lib/search-results.ts";
-import { SHOWN_COMPONENTS } from "../lib/shown-components.ts";
 
 const registry = (name) => JSON.parse(readFileSync(new URL(`../node_modules/@krizaka/ui/registry/${name}.json`, import.meta.url), "utf8"));
 const index = JSON.parse(readFileSync(new URL("../node_modules/@krizaka/ui/registry/index.json", import.meta.url), "utf8"));
@@ -41,11 +40,6 @@ test("the tokens page is searchable by every --kz-* name", async () => {
   assert.match(text, /--kz-accent-text/);
 });
 
-test("the empty search proposes the 28 components this site is made of, each in the registry", () => {
-  const names = new Set(index.items.map((item) => item.name));
-  assert.equal(new Set(SHOWN_COMPONENTS).size, 28);
-  for (const name of SHOWN_COMPONENTS) assert.ok(names.has(name), `${name} is not a component`);
-});
 
 const text = (value) => ({ type: "root", children: [{ type: "element", tagName: "p", properties: {}, children: [{ type: "text", value }] }] });
 const found = (type, url, value) => ({ type, id: url, url, content: value, hastContent: text(value) });

@@ -26,7 +26,7 @@ test("one file of the site assembles the footer, from the library's block and fo
 });
 
 test("each kind of page ends with the footer, once", () => {
-  for (const shell of ["app/components/docs/DocsShell.tsx", "app/components/WorkspaceShell.tsx", "app/global-not-found.tsx"]) assert.equal(read(shell).match(/<SiteFooterView\b/g)?.length, 1, shell);
+  for (const shell of ["app/components/docs/DocsShell.tsx", "app/components/WorkspaceShell.tsx", "app/components/PageShell.tsx", "app/global-not-found.tsx"]) assert.equal(read(shell).match(/<SiteFooterView\b/g)?.length, 1, shell);
 });
 
 test("the footer's content is the org's: no family name, link, account or legal line typed in the site", () => {

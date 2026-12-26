@@ -15,11 +15,12 @@ test("the limits of the issue: 320 px at 1440, 780 px at 360, a 720 px preview, 
   assert.deepEqual(LIMITS, { 1440: { editorTop: 320, previewWidth: 720 }, 360: { editorTop: 780 }, tabStops: 10 });
 });
 
-test("the builder lives in the workspace group, every other page in the docs group, in both languages", () => {
+test("the builder lives in the workspace group, the home in its own, every other page in the docs group, in both languages", () => {
   for (const root of ["app/(en)/en", "app/(fr)/fr"]) {
     assert.ok(exists(`${root}/(workspace)/builder/page.tsx`), `${root}: builder`);
     assert.ok(!exists(`${root}/builder`), `${root}: no builder left outside the group`);
-    assert.ok(exists(`${root}/(docs)/layout.tsx`) && exists(`${root}/(docs)/[...slug]/page.tsx`) && exists(`${root}/(docs)/page.tsx`), `${root}: docs`);
+    assert.ok(exists(`${root}/(docs)/layout.tsx`) && exists(`${root}/(docs)/[...slug]/page.tsx`), `${root}: docs`);
+    assert.ok(exists(`${root}/(home)/layout.tsx`) && exists(`${root}/(home)/page.tsx`), `${root}: the home, without a docs menu`);
     assert.match(source(`${root}/(workspace)/layout.tsx`), /<WorkspaceShell locale="(en|fr)">/);
     assert.match(source(`${root}/(docs)/layout.tsx`), /<DocsShell locale="(en|fr)">/);
   }

@@ -21,9 +21,9 @@ function blockOf(sheet, head) {
 }
 
 test("an inside link changes the page through one transition: the page, never the menu, the bar or the footer", () => {
-  // One per kind of page: the docs (inside Fumadocs' layout, so its menu keeps its scroll) and the workspace.
+  // One per kind of page: the docs (inside Fumadocs' layout, so its menu keeps its scroll), the workspace and the home.
   assert.match(read("app/components/docs/DocsShell.tsx"), /<DocsLayout[\s\S]*>\s*<RoutePageTransition>\{children\}<\/RoutePageTransition>\s*<\/DocsLayout>/);
-  assert.match(read("app/components/WorkspaceShell.tsx"), /<SiteBar [^>]*\/>\s*<RoutePageTransition>\{children\}<\/RoutePageTransition>/);
+  for (const shell of ["WorkspaceShell", "PageShell"]) assert.match(read(`app/components/${shell}.tsx`), /<SiteBar [^>]*\/>\s*<RoutePageTransition>\{children\}<\/RoutePageTransition>/, shell);
   assert.doesNotMatch(read("app/components/SiteRoot.tsx"), /PageTransition/, "a page never fades twice");
   // Keyed by the address: a section of the same page, a filter, never fades the page.
   const wrapper = read("app/components/RoutePageTransition.tsx");

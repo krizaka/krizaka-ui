@@ -873,42 +873,87 @@
       "liveFiles": "{count} files import it"
     }
   },
-  "landing": {
-    "getStarted": "Get started",
-    "builderBefore": "Or try the components live in the",
-    "builderLink": "UI Builder",
-    "title": "The components behind every Krizaka product.",
-    "lead": "{count} components for React and React Native, with the tokens, faces and icons they wear. Open source.",
-    "install": "Install",
-    "copy": "Copy",
-    "copied": "Copied",
-    "search": {
-      "placeholder": "Search a component, a token, a guide…"
+  "home": {
+    "hero": {
+      "title": [
+        "The components behind",
+        "every Krizaka product."
+      ],
+      "lead": "Components for React and React Native, with the tokens, faces and icons they wear.",
+      "state": [
+        "In development, open source under the {licence} licence.",
+        "A beta component may change at a minor version."
+      ],
+      "action": "Install Krizaka UI"
+    },
+    "showcase": {
+      "title": "Components rendered by this page",
+      "label": "Component shown",
+      "light": "Light",
+      "dark": "Dark",
+      "live": "{title}, example “{example}”, rendered live",
+      "caption": "The example “{example}” of the @krizaka/ui {version} registry, rendered twice by the same code.",
+      "code": "The code of the example",
+      "copy": "Copy",
+      "copied": "Copied",
+      "lines": {
+        "button": "The action of a view. The wait, the success and the failure are drawn and announced.",
+        "tabs": "The sections of one page, one at a time.",
+        "code-block": "A code sample: its file, its lines set apart, a button to copy it.",
+        "alert": "A message in the flow of the page: a tone, a title, a text."
+      }
+    },
+    "install": {
+      "title": "Three packages and Tailwind.",
+      "lead": "A web app needs three packages and Tailwind; a React Native app needs two. Every component has its own entry point: an app ships only what it imports.",
+      "platform": "Platform",
+      "web": "Web",
+      "native": "React Native",
+      "terminal": "Terminal",
+      "styles": "The stylesheet, once:",
+      "more": "Read the installation guide"
     },
     "packages": {
-      "title": "Where the pieces live",
-      "source": "Source and release notes on GitHub",
-      "weekly": "{count} / week on npm"
+      "title": "Where the pieces live.",
+      "lead": "The packages are on npm, under @krizaka/. Each has its own version.",
+      "label": "The packages of Krizaka UI",
+      "version": "version {version}",
+      "rows": {
+        "ui": "The Krizaka front-end platform’s components",
+        "tokens": "The Krizaka semantic design tokens (--kz-*) and the brand themes",
+        "tailwind": "The Krizaka Tailwind CSS v4 preset",
+        "fonts": "The Krizaka typefaces, self-hosted",
+        "icons": "The Krizaka signature icons",
+        "charts": "Krizaka’s data visualisation",
+        "intl": "Money, numbers, dates and plurals formatted the same way in every Krizaka product",
+        "i18n": "The i18n engine of every Krizaka app",
+        "query": "Server state for every Krizaka app",
+        "realtime": "Realtime for Node apps behind one interface",
+        "push": "Mobile push without an SDK",
+        "app-config": "App version compatibility for Krizaka apps and backends"
+      }
     },
-    "family": {
-      "title": "The rest of the family"
+    "rules": {
+      "title": "What holds for every component.",
+      "rows": [
+        "Its page is generated from its code: its meta.ts, its examples and its types.",
+        "Every example is a story, tested in both themes.",
+        "It reads its colours from the --kz-* tokens: none is hard-coded.",
+        "Stable, its API changes only at a major version. Beta, it may still change at a minor version."
+      ]
     },
-    "sheet": {
-      "title": "Plate I · The kit, as drawn",
-      "subtitle": "real components, in this page’s theme",
-      "figure": "fig.",
-      "button": "Button, primary",
-      "buttonLabel": "Get started",
-      "field": "Field, with its hint",
-      "fieldLabel": "Email",
-      "fieldPlaceholder": "you@example.com",
-      "fieldHint": "We never share it.",
-      "badge": "Badge, status and news",
-      "badgeStable": "Stable",
-      "badgeNew": "New",
-      "card": "Card, one surface",
-      "cardTitle": "Spring invoice",
-      "cardText": "Paid, sent to the accountant."
+    "limits": {
+      "title": "What this site does not show.",
+      "rows": [
+        "The catalogue shows the {count} components our sites and our home pages use. The package holds others.",
+        "The documentation of a component exists in English only: the French site shows it in English.",
+        "A React Native component has no live preview on the web: its page shows the capture of its story."
+      ]
+    },
+    "closing": {
+      "title": "The packages, the stylesheet, the first component.",
+      "lead": "The installation fits on one page, for Next.js, Vite or Expo.",
+      "components": "See the components"
     }
   }
 }
