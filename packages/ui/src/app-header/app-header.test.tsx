@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import type * as React from "react";
 
 import FamilyExample from "../../registry/examples/app-header/family";
@@ -75,12 +75,31 @@ describe("AppHeader — the family's slots (#640)", () => {
     expect(container.querySelectorAll(".ml-auto > *")).toHaveLength(1);
   });
 
-  it("keeps the controls whole at 360 px: the name truncates, the controls never shrink", () => {
+  // happy-dom draws nothing: the widths are measured by the stories of AppFrame at 360 and 390 px.
+  it("the mark stands alone when the name has no room, and the link still says the name", () => {
+    render(<AppHeader name="Folioviv" mark={<i>M</i>} href="/" />);
+    const home = screen.getByRole("link", { name: /Folioviv/ });
+    const room = within(home).getByText("Folioviv").parentElement!;
+    // One line of a wrapping row: a name that does not fit falls to the second line, which is not shown.
+    expect(room.className).toMatch(/\bflex-wrap\b/);
+    expect(room.className).toMatch(/\boverflow-hidden\b/);
+    expect(room.className).toContain("before:");
+    expect(home.querySelector("[aria-hidden]")).toBeNull();
+  });
+
+  it("a name with no mark beside it is never absent: it truncates", () => {
     render(<AppHeader name="A very long product name for a phone" account={<button type="button">Account</button>} />);
-    const banner = screen.getByRole("banner");
-    expect(banner.querySelector(".truncate")?.textContent).toContain("A very long");
-    expect(banner.querySelector(".ml-auto")!.className).toContain("shrink-0");
-    expect(banner.querySelector("a, div")!.className).toContain("min-w-0");
+    const word = screen.getByText(/A very long/);
+    expect(word.className).toContain("truncate");
+    expect(word.parentElement!.className).not.toContain("before:");
+  });
+
+  it("only the primary action may shrink among the controls, and only when it is words alone", () => {
+    render(<AppHeader name="Verikora" primary={<button type="button">Check a document</button>} account={<button type="button">Account</button>} />);
+    const slot = screen.getByRole("button", { name: "Check a document" }).parentElement!;
+    expect(slot.dataset.slot).toBe("primary");
+    expect(slot.className).toMatch(/\bmin-w-8\b/);
+    expect(slot.className).toContain("[&>:not(:has(*))]:truncate");
   });
 
   it("composes the family's bar with no axe violation", async () => {

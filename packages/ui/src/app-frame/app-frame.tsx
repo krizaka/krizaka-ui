@@ -64,7 +64,7 @@ export interface AppFrameProps {
   currentId?: string;
   /** Who is signed in, the places under their avatar and Sign out. */
   account: AppFrameAccount;
-  /** The one primary action of the app (« Check a document »). */
+  /** The one primary action of the app (« Check a document »): one short word or an icon on a phone, where longer words end in an ellipsis. */
   primary?: React.ReactNode;
   /** The search (⌘K): opens the app's command palette. */
   search?: { label: string; onOpen: () => void };
@@ -103,7 +103,7 @@ export interface AppFrameProps {
 const TOUCH = {
   item: "md:h-11",
   mark: "flex min-h-11 min-w-11 items-center justify-center",
-  home: "min-h-11",
+  home: "min-h-11 min-w-11",
   search: "h-11 w-11",
   help: "h-11 min-w-11",
   account: "min-h-11 min-w-11",

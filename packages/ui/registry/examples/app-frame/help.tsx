@@ -1,7 +1,7 @@
 "use client";
 
 import { ProductLogo } from "@krizaka/ui";
-import { AppFrame } from "@krizaka/ui/app-frame";
+import { AppFrame, type AppFrameProps } from "@krizaka/ui/app-frame";
 import { Badge } from "@krizaka/ui/badge";
 import { Button } from "@krizaka/ui/button";
 
@@ -12,7 +12,7 @@ const icon = (d: string) => (
 );
 
 // One address, `help`: « ? » in the top bar at every width (« ? Aide » from 1024 px) and the same link in the account menu.
-export default function AppFrameHelp() {
+export default function AppFrameHelp(props: Readonly<Partial<AppFrameProps>>) {
   return (
     <AppFrame
       name="Folioviv"
@@ -32,6 +32,7 @@ export default function AppFrameHelp() {
       account={{ name: "Nadia", email: "nadia@example.com", links: { settings: { href: "#settings" } }, onSignOut: () => {} }}
       theme={false}
       touchTargets
+      {...props}
     >
       <main id="content" tabIndex={-1} className="p-4 text-sm text-fg-secondary md:p-6">Les réservations du jour.</main>
     </AppFrame>
