@@ -1,3 +1,6 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import { describe, expect, it } from "vitest";
 
 import { ENDS, HORIZONTAL, nextIndex, VERTICAL } from "./roving";
@@ -63,5 +66,18 @@ describe("nextIndex", () => {
     expect(nextIndex("ArrowUp", 0, 1, both)).toBe(0);
     expect(nextIndex("Home", 0, 1, both)).toBe(0);
     expect(nextIndex("End", 0, 1, both)).toBe(0);
+  });
+});
+
+describe("the lists of the library", () => {
+  it("none defines its own function that moves the focus", () => {
+    const root = import.meta.dirname;
+    const files = readdirSync(root, { recursive: true, encoding: "utf8" }).filter((file) => /\.tsx?$/.test(file) && file !== "roving.test.ts");
+    expect(files.length).toBeGreaterThan(100);
+    const own = files.filter((file) => {
+      const source = readFileSync(join(root, file), "utf8");
+      return source.includes("function moveFocus") || source.includes("focusTarget");
+    });
+    expect(own).toEqual([]);
   });
 });
