@@ -30,7 +30,7 @@
 
 - `MotionObserver`: an element revealed on scroll stays visible when its component renders again with other classes. It gets the attribute `data-revealed`, which React does not write over, and still gets the class `kz-in`, for a page that draws with it.
 
-- [#1228](https://github.com/krizaka/krizaka-ui/pull/1228) [`6f9d8c6`](https://github.com/krizaka/krizaka-ui/commit/6f9d8c654a2221d6b07d82e7d1df605e6ca73ca1) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - The arrows move the focus along `SlotPicker`, `RailNav`, `ChipRow`, `ChoiceGrid` and `StepShowcase` by one internal rule (`roving.ts`): the same keys, ends and items as before.
+- [#1228](https://github.com/krizaka/krizaka-ui/pull/1228) [`6f9d8c6`](https://github.com/krizaka/krizaka-ui/commit/6f9d8c654a2221d6b07d82e7d1df605e6ca73ca1) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - The arrows move the focus along `SlotPicker`, `RailNav`, `ChipRow`, `ChoiceGrid` and `StepShowcase` by one internal rule (`roving.ts`): the same keys, ends and items as before. A chip and a time hear their own keys: a `linkAs` of `SlotPicker` passes on the `onKeyDown` it receives, as a router's link does.
   
   Fixed: in an open `LanguageSwitch`, ↑ from the button goes to the last language, as the ARIA menu button pattern describes; it used to skip it.
 - Updated dependencies [`9d9fe68`]:
