@@ -6,8 +6,8 @@ import { absoluteUrl } from "@/lib/urls";
 type Locale = "fr" | "en";
 
 /**
- * Self-referential canonical + hreflang alternates for one page of ui.krizaka.com: English at the path, French under
- * /fr, `x-default` → English. `path` has no locale ("/" for the home, else "/components/button").
+ * Self-referential canonical + hreflang alternates for one page of ui.krizaka.com: each under its language,
+ * `x-default` → the English page (never `/`, which is a door and not a page). `path` has no locale ("/" for the home, else "/components/button").
  */
 export function buildAlternates(locale: Locale, path: string): NonNullable<Metadata["alternates"]> {
   return {

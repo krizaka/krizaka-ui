@@ -12,7 +12,8 @@
      /platforms                 web · mobile · desktop: the parity matrix, how to install each
      /mobile                    the React Native parity: what differs from the web
 
-   English has no prefix; French is the same address under /fr (/fr/components/button).
+   Each page lives under its language: /en/components/button, /fr/components/button. The addresses above, without a language, were the
+   English ones until krizaka-internal#8111: each still leads to its /en page, `/` to the reader's language (lib/redirects.ts).
 
    The documentation used to live on www.krizaka.com/docs/ui (and /{en,fr}/docs/ui/…): `pathOfLegacySlug` maps every
    old address to its new one. krizaka.com answers its old URLs with a 308 to that address (the same rule, copied in
@@ -53,10 +54,14 @@ export function pathOfLegacySlug(slug: string): string {
   return `/components/${clean}`;
 }
 
-/** A path of the site in a locale: English unprefixed, French under /fr. */
+/** A path of the site in a locale: /en/… or /fr/…, the home included. */
 export function localePath(locale: string, path: string): string {
-  const p = path === "/" ? "" : path;
-  return locale === "fr" ? `/fr${p}` : p || "/";
+  return `/${locale === "fr" ? "fr" : "en"}${path === "/" ? "" : path}`;
+}
+
+/** The path without its language, as `localePath` takes it: `/en/components/button` → `/components/button`. */
+export function barePath(path: string): string {
+  return path.replace(/^\/(?:en|fr)(?=\/|$)/, "") || "/";
 }
 
 /**

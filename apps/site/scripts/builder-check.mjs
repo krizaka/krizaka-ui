@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* The live demo at /builder, driven in a real browser (Playwright), in English and French, dark and light, at 1440 and 360 px:
+/* The live demo at /en/builder and /fr/builder, driven in a real browser (Playwright), in English and French, dark and light, at 1440 and 360 px:
    - the editor loads and draws the starter page; one verdict says what the JSON shown is (valid · refused, as expected);
    - the French switch shows the French words, clearing a text lists it in a sentence that names the block and the field;
    - each of the three attacks is refused with a sentence, the raw code and path in a collapsible block;
@@ -30,7 +30,7 @@ const axeSource = readFileSync(flag("--axe", "") || require.resolve("axe-core/ax
 
 const WORDS = {
   en: {
-    path: "/builder/",
+    path: "/en/builder/",
     title: "Your dog’s walk, on time.",
     missing: "Missing translations",
     valid: /Valid · 4 blocks/,
@@ -131,7 +131,7 @@ for (const [locale, w] of Object.entries(WORDS)) {
         const limit = LIMITS[width];
         if (f.docsMenu) problems.push(`${tag}: the docs menu is on the page`);
         if (f.back?.text !== "← Documentation" && f.back?.text !== "Documentation") problems.push(`${tag}: no « Documentation » link (${JSON.stringify(f.back)})`);
-        if (f.back && f.back.href.replace(/\/$/, "") !== (locale === "fr" ? "/fr" : "")) problems.push(`${tag}: the Documentation link leads to ${f.back.href}`);
+        if (f.back && f.back.href.replace(/\/$/, "") !== `/${locale}`) problems.push(`${tag}: the Documentation link leads to ${f.back.href}`);
         if (!/Young Serif/.test(f.title?.family ?? "") || f.title.weight > 400) problems.push(`${tag}: the title is ${JSON.stringify(f.title)}, not Young Serif at one weight`);
         if (f.editorTop > limit.editorTop) problems.push(`${tag}: the editor starts ${f.editorTop} px from the top (limit ${limit.editorTop})`);
         if (Math.abs(f.editorWidth - (f.innerWidth - 2 * f.gutter)) > 1) problems.push(`${tag}: the editor is ${f.editorWidth} px wide in a ${f.innerWidth} px window with ${f.gutter} px gutters`);
