@@ -1,5 +1,21 @@
 # @krizaka/ui
 
+## 5.14.0
+
+### Minor Changes
+
+- [#1220](https://github.com/krizaka/krizaka-ui/pull/1220) [`9f02bb8`](https://github.com/krizaka/krizaka-ui/commit/9f02bb8041b15e30bf1d9f8f332cff8e8dab212a) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - `AppFrame` takes `help={{ href }}`: « ? » in the top bar at every width (« ? Help » from 1024 px) and the same link in the account menu, both named « Help (new tab) » / « Aide (nouvel onglet) ». Without it, nothing changes. The shared words gain `help` and `newTab`.
+  
+  `AppHeader` (and `AppFrame`): on a phone the product's name is whole or absent, never cut; with no room for it the mark stands alone and the link still says the name. A primary action of words alone ends in an ellipsis instead of pushing the account off the screen. A header that fits does not move.
+
+- [#1215](https://github.com/krizaka/krizaka-ui/pull/1215) [`4de51bb`](https://github.com/krizaka/krizaka-ui/commit/4de51bb2ccde7add98d436e32cad79a080614fa8) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - The shop page reads whole on a phone. `services · menu`: a name wraps and is never cut, the duration and the description have their own lines, the rows sit on a card and each row is one link (« Choose Short cut »). `booking · sticky` takes `nextTime` and `nextTimeLabel` and says them at the left of its action (`StickyAction` draws its `summary` in `phone` mode too); `booking · strip` with no time and no `emptyLabel` draws nothing. `VisitSection` takes `areas` (and `areasLabel`): the areas served as a list, in every variant. `MapGate`: on a phone, one button and no map file requested until it is pressed, then the map opens under it and takes the focus; from 40 rem the map is 300 px high at most and loads when it nears the screen; its frame shows the focus ring, and a map file that cannot be downloaded leaves the page and the button in place, to be asked for again. `Map`: the zoom buttons are 44 px. `OpeningHours` says « Closed » once. The starters put the services second.
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @krizaka/tailwind@5.14.0
+  - @krizaka/tokens@5.14.0
+
 ## 5.13.0
 
 ### Minor Changes
