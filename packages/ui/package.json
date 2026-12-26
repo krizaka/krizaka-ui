@@ -1930,7 +1930,7 @@
     {
       "name": "./language-switch/server",
       "path": "dist/language-switch/server.js",
-      "limit": "1 kB",
+      "limit": "0.6 kB",
       "gzip": true
     },
     {
@@ -3289,7 +3289,7 @@
     {
       "name": "./app-frame",
       "path": "dist/app-frame.js",
-      "limit": "2.3 kB",
+      "limit": "2.7 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",

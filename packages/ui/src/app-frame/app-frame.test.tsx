@@ -1,8 +1,9 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import AdminExample from "../../registry/examples/app-frame/admin";
 import AppExample from "../../registry/examples/app-frame/app";
+import HelpExample from "../../registry/examples/app-frame/help";
 import TouchExample from "../../registry/examples/app-frame/touch";
 import { axeViolations } from "../test/axe";
 import { ThemeProvider } from "../theme";
@@ -32,7 +33,7 @@ describe("the frame's rules", () => {
     expect(orderAccountLinks({ billing: "b", profile: "p" }).map((l) => l.id)).toEqual(["profile", "billing"]);
     expect(orderAccountLinks(links, true).map((l) => l.id)).toEqual(["profile", "settings"]);
     expect(orderAccountLinks(undefined)).toEqual([]);
-    expect(ACCOUNT_MENU_ORDER).toEqual(["identity", "profile", "settings", "billing", "administration", "language", "theme", "signOut"]);
+    expect(ACCOUNT_MENU_ORDER).toEqual(["identity", "profile", "settings", "billing", "administration", "language", "theme", "help", "signOut"]);
   });
 
   it("reports a place on both, a duplicate and a tab bar that is too full", () => {
@@ -63,15 +64,14 @@ describe("the shared vocabulary", () => {
   });
 });
 
-function Frame({ admin = false, billing = true, language = true, linkAs, touchTargets }: { admin?: boolean; billing?: boolean; language?: boolean } & Pick<React.ComponentProps<typeof AppFrame>, "linkAs" | "touchTargets">) {
+function Frame({ admin = false, billing = true, language = true, ...frame }: { admin?: boolean; billing?: boolean; language?: boolean } & Pick<React.ComponentProps<typeof AppFrame>, "help" | "linkAs" | "locale" | "touchTargets">) {
   return (
     <ThemeProvider>
       <AppFrame
         name="Verikora"
         mark="M"
         homeHref="/app"
-        linkAs={linkAs}
-        touchTargets={touchTargets}
+        {...frame}
         variant={admin ? "admin" : "app"}
         sections={sections}
         currentId="home"
@@ -177,6 +177,53 @@ describe("touchTargets", () => {
 
   it("has no accessibility violation", async () => {
     const { container } = render(<TouchExample />);
+    expect(await axeViolations(container)).toEqual([]);
+  });
+});
+
+describe("help", () => {
+  const HELP = "https://docs.example.com";
+  const header = () => within(screen.getByRole("banner"));
+  const openMenu = async (account = "Account") => {
+    await userEvent.setup().click(screen.getByRole("button", { name: account }));
+    return within(screen.getByRole("menu"));
+  };
+
+  it("the help entry is in the header and in the menu", async () => {
+    render(<Frame help={{ href: HELP }} />);
+    const entry = header().getByRole("link", { name: "Help (new tab)" });
+    expect(entry.textContent).toMatch(/^\?/);
+    const row = (await openMenu()).getByRole("menuitem", { name: "Help (new tab)" });
+    for (const link of [entry, row]) {
+      expect(link.getAttribute("href")).toBe(HELP);
+      expect(link.getAttribute("target")).toBe("_blank");
+      expect(link.getAttribute("rel")).toBe("noopener noreferrer");
+    }
+    expect(row.nextElementSibling?.getAttribute("role")).toBe("separator");
+    expect(await axeViolations(screen.getByRole("menu"))).toEqual([]);
+  });
+
+  it("the help entry speaks the frame's language", async () => {
+    render(<Frame help={{ href: HELP }} locale="fr" />);
+    expect(header().getByRole("link", { name: "Aide (nouvel onglet)" })).toBeTruthy();
+    expect((await openMenu("Compte")).getByRole("menuitem", { name: "Aide (nouvel onglet)" })).toBeTruthy();
+  });
+
+  it("says its name in a tooltip when the keyboard reaches it", async () => {
+    render(<Frame help={{ href: HELP }} />);
+    act(() => header().getByRole("link", { name: "Help (new tab)" }).focus());
+    expect((await screen.findByRole("tooltip")).textContent).toBe("Help (new tab)");
+  });
+
+  it("no help, no entry", async () => {
+    render(<Frame />);
+    expect(header().queryByRole("link", { name: /help/i })).toBeNull();
+    expect((await openMenu()).queryByRole("menuitem", { name: /help/i })).toBeNull();
+  });
+
+  it("the example has a 44 px help entry and no accessibility violation", async () => {
+    const { container } = render(<HelpExample />);
+    expect(header().getByRole("link", { name: "Aide (nouvel onglet)" }).className).toMatch(/\bh-11\b.*\bmin-w-11\b/);
     expect(await axeViolations(container)).toEqual([]);
   });
 });
