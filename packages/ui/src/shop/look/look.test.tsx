@@ -1,6 +1,7 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
+import { savedSalon } from "../../test/shop-pages";
 import { SECTION_DEFINITIONS } from "../catalogue";
 import { parseShopPage, type ShopPage } from "../schema";
 import { shopStarters } from "../starters";
@@ -9,7 +10,7 @@ import { MASCOT_SLOTS, mascotFor, ShopMascot } from "./mascots";
 
 /** Everything of a page that is the owner's: the order, the keys, the settings, the blocks, the text. */
 const content = (p: ShopPage) => p.sections.map(({ variant: _v, ...rest }) => rest);
-const pages = Object.entries(shopStarters) as [string, ShopPage][];
+const pages: [string, ShopPage][] = [["a page saved from a former starter", savedSalon], ...Object.entries(shopStarters)];
 
 describe("applyLook (folioviv#478)", () => {
   it("offers the six looks, in the addendum's order", () => {
@@ -47,7 +48,7 @@ describe("applyLook (folioviv#478)", () => {
   }
 
   it("is idempotent and pure: the same look returns the same page, and the input is untouched", () => {
-    const page = structuredClone(shopStarters.salonCompact);
+    const page = structuredClone(savedSalon);
     const before = JSON.stringify(page);
     const once = applyLook(page, SHOP_LOOKS[0]!);
     expect(JSON.stringify(page)).toBe(before);
@@ -55,7 +56,7 @@ describe("applyLook (folioviv#478)", () => {
   });
 
   it("forgets the previous look's density and accent, which belonged to it", () => {
-    const page = { ...structuredClone(shopStarters.salonCompact), density: "airy" as const, accent: "krizaka" };
+    const page = { ...structuredClone(savedSalon), density: "airy" as const, accent: "krizaka" };
     const next = applyLook(page, SHOP_LOOKS[1]!);
     expect(next.density).toBeUndefined();
     expect(next.accent).toBeUndefined();

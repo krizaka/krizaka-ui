@@ -14,6 +14,8 @@ export type VisitSectionProps = Omit<React.ComponentProps<"section">, "title"> &
   /** @default "card" */
   variant?: VisitVariant;
   title: React.ReactNode;
+  /** One sentence under the title (`We pick your dog up at home, in these three areas.`). */
+  lead?: React.ReactNode;
   hours: readonly OpeningDay[];
   /** Today's day id: its row is marked. */
   today?: string;
@@ -48,7 +50,7 @@ function Areas({ areas, label }: Readonly<{ areas: readonly string[]; label?: st
 }
 
 /** Where and when: hours, address, call, and the place on a map. */
-export function VisitSection({ variant = "card", title, hours, today, status, hoursLabel, address, phone, areas = [], areasLabel, areasCheck, map: place, className, ...props }: Readonly<VisitSectionProps>) {
+export function VisitSection({ variant = "card", title, lead, hours, today, status, hoursLabel, address, phone, areas = [], areasLabel, areasCheck, map: place, className, ...props }: Readonly<VisitSectionProps>) {
   // Nothing to draw on it: no map, and the section says the rest.
   const map = place && (place.places?.length || place.areas?.length) ? place : undefined;
   const places = (
@@ -70,7 +72,7 @@ export function VisitSection({ variant = "card", title, hours, today, status, ho
   const opening = <OpeningHours label={hoursLabel} days={hours} today={today} status={status} />;
   const drawn: VisitVariant = map || (variant === "map" && areas.length > 0) ? variant : "card";
   return (
-    <ShopSection title={title} className={className} data-variant={drawn} {...props}>
+    <ShopSection title={title} lead={lead} className={className} data-variant={drawn} {...props}>
       {drawn === "card" && (
         <div className="grid max-w-xl gap-3">
           {places}

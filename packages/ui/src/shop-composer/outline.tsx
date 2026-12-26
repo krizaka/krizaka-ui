@@ -81,7 +81,7 @@ export function Outline({ sections, selected, onSelect, run, messages: m, announ
   };
 
   return (
-    <nav aria-label={m.sections} className="flex min-h-0 flex-col gap-3">
+    <nav aria-label={m.sections} className="flex flex-col gap-3">
       <ol className="m-0 flex list-none flex-col gap-1 p-0">
         {sections.map((s, i) => {
           const name = sectionLabel(sections, i, m);

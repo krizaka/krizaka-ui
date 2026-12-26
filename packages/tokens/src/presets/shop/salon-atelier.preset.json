@@ -24,7 +24,7 @@
     "radius": "none"
   },
   "variants": {
-    "hero": "split",
+    "hero": "identity",
     "services": "menu",
     "booking": "panel",
     "gallery": "mosaic",

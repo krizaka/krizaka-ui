@@ -8,16 +8,19 @@ import { describe, expect, it } from "vitest";
 import ShopPageExample from "../../registry/examples/shop/page";
 import { Button } from "../button/button";
 import { axeViolations } from "../test/axe";
-import { BookingSection } from "./booking";
+import { savedPetsJournal } from "../test/shop-pages";
+import { BookingCard, BookingSection, HoursSection } from "./booking";
 import { BulletinSection, liveFlyers } from "./bulletin";
 import { SECTION_DEFINITIONS } from "./catalogue";
 import { demoPets, demoSalon, type DemoShop } from "./demo";
 import { faqJsonLd,FaqSection } from "./faq";
+import { ShopFrame } from "./frame";
 import { GallerySection } from "./gallery";
 import { HeroSection } from "./hero";
 import { initialsOf } from "./hero/initials";
 import { PoliciesSection } from "./policies";
 import { ReviewsSection } from "./reviews";
+import { parseShopPage } from "./schema";
 import { ServicesSection } from "./services";
 import { SocialSection } from "./social";
 import { StorySection } from "./story";
@@ -57,13 +60,13 @@ const renderers: Record<string, Record<string, (shop: DemoShop) => React.ReactEl
     ]),
   ),
   booking: Object.fromEntries(
-    (["strip", "panel", "closing", "sticky"] as const).map((variant) => [
+    (["strip", "panel", "closing", "sticky", "next"] as const).map((variant) => [
       variant,
       (shop: DemoShop) => <BookingSection variant={variant} label="Next free times" times={shop.times} href="#book" actionLabel="Book" title="Ready when you are" body="A few taps." />,
     ]),
   ),
   gallery: Object.fromEntries(
-    (["mosaic", "filmstrip", "wall", "grid"] as const).map((variant) => [
+    (["mosaic", "filmstrip", "wall", "grid", "tiles"] as const).map((variant) => [
       variant,
       (shop: DemoShop) => <GallerySection variant={variant} title="Photos" label="Photos of the shop" photos={shop.photos} sign={shop.name} />,
     ]),
@@ -96,11 +99,11 @@ Object.assign(renderers, {
     tv: (shop: DemoShop) => <VideoSection variant="tv" title="Latest" reels={[reel]} playLabels={play} cabinet="portable" channel={`CH 3 · ${shop.eyebrow}`} />,
     shorts: () => <VideoSection variant="shorts" title="Reels" reels={[reel, { ...reel, id: "r2" }]} playLabels={play} />,
   },
-  reviews: Object.fromEntries((["summary-cards", "quote", "strip"] as const).map((variant) => [variant, () => <ReviewsSection variant={variant} title="Reviews" summary={summary} reviews={reviewList} />])),
+  reviews: Object.fromEntries((["summary-cards", "quote", "strip", "cards"] as const).map((variant) => [variant, () => <ReviewsSection variant={variant} title="Reviews" summary={summary} reviews={reviewList} />])),
   bulletin: Object.fromEntries((["board", "banner"] as const).map((variant) => [variant, () => <BulletinSection variant={variant} title="News" today="2026-10-27" flyers={[{ id: "f", text: "Closed Monday the 3rd.", signature: "Jade", until: "2026-11-03" }]} />])),
   team: Object.fromEntries((["row", "cards"] as const).map((variant) => [variant, (shop: DemoShop) => <TeamSection variant={variant} title="Team" members={shop.team.map((t) => ({ id: t.id, name: t.name, role: "Stylist" }))} />])),
   visit: Object.fromEntries((["card", "map", "split"] as const).map((variant) => [variant, (shop: DemoShop) => <VisitSection variant={variant} title="Visit" {...hoursProps(shop)} map={mapProps} />])),
-  story: Object.fromEntries((["quote", "owner"] as const).map((variant) => [variant, () => <StorySection variant={variant} title="Our story" quote="Cuts that last." body="Three friends opened the salon in 2019." owner={{ name: "Jade" }} />])),
+  story: Object.fromEntries((["quote", "owner", "card"] as const).map((variant) => [variant, () => <StorySection variant={variant} title="Our story" quote="Cuts that last." body="Three friends opened the salon in 2019." owner={{ name: "Jade" }} />])),
   social: {
     links: () => <SocialSection variant="links" title="Follow us" links={[{ id: "a", platform: "instagram", url: "https://instagram.com/salon" }]} />,
     facade: () => <SocialSection variant="facade" title="Follow us" links={[{ id: "a", platform: "tiktok", url: reel.url }]} playLabels={play} />,
@@ -615,5 +618,156 @@ describe("policies · steps (krizaka-internal#8247)", () => {
     const { container } = render(<PoliciesSection variant="steps" title="How it goes" items={[]} steps={steps} />);
     expect(container.querySelector("ol")).toBeTruthy();
     expect(container.querySelector("dl")).toBeNull();
+  });
+});
+
+describe("the booking card beside the page (krizaka-internal#8245)", () => {
+  const card = (
+    <BookingCard label="Book at Pattes" nextTime="Monday 9:30" nextTimeLabel="Next free time" price="From $18" href="#services" actionLabel="Book" phone={{ label: "Call 514-555-0100", href: "tel:5145550100" }} hours={demoPets.hours} hoursLabel="Hours" today="5" status={{ open: false, label: "Closed", detail: "opens Monday" }} note="Free cancellation up to 24 h before." />
+  );
+
+  it("says when, how much, one primary action, the phone, the week with today marked and the rule", async () => {
+    const { container } = render(<main>{card}</main>);
+    const region = within(screen.getByRole("region", { name: "Book at Pattes" }));
+    const told = region.getByText("Monday 9:30").closest("section")!.textContent!;
+    const order = ["Next free time", "Monday 9:30", "From $18", "Book", "Call 514-555-0100", "Hours", "Closed · opens Monday", "Free cancellation"].map((words) => told.indexOf(words));
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    expect(order).not.toContain(-1);
+    expect(region.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["#services", "tel:5145550100"]);
+    const days = within(region.getByRole("list", { name: "Hours" })).getAllByRole("listitem");
+    expect(days).toHaveLength(7);
+    expect(days.filter((day) => day.getAttribute("aria-current") === "date").map((day) => day.textContent)).toEqual(["Fri7 am – 7 pm"]);
+    expect(await axeViolations(container)).toEqual([]);
+  });
+
+  it("draws no title, no rule and no empty line for what the shop does not have", () => {
+    const { container } = render(<BookingCard label="Book" href="#services" actionLabel="Book" />);
+    expect(container.textContent).toBe("Book");
+    expect(container.querySelector("hr, h2, ul, p")).toBeNull();
+  });
+
+  it("draws the week without an empty title when the product names none", async () => {
+    const { container } = render(<main><BookingCard label="Book" href="#services" actionLabel="Book" hours={demoPets.hours} /></main>);
+    expect(within(container).getAllByRole("listitem")).toHaveLength(7);
+    expect(container.querySelector("h2")).toBeNull();
+    expect(container.querySelector("div:empty")).toBeNull();
+    expect(await axeViolations(container)).toEqual([]);
+  });
+
+  it.each(["identity", "poster", "split", "banner", "tv"] as const)("hero · %s: its actions are marked, so the page does not say them twice beside the card", (variant) => {
+    const { container } = render(<HeroSection variant={variant} title="Pattes" actions={<a href="#services">Book</a>} />);
+    expect(container.querySelector("[data-hero-actions]")!.textContent).toBe("Book");
+    expect(render(<HeroSection variant={variant} title="Pattes" />).container.querySelector("[data-hero-actions]")).toBeNull();
+  });
+
+  it("when the card says every answer, the hero's own list is marked whole: no empty box beside the card", () => {
+    const answers = [{ id: "when", term: "When", value: "Monday 9:30", onCard: true }];
+    const marked = (list: typeof answers | { id: string; term: string; value: string }[]) => render(<HeroSection variant="identity" title="Pattes" answers={list} />).container.querySelector("dl")!.hasAttribute("data-on-card");
+    expect(marked(answers)).toBe(true);
+    expect(marked([{ id: "where", term: "Where", value: "At your door" }, ...answers])).toBe(false);
+  });
+
+  it("ShopFrame puts it after the page's own content, and without it draws the page as before", () => {
+    const { container, rerender } = render(<ShopFrame aside={card}><p>The page</p></ShopFrame>);
+    const frame = container.firstElementChild!;
+    expect(frame.hasAttribute("data-aside")).toBe(true);
+    expect([...frame.children].map((el) => el.className)).toEqual(["kz-shop-main", "kz-shop-beside"]);
+    rerender(<ShopFrame><p>The page</p></ShopFrame>);
+    expect(container.innerHTML).toBe('<div data-density="compact" class="kz-shop"><p>The page</p></div>');
+  });
+
+  it("what the card says is marked, so the page does not say it twice beside it: the hero's actions, the next time, the week", () => {
+    const { container } = render(
+      <ShopFrame aside={card}>
+        <HeroSection variant="identity" title="Pattes" answers={[{ id: "where", term: "Where", value: "At your door" }, { id: "when", term: "When", value: "Monday 9:30", onCard: true }]} actions={<a href="#services">Book</a>} />
+        <HoursSection title="Hours" days={demoPets.hours} today="5" />
+      </ShopFrame>,
+    );
+    expect(container.querySelector("[data-on-card]")!.textContent).toBe("WhenMonday 9:30");
+    expect(container.querySelectorAll("[data-on-card]")).toHaveLength(1);
+    expect(container.querySelector("[data-hero-actions]")).toBeTruthy();
+    expect(container.querySelector("[data-narrow] li[aria-current]")!.textContent).toContain("Fri");
+    const css = readFileSync(join(process.cwd(), "src/blocks.css"), "utf8");
+    const rule = /@media \(min-width: 64rem\) \{\s*\.kz-shop\[data-aside\] \{[\s\S]*?\n\}/.exec(css)![0];
+    expect(rule).toMatch(/:is\(\[data-hero-actions\], \[data-on-card\], \[data-narrow\], \[data-variant="sticky"\]\) \{ display: none; \}/);
+  });
+});
+
+describe("the base page's cards (krizaka-internal#8243)", () => {
+  const photos = (n: number) => demoPets.photos.slice(0, n);
+  const tiles = (n: number) => render(<GallerySection variant="tiles" title="Photos" label="Photos" photos={photos(n)} />).container;
+
+  it("gallery · tiles draws as many tiles as photos, the first large when the count is odd, and nothing with none", () => {
+    for (const n of [1, 2, 3, 4, 5]) {
+      const drawn = [...tiles(n).querySelectorAll("li")];
+      expect(drawn).toHaveLength(n);
+      expect(drawn[0]!.className.includes("col-span-2"), `${n} photos`).toBe(n % 2 === 1);
+    }
+    expect(tiles(0).innerHTML).toBe("");
+  });
+
+  it("gallery · tiles asks for a photo as wide as its column: the browser measures it, or takes it from the widest page: one, two or three to a row", () => {
+    const wide = (n: number) => photos(n).map((p) => ({ ...p, photo: { ...p.photo, srcSet: `${p.photo.src} 800w` } }));
+    const sizes = (n: number) => [...new Set([...render(<GallerySection variant="tiles" title="Photos" label="Photos" photos={wide(n)} />).container.querySelectorAll("img")].map((img) => img.getAttribute("sizes")))];
+    expect(sizes(1)).toEqual(["auto, (min-width: 72rem) 72rem, (min-width: 40rem) 100vw, 100vw"]);
+    expect(sizes(2)).toEqual(["auto, (min-width: 72rem) 36rem, (min-width: 40rem) 50vw, 50vw"]);
+    expect(sizes(4)).toEqual(sizes(2));
+    expect(sizes(3)).toEqual(["auto, (min-width: 72rem) 24rem, (min-width: 40rem) 33vw, 100vw", "auto, (min-width: 72rem) 24rem, (min-width: 40rem) 33vw, 50vw"]);
+  });
+
+  it.each(["mosaic", "filmstrip", "wall", "grid", "tiles"] as const)("gallery · %s: with no photo no empty section is drawn", (variant) => {
+    expect(render(<GallerySection variant={variant} title="Photos" label="Photos" photos={[]} />).container.innerHTML).toBe("");
+  });
+
+  it("services · menu says what is included only when asked, one line each", () => {
+    const services = [{ id: "a", name: "Work session", price: "$150", included: ["A written report", "A recording"], href: "#a" }];
+    const menu = (showIncluded?: boolean) => render(<ServicesSection title="Services" services={services} showIncluded={showIncluded} chooseLabel="Choose" popularLabel="Popular" />).container;
+    expect(menu().textContent).not.toContain("A written report");
+    expect([...menu(true).querySelectorAll("li li")].map((li) => li.textContent)).toEqual(["A written report", "A recording"]);
+  });
+
+  it("story · card says who speaks and what they do", () => {
+    render(<StorySection variant="card" title="Who comes" body="I walk dogs." owner={{ name: "Léa", role: "Walker and owner" }} actions={<a href="tel:5145550100">Call</a>} />);
+    expect(screen.getByText("Léa")).toBeTruthy();
+    expect(screen.getByText("Walker and owner")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Call" })).toBeTruthy();
+  });
+
+  it("reviews · cards says each rating in words and draws nothing under the host's minimum", () => {
+    const { container } = render(<ReviewsSection variant="cards" title="Reviews" summary={summary} reviews={reviewList} />);
+    expect(within(container).getAllByText("5 out of 5")).toHaveLength(2);
+    expect(container.querySelectorAll("figure")).toHaveLength(2);
+    expect(render(<ReviewsSection variant="cards" title="Reviews" summary={{ ...summary, count: 2 }} reviews={reviewList} />).container.innerHTML).toBe("");
+  });
+
+  it("reviews · cards keeps the owner's public answer, under the review it answers", async () => {
+    const answered = [{ ...reviewList[0]!, reply: { label: "The shop's answer", author: "Maude", text: "Thank you!" } }, reviewList[1]!];
+    const { container } = render(<main><ReviewsSection variant="cards" title="Reviews" summary={summary} reviews={answered} /></main>);
+    const replies = [...container.querySelectorAll(".kz-review-reply")];
+    expect(replies.map((el) => el.textContent)).toEqual(["The shop's answer · MaudeThank you!"]);
+    expect(replies[0]!.closest("figure")).toBeNull();
+    // The client's own line breaks, as `summary-cards` keeps them.
+    expect(container.querySelector("blockquote")!.classList.contains("whitespace-pre-wrap")).toBe(true);
+    expect(replies[0]!.parentElement!.textContent).toContain(reviewList[0]!.text);
+    expect(await axeViolations(container)).toEqual([]);
+  });
+});
+
+describe("a page an owner saved keeps drawing as saved (krizaka-internal#8243)", () => {
+  it("petsJournal: the split hero, the wall, the menu, the television and the closing call, in this order", () => {
+    const parsed = parseShopPage(structuredClone(savedPetsJournal));
+    if (!parsed.ok) {
+      throw new Error(JSON.stringify(parsed.issues));
+    }
+    const { container } = render(
+      <ShopFrame preset={parsed.page.preset.id} density={parsed.page.density}>
+        {parsed.page.sections.map((s) => <div key={s.key} data-shop-key={s.key}>{renderers[s.type]![s.variant]!(demoPets)}</div>)}
+      </ShopFrame>,
+    );
+    const drawn = [...container.querySelectorAll("[data-shop-key]")].map((el) => [el.getAttribute("data-shop-key"), el.querySelector("[data-variant]")!.getAttribute("data-variant")]);
+    expect(drawn).toEqual([["s_hero", "split"], ["s_wall", "wall"], ["s_services", "menu"], ["s_tv", "tv"], ["s_book", "panel"]]);
+    expect(container.querySelectorAll("[data-shop-key='s_wall'] img")).toHaveLength(demoPets.photos.length);
+    expect(container.querySelector("[data-shop-key='s_tv'] :is(.kz-rtv, [data-tv-box])")).toBeTruthy();
+    expect(container.firstElementChild!.getAttribute("data-shop-preset")).toBe("pets-carnet");
   });
 });

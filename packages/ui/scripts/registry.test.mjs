@@ -8,13 +8,16 @@ import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { parityProblems } from "../../../tools/parity.mjs";
-import { collectRegistry, collectTemplates, componentNames, exampleFileOf, EXAMPLES, metaFileOf, nativeOnlyNames, nativeScreenshotsOf, PKG, primitiveNames, readMeta, templatePurposes } from "./registry.mjs";
+import { betaImportProblems, sizeRowProblems, trialProblems } from "./beta.mjs";
+import { betaNames, collectBetas, collectRegistry, collectTemplates, componentNames, exampleFileOf, EXAMPLES, metaFileOf, nativeOnlyNames, nativeScreenshotsOf, PKG, primitiveNames, readMeta, templatePurposes } from "./registry.mjs";
 
 const pkg = JSON.parse(readFileSync(join(PKG, "package.json"), "utf8"));
 const registry = await collectRegistry();
 const names = primitiveNames();
 const all = componentNames();
-const metas = Object.fromEntries(await Promise.all(all.map(async (name) => [name, await readMeta(name)])));
+/** The components and the betas: the same rules of documentation and of examples hold for both. */
+const documented = [...all, ...betaNames()];
+const metas = Object.fromEntries(await Promise.all(documented.map(async (name) => [name, await readMeta(name)])));
 const nativeIndex = readFileSync(join(PKG, "src", "native", "index.ts"), "utf8");
 const nativeExports = new Set([...nativeIndex.matchAll(/\b([A-Za-z]\w*)\b/g)].map((m) => m[1]));
 const PLATFORMS = ["web", "native", "both"];
@@ -89,7 +92,7 @@ describe("registry", () => {
 });
 
 describe("documentation carried by the code (meta.ts)", () => {
-  it.each(all)("%s has a complete meta.ts", (name) => {
+  it.each(documented)("%s has a complete meta.ts", (name) => {
     const meta = metas[name];
     expect(meta, `${relative(PKG, metaFileOf(name))} exports \`meta\``).toBeTruthy();
     expect(meta.title.trim().length, "title").toBeGreaterThan(1);
@@ -127,11 +130,11 @@ describe("documentation carried by the code (meta.ts)", () => {
     }
   });
 
-  it.each(all)("%s: platforms match its web and native sides", (name) => {
+  it.each(documented)("%s: platforms match its web and native sides", (name) => {
     const meta = metas[name];
     const expected = meta.web && meta.native ? "both" : meta.native ? "native" : "web";
     expect(meta.platforms).toBe(expected);
-    expect(Boolean(meta.web), "a web side ⇔ an entry of the package").toBe(names.includes(name));
+    expect(Boolean(meta.web), "a web side ⇔ an entry of the package").toBe(!nativeOnlyNames().includes(name));
     if (meta.native) {
       expect(existsSync(join(PKG, "src", "native", `${name}.tsx`)), `src/native/${name}.tsx`).toBe(true);
       // A component with its own entry (`@krizaka/ui/native/<name>`: it needs an Expo module) exports from its file.
@@ -144,11 +147,11 @@ describe("documentation carried by the code (meta.ts)", () => {
   });
 
   // The parity matrix (ui.krizaka.com/platforms): a new web component without a native and a desktop decision fails here.
-  it.each(all)("%s: decides web · native · desktop (meta.parity)", (name) => {
+  it.each(documented)("%s: decides web · native · desktop (meta.parity)", (name) => {
     expect(parityProblems(name, metas[name], all), "complete meta.parity (src/meta.ts: Parity)").toEqual([]);
   });
 
-  it.each(names)("%s: the web imports are exported by its entry", async (name) => {
+  it.each([...names, ...betaNames()])("%s: the web imports are exported by its entry", async (name) => {
     const entry = await import(`../src/${name === "cn" ? "cn.ts" : `${name}/index.ts`}`);
     // A heavier part has its own entry beside the index (`media-gallery/player-index.ts` = `@krizaka/ui/media-player`).
     const own = name === "cn" ? [] : readdirSync(join(PKG, "src", name)).filter((f) => f.endsWith("-index.ts"));
@@ -161,11 +164,11 @@ describe("documentation carried by the code (meta.ts)", () => {
 });
 
 describe("examples (registry/examples)", () => {
-  const sides = all.flatMap((name) =>
+  const sides = documented.flatMap((name) =>
     ["web", "native"].flatMap((platform) => (metas[name]?.[platform]?.examples ?? []).map((example) => [name, platform, example.name, example])),
   );
 
-  it.each(all)("%s has at least one example per platform it exists on", (name) => {
+  it.each(documented)("%s has at least one example per platform it exists on", (name) => {
     const meta = metas[name];
     if (meta.web) expect(meta.web.examples.length).toBeGreaterThan(0);
     if (meta.native) expect(meta.native.examples.length).toBeGreaterThan(0);
@@ -241,5 +244,88 @@ describe("templates grouped by intent", () => {
     const order = Object.keys(templatePurposes);
     const ranks = templates.map((t) => order.indexOf(t.purpose));
     expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
+  });
+});
+
+describe("betas (@krizaka/ui/beta/<name>): a trial has a screen, an issue, an owner and a review date", () => {
+  const betas = betaNames();
+  const today = "2027-01-10";
+  const trial = { screen: "Folioviv · booking", issue: "krizaka-internal#8349", owner: "ui-builder", reviewBy: "2027-03-20" };
+
+  it("accepts a complete trial whose review date is ahead", () => {
+    expect(trialProblems("beta/wave", trial, today)).toEqual([]);
+    expect(trialProblems("beta/wave", { ...trial, reviewBy: today }, today), "the day itself is still on time").toEqual([]);
+  });
+
+  it.each(["screen", "issue", "owner", "reviewBy"])("fails and names a beta without its %s", (field) => {
+    expect(trialProblems("beta/wave", { ...trial, [field]: undefined }, today).join()).toMatch(new RegExp(`beta/wave.*${field}`));
+    expect(trialProblems("beta/wave", { ...trial, [field]: " " }, today).join()).toMatch(new RegExp(`beta/wave.*${field}`));
+  });
+
+  it("fails and names a beta with no trial at all, or an issue or a date it cannot read", () => {
+    expect(trialProblems("beta/wave", undefined, today)).toHaveLength(4);
+    expect(trialProblems("beta/wave", { ...trial, issue: "8349" }, today).join()).toContain("issue");
+    expect(trialProblems("beta/wave", { ...trial, reviewBy: "March" }, today).join()).toContain("reviewBy");
+    expect(trialProblems("beta/wave", { ...trial, reviewBy: "2027-02-31" }, today).join(), "not a day of the calendar").toContain("reviewBy");
+  });
+
+  it("fails once the review date has passed, or when it is more than 90 days away, and says the three ways out", () => {
+    for (const reviewBy of ["2027-01-09", "2027-04-11"]) {
+      const [problem, ...others] = trialProblems("beta/wave", { ...trial, reviewBy }, today);
+      expect(others).toEqual([]);
+      expect(problem).toMatch(/beta\/wave.*promote.*rework.*remove/s);
+    }
+    expect(trialProblems("beta/wave", { ...trial, reviewBy: "2027-04-10" }, today), "90 days to the day").toEqual([]);
+  });
+
+  it("fails when a stable entry imports a beta, by path or through the package, and names both", () => {
+    const files = [
+      { path: "toc/toc.tsx", source: 'import { ListShift } from "../beta/list-shift";' },
+      { path: "shop/hero/index.ts", source: 'export { ListShift } from "../../beta/list-shift";' },
+      { path: "tabs/tabs.tsx", source: 'const lazy = () => import("@krizaka/ui/beta/step-transition");' },
+      { path: "beta/list-shift/list-shift.tsx", source: 'import { play } from "../play";' },
+      { path: "agenda/agenda.tsx", source: 'import { tv } from "tailwind-variants";' },
+    ];
+    expect(betaImportProblems(files)).toEqual([expect.stringContaining("toc/toc.tsx"), expect.stringContaining("shop/hero/index.ts"), expect.stringContaining("tabs/tabs.tsx")]);
+  });
+
+  it("fails when a beta has no size-limit row of its own", () => {
+    const rows = [{ name: "./beta/wave (a note)", path: "dist/beta/wave.js", limit: "1 kB" }];
+    expect(sizeRowProblems(["beta/wave"], rows)).toEqual([]);
+    expect(sizeRowProblems(["beta/wave", "beta/tide"], rows)).toEqual([expect.stringContaining("beta/tide")]);
+  });
+
+  it("holds the betas of the package to these rules", () => {
+    const sources = readdirSync(join(PKG, "src"), { recursive: true })
+      .filter((file) => /\.tsx?$/.test(file) && !/\.(test|stories)\.tsx?$/.test(file))
+      .map((path) => ({ path, source: readFileSync(join(PKG, "src", path), "utf8") }));
+    expect(betas.flatMap((name) => trialProblems(name, metas[name]?.trial, new Date().toISOString().slice(0, 10)))).toEqual([]);
+    expect(betaImportProblems(sources)).toEqual([]);
+    expect(sizeRowProblems(betas, pkg["size-limit"])).toEqual([]);
+  });
+
+  it("only a beta carries a trial, and no beta is in the stable registry", () => {
+    expect(names.filter((name) => metas[name]?.trial)).toEqual([]);
+    expect(registry.filter((item) => item.name.startsWith("beta"))).toEqual([]);
+  });
+});
+
+describe("the betas are documented like the components", async () => {
+  const items = await collectBetas();
+
+  it("lists every folder of src/beta, with its trial, its entry and its status", () => {
+    expect(items.map((item) => item.name)).toEqual(betaNames());
+    for (const item of items) {
+      expect(item.trial, item.name).toEqual(metas[item.name].trial);
+      expect(item.status, item.name).toBe("beta");
+      expect(pkg.exports[`./${item.name}`], `./${item.name} is an entry of the package`).toBeDefined();
+      expect(item.web.import).toContain(`from "@krizaka/ui/${item.name}"`);
+      expect(item.files.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("describes every prop a beta declares", () => {
+    const undocumented = items.flatMap((item) => item.props.flatMap((c) => c.props.filter((p) => !p.description.trim()).map((p) => `${item.name}: ${c.component}.${p.name}`)));
+    expect(undocumented, "add a JSDoc comment on these props").toEqual([]);
   });
 });

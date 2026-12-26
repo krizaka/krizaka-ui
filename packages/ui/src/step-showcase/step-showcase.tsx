@@ -7,6 +7,7 @@
 import * as React from "react";
 
 import { cn } from "../cn";
+import { HORIZONTAL, VERTICAL } from "../roving";
 import { DeviceFrame, type DeviceKind } from "./device-frame";
 
 const FILL_CSS = ".kz-step-fill{transform-origin:left;animation:kz-step-fill var(--kz-step-ms,6000ms) linear forwards}@keyframes kz-step-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}";
@@ -155,10 +156,12 @@ export function StepShowcase({ label, steps, device, deviceTitle, autoplay = tru
                 tabIndex={active ? 0 : -1}
                 onClick={() => go(i, true)}
                 onKeyDown={(e) => {
-                  if (e.key === "ArrowDown" || e.key === "ArrowRight") go(i + 1, true);
-                  else if (e.key === "ArrowUp" || e.key === "ArrowLeft") go(i - 1, true);
-                  else return;
-                  e.preventDefault();
+                  // `go` wraps at the ends, as it does for the buttons and the clock.
+                  const step = HORIZONTAL[e.key] ?? VERTICAL[e.key];
+                  if (step) {
+                    e.preventDefault();
+                    go(i + step, true);
+                  }
                 }}
                 className={cn(
                   "group relative rounded-xl text-left outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-ring",

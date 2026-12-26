@@ -24,6 +24,8 @@ export type Command =
   | { type: "setDensity"; density: "compact" | "airy" | undefined }
   /** A whole look (`look-*`): the variants of the sections, nothing of their content (`applyLook`). */
   | { type: "applyLook"; look: ShopLookLike }
+  /** Another order of the page (a starter): its sections, its preset and density. One section of each type it has keeps what the owner chose and wrote (a shown one first); any other leaves the page, with its words and photos (undo brings it back). */
+  | { type: "startFrom"; starter: ShopPage }
   /** The accent within the look's tested list. */
   | { type: "setAccent"; accent: string | undefined }
   | { type: "addBlock"; key: string; blockKey: string; blockType: string; settings?: Rec; at?: number }
@@ -125,6 +127,24 @@ const setDensity: Handler<"setDensity"> = (page, cmd) => (page.density === cmd.d
 
 const applyLookCmd: Handler<"applyLook"> = (page, cmd) => applyLook(page, cmd.look);
 
+/** The phone bar is its own part of a page; the closing call is every other booking section. */
+const isBooking = (s: Section, variant: "sticky" | "strip") => s.type === "booking" && s.variant === variant;
+
+/** Which section of a type stays when a page has several: a shown one before a hidden one, then a call before a strip of times, then the first. */
+const rank = (s: Section) => (s.disabled ? 2 : 0) + (isBooking(s, "strip") ? 1 : 0);
+
+const startFrom: Handler<"startFrom"> = (page, { starter }) => {
+  let kept: readonly Section[] = page.sections;
+  const sections = starter.sections.map((section) => {
+    const same = kept.filter((s) => s.type === section.type && isBooking(s, "sticky") === isBooking(section, "sticky"));
+    const own = same.reduce<Section | undefined>((best, s) => (best && rank(best) <= rank(s) ? best : s), undefined);
+    kept = kept.filter((s) => s !== own);
+    // The starter's place and drawing; the owner's settings, words and items.
+    return own ? ({ ...own, key: section.key, variant: section.variant, settings: { ...section.settings, ...own.settings } } as Section) : section;
+  });
+  return { ...page, preset: starter.preset, density: starter.density, accent: starter.accent, sections };
+};
+
 const setAccent: Handler<"setAccent"> = (page, cmd) => (page.accent === cmd.accent ? page : { ...page, accent: cmd.accent });
 
 type Keyed = { key: string; type?: string; settings?: Rec };
@@ -164,7 +184,7 @@ const patchBlock: Handler<"patchBlock"> = (page, cmd) =>
   });
 
 const handlers: { [T in Command["type"]]: Handler<T> } = {
-  addSection, removeSection, moveSection, setVariant, patchSettings, setText, toggleDisabled, setPreset, setDensity, applyLook: applyLookCmd, setAccent, addBlock, removeBlock, moveBlock, patchBlock,
+  addSection, removeSection, moveSection, setVariant, patchSettings, setText, toggleDisabled, setPreset, setDensity, applyLook: applyLookCmd, startFrom, setAccent, addBlock, removeBlock, moveBlock, patchBlock,
 };
 
 /** Applies a command to a document; returns the same object when nothing changes. */

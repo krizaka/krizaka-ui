@@ -8,6 +8,7 @@ import { tv } from "tailwind-variants";
 
 import { TagMarker } from "../chip/tag-marker";
 import { chipVariants } from "../chip-link";
+import { ENDS, FOCUSABLE, focusWithin, HORIZONTAL } from "../roving";
 
 export const chipRow = tv({
   slots: {
@@ -32,38 +33,16 @@ export type ChipRowProps = Omit<React.ComponentProps<"nav">, "aria-label"> & {
 };
 
 /** A scroll-snap row of chip links; wraps from `md`. Items: `ChipRow.Item`. */
-/** The chip a key moves to: Home and End are the ends, the arrows step one and stop at the ends. */
-function focusTarget(key: string, at: number, last: number): number {
-  if (key === "Home") return 0;
-  if (key === "End") return last;
-  return Math.min(last, Math.max(0, at + (key === "ArrowRight" ? 1 : -1)));
-}
-
 function ChipRowRoot({ label, hint, className, children, ...props }: Readonly<ChipRowProps>) {
   const id = React.useId();
-  const list = React.useRef<HTMLUListElement>(null);
-  const move = (event: React.KeyboardEvent<HTMLUListElement>) => {
-    const keys = ["ArrowLeft", "ArrowRight", "Home", "End"];
-    if (!keys.includes(event.key)) return;
-    const links = [...(list.current?.querySelectorAll<HTMLElement>("a[href],button:not([disabled])") ?? [])];
-    const at = links.indexOf(event.target as HTMLElement);
-    if (at < 0) return;
-    const last = links.length - 1;
-    const to = focusTarget(event.key, at, last);
-    event.preventDefault();
-    links[to]?.focus();
-    links[to]?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
-  };
   return (
-    <nav aria-label={label} aria-describedby={hint ? `${id}-hint` : undefined} className={s.root({ className })} {...props}>
+    <nav aria-label={label} aria-describedby={hint ? id : undefined} className={s.root({ className })} {...props}>
       {hint ? (
-        <p id={`${id}-hint`} className={s.hint()}>
+        <p id={id} className={s.hint()}>
           {hint}
         </p>
       ) : null}
-      <ul ref={list} className={s.list()} onKeyDown={move}>
-        {children}
-      </ul>
+      <ul className={s.list()}>{children}</ul>
     </nav>
   );
 }
@@ -84,8 +63,14 @@ export type ChipRowItemProps = React.ComponentProps<"a"> & {
   asChild?: boolean;
 };
 
+/** ← → Home End move the focus along the row; the chip it reaches scrolls into view. */
+function move(event: React.KeyboardEvent<HTMLElement>) {
+  if (focusWithin(event, event.currentTarget.closest("ul")!.querySelectorAll<HTMLElement>(FOCUSABLE), { keys: { ...HORIZONTAL, ...ENDS }, wrap: false }) === null) return;
+  document.activeElement!.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+}
+
 /** One link of the row. */
-function ChipRowItem({ selected = false, current = "page", badge, asChild, marker, count, className, children, ...props }: Readonly<ChipRowItemProps>) {
+function ChipRowItem({ selected = false, current = "page", badge, asChild, marker, count, className, onKeyDown, children, ...props }: Readonly<ChipRowItemProps>) {
   const Comp = asChild ? Slot.Root : "a";
   return (
     <li className={s.item()}>
@@ -94,6 +79,12 @@ function ChipRowItem({ selected = false, current = "page", badge, asChild, marke
         aria-current={selected ? current : undefined}
         className={chipVariants({ selected, className: ["min-h-11", className] })}
         {...props}
+        onKeyDown={(event: React.KeyboardEvent<HTMLAnchorElement>) => {
+          onKeyDown?.(event);
+          if (!event.isPropagationStopped()) {
+            move(event);
+          }
+        }}
       >
         {marker ? <TagMarker marker={marker} /> : null}
         {/* With asChild the label is your link's own children: the Slottable keeps the marker and the count inside it. */}

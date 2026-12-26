@@ -228,6 +228,8 @@ async function playErrors(page: Page): Promise<string[]> {
 function storyWidth(story: Story): number | undefined {
   return story.parameters?.viewportWidth ?? (story.parameters?.phone ? 390 : undefined);
 }
+/** `parameters.viewportHeight`: a short phone's 740, for a story that says what is on the first screen. A phone's 844 otherwise. */
+const storyHeight = (story: Story): number => story.parameters?.viewportHeight ?? 844;
 
 const config: TestRunnerConfig = {
   setup() {
@@ -237,8 +239,9 @@ const config: TestRunnerConfig = {
     startViewport ??= page.viewportSize();
     // A story with its own width is drawn and played at it: a `play` that measures a layout measures it at the width
     // it names (krizaka-internal#7385), not at the runner's default.
-    const width = storyWidth(await getStoryContext(page, context));
-    if (startViewport) await page.setViewportSize(width ? { width, height: 844 } : startViewport);
+    const story = await getStoryContext(page, context);
+    const width = storyWidth(story);
+    if (startViewport) await page.setViewportSize(width ? { width, height: storyHeight(story) } : startViewport);
     // Every story starts in dark: the previous story's light pass must not leak into the next one (the page is reused,
     // and the native frame reads `html.light` when it mounts).
     await page.evaluate(() => document.documentElement.classList.remove("light"));
@@ -271,7 +274,7 @@ const config: TestRunnerConfig = {
     const before = page.viewportSize();
     const width = storyWidth(story);
     if (width) {
-      await page.setViewportSize({ width, height: 844 });
+      await page.setViewportSize({ width, height: storyHeight(story) });
       await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     }
     await checkNoOverflow(page, story);

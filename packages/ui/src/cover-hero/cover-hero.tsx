@@ -103,7 +103,7 @@ export function CoverHero({ cover, eyebrow, title, lead, facts, actions, back, l
           <h1 className={s.title()}>{title}</h1>
           {lead && <p className={s.lead()}>{lead}</p>}
           {facts && <div className={s.facts()}>{facts}</div>}
-          {actions && <div className={s.actions()}>{actions}</div>}
+          {actions && <div data-hero-actions="" className={s.actions()}>{actions}</div>}
         </div>
       </Page>
     </header>

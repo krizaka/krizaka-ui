@@ -47,4 +47,21 @@ describe("TagInput", () => {
     await user.keyboard("{Backspace}");
     expect(onValueChange).toHaveBeenLastCalledWith(["a"]);
   });
+
+  it("walks the suggestions with the arrows, round the ends, and adds one with Enter", async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(<TagInput label="Tags" suggestions={["sea", "sand", "sun"]} onValueChange={onValueChange} />);
+    const input = screen.getByRole("combobox");
+    const active = () => document.getElementById(input.getAttribute("aria-activedescendant") ?? "")?.textContent;
+    await user.click(input);
+    await user.keyboard("{ArrowDown}");
+    expect(active()).toBe("sea");
+    await user.keyboard("{ArrowUp}");
+    expect(active()).toBe("sun");
+    await user.keyboard("{ArrowDown}{ArrowDown}");
+    expect(active()).toBe("sand");
+    await user.keyboard("{Enter}");
+    expect(onValueChange).toHaveBeenLastCalledWith(["sand"]);
+  });
 });

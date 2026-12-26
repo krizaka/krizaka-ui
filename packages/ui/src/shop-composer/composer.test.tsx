@@ -5,7 +5,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ShopPage } from "../shop/schema";
 import { shopStarters } from "../shop/starters";
 import { axeViolations } from "../test/axe";
+import { savedSalon } from "../test/shop-pages";
 import { AUTOSAVE_MS, ShopComposer, type ShopComposerPreset } from "./composer";
+import { defaultShopComposerMessages } from "./messages";
 
 const presets: ShopComposerPreset[] = [
   { id: "salon-vitrine", version: 1, name: "Vitrine", density: "compact", variants: { hero: "poster", services: "menu" } },
@@ -30,7 +32,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-const doc = (): ShopPage => structuredClone(shopStarters.salonCompact);
+const doc = (): ShopPage => structuredClone(savedSalon);
 const setup = (props: Partial<React.ComponentProps<typeof ShopComposer>> = {}) => {
   const onChange = vi.fn();
   const onPublish = vi.fn();
@@ -220,6 +222,33 @@ describe("the composer — keyboard only", () => {
     const saved = onChange.mock.calls.at(-1)![0] as ShopPage;
     expect(saved.preset.id).toBe("salon-atelier");
     expect(saved.density).toBe("compact");
+  });
+});
+
+describe("« Start from » (krizaka-internal#8243)", () => {
+  it("lists three entries: how the shop meets its clients", async () => {
+    const { user } = setup();
+    await user.click(screen.getByRole("button", { name: "Start from" }));
+    const dialog = await screen.findByRole("dialog", { name: "Start from" });
+    expect(within(dialog).getAllByRole("listitem").map((li) => within(li).getByRole("button").firstChild!.textContent)).toEqual(["You go to them", "They come to you", "You advise"]);
+    expect(await axeViolations(dialog)).toEqual([]);
+  });
+
+  it("puts the page in the chosen order, says so, and undoes in one step", async () => {
+    const { user, onChange } = setup();
+    await user.click(screen.getByRole("button", { name: "Start from" }));
+    await user.click(within(await screen.findByRole("dialog")).getByRole("button", { name: /You advise/ }));
+    expect(live()).toBe("The page now follows: You advise");
+    expect(order()).toBe(shopStarters.baseAdvice.sections.length);
+    await vi.waitFor(() => expect(onChange).toHaveBeenCalled(), { timeout: AUTOSAVE_MS + 1500 });
+    expect((onChange.mock.calls.at(-1)![0] as ShopPage).sections[0]!.variant).toBe("identity");
+    await user.click(screen.getByRole("button", { name: "Undo" }));
+    expect(order()).toBe(doc().sections.length);
+  });
+
+  it("is not offered when the product passes no words for it", () => {
+    setup({ messages: { ...defaultShopComposerMessages, startFrom: undefined } });
+    expect(screen.queryByRole("button", { name: "Start from" })).toBeNull();
   });
 });
 

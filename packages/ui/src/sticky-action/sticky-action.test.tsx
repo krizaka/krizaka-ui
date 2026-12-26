@@ -100,12 +100,20 @@ describe("StickyAction hideWhileVisible (krizaka-ui#608)", () => {
     expect(bar.className).not.toMatch(/data-\[hidden\]:(hidden|invisible|h-0)/);
   });
 
-  it("slides away, or only fades under reduced motion", () => {
+  it("slides out of the screen, and back when the hero's action leaves it, above or below (krizaka-internal#8245)", () => {
     page({ hideWhileVisible: "#hero-book" });
-    const cls = screen.getByTestId("bar").className;
-    expect(cls).toContain("data-[hidden]:translate-y-3");
-    expect(cls).toContain("motion-reduce:data-[hidden]:translate-y-0");
-    expect(cls).toContain("transition-[opacity,translate]");
+    const bar = screen.getByTestId("bar");
+    expect(bar.className.split(" ")).toEqual(expect.arrayContaining(["transition-[opacity,translate]", "duration-200", "data-[hidden]:translate-y-full"]));
+    const seen = (isIntersecting: boolean) => act(() => report([{ isIntersecting }] as IntersectionObserverEntry[], {} as IntersectionObserver));
+    seen(true);
+    expect([bar.hasAttribute("inert"), bar.hasAttribute("data-hidden")]).toEqual([true, true]);
+    seen(false);
+    expect([bar.hasAttribute("inert"), bar.hasAttribute("data-hidden")]).toEqual([false, false]);
+  });
+
+  it("comes and goes with no transition under reduced motion (krizaka-internal#8245)", () => {
+    page({ hideWhileVisible: "#hero-book" });
+    expect(screen.getByTestId("bar").className.split(" ")).toContain("motion-reduce:transition-none");
   });
 
   it("stays visible without observers, without a target, or without the prop; and disconnects on unmount", () => {

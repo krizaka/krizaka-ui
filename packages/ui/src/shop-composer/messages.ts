@@ -1,6 +1,7 @@
 // The composer's words (ADR-007 §5): every string is a prop — the product passes its translated copy. English is the default, so
 // a story or a first integration works without a catalogue; `{name}`, `{n}`, `{total}` are replaced by `fill`.
 import type { SectionType } from "../shop/catalogue";
+import type { BaseStarterId } from "../shop/starters";
 import type { DiffEntry } from "./diff";
 
 export type ShopComposerMessages = {
@@ -84,6 +85,8 @@ export type ShopComposerMessages = {
   blockNames: Record<string, string>;
   settingNames: Record<string, string>;
   optionNames: Record<string, string>;
+  /** « Start from »: the button, its dialog, and the name and line of each base page. Absent: the composer does not offer it. */
+  startFrom?: { action: string; what: string; announce: string; pages: Record<BaseStarterId, { name: string; description: string }> };
   /** One line per kind of change, with `{name}` (the section) and `{from}` / `{to}` / `{n}`. */
   diff: Record<DiffEntry["kind"], string>;
 };
@@ -99,14 +102,14 @@ const sectionNames: Record<SectionType, string> = {
 const variantNames: Record<string, string> = {
   "hero.poster": "Poster", "hero.split": "Split", "hero.banner": "Banner", "hero.tv": "Television", "hero.identity": "Name and answers",
   "services.menu": "Menu", "services.cards": "Cards", "services.index": "Index cards", "services.carousel": "Carousel",
-  "booking.strip": "Next times", "booking.panel": "Closing call", "booking.sticky": "Phone bar",
-  "gallery.mosaic": "Mosaic", "gallery.filmstrip": "Filmstrip", "gallery.wall": "Wall", "gallery.grid": "Grid",
+  "booking.strip": "Next times", "booking.panel": "Closing call", "booking.sticky": "Phone bar", "booking.next": "Next free time",
+  "gallery.mosaic": "Mosaic", "gallery.filmstrip": "Filmstrip", "gallery.wall": "Wall", "gallery.grid": "Grid", "gallery.tiles": "Tiles",
   "video.tv": "Television", "video.shorts": "Reels",
-  "reviews.summary-cards": "Score and reviews", "reviews.quote": "One quote", "reviews.strip": "Score line",
+  "reviews.summary-cards": "Score and reviews", "reviews.quote": "One quote", "reviews.strip": "Score line", "reviews.cards": "Score and cards",
   "bulletin.board": "Board", "bulletin.banner": "Banner line",
   "team.row": "Row", "team.cards": "Cards",
   "visit.card": "Card", "visit.map": "Map", "visit.split": "Hours and map",
-  "story.quote": "Quote", "story.owner": "Owner",
+  "story.quote": "Quote", "story.owner": "Owner", "story.card": "Owner card",
   "social.links": "Links", "social.facade": "Latest reel",
   "faq.list": "List", "policies.inline": "Inline", "policies.steps": "Steps and rules",
 };
@@ -159,6 +162,16 @@ export const defaultShopComposerMessages: ShopComposerMessages = {
   saving: "Saving…",
   saveFailed: "Not saved",
   publish: "Publish",
+  startFrom: {
+    action: "Start from",
+    what: "Choose how clients meet you. Your words and photos stay in one section of each kind the new page has; the others leave. You can undo.",
+    announce: "The page now follows: {name}",
+    pages: {
+      baseAtHome: { name: "You go to them", description: "The areas you serve and who comes, before the photos." },
+      baseStudio: { name: "They come to you", description: "Photos, the team, the address and the hours." },
+      baseAdvice: { name: "You advise", description: "What each service includes and how it goes. No map, no gallery." },
+    },
+  },
   discard: "Discard the draft",
   preview: "Preview",
   previewTitle: "Live preview of your page",
@@ -176,7 +189,7 @@ export const defaultShopComposerMessages: ShopComposerMessages = {
   sectionNames,
   variantNames,
   blockNames: { fact: "Fact", service: "Service", photo: "Photo", note: "Note", sign: "Sign", reel: "Reel", flyer: "Flyer", member: "Member", link: "Link", question: "Question" },
-  settingNames: { media: "Photo", focus: "Crop", source: "Source", groupBy: "Group by", columns: "Columns", aside: "Beside the list", serviceId: "Service", count: "How many", texture: "Wall", cabinet: "Cabinet", channel: "Channel", rule: "Which reviews", showPhone: "Show the phone number", body: "Text", show: "Show" },
+  settingNames: { media: "Photo", focus: "Crop", source: "Source", groupBy: "Group by", columns: "Columns", aside: "Beside the list", included: "Say what is included", serviceId: "Service", count: "How many", texture: "Wall", cabinet: "Cabinet", channel: "Channel", rule: "Which reviews", showPhone: "Show the phone number", body: "Text", show: "Show" },
   optionNames: { center: "Centre", top: "Top", bottom: "Bottom", all: "All", pick: "Pick", category: "Category", none: "None", hours: "Hours", plaster: "Plaster", brick: "Brick", ridge: "Ridge", zellige: "Zellige", cabinet: "Cabinet", portable: "Portable", best: "Best", latest: "Latest", cancellation: "Cancellation", prices: "Prices", "booking-window": "Booking window" },
   diff: {
     added: "{name} added",

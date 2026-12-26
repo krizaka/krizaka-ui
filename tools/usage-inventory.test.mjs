@@ -1,9 +1,11 @@
 // The usage inventory (krizaka-ui#837, ADR-008): parsing, resolution, sizes and the verdict rules, on fixtures.
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 
 import { budgets, builtOn, carryFacts, checkBudgets, checkInventory, clonePlan, closureSize, CONSUMERS, decideAll, domainBudgets, domainOf, DOMAINS, entryOf, gitHead, locate, lowerBudgets, parseImports, parseLimit, PAUSED, pinnedHeads, readDecisions, readMeta, readMockups, readPriorAudit, rederive, restoredScan, toMarkdown, verdict, walk } from "./usage-inventory.mjs";
 
@@ -92,6 +94,30 @@ test("verdict: use keeps, a merge or a deprecation wins, paused-only leaves the 
   assert.equal(verdict(row({ created: "2026-10-25" }), { today }).verdict, "ask");
   assert.equal(verdict(row({ domain: "cahier" }), { today }).verdict, "ask");
   assert.equal(verdict(row({}), { today }).verdict, "retire");
+});
+
+test("a beta nobody imports yet is kept until its review date, then it goes", () => {
+  const beta = (over) => row({ name: "beta/wave", created: "2026-12-26", reviewBy: "2027-03-20", ...over });
+  const on = (today, over) => verdict(beta(over), { today });
+  assert.equal(on("2027-03-19").verdict, "keep");
+  assert.match(on("2027-03-20").why, /trial until 2027-03-20/);
+  assert.equal(on("2027-03-21").verdict, "retire");
+  assert.match(on("2027-03-21").why, /review date/);
+  assert.equal(on("2027-03-21", USED).verdict, "keep", "a trial in use is kept: the registry test asks for its review");
+});
+
+test("a beta has its own row, read in its own folder, and it keeps nothing it is built on", () => {
+  const root = fixtureRepo({
+    "packages/ui/src/beta/wave/wave.tsx": 'import { Button } from "../../button";',
+    "packages/ui/src/button/button.tsx": "",
+  });
+  assert.deepEqual([...builtOn(root, [{ name: "beta/wave", meta: {} }, { name: "button", meta: {} }])], []);
+  assert.equal(readMeta('export const meta = {\n  title: "Wave",\n  trial: { screen: "Folioviv", issue: "krizaka-internal#1", owner: "ui-builder", reviewBy: "2027-03-20" },\n};').reviewBy, "2027-03-20");
+});
+
+test("checkInventory lets a new beta wait for the next inventory: its trial says who answers for it", () => {
+  const fresh = { name: "beta/wave", kind: "entry", meta: { title: "Wave", domain: "feedback", status: "beta", reviewBy: "2027-03-20" } };
+  assert.deepEqual(checkInventory({ inventory: { entries: [] }, rows: [fresh] }), []);
 });
 
 test("the lab alone keeps nothing", () => {
@@ -267,7 +293,8 @@ test("parseLimit reads the number and the unit without a regex, and refuses the 
 
 test("domainBudgets sums the size-limit rows of the entries that stay, per domain", () => {
   const row = (name, domain) => ({ name, kind: "entry", meta: { domain, category: "actions" } });
-  const rows = [row("button", "foundations"), row("card", "foundations"), row("old", "foundations"), row("field", "forms"), row("fresh", "forms")];
+  // A beta has its own size row and no room in its domain: no stable entry carries it.
+  const rows = [row("button", "foundations"), row("card", "foundations"), row("old", "foundations"), row("field", "forms"), row("fresh", "forms"), row("beta/wave", "forms")];
   const inventory = { entries: [{ name: "button", verdict: "keep" }, { name: "card", verdict: "ask" }, { name: "old", verdict: "retire" }, { name: "field", verdict: "keep" }] };
   const sizeLimit = [
     { name: "./button", limit: "2 kB" },
@@ -275,6 +302,7 @@ test("domainBudgets sums the size-limit rows of the entries that stay, per domai
     { name: "./old", limit: "9 kB" },
     { name: "./field", limit: "4 kB" },
     { name: "./fresh", limit: "1 kB" },
+    { name: "./beta/wave", limit: "7 kB" },
   ];
   const sums = domainBudgets({ rows, inventory, sizeLimit });
   assert.equal(sums.foundations, 5000);
@@ -323,6 +351,12 @@ test("the committed inventory is exactly what its own facts regenerate (no hand 
   assert.deepEqual(rederive({ inventory, markdown: read("docs/inventory/ui-usage.md"), decisions: readDecisions(), mockups: readMockups() }), []);
   assert.match(read(".github/workflows/usage-inventory.yml"), /usage-inventory\.mjs --latest --keep-local/);
   assert.match(read(".github/workflows/usage-inventory.yml"), /fetch-depth: 0/);
+});
+
+test("the size-limit rows of the repository keep every domain within its frozen total (krizaka-internal#4546)", () => {
+  const { status, stderr } = spawnSync(process.execPath, [fileURLToPath(new URL("usage-inventory.mjs", import.meta.url)), "--budgets"], { encoding: "utf8", timeout: 30_000 });
+  assert.equal(stderr, "");
+  assert.equal(status, 0);
 });
 
 test("captcha is in its own domain abuse, with its own frozen 5 kB, and identity never goes back above its 24.9 kB (krizaka-internal#2285)", () => {

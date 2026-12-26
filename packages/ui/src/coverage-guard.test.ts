@@ -13,11 +13,14 @@ const baselines = join(src, "..", "..", "..", "apps", "storybook", "__screenshot
 /** Where an export's code lives: `./media-player` is in `media-gallery/`, `./map/pin` in `map/`. */
 const FOLDER_OF: Record<string, string> = { "media-player": "media-gallery", "media-carousel": "media-gallery", "pausable-loop": "media-gallery", "media-guard": "media-gallery" };
 
+/** A trial is its own component (`./beta/list-shift` in `beta/list-shift/`); any other entry belongs to its first folder. */
+const folderOf = (entry: string) => (entry.startsWith("beta/") ? entry : (entry.split("/")[0] ?? ""));
+
 const folders = [
   ...new Set(
     Object.keys(pkg.exports)
       .filter((key) => key.startsWith("./") && !/native|package\.json|css|registry/.test(key))
-      .map((key) => key.slice(2).split("/")[0] ?? "")
+      .map((key) => folderOf(key.slice(2)))
       .map((name) => FOLDER_OF[name] ?? name)
       .filter((name) => existsSync(join(src, name)) && readdirSync(join(src, name), { withFileTypes: true }).length > 0 && !existsSync(join(src, `${name}.ts`))),
   ),

@@ -54,10 +54,16 @@ const CONST_DECLARATIONS = new Set(["const"]);
 const STATUSES = new Set(["experimental", "beta", "stable", "deprecated"]);
 const plain = (text) => text.replaceAll("`", "");
 
+/** A beta is a trial (the beta path, docs/agents.md § 3.0): whoever finds it in the catalogue reads for which screen, and until when. */
+const trialRule = ({ screen, reviewBy, issue }) => ({ when: `On another screen: it is a trial for ${screen}, until ${reviewBy} (${issue}), and may change in a minor.` });
+
 function rulesOf(item) {
   return {
     do: [...item.whenToUse, ...item.bestPractices].map(plain),
-    dont: item.whenNotToUse.map((rule) => (rule.use ? { when: plain(rule.when), use: rule.use } : { when: plain(rule.when) })),
+    dont: [
+      ...(item.trial ? [trialRule(item.trial)] : []),
+      ...item.whenNotToUse.map((rule) => (rule.use ? { when: plain(rule.when), use: rule.use } : { when: plain(rule.when) })),
+    ],
   };
 }
 
@@ -115,7 +121,8 @@ export function catalogOf(items, pkg, sources = {}) {
       ...(item.deprecated ? { deprecated: item.deprecated } : {}),
       platforms: [platform],
       related: item.related,
-      docs: `https://ui.krizaka.com/components/${item.name}`,
+      // A trial has no page among the components.
+      ...(item.trial ? {} : { docs: `https://ui.krizaka.com/components/${item.name}` }),
     });
   };
   for (const item of items) for (const [platform, side] of sidesOf(item)) namesOf(side.import).forEach((name, index) => add(item, platform, side.entry, name, false, index === 0));
@@ -190,7 +197,7 @@ export function sourceFileOf(src, module, exists) {
 }
 
 /**
- * The catalogue of the package as it is on disk: the registry, plus the JSDoc of the entries the registry leaves out.
+ * The catalogue of the package as it is on disk: the registry and the trials, plus the JSDoc of the entries the registry leaves out.
  * @param {(path: string) => boolean} exists
  * @param {(path: string) => string} read
  */

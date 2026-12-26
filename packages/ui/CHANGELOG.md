@@ -1,5 +1,42 @@
 # @krizaka/ui
 
+## 5.15.0
+
+### Minor Changes
+
+- Motion that explains a change. A new path for trials, `@krizaka/ui/beta/<name>`: a beta is made for named product screens, has a review date, and may change or leave in a minor. No stable entry imports one.
+  
+  - New entry `@krizaka/ui/beta/step-transition` — `StepTransition`: the next step arrives in the direction of travel, the height follows, the focus goes to its heading.
+  - New entry `@krizaka/ui/beta/list-shift` — `ListShift` (a row that arrives, leaves or changes place, in a list or a `DataTable`), `useChangedRows` and `changedMark` (a changed row washes once per change).
+  - `Agenda`: an item takes `changed` (`true`, or a count): its row washes once, and once more at each new count.
+  - `Toc`: one mark slides to the section being read. No change of API.
+  - `motion.css`: `data-kz-arrive="again"` plays the same wash a second time.
+  
+  Under reduced motion every one of them shows its final state at once.
+
+- One base page for a shop, in three orders by how the trade meets its client: `shopStarters.baseAtHome`, `baseStudio` and `baseAdvice` replace the five former starters. The five ids still read (`shopStarters.petsRoute`), each as the base page of its trade; they are deprecated and leave in the next major. **A product that draws a starter for a shop that never saved a page draws the base page from this version; a saved document draws as saved**, and every variant stays in the catalogue. The booking action stays at hand: `ShopFrame` takes an `aside`, a `BookingCard` that stays in view beside the page from 64 rem; an answer of the hero the card says too is marked `HeroAnswer.onCard` and is not drawn beside it. Under 64 rem the phone bar slides out of the screen while the hero's own action is in view, and a control reached with the keyboard never stops under it. New variants for a page of cards: gallery `tiles`, reviews `cards`, story `card` (with `StorySection` `owner.role`, what the owner does), booking `next`; `ServicesSection` takes `showIncluded` (the setting `included` of a services section), `VisitSection` a `lead`, and `HoursSection` draws the week on a phone. A gallery with no photo draws nothing. `@krizaka/ui/reviews` exports `ReviewReply`, the owner's answer alone, for a card of the product's own. The composer offers « Start from » when its messages hold `startFrom`. It moves the page to the chosen order: one section of each type the order has keeps the owner's words and photos (a shown one before a hidden one), any other leaves the page, and undo brings it back. Its list of sections keeps its whole height: on a page of nine sections the look no longer covers the end of the list, the column scrolls. The trade presets start a hero as `identity`.
+  
+  A product that translates the composer adds, to its `ShopComposerMessages`: in `variantNames`, `booking.next`, `gallery.tiles`, `reviews.cards` and `story.card`; in `settingNames`, `included`; and, to offer « Start from », `startFrom` (`action`, `what`, `announce` with `{name}`, and `pages` with a `name` and a `description` for `baseAtHome`, `baseStudio` and `baseAdvice`). `what` must say that one section of each kind stays and the others leave, for example in French: « Choisissez comment vos clients vous rencontrent. Vos mots et vos photos restent dans une section de chaque type que la nouvelle page contient; les autres partent. Vous pouvez annuler. »
+  
+  To know when you upgrade:
+  
+  - `StickyAction` with `hideWhileVisible` now slides fully out of the screen, and comes and goes with no transition under reduced motion. This is so wherever it is used, not on a shop page only.
+  - `ShopStarterId` goes from five ids to eight, so an exhaustive `Record<ShopStarterId, …>` stops compiling: use `BaseStarterId` and `SHOP_STARTER_IDS`, the three to offer. `Object.keys(shopStarters)` lists these three.
+  - `baseStudio` gives the hours through its `visit` section, no longer beside the services (`aside: "none"`): give the hours to `VisitSection`, or to the `BookingCard`.
+
+- [#1223](https://github.com/krizaka/krizaka-ui/pull/1223) [`8440009`](https://github.com/krizaka/krizaka-ui/commit/844000984fe32afba0cc5b19e5ba44376f43778e) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - A shop page that needs no photo. `HeroSection` gains the variant `identity`: a band (the cover, or the shop's initials), the mark, the name, the open state and the score as text, then up to three answers (where, how much, when); no text is drawn over a photo. `PoliciesSection` gains the variant `steps`: what happens after booking, in up to three numbered steps, beside the rules. `MapGate` takes `areas` (each filled and named, the view fitted to them), `language` and `caption`; from 40 rem of section its map is 320 × 240 px at most (a phone's map, once opened, has the width of the section and the same height at most). With no area and no place it renders nothing: a map given only a `center` drew the city around it, and now draws nothing, so give it a place. The `places` of its preview are on the live map too, and the list read in place of the map is headed by `label` unless `map.labels.places` says otherwise. `VisitSection` takes `areasCheck`, a place for the product's own check under the names, in every variant. `HeroSection` and `VideoSection` load the television (`ShopTv`, `@krizaka/ui/shop/tv`) only when they draw it: a page without it no longer downloads it, and a download that fails leaves its box, never a broken page. The television is no longer in the server's HTML: the box is, and the television is drawn in the browser. The television fills the element around it: the hero now holds it to 224 px on a phone.
+
+### Patch Changes
+
+- `MotionObserver`: an element revealed on scroll stays visible when its component renders again with other classes. It gets the attribute `data-revealed`, which React does not write over, and still gets the class `kz-in`, for a page that draws with it.
+
+- [#1228](https://github.com/krizaka/krizaka-ui/pull/1228) [`6f9d8c6`](https://github.com/krizaka/krizaka-ui/commit/6f9d8c654a2221d6b07d82e7d1df605e6ca73ca1) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - The arrows move the focus along `SlotPicker`, `RailNav`, `ChipRow`, `ChoiceGrid` and `StepShowcase` by one internal rule (`roving.ts`): the same keys, ends and items as before. A chip and a time hear their own keys: a `linkAs` of `SlotPicker` passes on the `onKeyDown` it receives, as a router's link does.
+  
+  Fixed: in an open `LanguageSwitch`, ↑ from the button goes to the last language, as the ARIA menu button pattern describes; it used to skip it.
+- Updated dependencies [`9d9fe68`]:
+  - @krizaka/tokens@5.15.0
+  - @krizaka/tailwind@5.15.0
+
 ## 5.14.0
 
 ### Minor Changes

@@ -19,6 +19,7 @@ export const meta = {
     "Put the day in the URL (a `DayStrip` above) and the open appointment in the URL too (`href` + `linkAs`).",
     "One small contextual action per row (`action`), a quiet `Button` or an icon: never a full-width one.",
     "Say the status in words in a `Badge`; the dot's colour only repeats it.",
+    "`changed` washes a row once per change. A marked row put back or reordered can wash again: wrap the agenda in `ListShift` (`@krizaka/ui/beta/list-shift`). On the selected row, the wash shows beside its content only.",
   ],
   accessibility: {
     keyboard: [{ keys: "Tab, Enter or Space", action: "Each row is one link or button; its action is the next stop." }],

@@ -24,7 +24,7 @@
     "radius": "none"
   },
   "variants": {
-    "hero": "banner",
+    "hero": "identity",
     "services": "cards",
     "booking": "panel",
     "story": "quote",

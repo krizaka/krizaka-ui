@@ -4,12 +4,13 @@ import { SECTION_DEFINITIONS, sectionDefinition } from "../shop/catalogue";
 import { describeSettings } from "./fields";
 
 describe("the settings form is read from the schema", () => {
-  it("draws services' settings: two choices and a number choice", () => {
+  it("draws services' settings: three choices, a number choice and a switch", () => {
     expect(describeSettings(sectionDefinition("services").settings)).toEqual([
       { name: "source", kind: "choice", options: ["all", "pick"], optional: false },
       { name: "groupBy", kind: "choice", options: ["category", "none"], optional: false },
       { name: "columns", kind: "choice", options: [1, 2], optional: false },
       { name: "aside", kind: "choice", options: ["hours", "none"], optional: false },
+      { name: "included", kind: "toggle", optional: true },
     ]);
   });
 

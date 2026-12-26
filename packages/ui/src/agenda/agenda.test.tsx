@@ -38,6 +38,22 @@ describe("Agenda", () => {
     expect(screen.getByRole("button", { name: "Start b" })).toBeTruthy();
   });
 
+  it("washes the row of an item marked as changed, once per change, and no other", () => {
+    const view = (changed?: boolean | number) => <Agenda {...base} items={items.map((i) => (i.id === "a" ? { ...i, changed } : i))} />;
+    const { rerender } = render(view());
+    const rows = () => screen.getAllByRole("listitem").map((row) => row.getAttribute("data-kz-arrive"));
+    expect(rows()).toEqual([null, null]);
+    rerender(view(true));
+    expect(rows()).toEqual(["", null]);
+    // The wash (an accent that fades, no movement) is asked for by the list: motion.css reads it on an ancestor.
+    expect(screen.getByRole("list").getAttribute("data-kz-arrival")).toBe("flash");
+    // A second change plays again: the mark takes its other value.
+    rerender(view(2));
+    expect(rows()).toEqual(["again", null]);
+    rerender(view(0));
+    expect(rows()).toEqual([null, null]);
+  });
+
   it("renders links with an href, shows the empty slot, and renders on the server", () => {
     const { rerender } = render(<Agenda {...base} items={items.map((i) => ({ ...i, href: `?appointment=${i.id}` }))} />);
     expect(screen.getByRole("link", { name: /Léa/ }).getAttribute("href")).toBe("?appointment=a");

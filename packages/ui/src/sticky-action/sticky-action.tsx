@@ -10,8 +10,8 @@ import { tv } from "tailwind-variants";
 export const stickyAction = tv({
   base:
     "sticky bottom-0 z-30 border-t border-border-subtle bg-surface-1 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 " +
-    // `hideWhileVisible`: the bar keeps its place (no layout shift) and only fades and slides; under reduced motion, only the fade.
-    "transition-[opacity,translate] duration-150 data-[hidden]:pointer-events-none data-[hidden]:translate-y-3 data-[hidden]:opacity-0 motion-reduce:data-[hidden]:translate-y-0",
+    // `hideWhileVisible`: the bar keeps its place (no layout shift) and slides out of the screen; under reduced motion it comes and goes at once.
+    "transition-[opacity,translate] duration-200 motion-reduce:transition-none data-[hidden]:pointer-events-none data-[hidden]:translate-y-full data-[hidden]:opacity-0",
   variants: { mode: { phone: "md:hidden", task: "" } },
   defaultVariants: { mode: "phone" },
 });

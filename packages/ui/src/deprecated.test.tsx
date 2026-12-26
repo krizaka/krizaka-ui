@@ -7,7 +7,8 @@ import { join, relative } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { DEPRECATED_SINCE, REMOVED_IN, resetDeprecationWarnings, warnDeprecated } from "./deprecated";
+import { DEPRECATED_SHOP_STARTERS, DEPRECATED_SINCE, REMOVED_IN, resetDeprecationWarnings, warnDeprecated } from "./deprecated";
+import { SHOP_STARTER_IDS, shopStarters } from "./shop";
 import { UpdatePrompt } from "./update-prompt";
 
 const SRC = import.meta.dirname;
@@ -61,6 +62,31 @@ describe("what is left of the first reduction batch (#674)", () => {
     const text = readFileSync(join(SRC, "native", `${entry}.tsx`), "utf8");
     expect(text).toContain("@deprecated");
     expect(text).toContain(`warnDeprecated("native/${entry}"`);
+  });
+});
+
+describe("the former starters of a shop page (krizaka-internal#8243)", () => {
+  it.each([
+    ["salonCompact", "baseStudio"],
+    ["salonEditorial", "baseStudio"],
+    ["salonGallery", "baseStudio"],
+    ["petsRoute", "baseAtHome"],
+    ["petsJournal", "baseAtHome"],
+  ] as const)("%s still reads a page: %s, the base order of its trade", (old, now) => {
+    expect(DEPRECATED_SHOP_STARTERS[old]).toBe(now);
+    expect(shopStarters[old]).toBe(shopStarters[now]);
+  });
+
+  it("are not offered: the list holds the three base pages", () => {
+    expect(Object.keys(shopStarters)).toEqual(["baseAtHome", "baseStudio", "baseAdvice"]);
+    expect(SHOP_STARTER_IDS).toEqual(Object.keys(shopStarters));
+  });
+
+  it("carry @deprecated, so an editor strikes them", () => {
+    const text = readFileSync(join(SRC, "shop", "starters.ts"), "utf8");
+    for (const old of Object.keys(DEPRECATED_SHOP_STARTERS)) {
+      expect(text, old).toMatch(new RegExp(`@deprecated[^\\n]+\\n\\s+readonly ${old}:`));
+    }
   });
 });
 

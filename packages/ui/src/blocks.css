@@ -1082,10 +1082,18 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
 /* ─── Toc: sticky beside the content on a wide screen, a row of chips on a phone ─── */
 .kz-toc-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px; align-items: start; }
 .kz-toc-aside { position: sticky; top: var(--kz-anchor-offset, 96px); padding-top: 4px; }
-.kz-toc ol { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 2px; border-left: 1px solid var(--kz-border-default); }
+.kz-toc ol { position: relative; margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 2px; border-left: 1px solid var(--kz-border-default); }
 .kz-toc a { position: relative; display: flex; align-items: center; min-height: 34px; padding: 4px 0 4px 14px; font-size: 13.5px; font-weight: 600; text-decoration: none; color: var(--kz-text-secondary); transition: color 0.2s; }
 .kz-toc a:hover, .kz-toc a[aria-current] { color: var(--kz-text-primary); }
 .kz-toc a[aria-current]::before { content: ""; position: absolute; left: -1px; top: 6px; bottom: 6px; width: 2px; border-radius: 2px; background: var(--kz-hue, var(--kz-accent)); }
+/* One mark for the list, hung on the link being read: it slides from one to the next. Without anchor positioning, each link draws its own. */
+@supports (anchor-scope: all) {
+  .kz-toc ol { anchor-scope: --kz-toc-read; }
+  .kz-toc a[aria-current] { anchor-name: --kz-toc-read; }
+  .kz-toc a[aria-current]::before { content: none; }
+  .kz-toc ol::before { content: ""; position: absolute; position-anchor: --kz-toc-read; left: -1px; top: calc(anchor(top) + 6px); bottom: calc(anchor(bottom) + 6px); width: 2px; border-radius: 2px; background: var(--kz-hue, var(--kz-accent));
+    transition: top var(--kz-motion-duration-base, 220ms) var(--kz-motion-ease-out, ease-out), bottom var(--kz-motion-duration-base, 220ms) var(--kz-motion-ease-out, ease-out); }
+}
 .kz-toc a:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); outline-offset: 2px; }
 .kz-toc-main { min-width: 0; }
 @media (max-width: 1023px) {
@@ -1096,12 +1104,13 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
   .kz-toc ol { margin: 0; display: flex; gap: 8px; width: max-content; border: 0; }
   .kz-toc a { min-height: 36px; padding: 0 14px; border-radius: 999px; white-space: nowrap; background: var(--kz-surface-1); border: 1px solid var(--kz-border-default); }
   .kz-toc a[aria-current] { border-color: var(--kz-hue, var(--kz-accent)); }
-  .kz-toc a[aria-current]::before { display: none; }
+  .kz-toc a[aria-current]::before, .kz-toc ol::before { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .kz-block-card, .kz-link-card-cta svg, .kz-arg-more svg, .kz-arg-panel > summary svg, .kz-actions [data-tip]::after { transition: none !important; }
   .kz-link-card:hover .kz-link-card-cta svg, .kz-arg-more:hover svg { transform: none !important; }
+  .kz-toc ol::before { transition: none; }
   .kz-quote-bird { animation: none !important; }
 }
 
@@ -2002,6 +2011,30 @@ svg[data-bird="beaver"]{--kzb-pivot:60px 56px;--kzb-head-a:kzb-beaver-head 10s e
 .kz-shop [data-shop-photo] { box-shadow: var(--kz-shop-photo-frame, none); }
 .kz-shop-section .kz-heading-title { letter-spacing: var(--kz-shop-title-tracking, inherit); }
 @media (min-width: 64rem) { .kz-shop-aside { position: sticky; top: var(--kz-anchor-offset, 96px); } }
+/* The booking card beside the page (`ShopFrame aside`, krizaka-internal#8245): from 64 rem the content column and a 22 rem card that stays in
+   view — sticky, never fixed, so it covers no title. The sections are cards on one calm rhythm, with no hairline. What the card
+   says (the hero's actions, the next free time) is not said twice; under 64 rem the card is not drawn and the phone bar is. */
+.kz-shop-beside { display: none; }
+.kz-shop[data-aside][data-density="airy"] { --kz-shop-gap: 36px; }
+.kz-shop[data-aside] .kz-shop-section::before { display: none; }
+.kz-shop[data-aside] .kz-shop-section[data-first] { padding-bottom: calc(var(--kz-shop-gap) / 2); }
+.kz-shop[data-aside] .kz-shop-section .kz-heading { margin-bottom: 14px; }
+.kz-shop[data-aside] .kz-shop-section .kz-heading-title { font-size: 1.3125rem; font-weight: var(--kz-shop-title-weight, 700); }
+.kz-shop[data-aside] .kz-shop-section .kz-heading-lead { font-size: 15px; line-height: 1.5; }
+.kz-shop[data-aside] [data-variant="sticky"] { display: block; }
+/* A control reached with the keyboard stops above the phone bar, never under it (WCAG 2.2 SC 2.4.11). */
+@media (max-width: 63.99rem) { html:has(.kz-shop [data-variant="sticky"]) { scroll-padding-bottom: 5.5rem; } }
+@media (min-width: 64rem) {
+  .kz-shop[data-aside] {
+    display: grid; grid-template-columns: minmax(0, 1fr) 22rem; column-gap: 3.5rem; align-items: start;
+    padding: 2rem max(var(--kz-shop-g), calc((100% - var(--kz-page-max, 72rem)) / 2)) 4rem;
+  }
+  .kz-shop[data-aside][data-density="airy"] { --kz-shop-gap: 48px; }
+  .kz-shop[data-aside] > .kz-shop-main .kz-frame { --kz-gutter: 0px; }
+  .kz-shop[data-aside] > .kz-shop-beside { display: block; position: sticky; top: 24px; }
+  .kz-shop[data-aside] .kz-shop-section .kz-heading-title { font-size: 1.5rem; }
+  .kz-shop[data-aside] :is([data-hero-actions], [data-on-card], [data-narrow], [data-variant="sticky"]) { display: none; }
+}
 
 /* The look presets' typography and photo treatment (@krizaka/tokens `shop-presets.css`, krizaka-ui#745): the title weight and the
    grain are the preset's (`--kz-shop-title-weight`, `--kz-shop-grain`); without a preset the page keeps its default. */
