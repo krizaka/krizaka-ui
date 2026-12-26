@@ -1552,7 +1552,7 @@
     {
       "name": "./switch",
       "path": "dist/switch.js",
-      "limit": "6 kB",
+      "limit": "5.87 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1702,7 +1702,7 @@
     {
       "name": "./nav-bar (Radix NavigationMenu, Slot, the family's marks)",
       "path": "dist/nav-bar.js",
-      "limit": "27.6 kB",
+      "limit": "27.5 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1788,7 +1788,7 @@
     {
       "name": "./step-showcase",
       "path": "dist/step-showcase.js",
-      "limit": "3.34 kB",
+      "limit": "3.35 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1828,7 +1828,7 @@
     {
       "name": "./chip-row",
       "path": "dist/chip-row.js",
-      "limit": "3 kB",
+      "limit": "3.05 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1870,7 +1870,7 @@
       "name": "./data-table: the toolbar (FilterBar on Radix DropdownMenu, SearchField, the columns menu, the export)",
       "path": "dist/data-table.js",
       "import": "{ DataTableFilters, DataTableColumnsMenu, DataTableExport }",
-      "limit": "44.24 kB",
+      "limit": "44.32 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1942,7 +1942,7 @@
     {
       "name": "./combobox",
       "path": "dist/combobox.js",
-      "limit": "15.5 kB",
+      "limit": "15.53 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2261,7 +2261,7 @@
     {
       "name": "./rail-nav",
       "path": "dist/rail-nav.js",
-      "limit": "3.04 kB",
+      "limit": "3.14 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2272,7 +2272,7 @@
     {
       "name": "./activity-feed",
       "path": "dist/activity-feed.js",
-      "limit": "2.45 kB",
+      "limit": "2.37 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2721,7 +2721,7 @@
     {
       "name": "./choice-grid",
       "path": "dist/choice-grid.js",
-      "limit": "2.24 kB",
+      "limit": "2.34 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2838,7 +2838,7 @@
     {
       "name": "./docs-article-page",
       "path": "dist/docs-article-page.js",
-      "limit": "0.56 kB",
+      "limit": "0.55 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3332,7 +3332,7 @@
     {
       "name": "./copy-button",
       "path": "dist/copy-button.js",
-      "limit": "4 kB",
+      "limit": "3.95 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",

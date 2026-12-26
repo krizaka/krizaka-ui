@@ -158,9 +158,10 @@ export function StepShowcase({ label, steps, device, deviceTitle, autoplay = tru
                 onKeyDown={(e) => {
                   // `go` wraps at the ends, as it does for the buttons and the clock.
                   const step = HORIZONTAL[e.key] ?? VERTICAL[e.key];
-                  if (!step) return;
-                  go(i + step, true);
-                  e.preventDefault();
+                  if (step) {
+                    e.preventDefault();
+                    go(i + step, true);
+                  }
                 }}
                 className={cn(
                   "group relative rounded-xl text-left outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-ring",
