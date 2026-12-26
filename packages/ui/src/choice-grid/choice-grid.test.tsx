@@ -15,6 +15,7 @@ describe("ChoiceGrid", () => {
   it("moves and chooses with the arrows of both axes, Home and End, round the ends and past the disabled choices", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
+    // @ephemeral: a unit test, no address holds the choice
     render(<ChoiceGrid label="Plan" items={items} defaultValue="a" onValueChange={onValueChange} />);
     screen.getByRole("radio", { name: "A" }).focus();
     await user.keyboard("{ArrowRight}");

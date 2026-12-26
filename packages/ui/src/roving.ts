@@ -1,6 +1,8 @@
 // The one rule that moves the focus along a list of the library: the arrows, Home and End, with or without wrap,
 // skipping disabled items. `nextIndex` is pure; `focusWithin` applies it to the items under a key event.
 // A list names the keys it answers (`{ ...VERTICAL, ...ENDS }`), so its bundle holds no other.
+// `listbox.ts` and `language-switch` keep their own few lines: every typical page loads them, and its import budget
+// (`devx-budget.json`) never rises.
 import type * as React from "react";
 
 /** The keys a list answers, each with the way it walks: forward (1) or backward (-1). */
