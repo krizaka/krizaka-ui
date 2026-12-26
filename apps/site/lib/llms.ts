@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { getSource, pageText } from "@/lib/docs-source";
 import { getDictionary } from "@/lib/i18n";
-import { KRIZAKA_JAVA_URL, KRIZAKA_UI_REPO_URL, KRIZAKA_URL, SITE_URL } from "@/lib/site";
+import { KRIZAKA_JAVA_URL, KRIZAKA_UI_REPO_URL, KRIZAKA_URL } from "@/lib/site";
 import { importLineOf } from "@/lib/ui-catalog";
 import { getRegistryItems } from "@/lib/ui-registry";
 import { absoluteUrl, barePath } from "@/lib/urls";
