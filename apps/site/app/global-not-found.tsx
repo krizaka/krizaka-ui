@@ -42,9 +42,14 @@ function Missing({ locale }: Readonly<{ locale: Locale }>) {
 export default function GlobalNotFound() {
   return (
     <SiteDocument locale="en" head={<script dangerouslySetInnerHTML={{ __html: PICK_LANGUAGE }} />}>
+      {/* Both skip links come before both frames: a link after another page's links is no skip link, the hidden frame's included. */}
       {LOCALES.map((locale) => (
         <div key={locale} lang={locale} data-frame={locale} className="contents">
           <SkipLink href={`#content-${locale}`}>{getDictionary(locale).site.bar.skip}</SkipLink>
+        </div>
+      ))}
+      {LOCALES.map((locale) => (
+        <div key={locale} lang={locale} data-frame={locale} className="contents">
           <SiteBar {...siteBarProps(locale)} lost />
           <main id={`content-${locale}`}>
             <Missing locale={locale} />
