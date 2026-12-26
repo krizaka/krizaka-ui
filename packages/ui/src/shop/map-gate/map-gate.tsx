@@ -42,9 +42,12 @@ export type MapGateProps = {
 /** The engine, its still and the areas drawn on it live in a file of their own, asked for only when a map is drawn. */
 const loadGateMap = async () => (await import("./gate-map")).default;
 
-/** Rendered beside the map, so its effect runs once the map is there: the button's press leads the focus to the map, by its name. */
+/**
+ * Rendered beside the map, so its effect runs once the map is there: the button's press leads the focus to the map, by its name.
+ * In the step that draws the map, before the screen shows it: put off to a later task, a key pressed in between went to the button.
+ */
 function LeadFocus({ to, frame }: Readonly<{ to: boolean; frame: React.RefObject<HTMLDivElement | null> }>) {
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     if (to) {
       frame.current?.querySelector<HTMLElement>("section")?.focus();
     }

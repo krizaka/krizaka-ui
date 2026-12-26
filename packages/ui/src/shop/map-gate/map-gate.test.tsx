@@ -57,6 +57,22 @@ describe("the map gate", () => {
     expect(document.activeElement).toBe(live);
   });
 
+  it("gives the map its focus in the step that draws it: no moment, however slow the machine, when the map is there and the focus is not (krizaka-internal#8471)", async () => {
+    const { container } = render(<MapGate {...props} />);
+    const focused: (Element | null)[] = [];
+    // Called right after the page changes, before anything React has put off to a later task.
+    const watch = new MutationObserver(() => {
+      if (screen.queryByTestId("live")) {
+        focused.push(document.activeElement);
+      }
+    });
+    watch.observe(container, { childList: true, subtree: true });
+    fireEvent.click(screen.getByRole("button", { name: "Show the map" }));
+    const live = await screen.findByTestId("live");
+    watch.disconnect();
+    expect(focused[0]).toBe(live);
+  });
+
   it("keeps the map it opened, and its focus, when the frame it opened is then seen: the map is asked for once", async () => {
     render(<MapGate {...props} />);
     fireEvent.click(screen.getByRole("button", { name: "Show the map" }));
