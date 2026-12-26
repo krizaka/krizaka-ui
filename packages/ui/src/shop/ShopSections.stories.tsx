@@ -72,7 +72,7 @@ export const VisitAreasKeyboard: Story = {
   render: () => <VisitAreas />,
   parameters: { phone: true, noOverflow: true, screenshot: false },
   play: async ({ canvasElement }) => {
-    const button = within(canvasElement).getByRole("button", { name: "Show the map" });
+    const button = within(canvasElement).getByRole("button", { name: "Voir la carte" });
     const frame = canvasElement.querySelector("[data-map-frame]")!;
     await expect(getComputedStyle(frame).outlineStyle).toBe("none");
     await userEvent.tab();
