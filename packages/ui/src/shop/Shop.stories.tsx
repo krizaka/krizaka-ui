@@ -43,7 +43,9 @@ const readsWhole = (width: number): Story["play"] => async ({ canvasElement }) =
   const rows = [...canvasElement.querySelectorAll("[data-service]")];
   await expectInScreen(rows);
   await expectThumbTargets(canvasElement.querySelectorAll("[data-service] a"));
-  for (const row of rows) await expectReadWhole(row.querySelector("h3")!, row);
+  for (const row of rows) {
+    await expectReadWhole(row.querySelector("h3")!, row);
+  }
 };
 export const Menu_: Story = { name: "Services · menu", render: () => <Menu />, parameters: { viewportWidth: 1440, maxHeight: { selector: "section[data-variant=menu]", px: 650 } }, play: readsWhole(1440) };
 export const MenuTablet: Story = { name: "Services · menu (tablet)", render: () => <Menu />, parameters: { viewportWidth: 768, noOverflow: true }, play: readsWhole(768) };

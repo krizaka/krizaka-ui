@@ -307,7 +307,9 @@ describe("visit · the areas in words (krizaka-internal#7387)", () => {
       const list = screen.getByRole("list", { name: "Areas" });
       expect(within(list).getAllByRole("listitem").map((li) => li.textContent), variant).toEqual(areas);
       const button = screen.queryByRole("button", { name: "Show the map" });
-      if (button) expect(list.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING, variant).toBeTruthy();
+      if (button) {
+        expect(list.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING, variant).toBeTruthy();
+      }
       expect(await axeViolations(container)).toEqual([]);
       unmount();
     }
