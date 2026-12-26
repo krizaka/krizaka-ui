@@ -111,6 +111,39 @@ function ClosingCall({ title, body, photo, mark, nextTime, nextTimeLabel, second
   );
 }
 
+type BookingStripProps = Omit<React.ComponentProps<"section">, "title"> & Pick<ShopSectionProps, "mascot"> &
+  Pick<BookingSectionProps, "label" | "emptyLabel" | "href" | "actionLabel" | "linkAs"> & { times: readonly BookingTime[] };
+
+/** The next free times on one line; with no time and no words for it, nothing: never an empty box. */
+function BookingStrip({ times, label, emptyLabel, href, actionLabel, linkAs, className, ...props }: Readonly<BookingStripProps>) {
+  if (times.length === 0 && !emptyLabel) {
+    return null;
+  }
+  return (
+    <ShopSection aria-label={label} data-variant="strip" className={className} {...props}>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-border-default bg-surface-1 p-3 @min-[40rem]:px-4">
+        <p className="m-0 order-1 text-sm font-semibold text-fg">{label}</p>
+        {times.length > 0 ? (
+          <ul className="m-0 order-3 grid w-full list-none grid-cols-2 gap-2 p-0 @min-[40rem]:order-2 @min-[40rem]:flex @min-[40rem]:w-auto @min-[40rem]:min-w-0 @min-[40rem]:flex-1 @min-[40rem]:flex-wrap">
+            {times.map((t) => (
+              <li key={t.id}>
+                <BlockLink href={t.href} linkAs={linkAs} className="inline-flex min-h-11 items-center rounded-md border border-border-control bg-surface-2 px-3 text-[13px] font-semibold tabular-nums text-fg no-underline hover:border-accent hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+                  {t.label}
+                </BlockLink>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="m-0 order-3 w-full text-sm text-fg-secondary @min-[40rem]:order-2 @min-[40rem]:w-auto @min-[40rem]:flex-1">{emptyLabel}</p>
+        )}
+        <BlockLink href={href} linkAs={linkAs} className="order-2 ml-auto inline-flex min-h-11 items-center gap-1 text-[13px] @min-[40rem]:order-3 font-semibold text-fg-accent no-underline hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+          {actionLabel} <span aria-hidden>→</span>
+        </BlockLink>
+      </div>
+    </ShopSection>
+  );
+}
+
 /** The way to book: the next free times, a closing call, or the phone bar. */
 export function BookingSection({ variant = "strip", times = [], label, emptyLabel, href, actionLabel, title, body, linkAs, hideWhileVisible, photo, mark, nextTime, nextTimeLabel, secondary, className, ...props }: Readonly<BookingSectionProps>) {
   const action = (size: "md" | "lg") => (
@@ -146,30 +179,5 @@ export function BookingSection({ variant = "strip", times = [], label, emptyLabe
       </ShopSection>
     );
   }
-  if (times.length === 0 && !emptyLabel) {
-    return null;
-  }
-  return (
-    <ShopSection aria-label={label} data-variant="strip" className={className} {...props}>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-border-default bg-surface-1 p-3 @min-[40rem]:px-4">
-        <p className="m-0 order-1 text-sm font-semibold text-fg">{label}</p>
-        {times.length > 0 ? (
-          <ul className="m-0 order-3 grid w-full list-none grid-cols-2 gap-2 p-0 @min-[40rem]:order-2 @min-[40rem]:flex @min-[40rem]:w-auto @min-[40rem]:min-w-0 @min-[40rem]:flex-1 @min-[40rem]:flex-wrap">
-            {times.map((t) => (
-              <li key={t.id}>
-                <BlockLink href={t.href} linkAs={linkAs} className="inline-flex min-h-11 items-center rounded-md border border-border-control bg-surface-2 px-3 text-[13px] font-semibold tabular-nums text-fg no-underline hover:border-accent hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-                  {t.label}
-                </BlockLink>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="m-0 order-3 w-full text-sm text-fg-secondary @min-[40rem]:order-2 @min-[40rem]:w-auto @min-[40rem]:flex-1">{emptyLabel}</p>
-        )}
-        <BlockLink href={href} linkAs={linkAs} className="order-2 ml-auto inline-flex min-h-11 items-center gap-1 text-[13px] @min-[40rem]:order-3 font-semibold text-fg-accent no-underline hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-          {actionLabel} <span aria-hidden>→</span>
-        </BlockLink>
-      </div>
-    </ShopSection>
-  );
+  return <BookingStrip times={times} label={label} emptyLabel={emptyLabel} href={href} actionLabel={actionLabel} linkAs={linkAs} className={className} {...props} />;
 }
