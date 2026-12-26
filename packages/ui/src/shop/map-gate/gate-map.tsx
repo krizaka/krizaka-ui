@@ -45,7 +45,9 @@ function AreasStill({ areas }: Readonly<{ areas: readonly ServedArea[] }>) {
 function AreaName({ name, center: [lng, lat] }: Readonly<ServedArea>) {
   const { map, lib } = useMap();
   React.useEffect(() => {
-    if (!map || !lib) return;
+    if (!map || !lib) {
+      return;
+    }
     const el = document.createElement("span");
     el.textContent = name;
     el.className = NAME;

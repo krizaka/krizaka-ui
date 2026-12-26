@@ -39,16 +39,24 @@ describe("the composer never reaches a public page (ADR-007 §5, §7)", () => {
 describe("the television is downloaded by a page that draws it (krizaka-internal#8263)", () => {
   /** The modules a file loads at once: its static imports, types left out, through the package's own entries and relative files. */
   const loadedAtOnce = (entry: string, seen = new Set<string>()): Set<string> => {
-    if (seen.has(entry) || !existsSync(entry)) return seen;
+    if (seen.has(entry) || !existsSync(entry)) {
+      return seen;
+    }
     seen.add(entry);
     const code = readFileSync(entry, "utf8");
     for (const [, names, from] of code.matchAll(/^(?:import|export)\s+(?!type\b)([^;"]*?)\s*(?:from\s+)?"([^"]+)";/gm)) {
       const values = names!.replace(/^[^{]*\{|\}.*$/g, "").split(",").map((n) => n.trim()).filter(Boolean);
-      if (names!.includes("{") && values.length > 0 && values.every((n) => n.startsWith("type "))) continue;
+      if (names!.includes("{") && values.length > 0 && values.every((n) => n.startsWith("type "))) {
+        continue;
+      }
       const target = from!.startsWith("@krizaka/ui/") ? join(SRC, from!.slice("@krizaka/ui/".length)) : join(entry, "..", from!);
-      if (!from!.startsWith(".") && !from!.startsWith("@krizaka/ui/")) continue;
+      if (!from!.startsWith(".") && !from!.startsWith("@krizaka/ui/")) {
+        continue;
+      }
       const file = [`${target}.tsx`, `${target}.ts`, join(target, "index.ts"), join(target, "index.tsx")].find((f) => existsSync(f));
-      if (file) loadedAtOnce(file, seen);
+      if (file) {
+        loadedAtOnce(file, seen);
+      }
     }
     return seen;
   };

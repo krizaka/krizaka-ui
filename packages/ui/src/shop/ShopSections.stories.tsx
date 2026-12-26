@@ -84,8 +84,11 @@ const stepsAndRules = (width: number, sideBySide: boolean): Story["play"] => asy
   await expect(window.innerWidth).toBe(width);
   const [steps, rules] = [canvasElement.querySelector("ol")!, canvasElement.querySelector("dl")!];
   await expectInScreen(canvasElement.querySelectorAll("ol, ol *, dl, dl *"));
-  if (sideBySide) await expectOneRow(steps, rules);
-  else await expect(rules.getBoundingClientRect().top).toBeGreaterThanOrEqual(steps.getBoundingClientRect().bottom);
+  if (sideBySide) {
+    await expectOneRow(steps, rules);
+  } else {
+    await expect(rules.getBoundingClientRect().top).toBeGreaterThanOrEqual(steps.getBoundingClientRect().bottom);
+  }
 };
 export const PoliciesStepsPhone: Story = { name: "Policies · steps (phone)", render: () => <PoliciesSteps />, parameters: { phone: true, noOverflow: true }, play: stepsAndRules(390, false) };
 export const PoliciesStepsLaptop: Story = { name: "Policies · steps (laptop)", render: () => <PoliciesSteps />, parameters: { viewportWidth: 1440 }, play: stepsAndRules(1440, true) };

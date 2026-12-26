@@ -40,7 +40,9 @@ function Steps({ steps }: Readonly<{ steps: readonly ShopStep[] }>) {
 /** What happens after booking, and the rules: cancellation, prices, the booking window. */
 export function PoliciesSection({ variant = "inline", title, items, steps = [], className, ...props }: Readonly<PoliciesSectionProps>) {
   const told = variant === "steps" ? steps.slice(0, 3) : [];
-  if (items.length === 0 && told.length === 0) return null;
+  if (items.length === 0 && told.length === 0) {
+    return null;
+  }
   const facts = items.map((p) => ({ id: p.id, term: p.term, details: p.details }));
   return (
     <ShopSection title={title} className={className} data-variant={told.length > 0 ? "steps" : "inline"} {...props}>

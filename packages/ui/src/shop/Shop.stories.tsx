@@ -70,10 +70,14 @@ const textUnderBand = (width: number, band: { px: number; exact?: boolean }): St
   const photo = canvasElement.querySelector("[data-band]")!.getBoundingClientRect();
   await expect(photo.height).toBeGreaterThan(0);
   await expect(photo.height).toBeLessThanOrEqual(band.px);
-  if (band.exact) await expect(photo.height).toBe(band.px);
+  if (band.exact) {
+    await expect(photo.height).toBe(band.px);
+  }
   const texts = canvasElement.querySelectorAll("h1, p, dt, dd, a");
   await expect(texts.length).toBeGreaterThan(4);
-  for (const text of texts) await expect(text.getBoundingClientRect().top).toBeGreaterThanOrEqual(photo.bottom);
+  for (const text of texts) {
+    await expect(text.getBoundingClientRect().top).toBeGreaterThanOrEqual(photo.bottom);
+  }
   await expectInScreen(texts);
 };
 export const HeroIdentityPhone: Story = { name: "Hero · identity (phone)", render: () => <HeroIdentity />, parameters: { phone: true, noOverflow: true }, play: textUnderBand(390, { px: 144 }) };

@@ -12,7 +12,11 @@ vi.mock("maplibre-gl", () => {
   class FakeMap {
     sources: Record<string, object> = {};
     constructor(options: { style: unknown }) { asked.style = options.style; }
-    on(event: string, handler: () => void) { if (event === "load") setTimeout(handler, 0); }
+    on(event: string, handler: () => void) {
+      if (event === "load") {
+        setTimeout(handler, 0);
+      }
+    }
     getCanvas() { return document.createElement("canvas"); }
     getSource(id: string) { return this.sources[id]; }
     getStyle() { return { layers: [] }; }
@@ -75,7 +79,9 @@ describe("the areas on the gate's map (krizaka-internal#8240)", () => {
       south: Math.min(...areas.map((a) => distanceMeters([a.center[0], south], a.center) - a.radiusMeters)),
       north: Math.min(...areas.map((a) => distanceMeters([a.center[0], north], a.center) - a.radiusMeters)),
     };
-    for (const side of Object.values(spare)) expect(side).toBeGreaterThan(0);
+    for (const side of Object.values(spare)) {
+      expect(side).toBeGreaterThan(0);
+    }
     expect((spare.west + spare.east) / width).toBeLessThanOrEqual(0.25);
     expect((spare.south + spare.north) / height).toBeLessThanOrEqual(0.25);
   });

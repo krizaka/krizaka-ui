@@ -77,7 +77,9 @@ function Score({ value, label, href }: Readonly<NonNullable<IdentityHeroProps["s
     </>
   );
   const line = "inline-flex items-center gap-1.5";
-  if (!href) return <span className={line}>{words}</span>;
+  if (!href) {
+    return <span className={line}>{words}</span>;
+  }
   return <a href={href} className={cn(line, "-my-3 min-h-11 text-fg-secondary underline underline-offset-3 focus-visible:outline-2 focus-visible:outline-ring")}>{words}</a>;
 }
 

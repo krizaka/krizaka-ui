@@ -62,8 +62,11 @@ export function VideoSection({ variant = "tv", title, lead, reels = [], clip, pl
   } else {
     const first = reels[0];
     let tv: React.ReactNode = null;
-    if (clip) tv = <ShopTv {...clip} variant={cabinet} channel={channel} />;
-    else if (first) tv = <ShopTv title={first.title} variant={cabinet} channel={channel}>{facade(first)}</ShopTv>;
+    if (clip) {
+      tv = <ShopTv {...clip} variant={cabinet} channel={channel} />;
+    } else if (first) {
+      tv = <ShopTv title={first.title} variant={cabinet} channel={channel}>{facade(first)}</ShopTv>;
+    }
     body = (
       <div className="grid items-center gap-6 @min-[48rem]:grid-cols-[minmax(0,1fr)_17rem] @min-[48rem]:gap-12">
         <div className="order-2 @min-[48rem]:order-1">{aside}</div>
