@@ -65,8 +65,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/icons
       '@krizaka/org':
-        specifier: ^1.14.1
-        version: 1.14.1
+        specifier: ^1.15.0
+        version: 1.15.0
       '@krizaka/query':
         specifier: workspace:*
         version: link:../../packages/query
@@ -1389,8 +1389,8 @@ importers:
         specifier: ^0.30.0
         version: 0.30.0(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
       '@krizaka/org':
-        specifier: ^1.14.1
-        version: 1.14.1
+        specifier: ^1.15.0
+        version: 1.15.0
       '@krizaka/query':
         specifier: workspace:*
         version: link:../query
@@ -2853,8 +2853,8 @@ packages:
     engines: {node: '>=22'}
     hasBin: true
 
-  '@krizaka/org@1.14.1':
-    resolution: {integrity: sha512-x/1UQsTTixoeMW+Z1ofiWxUJfIcjK1cAm3JXTbBZ3CUG75ufJwXFY22o0y2nfLD3+nqa7QhFBZ+fxK5Fcxykrg==}
+  '@krizaka/org@1.15.0':
+    resolution: {integrity: sha512-jzXMzg6FUORI7M69wkV8eKRWjihB7WYjxhddySls7Ftv3EbO+dkbznFeK3XvjsGPdlI+xTOWUEZugy4yqgtomA==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -12752,7 +12752,7 @@ snapshots:
 
   '@krizaka/db@0.4.0': {}
 
-  '@krizaka/org@1.14.1': {}
+  '@krizaka/org@1.15.0': {}
 
   '@krizaka/organize@0.6.1(vitest@5.0.5)':
     dependencies:
