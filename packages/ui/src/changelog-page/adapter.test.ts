@@ -70,8 +70,29 @@ describe("changelog adapter", () => {
     expect(changeFromTitle("feat: add a thing")?.text).toBe("Add a thing.");
   });
   it("reads a long run of unclosed brackets in linear time", () => {
-    const start = Date.now();
-    plain(`${"[x](".repeat(20_000)}`);
-    expect(Date.now() - start).toBeLessThan(1000);
+    expect(growthOf(plain)).toBeLessThan(FAR_FROM_BOTH);
+  });
+  it("a parser that starts over at each bracket fails that measure", () => {
+    const quadratic = (md: string) => md.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1");
+    expect(growthOf(quadratic)).toBeGreaterThan(FAR_FROM_BOTH);
   });
 });
+
+/** Ten times the text costs a linear parser about 10 times the work, a quadratic one about 100 times. */
+const FAR_FROM_BOTH = 30;
+const BRACKETS = 1000;
+const RUNS = 3;
+
+/** How many times more work ten times the brackets cost: the best of several runs of each size. */
+function growthOf(parse: (md: string) => string): number {
+  const runs = Array.from({ length: RUNS }, () => [workOf(parse, BRACKETS), workOf(parse, 10 * BRACKETS)] as const);
+  return Math.min(...runs.map(([, long]) => long)) / Math.min(...runs.map(([short]) => short));
+}
+
+/** The processor time of one reading: unlike a clock, it does not run while a busy machine makes the test wait. */
+function workOf(parse: (md: string) => string, brackets: number): number {
+  const text = "[x](".repeat(brackets);
+  const before = process.cpuUsage();
+  parse(text);
+  return process.cpuUsage(before).user;
+}

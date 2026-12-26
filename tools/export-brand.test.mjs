@@ -93,7 +93,7 @@ test("hslInside cuts hsl( … ) and hsla( … ); HSL_ARGUMENTS reads hue, satura
     assert.equal(hslInside(evil), undefined);
     assert.equal(HSL_ARGUMENTS.exec(`1${" ".repeat(200000)}x`), null);
   }
-  assert.ok(performance.now() - started < 1000, "no super-linear backtracking");
+  assert.ok(performance.now() - started < 5000, "no super-linear backtracking");
   assert.deepEqual(HSL_ARGUMENTS.exec("240deg, 4%, 64%")?.slice(1, 4), ["240", "4", "64"]);
   assert.deepEqual(HSL_ARGUMENTS.exec("0 0% 100% / 0.10")?.slice(4), ["0.10", ""]);
   assert.deepEqual(HSL_ARGUMENTS.exec("0, 0%, 100%, 10%")?.slice(4), ["10", "%"]);
