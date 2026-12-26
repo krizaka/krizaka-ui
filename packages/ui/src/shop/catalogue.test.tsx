@@ -595,8 +595,9 @@ describe("policies · steps (krizaka-internal#8247)", () => {
   it("draws an ordered list of the three steps and a description list of the three rules", async () => {
     const { container } = render(<PoliciesSection variant="steps" title="How it goes" items={rules} steps={steps} />);
     expect(container.querySelectorAll("ol > li")).toHaveLength(3);
-    // A list without its numbers' style is still a list to VoiceOver when it says so.
-    expect(container.querySelector("ol")!.getAttribute("role")).toBe("list");
+    // Safari takes a list whose style is `none` away from VoiceOver; an empty marker hides the numbers and keeps the list.
+    expect(container.querySelector("ol")!.className).toContain("[list-style-type:'']");
+    expect(container.querySelector("ol")!.className).not.toContain("list-none");
     expect(container.querySelectorAll("dl dt")).toHaveLength(3);
     expect(container.querySelectorAll("dl dd")).toHaveLength(3);
     expect(await axeViolations(container)).toEqual([]);
