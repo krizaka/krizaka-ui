@@ -7,6 +7,7 @@
 import * as React from "react";
 
 import { cn } from "../cn";
+import { useInView } from "../media";
 import { HORIZONTAL, VERTICAL } from "../roving";
 import { DeviceFrame, type DeviceKind } from "./device-frame";
 
@@ -90,17 +91,11 @@ export function StepShowcase({ label, steps, device, deviceTitle, autoplay = tru
   const auto = autoplay && !reduced && mounted;
   const running = auto && !paused && !hold.hover && !hold.focus && inView;
 
-  React.useEffect(() => {
-    const host = root.current;
-    if (!host || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver((e) => {
-      const visible = e.some((x) => x.isIntersecting);
-      setInView(visible);
-      if (visible) setSeen(true);
-    }, { threshold: 0.35 });
-    io.observe(host);
-    return () => io.disconnect();
-  }, []);
+  const follow = (visible: boolean) => {
+    setInView(visible);
+    if (visible) setSeen(true);
+  };
+  useInView(root, follow, true, 0.35);
 
   const go = React.useCallback(
     (to: number, user: boolean) => {

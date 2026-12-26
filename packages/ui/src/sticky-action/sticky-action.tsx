@@ -7,6 +7,8 @@
 import * as React from "react";
 import { tv } from "tailwind-variants";
 
+import { isOnScreen } from "../media";
+
 export const stickyAction = tv({
   base:
     "sticky bottom-0 z-30 border-t border-border-subtle bg-surface-1 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 " +
@@ -50,7 +52,7 @@ export function StickyAction({ mode = "phone", summary, hideWhileVisible, classN
       }
     })();
     if (!target) return;
-    const observer = new IntersectionObserver((entries) => setHidden(entries.some((entry) => entry.isIntersecting)));
+    const observer = new IntersectionObserver((entries) => setHidden(isOnScreen(entries)));
     observer.observe(target);
     return () => {
       observer.disconnect();

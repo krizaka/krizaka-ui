@@ -4,6 +4,7 @@
 import * as React from "react";
 
 import { cn } from "../cn";
+import { isOnScreen } from "../media";
 
 /** The three tiers, from the richest to none. */
 export const MOTION_TIERS = ["full", "light", "still"] as const;
@@ -77,7 +78,7 @@ export function DepthField({ className, children, ...props }: Readonly<DepthFiel
         el.style.setProperty("--kz-py", (((e.clientY - box.top) / (box.height || 1)) * 2 - 1).toFixed(3));
       });
     };
-    const seen = typeof IntersectionObserver === "undefined" ? undefined : new IntersectionObserver(([entry]) => el.toggleAttribute("data-live", entry?.isIntersecting ?? false));
+    const seen = typeof IntersectionObserver === "undefined" ? undefined : new IntersectionObserver((entries) => el.toggleAttribute("data-live", isOnScreen(entries)));
     seen?.observe(el);
     el.addEventListener("pointermove", move, { passive: true });
     return () => {

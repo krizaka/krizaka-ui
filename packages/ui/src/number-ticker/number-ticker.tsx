@@ -7,6 +7,7 @@
 import * as React from "react";
 
 import { cx } from "../cx";
+import { isOnScreen } from "../media";
 
 export interface NumberTickerProps extends Omit<React.ComponentProps<"span">, "children"> {
   /** The value to show. */
@@ -63,10 +64,10 @@ export function NumberTicker({ value, locale, format, trigger = "view", duration
     let first = true;
     let frame = 0;
     const io = new IntersectionObserver(
-      ([entry]) => {
+      (entries) => {
         const wasFirst = first;
         first = false;
-        if (!entry?.isIntersecting) return;
+        if (!isOnScreen(entries)) return;
         io.disconnect();
         if (wasFirst) return; // already on screen at load: it stays, nothing drops to 0 in front of the reader
         const start = performance.now();
