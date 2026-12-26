@@ -1,5 +1,6 @@
 // Client (one IntersectionObserver). The table of contents of a reading page (blocks.css): sticky beside the content on
-// a wide screen, a row of chips that scrolls sideways on a phone. The section being read is marked (`aria-current`).
+// a wide screen, a row of chips that scrolls sideways on a phone. The section being read is marked
+// (`aria-current`), and one mark slides to it (CSS anchor positioning, no script: blocks.css).
 import * as React from "react";
 
 import { cn } from "../cn";

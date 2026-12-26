@@ -7,9 +7,6 @@ Krizaka moves little, and always the same way. Motion is a system of tokens and 
 component brings its own curve, no hover moves a card, and no pointer light follows the cursor. A figure moves because it
 shows something — traffic on a route, a total climbing, a step completing — never to decorate.
 
-The [Krizaka Lab](https://lab.krizaka.com/) plays every primitive on this page with live knobs, the
-code that follows them and the install line.
-
 ## The tokens
 
 | Token | Use |
@@ -39,7 +36,7 @@ the ones that make sense for it:
 | `paused` | boolean | A controlled pause, on top of the off-screen pause. |
 
 `EngineFlow` offers `speed`, `density`, `trigger`, `easing`, `stagger`, `layout` and `breathe` today; the rest arrive
-primitive by primitive, tracked in [krizaka-lab#8](https://github.com/krizaka/krizaka-lab/issues/8).
+primitive by primitive.
 
 ## The primitives that move
 
@@ -52,8 +49,17 @@ primitive by primitive, tracked in [krizaka-lab#8](https://github.com/krizaka/kr
 | `Stepper` | The current step is traced and grows to its value; each state is said in words. | The states, without the trace. |
 | `Dialog`, `Sheet` | The panel enters from its edge. | It appears. |
 | `NavBar`, `Tabs` | One indicator slides under the active item. | It jumps. |
+| `Toc` | One mark slides to the section being read. | It jumps. |
 | `data-kz-arrive` | A row, a cell or an item arrives once: `slide`, `fade` or `flash` (`data-kz-arrival`). | Present, no animation. |
 | `.kz-grow` | A Sparkline draws its stroke and raises its fill (`--kz-grow-duration`, `--kz-grow-ease`). | Drawn. |
+
+Two more are on trial. A beta has its own path, `@krizaka/ui/beta/<name>`: it is made for the screens of one product, it has a
+review date, and it may change or leave in a minor version.
+
+| Beta | What moves | Reduced motion |
+| :-- | :-- | :-- |
+| `ListShift` (`@krizaka/ui/beta/list-shift`) | A row that arrives fades in, one that leaves fades out, the others slide to their place. | The final list. |
+| `StepTransition` (`@krizaka/ui/beta/step-transition`) | The next step arrives in the direction of travel and the height follows. | The final step; the focus still goes to its heading. |
 
 ## What the conductor guarantees
 
@@ -65,8 +71,7 @@ canvas — a finite one-shot (a route drawing for 1.4 s) may use frames and stop
 says why in its page.
 
 Two rules keep it honest: an animated length always carries its unit (`calc(var(--gap) * -1px)`, never `* -1` — a unitless
-number cannot interpolate with a length and the animation silently freezes), and every animation is **checked in a real
-browser with reduced motion off** (it moves) **and on** (it rests).
+number cannot interpolate with a length and the animation silently freezes), and every animation is tested twice (below).
 
 ## Arrival
 
@@ -84,5 +89,14 @@ import { EngineFlow } from "@krizaka/ui/engine-flow";
 
 <EngineFlow label="Sovkora and the products it powers" hub={{ label: "Sovkora" }} nodes={nodes} density="dense" trigger="hover" />
 ```
+
+## Test a motion where it moves
+
+A screenshot is taken with reduced motion on, so it never sees a motion that is broken. Test each one twice, in a real browser:
+
+1. **With reduced motion off**, read a value halfway (`transform`, `translate`, `opacity`, a height): it lies between the start and the end. Then
+   wait for the end: the element is at rest, with nothing left on it.
+2. **With reduced motion on**, read it right after the change: it is already the final one, and the words, the focus and the
+   announcements are the same.
 
 See also the [brand marks](/foundations/brand-marks), which are animated by the same rules.

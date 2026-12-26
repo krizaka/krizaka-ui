@@ -357,6 +357,15 @@ export default defineConfig([
     banner: { js: '"use client";' },
   },
   {
+    // Client — the trials (`src/beta/*`, ADR-011), in their own build: no chunk is shared with a stable entry, and a trial leaves with its line.
+    ...shared,
+    entry: {
+      "beta/list-shift": "src/beta/list-shift/index.ts",
+      "beta/step-transition": "src/beta/step-transition/index.ts",
+    },
+    banner: { js: '"use client";' },
+  },
+  {
     // Client — RetroTv's playlist, loaded on demand by `retro-tv` (React.lazy). Its own build, so the file name is stable and the
     // size budget measures the single clip without it (it bundles its small helpers: they are loaded only with a playlist).
     ...shared,

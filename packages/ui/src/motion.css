@@ -586,9 +586,12 @@ svg[data-kz-icon="ExternalIcon"] {
 }
 [data-kz-arrival="fade"] :is([data-kz-arrive], tr:has([data-kz-arrive]), li:has(> [data-kz-arrive])) { animation-name: kz-arrive-fade; }
 [data-kz-arrival="flash"] :is([data-kz-arrive], tr:has([data-kz-arrive]), li:has(> [data-kz-arrive])) { animation-name: kz-arrive-flash; animation-duration: calc(var(--kz-arrive-duration, 520ms) * 2); }
+/* The second wash of a row that changes again (`arriveMark`): another name, so that it plays. */
+[data-kz-arrival="flash"] :is([data-kz-arrive="again"], tr:has([data-kz-arrive="again"]), li:has(> [data-kz-arrive="again"])) { animation-name: kz-arrive-flash-again; }
 @keyframes kz-arrive-slide { from { opacity: 0; translate: 0 -14px; } to { opacity: 1; translate: 0 0; } }
 @keyframes kz-arrive-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes kz-arrive-flash { from { background: color-mix(in oklab, var(--kz-accent) 24%, transparent); } to { background: transparent; } }
+@keyframes kz-arrive-flash-again { from { background: color-mix(in oklab, var(--kz-accent) 24%, transparent); } to { background: transparent; } }
 .kz-grow svg {
   animation: kz-grow-wipe var(--kz-grow-duration, 900ms) var(--kz-grow-ease, var(--kz-ease)) backwards;
 }

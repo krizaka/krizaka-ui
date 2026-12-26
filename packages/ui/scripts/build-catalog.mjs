@@ -5,9 +5,9 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { packageCatalog } from "./catalog.mjs";
-import { collectRegistry, PKG } from "./registry.mjs";
+import { collectImportable, PKG } from "./registry.mjs";
 
 const pkg = JSON.parse(readFileSync(join(PKG, "package.json"), "utf8"));
-const catalog = await packageCatalog(collectRegistry, pkg, join(PKG, "src"), existsSync, (file) => readFileSync(file, "utf8"));
+const catalog = await packageCatalog(collectImportable, pkg, join(PKG, "src"), existsSync, (file) => readFileSync(file, "utf8"));
 writeFileSync(join(PKG, "catalog.json"), `${JSON.stringify(catalog)}\n`);
 console.log(`catalog: ${catalog.entries.length} entries → catalog.json`);

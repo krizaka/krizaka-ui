@@ -19,8 +19,8 @@ const SRC = join(PKG, "src");
 const NATIVE = join(SRC, "native");
 export const EXAMPLES = join(PKG, "registry", "examples");
 
-/** Not primitives: the brand layer (marks, motion), the per-glyph modules, the React Native entry and the test helpers. */
-export const EXCLUDED = new Set(["native", "marks", "motion", "glyph", "test"]);
+/** Not primitives: the brand layer (marks, motion), the per-glyph modules, the React Native entry, the test helpers and the trials. */
+export const EXCLUDED = new Set(["native", "marks", "motion", "glyph", "test", "beta"]);
 /**
  * Peers a primitive needs (React; @krizaka/query for the bar's session island, the app's one QueryClient; @krizaka/architecture,
  * whose laid-out views the architecture diagram draws — its types only): not listed as dependencies.
@@ -42,12 +42,22 @@ export function nativeOnlyNames() {
   return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".ts")).map((f) => f.replace(/\.ts$/, "")).sort() : [];
 }
 
+/** The trials, by their entry (`beta/list-shift`): every folder of `src/beta/`. Never among the components (scripts/beta.mjs has their rules). */
+export function betaNames() {
+  const dir = join(SRC, "beta");
+  if (!existsSync(dir)) {
+    return [];
+  }
+  const folders = readdirSync(dir).filter((name) => statSync(join(dir, name)).isDirectory());
+  return folders.sort((a, b) => a.localeCompare(b)).map((name) => `beta/${name}`);
+}
+
 /** Every documented component, web primitives and native-only ones, in name order. */
 export const componentNames = () => [...primitiveNames(), ...nativeOnlyNames()].sort((a, b) => a.localeCompare(b));
 
-/** The `meta.ts` of a component (src/meta.ts): a web primitive's beside its source, a native-only one's in src/native/meta. */
+/** The `meta.ts` of a component (src/meta.ts): a web primitive's or a trial's beside its source, a native-only one's in src/native/meta. */
 export const metaFileOf = (name) =>
-  primitiveNames().includes(name) ? join(SRC, name === "cn" ? "cn.meta.ts" : join(name, "meta.ts")) : join(NATIVE, "meta", `${name}.ts`);
+  name.startsWith("beta/") || primitiveNames().includes(name) ? join(SRC, name === "cn" ? "cn.meta.ts" : join(name, "meta.ts")) : join(NATIVE, "meta", `${name}.ts`);
 
 /** Reads a component's documentation: plain data in erasable TypeScript, imported by Node (type stripping). */
 export async function readMeta(name) {
@@ -66,6 +76,9 @@ export const entryOf = (name) => join(SRC, name === "cn" ? "cn.ts" : join(name, 
 /** The primitive a source file belongs to, or null for a shared file of `src/` (e.g. `floating.ts`). */
 function ownerOf(file) {
   const [first, ...rest] = posix(relative(SRC, file)).split("/");
+  if (first === "beta" && rest.length > 1) {
+    return `beta/${rest[0]}`;
+  }
   // The brand layer (`marks`, `motion`) is not a primitive: a primitive that draws a mark carries its sources.
   if (rest.length > 0) return EXCLUDED.has(first) ? null : first;
   return first === "cn.ts" ? "cn" : null;
@@ -251,68 +264,82 @@ function examplesOf(name, platform, list) {
 
 const importLine = (names, from) => `import { ${[...names].join(", ")} } from "${from}";`;
 
+/** The documentation of one component, from its meta, its examples and the props of its two sides. */
+function documentOf(name, { meta, web, props, nativeProps }) {
+  return {
+    name,
+    type: web ? "primitive" : "native",
+    title: meta?.title ?? name,
+    summary: meta?.summary ?? "",
+    // `description`: the summary, under the name the first registry used.
+    description: meta?.summary ?? (web ? summaryOf(name) : ""),
+    status: meta?.status ?? "beta",
+    deprecated: meta?.deprecated ?? null,
+    category: meta?.category ?? "foundations",
+    domain: meta?.domain ?? null,
+    adoption: meta?.adoption ?? null,
+    platforms: meta?.platforms ?? (web ? "web" : "native"),
+    // web · native · desktop, each ✓ / ✗ (gap, its issue) / n/a (why, and what answers there): ui.krizaka.com/platforms.
+    parity: meta?.parity ? parityRow(meta) : null,
+    whenToUse: meta?.whenToUse ?? [],
+    whenNotToUse: meta?.whenNotToUse ?? [],
+    bestPractices: meta?.bestPractices ?? [],
+    accessibility: meta?.accessibility ?? { keyboard: [], notes: [] },
+    related: meta?.related ?? [],
+    web: meta?.web
+      ? { entry: `@krizaka/ui/${name}`, import: importLine(meta.web.imports, `@krizaka/ui/${name}`), props, examples: examplesOf(name, "web", meta.web.examples) }
+      : null,
+    native: meta?.native
+      ? {
+          entry: meta.native.entry ?? "@krizaka/ui/native",
+          import: importLine(meta.native.imports, meta.native.entry ?? "@krizaka/ui/native"),
+          differences: meta.native.differences,
+          deprecated: meta.native.deprecated ?? null,
+          props: nativeProps,
+          examples: examplesOf(name, "native", meta.native.examples),
+        }
+      : null,
+  };
+}
+
+/** A web component's item: its documentation, its sources, its dependencies and its preview (the first web example). */
+function webItem(doc, dependencies, props) {
+  const first = doc.web?.examples[0];
+  return { ...doc, ...collectSources(doc.name, dependencies), demo: first ? { path: first.path, content: first.code } : null, props };
+}
+
+const packageDependencies = () => published(JSON.parse(readFileSync(join(PKG, "package.json"), "utf8")).dependencies ?? {});
+
 /** The whole registry: one item per component (web primitives and native-only ones), in name order. */
 export async function collectRegistry() {
-  const pkg = JSON.parse(readFileSync(join(PKG, "package.json"), "utf8"));
+  const dependencies = packageDependencies();
   const primitives = primitiveNames();
   const names = componentNames();
   const props = collectProps(primitives);
   const nativeProps = collectNativeProps(names);
   const items = [];
   for (const name of names) {
-    const meta = await readMeta(name);
     const web = primitives.includes(name);
-    const webExamples = examplesOf(name, "web", meta?.web?.examples);
-    const nativeExamples = examplesOf(name, "native", meta?.native?.examples);
-    const doc = {
-      name,
-      type: web ? "primitive" : "native",
-      title: meta?.title ?? name,
-      summary: meta?.summary ?? "",
-      // `description`: the summary, under the name the first registry used.
-      description: meta?.summary ?? (web ? summaryOf(name) : ""),
-      status: meta?.status ?? "beta",
-      deprecated: meta?.deprecated ?? null,
-      category: meta?.category ?? "foundations",
-      domain: meta?.domain ?? null,
-      adoption: meta?.adoption ?? null,
-      platforms: meta?.platforms ?? (web ? "web" : "native"),
-      // web · native · desktop, each ✓ / ✗ (gap, its issue) / n/a (why, and what answers there): ui.krizaka.com/platforms.
-      parity: meta?.parity ? parityRow(meta) : null,
-      whenToUse: meta?.whenToUse ?? [],
-      whenNotToUse: meta?.whenNotToUse ?? [],
-      bestPractices: meta?.bestPractices ?? [],
-      accessibility: meta?.accessibility ?? { keyboard: [], notes: [] },
-      related: meta?.related ?? [],
-      web: meta?.web
-        ? { entry: `@krizaka/ui/${name}`, import: importLine(meta.web.imports, `@krizaka/ui/${name}`), props: props[name] ?? [], examples: webExamples }
-        : null,
-      native: meta?.native
-        ? {
-            entry: meta.native.entry ?? "@krizaka/ui/native",
-            import: importLine(meta.native.imports, meta.native.entry ?? "@krizaka/ui/native"),
-            differences: meta.native.differences,
-            deprecated: meta.native.deprecated ?? null,
-            props: nativeProps[name] ?? [],
-            examples: nativeExamples,
-          }
-        : null,
-    };
-    if (!web) {
-      items.push({ ...doc, files: [], dependencies: [], registryDependencies: [], demo: null, props: [] });
-      continue;
-    }
-    const first = webExamples[0];
-    items.push({
-      ...doc,
-      ...collectSources(name, published(pkg.dependencies ?? {})),
-      // The preview: the first web example (what `demo` was before the examples).
-      demo: first ? { path: first.path, content: first.code } : null,
-      props: props[name],
-    });
+    const doc = documentOf(name, { meta: await readMeta(name), web, props: props[name] ?? [], nativeProps: nativeProps[name] ?? [] });
+    items.push(web ? webItem(doc, dependencies, props[name]) : { ...doc, files: [], dependencies: [], registryDependencies: [], demo: null, props: [] });
   }
   return items;
 }
+
+/** The trials (`src/beta/*`), documented like the components, each with its `trial`: written apart, in `registry/beta.json`. */
+export async function collectBetas() {
+  const names = betaNames();
+  if (names.length === 0) {
+    return [];
+  }
+  const dependencies = packageDependencies();
+  const props = collectProps(names);
+  const metas = await Promise.all(names.map(readMeta));
+  return names.map((name, i) => ({ ...webItem(documentOf(name, { meta: metas[i], web: true, props: props[name], nativeProps: [] }), dependencies, props[name]), trial: metas[i]?.trial ?? null }));
+}
+
+/** Everything a product can import, the trials included: what the catalogue lists. */
+export const collectImportable = async () => [...(await collectRegistry()), ...(await collectBetas())];
 
 /**
  * The templates of the registry, flat and in reading order (purpose, then component, then example): what the site groups

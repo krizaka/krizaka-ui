@@ -6,13 +6,13 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { CATALOG_SCHEMA, catalogGaps, catalogOf, codeEntries, documentedExports, importsOf, kindOf, packageCatalog } from "./catalog.mjs";
-import { collectRegistry, PKG } from "./registry.mjs";
+import { collectImportable, PKG } from "./registry.mjs";
 
 const pkg = JSON.parse(readFileSync(join(PKG, "package.json"), "utf8"));
 const recorded = JSON.parse(readFileSync(join(PKG, "scripts", "catalog-gaps.json"), "utf8"));
 
 describe("the catalogue of @krizaka/ui (catalog.json)", async () => {
-  const catalog = await packageCatalog(collectRegistry, pkg, join(PKG, "src"), existsSync, (file) => readFileSync(file, "utf8"));
+  const catalog = await packageCatalog(collectImportable, pkg, join(PKG, "src"), existsSync, (file) => readFileSync(file, "utf8"));
   const gaps = catalogGaps(catalog, pkg);
 
   it("is a krizaka-catalog/v1 document of this version", () => {
@@ -33,6 +33,13 @@ describe("the catalogue of @krizaka/ui (catalog.json)", async () => {
     expect(find("@krizaka/ui/date-picker", "DatePicker")?.import).toBe('import { DatePicker } from "@krizaka/ui/date-picker";');
     expect(find("@krizaka/ui/button/text-link", "textLinkClass")?.kind).toBe("constant");
     expect(find("@krizaka/ui/button", "Button")?.props?.length).toBeGreaterThan(0);
+  });
+
+  it("lists a beta by its own path, says it is a trial and until when, and gives no page that does not exist", () => {
+    const shift = catalog.entries.find((entry) => entry.module === "@krizaka/ui/beta/list-shift" && entry.name === "ListShift");
+    expect(shift).toMatchObject({ kind: "component", status: "beta", import: 'import { ListShift } from "@krizaka/ui/beta/list-shift";' });
+    expect(shift.rules.dont.map((rule) => rule.when).join()).toMatch(/trial for .* until \d{4}-\d{2}-\d{2}/);
+    expect(shift.docs).toBeUndefined();
   });
 
   it("is published: in files and exports", () => {

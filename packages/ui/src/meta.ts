@@ -363,6 +363,22 @@ export interface KeyboardInteraction {
   readonly action: string;
 }
 
+/**
+ * What makes a beta (`@krizaka/ui/beta/<name>`, ADR-011) a trial and not a forgotten component. The path is the contract:
+ * no stable entry imports it, and it may change or leave in a minor. `scripts/registry.test.mjs` fails without these four
+ * fields, and once the date has passed: then it is promoted, reworked or removed.
+ */
+export interface Trial {
+  /** The product and the screen that will use it: `Folioviv · guest booking`. */
+  readonly screen: string;
+  /** The `<repo>#<n>` issue it answers. */
+  readonly issue: string;
+  /** Who answers for it: a team, never a person's name. */
+  readonly owner: string;
+  /** The day it is judged (`YYYY-MM-DD`), at most 90 days away. */
+  readonly reviewBy: string;
+}
+
 export interface ComponentMeta {
   /** The display name: `Button`, `Dropdown menu`. */
   readonly title: string;
@@ -376,6 +392,8 @@ export interface ComponentMeta {
   readonly domain: Domain;
   /** The `<repo>#<n>` issue of its first consumer: required for, and only for, an `experimental` component. */
   readonly adoption?: string;
+  /** Required for, and only for, an entry of the beta path (`src/beta/<name>/`). `status: "beta"` on a stable path is another thing. */
+  readonly trial?: Trial;
   /** Must match the sides below: `both` ⇔ `web` and `native`. */
   readonly platforms: Platform;
   /** The platforms it is not on, and why; and its desktop form (see `Parity`). */

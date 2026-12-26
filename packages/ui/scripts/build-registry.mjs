@@ -5,7 +5,7 @@
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { collectRegistry, collectTemplates, EXAMPLES, nativeScreenshotsOf, PKG, templatePurposes } from "./registry.mjs";
+import { collectBetas, collectRegistry, collectTemplates, EXAMPLES, nativeScreenshotsOf, PKG, templatePurposes } from "./registry.mjs";
 
 const out = join(PKG, "registry");
 const { version } = JSON.parse(readFileSync(join(PKG, "package.json"), "utf8"));
@@ -28,6 +28,9 @@ for (const file of readdirSync(EXAMPLES, { recursive: true }).filter((f) => f.en
 
 const items = await collectRegistry();
 for (const item of items) writeFileSync(join(out, `${item.name}.json`), `${JSON.stringify(item, null, 2)}\n`);
+// The trials (`@krizaka/ui/beta/*`), apart from the components: one file, with their screen, their owner and their review date.
+const betas = await collectBetas();
+writeFileSync(join(out, "beta.json"), `${JSON.stringify({ name: "@krizaka/ui", version, items: betas }, null, 2)}\n`);
 
 // The screenshots of the native examples (the Linux baselines of their stories), beside each example.
 for (const file of readdirSync(EXAMPLES, { recursive: true }).filter((f) => f.endsWith(".png"))) rmSync(join(EXAMPLES, file));
@@ -67,4 +70,4 @@ writeFileSync(
     2,
   )}\n`,
 );
-console.log(`registry: ${items.length} components → registry/*.json`);
+console.log(`registry: ${items.length} components and ${betas.length} betas → registry/*.json`);
