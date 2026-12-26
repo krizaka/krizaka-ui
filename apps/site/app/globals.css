@@ -134,10 +134,11 @@ html.light {
   --color-fd-ring: var(--kz-ring);
   --color-fd-overlay: var(--kz-overlay);
 }
-/* Light theme: the active page of the Fumadocs sidebar and TOC is accent TEXT, so it takes the accent text role
-   (AA on the tinted row), not the raw accent (4.4:1). */
-html.light #nd-sidebar,
-html.light #nd-toc { --color-fd-primary: var(--kz-accent-text); }
+/* The active page of the Fumadocs sidebar and TOC is accent TEXT, so it takes the accent text role in both themes (AA on the
+   tinted row), not the raw accent (4.4:1 in light, less than 4.5:1 in dark too). */
+#nd-sidebar,
+#nd-sidebar-mobile,
+#nd-toc { --color-fd-primary: var(--kz-accent-text); }
 /* The page's breadcrumb (its category) is accent TEXT on the page surface: the text role in both themes (the raw accent
    is 4.2:1 on the dark surface). */
 #nd-page .text-fd-primary { color: var(--kz-accent-text); }

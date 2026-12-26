@@ -6,4 +6,5 @@ export { CodeBlock, Pre } from "fumadocs-ui/components/codeblock";
 export { ServerCodeBlock } from "fumadocs-ui/components/codeblock.rsc";
 export { DocsLayout } from "fumadocs-ui/layouts/docs";
 export { DocsBody, DocsDescription, DocsPage, DocsTitle } from "fumadocs-ui/layouts/docs/page";
+export { TOCProvider } from "fumadocs-ui/layouts/docs/page/slots/toc";
 export { default as defaultMdxComponents } from "fumadocs-ui/mdx";
