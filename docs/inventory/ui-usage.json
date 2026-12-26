@@ -2,7 +2,7 @@
   "generated": "2026-12-25",
   "package": {
     "name": "@krizaka/ui",
-    "version": "5.12.0",
+    "version": "5.13.0",
     "distMeasured": "packages/ui/dist (@krizaka/ui@5.12.0)"
   },
   "consumers": [
@@ -92,7 +92,7 @@
       "absent": false,
       "head": null,
       "sha": null,
-      "files": 194
+      "files": 195
     },
     {
       "name": "java-site",
@@ -1118,6 +1118,7 @@
       "builtOnBy": [
         "@krizaka/charts",
         "account-menu",
+        "app-frame",
         "data-table",
         "filter-bar",
         "shop-composer",
@@ -1152,6 +1153,7 @@
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
+        "app-frame",
         "glossary-term",
         "grade-stamp",
         "rail-nav"
@@ -2728,7 +2730,7 @@
       "issue": null,
       "mergeInto": null,
       "sizeGzip": 468,
-      "budget": 1000,
+      "budget": 600,
       "tests": 2,
       "stories": 1,
       "lastChange": "2026-11-19",
@@ -4067,7 +4069,7 @@
       "budget": 1500,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-17",
+      "lastChange": "2026-12-26",
       "created": "2026-10-17",
       "verdict": "keep",
       "why": "built on by app-frame"
@@ -4097,7 +4099,7 @@
       "budget": 1500,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-17",
+      "lastChange": "2026-12-26",
       "created": "2026-10-17",
       "verdict": "keep",
       "why": "1 live importer file(s)"
@@ -7421,10 +7423,10 @@
       "issue": null,
       "mergeInto": null,
       "sizeGzip": 2648,
-      "budget": 2300,
+      "budget": 2700,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-14",
+      "lastChange": "2026-12-26",
       "created": "2026-10-27",
       "verdict": "keep",
       "why": "7 live importer file(s)"
@@ -7450,7 +7452,7 @@
       "budget": 1300,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-14",
+      "lastChange": "2026-12-26",
       "created": "2026-10-27",
       "verdict": "retire",
       "why": "no live importer, no paused importer, no filed need, no kept entry built on it"

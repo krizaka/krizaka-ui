@@ -105,7 +105,6 @@ const TOUCH = {
   mark: "flex min-h-11 min-w-11 items-center justify-center",
   home: "min-h-11 min-w-11",
   search: "h-11 w-11",
-  help: "h-11 min-w-11",
   account: "min-h-11 min-w-11",
 } as const;
 
@@ -169,7 +168,7 @@ export function AppFrame({
             </>
           }
           search={search && <AppHeaderSearch label={search.label} onOpen={search.onOpen} className={touch("search")} />}
-          actions={help && <HeaderHelp {...help} words={w} className={touch("help")} />}
+          actions={help && <HeaderHelp {...help} words={w} touch={touchTargets} />}
           notifications={notifications}
           primary={primary}
           account={
