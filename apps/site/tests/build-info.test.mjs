@@ -19,6 +19,13 @@ test("the deploy binds APP_COMMIT at build time and /build.json serves it static
   assert.match(read("app/build.json/route.ts"), /process\.env\.APP_COMMIT/);
 });
 
+/* turbo hides from a task every variable it does not declare: the live site answered « local » (krizaka-internal#8465). */
+test("turbo hands APP_COMMIT to the site's build, and a build of another commit is never replayed from its cache", () => {
+  const { extends: from, tasks } = JSON.parse(read("turbo.json"));
+  assert.deepEqual(from, ["//"]);
+  assert.deepEqual(tasks.build.env, ["APP_COMMIT"]);
+});
+
 test("the post-deploy workflow waits for the pushed commit on the live site and the IndexNow key file is served", () => {
   const workflow = readFileSync(new URL("../../../.github/workflows/post-deploy.yml", import.meta.url), "utf8");
   assert.match(workflow, /version-url: https:\/\/ui\.krizaka\.com\/build\.json/);
