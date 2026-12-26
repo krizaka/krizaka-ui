@@ -4,6 +4,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { SHOWN_COMPONENTS } from "../lib/shown-components.ts";
+import { foundPages, namesWith } from "../lib/search-results.ts";
 import { ALIASES, componentSearchContents, tokenSearchContents } from "../lib/search-extra.ts";
 
 const registry = (name) => JSON.parse(readFileSync(new URL(`../node_modules/@krizaka/ui/registry/${name}.json`, import.meta.url), "utf8"));
@@ -16,6 +18,7 @@ test("every synonym points at a component of the registry, and the common ones a
   assert.ok(ALIASES.switch.includes("toggle"));
   assert.ok(ALIASES.toast.includes("snackbar"));
   assert.ok(ALIASES.combobox.includes("autocomplete"));
+  assert.ok(ALIASES.button.includes("bouton"));
 });
 
 test("a component page is searchable by its synonyms, what it is for, its props and its examples", () => {
@@ -36,4 +39,28 @@ test("the tokens page is searchable by every --kz-* name", async () => {
     if (name) assert.ok(text.includes(name), name);
   }
   assert.match(text, /--kz-accent-text/);
+});
+
+test("the empty search proposes the 28 components this site is made of, each in the registry", () => {
+  const names = new Set(index.items.map((item) => item.name));
+  assert.equal(new Set(SHOWN_COMPONENTS).size, 28);
+  for (const name of SHOWN_COMPONENTS) assert.ok(names.has(name), `${name} is not a component`);
+});
+
+const text = (value) => ({ type: "root", children: [{ type: "element", tagName: "p", properties: {}, children: [{ type: "text", value }] }] });
+const found = (type, url, value) => ({ type, id: url, url, content: value, hastContent: text(value) });
+
+test("the results are pages in two groups, the group of the best one first", () => {
+  const items = [found("page", "/fr/components/button", "Button"), found("text", "/fr/components/button#a", "bouton"), found("page", "/fr/installation", "Installation"), found("page", "/fr/components/nav-bar", "NavBar"), found("page", "/fr/components", "Tous les composants")];
+  assert.deepEqual(foundPages(items), [
+    { id: "components", items: [{ label: "Button", url: "/fr/components/button" }, { label: "NavBar", url: "/fr/components/nav-bar" }] },
+    { id: "guides", items: [{ label: "Installation", url: "/fr/installation" }, { label: "Tous les composants", url: "/fr/components" }] },
+  ]);
+  assert.deepEqual(foundPages([]), []);
+});
+
+test("when the index cannot be read, the proposals are searched by name", () => {
+  const groups = [{ id: "guides", items: [{ label: "Installation", url: "/en/installation" }] }, { id: "components", items: [{ label: "Button", url: "/en/components/button" }, { label: "ActionBar", url: "/en/components/action-bar" }] }];
+  assert.deepEqual(namesWith(groups, " BUT "), [{ id: "components", items: [{ label: "Button", url: "/en/components/button" }] }]);
+  assert.deepEqual(namesWith(groups, "zzz"), []);
 });

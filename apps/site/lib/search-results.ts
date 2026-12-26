@@ -2,8 +2,6 @@
    two groups. Pure: no I/O, no React (tests/search.test.mjs). */
 import type { SearchResultItem, SearchResultRecord } from "fumadocs-core/search/client";
 
-import { barePath } from "./urls";
-
 export type GroupId = "guides" | "components";
 
 export interface Proposal {
@@ -25,7 +23,7 @@ function textOf(node: Node): string {
 }
 
 /** The page of a component is under « Composants »; every other page, a guide. */
-const groupOf = (url: string): GroupId => (/^\/components\/[^/]+/.test(barePath(url)) ? "components" : "guides");
+const groupOf = (url: string): GroupId => (/^\/(?:en|fr)\/components\/[^/]/.test(url) ? "components" : "guides");
 
 /** The pages the index found, best first: the group that holds the best one comes first, so Enter opens it. */
 export function foundPages(items: readonly SearchResultItem[]): ProposalGroup[] {

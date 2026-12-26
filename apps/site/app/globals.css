@@ -688,8 +688,8 @@ html::view-transition-new(.kz-page) {
 /* `ErrorPage` draws its code as a large outline in the accent. Until krizaka-internal#8094: a small « 404 » in ink. */
 .kz-tpl-error .kz-tpl-error-code[aria-hidden] { font-family: var(--kz-font-sans); font-size: var(--kz-type-body-sm-size); line-height: var(--kz-type-body-sm-line-height); font-weight: 600; letter-spacing: 0; color: var(--kz-text-primary); -webkit-text-stroke: 0; }
 /* The one 404.html holds both languages: the address picks one (app/global-not-found.tsx); without JavaScript, English. */
-html:not([data-address="fr"]) [data-language="fr"],
-html[data-address="fr"] [data-language="en"] { display: none; }
+html:not([data-address="fr"]) [data-frame="fr"],
+html[data-address="fr"] [data-frame="en"] { display: none; }
 
 /* ═══ Ported with the rest of the docs: the brand marks, the catalogue (v2) and the strip of the home. ═══ */
 /* ui.krizaka.com/brand-marks. */

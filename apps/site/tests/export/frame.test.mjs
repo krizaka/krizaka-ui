@@ -1,0 +1,244 @@
+// The frame every page of ui.krizaka.com wears, on its export: the bar, the search, the footer, the theme and the 404 of the validated
+// boards (krizaka-internal#8112).
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+
+import { org } from "@krizaka/org";
+
+import { addressOnce, axeFindings, BASE, visit } from "./export.mjs";
+
+const DESKTOP = { viewport: { width: 1280, height: 900 } };
+const PHONE = { viewport: { width: 360, height: 780 } };
+const WORDS = {
+  en: { path: "/en/installation/", links: ["Get started", "Foundations", "Components", "Tooling"], search: "Search the documentation", repo: "Krizaka UI on GitHub", theme: "Change the theme", language: "Language: English", open: "Open the menu", skip: "Skip to the content", blog: "Blog", own: ["Source code", "Apache-2.0 licence", "Release notes"], missing: "This page does not exist.", back: "See the components" },
+  fr: { path: "/fr/installation/", links: ["Démarrer", "Fondations", "Composants", "Outillage"], search: "Rechercher dans la documentation", repo: "Krizaka UI sur GitHub", theme: "Changer le thème", language: "Langue: Français", open: "Ouvrir le menu", skip: "Aller au contenu", blog: "Blogue", own: ["Code source", "Licence Apache-2.0", "Notes de version"], missing: "Cette page n’existe pas.", back: "Voir les composants" },
+};
+const LOCALES = Object.keys(WORDS);
+const LINK_PATHS = ["/installation/", "/foundations/tokens/", "/components/", "/packages/tailwind/"];
+const LOST = { en: "/en/nowhere/", fr: "/fr/nulle-part/" };
+
+/** Runs `use` on a page opened at `path` by a fresh visitor. */
+async function onPage(path, options, use) {
+  const page = await visit(options);
+  await page.goto(BASE + path, { waitUntil: "load" });
+  await use(page);
+  await page.context().close();
+}
+
+/** The names and the paths of the links of a block, in order. */
+const linksOf = (block) => block.getByRole("link").evaluateAll((links) => links.map((a) => [(a.getAttribute("aria-label") ?? a.textContent).trim(), a.origin === location.origin ? a.pathname : a.href]));
+
+/** What the document says of its theme. */
+const themeOf = (page) =>
+  page.evaluate(() => {
+    const root = document.documentElement;
+    return { light: root.classList.contains("light"), dark: root.classList.contains("dark"), ground: getComputedStyle(root).getPropertyValue("--kz-surface-0").trim(), metas: [...document.querySelectorAll('meta[name="theme-color"]')].map((meta) => meta.content) };
+  });
+
+test("the theme follows the system with no flash", async () => {
+  for (const path of ["/en/", "/fr/installation/", LOST.fr]) {
+    for (const colorScheme of ["light", "dark"]) {
+      const light = colorScheme === "light";
+      // What the head's scripts leave, read as the body appears: before anything is painted, before any other script.
+      const page = await visit({ ...DESKTOP, colorScheme });
+      await page.addInitScript(() => {
+        new MutationObserver((_, observer) => {
+          if (!document.body) {return;}
+          observer.disconnect();
+          globalThis.atFirst = document.documentElement.className;
+        }).observe(document, { childList: true, subtree: true });
+      });
+      await page.goto(BASE + path, { waitUntil: "load" });
+      const classes = (await page.evaluate(() => globalThis.atFirst)).split(" ");
+      assert.deepEqual([classes.includes("light"), classes.includes("dark")], [light, !light], `${path} on a ${colorScheme} system`);
+      const theme = await themeOf(page);
+      assert.deepEqual([theme.light, theme.dark], [light, !light], `${path}, once it runs`);
+      assert.equal(theme.metas.length, 2, `${path}: one theme colour per system`);
+      await page.context().close();
+    }
+  }
+});
+
+test("a chosen theme is kept", async () => {
+  await onPage("/fr/installation/", { ...DESKTOP, colorScheme: "light" }, async (page) => {
+    const bar = page.locator(".kz-site-bar");
+    const isDark = () => page.waitForFunction(() => document.documentElement.classList.contains("dark") && !document.documentElement.classList.contains("light"), null, { timeout: 5000 });
+    // The switch goes round dark, light and system: one press from the system's choice is dark.
+    await bar.getByRole("button", { name: WORDS.fr.theme }).click();
+    await isDark();
+    const { ground, metas } = await themeOf(page);
+    assert.deepEqual(metas, [ground, ground], "the browser's own bar takes the theme shown, whatever the system");
+    await bar.getByRole("link", { name: "Fondations" }).click();
+    assert.equal(await addressOnce(page, "/fr/foundations/tokens/"), "/fr/foundations/tokens/");
+    await isDark();
+    await page.reload();
+    await isDark();
+  });
+});
+
+test("the bar is the one of the boards", async () => {
+  for (const locale of LOCALES) {
+    const w = WORDS[locale];
+    await onPage(w.path, DESKTOP, async (page) => {
+      const bar = page.locator(".kz-site-bar");
+      assert.deepEqual(await linksOf(bar), [[locale === "fr" ? "Krizaka UI, accueil" : "Krizaka UI, home", `/${locale}/`], ...w.links.map((name, i) => [name, `/${locale}${LINK_PATHS[i]}`]), [w.repo, "https://github.com/krizaka/krizaka-ui"]], locale);
+      assert.deepEqual(await bar.getByRole("button").evaluateAll((all) => all.filter((b) => b.checkVisibility()).map((b) => b.getAttribute("aria-label"))), [w.search, w.theme, w.language], locale);
+      assert.equal(await bar.locator('[aria-current="page"]').first().innerText(), w.links[0], "the section being read");
+      assert.doesNotMatch(await bar.innerText(), /\d+\.\d+\.\d+|Templates|Modèles|Builder/, locale);
+    });
+  }
+});
+
+test("the phone menu holds the same links", async () => {
+  for (const locale of LOCALES) {
+    const w = WORDS[locale];
+    await onPage(w.path, PHONE, async (page) => {
+      const bar = page.locator(".kz-site-bar");
+      const toggle = bar.getByRole("button", { name: w.open });
+      await toggle.click();
+      const menu = page.locator(`[id="${await bar.locator("button[aria-expanded=true]").getAttribute("aria-controls")}"]`);
+      assert.deepEqual(await linksOf(menu), [...w.links.map((name, i) => [name, `/${locale}${LINK_PATHS[i]}`]), [w.repo, "https://github.com/krizaka/krizaka-ui"]], locale);
+      assert.ok(await menu.getByRole("button", { name: w.theme }).isVisible(), `${locale}: the theme`);
+      assert.ok(await menu.getByRole("button", { name: w.language }).isVisible(), `${locale}: the language`);
+      await page.keyboard.press("Escape");
+      await menu.waitFor({ state: "detached", timeout: 5000 });
+      assert.ok(await toggle.evaluate((button) => button === document.activeElement), "the focus is back on the menu's button");
+    });
+  }
+});
+
+test("the search finds a synonym and a token", async () => {
+  for (const [locale, word, path, group] of [["fr", "bouton", "/components/button/", "Composants"], ["en", "--kz-surface-0", "/foundations/tokens/", "Guides"], ["fr", "--kz-surface-0", "/foundations/tokens/", "Guides"], ["en", "modal", "/components/dialog/", "Components"]]) {
+    await onPage(WORDS[locale].path, DESKTOP, async (page) => {
+      await page.keyboard.press("ControlOrMeta+k");
+      const dialog = page.getByRole("dialog", { name: WORDS[locale].search });
+      await dialog.getByRole("combobox").fill(word);
+      const best = dialog.getByRole("option", { selected: true });
+      await page.waitForFunction((wanted) => document.querySelector('[role=option][aria-selected=true]')?.getAttribute("data-value")?.endsWith(wanted), path.slice(0, -1), { timeout: 10000 }).catch(async () => assert.fail(`${locale} « ${word} » proposes ${JSON.stringify(await dialog.getByRole("option").allInnerTexts())}`));
+      assert.equal(await dialog.getByRole("group").filter({ has: best }).evaluate((el) => document.getElementById(el.getAttribute("aria-labelledby"))?.textContent), group, `${locale} « ${word} »`);
+      await page.keyboard.press("Enter");
+      assert.equal(await addressOnce(page, `/${locale}${path}`), `/${locale}${path}`);
+      assert.equal(await dialog.count(), 0, "the palette closes on the page it opens");
+    });
+  }
+});
+
+test("the index is fetched on the first opening", async () => {
+  await onPage("/fr/", DESKTOP, async (page) => {
+    const asked = [];
+    page.on("request", (request) => {
+      const { pathname } = new URL(request.url());
+      if (pathname.endsWith("search.json")) {asked.push(pathname);}
+    });
+    await page.reload({ waitUntil: "networkidle" });
+    assert.deepEqual(asked, [], "a page that is only read");
+    const answer = page.waitForResponse((response) => response.url().endsWith("/fr/search.json"));
+    const open = page.locator(".kz-site-bar").getByRole("button", { name: WORDS.fr.search });
+    await open.click();
+    await answer;
+    const dialog = page.getByRole("dialog", { name: WORDS.fr.search });
+    // Empty, it proposes the guides and the 28 components of the boards.
+    assert.equal(await dialog.getByRole("option").count(), 30);
+    await page.keyboard.press("Escape");
+    await dialog.waitFor({ state: "detached" });
+    await open.click();
+    await dialog.waitFor();
+    assert.deepEqual(asked, ["/fr/search.json"], "once, in the reader's language");
+  });
+});
+
+test("the footer is the one of the boards", async () => {
+  const family = org.family.map(({ id, name, url }) => ({ id, name, url: new URL(url).href }));
+  const named = (ids) => ids.map((id) => family.find((member) => member.id === id));
+  for (const locale of LOCALES) {
+    const w = WORDS[locale];
+    await onPage(w.path, DESKTOP, async (page) => {
+      const footer = page.getByRole("contentinfo");
+      const lists = footer.locator("[data-family-strip] ul");
+      assert.deepEqual(await linksOf(lists.nth(0)), named(["krizaka", "sovkora", "verikora", "folioviv", "kridoc", "agents"]).map(({ name, url }) => [name, url]), `${locale}: the six marks`);
+      assert.equal(await lists.nth(0).locator("svg").count(), 6);
+      const sites = named(["blog", "java", "ts", "rust"]).map(({ id, name, url }) => [id === "blog" ? w.blog : name, url]);
+      assert.deepEqual(await linksOf(lists.nth(1)), sites, `${locale}: the blog and the libraries`);
+      assert.equal(await lists.nth(1).locator('[aria-current="page"]').innerText(), "Krizaka UI");
+      const text = await footer.innerText();
+      for (const own of w.own) {assert.ok(text.includes(own), `${locale}: ${own}`);}
+      assert.ok(text.includes(`v${JSON.parse(readFileSync(new URL("../../node_modules/@krizaka/ui/package.json", import.meta.url), "utf8")).version}`), `${locale}: the version`);
+      assert.ok(text.includes(org.company.legalName) && text.includes(org.company.city), `${locale}: the legal line`);
+      assert.ok(!text.includes(org.company.neq), `${locale}: the company's number is on the pages that must hold it`);
+      assert.doesNotMatch(text, /Lab\b/, locale);
+      assert.deepEqual((await linksOf(footer)).filter(([, href]) => href.startsWith(`/${locale}/`)).map(([, href]) => href), [`/${locale}/changelog/`, `/${locale}/changelog/`], `${locale}: the notes and the version`);
+      for (const link of await footer.getByRole("link").all()) {assert.ok((await link.boundingBox()).height >= 43.5, `${locale}: ${await link.innerText()} is a 44 px target`);}
+    });
+  }
+});
+
+test("the 404 speaks the reader's language", async () => {
+  for (const [path, locale] of [[LOST.fr, "fr"], [LOST.en, "en"], ["/nowhere/", "en"], ["/frites/", "en"]]) {
+    await onPage(path, DESKTOP, async (page) => {
+      const w = WORDS[locale];
+      assert.equal(await page.locator("html").getAttribute("lang"), locale, path);
+      assert.deepEqual(await page.locator("h1:visible").allInnerTexts(), [w.missing], path);
+      assert.equal(await page.getByRole("link", { name: w.back }).evaluate((a) => a.pathname), `/${locale}/components/`);
+      assert.equal(await page.locator(".kz-site-bar:visible").count(), 1);
+      assert.ok(await page.locator(".kz-site-bar:visible").getByRole("link", { name: w.links[0] }).isVisible());
+      assert.ok((await page.getByRole("contentinfo").innerText()).includes(w.own[0]));
+      // The palette of the language shown answers the keys, alone.
+      await page.keyboard.press("ControlOrMeta+k");
+      await page.getByRole("dialog", { name: w.search }).waitFor();
+      assert.equal(await page.getByRole("dialog").count(), 1);
+    });
+  }
+  await onPage(LOST.fr, { ...DESKTOP, javaScriptEnabled: false }, async (page) => {
+    assert.deepEqual(await page.locator("h1:visible").allInnerTexts(), [WORDS.en.missing], "without script, English");
+    assert.match(await page.locator('meta[name="robots"]').first().getAttribute("content"), /noindex/);
+  });
+});
+
+/** The focused element: its name, and whether the bar is over it. */
+const focused = () => {
+  const el = document.activeElement;
+  if (!el || el === document.body) {return null;}
+  const bar = document.querySelector(".kz-site-bar");
+  const box = el.getBoundingClientRect();
+  const over = bar.getBoundingClientRect();
+  const behind = !bar.contains(el) && !el.closest("[role=dialog]") && el.getAttribute("href")?.startsWith("#") !== true && box.height > 0 && box.bottom <= over.bottom && box.top >= over.top - 24;
+  return { name: (el.getAttribute("aria-label") ?? el.textContent).trim().slice(0, 60), behind };
+};
+
+test("no focused stop is behind the bar", async () => {
+  const pages = [["/en/installation/", WORDS.en.skip], ["/fr/installation/", WORDS.fr.skip], [LOST.fr, WORDS.fr.skip], ["/fr/builder/", "Modifier le bloc sélectionné"], ["/en/builder/", "Edit the selected block"]];
+  for (const [path, first] of pages) {
+    await onPage(path, { ...DESKTOP, reducedMotion: "reduce" }, async (page) => {
+      await page.keyboard.press("Tab");
+      assert.equal((await page.evaluate(focused))?.name, first, `${path}: the first stop`);
+      if (path.includes("builder")) {return;} // the editor's own stops are scripts/builder-check.mjs's
+      const behind = new Set();
+      const walk = async (key, presses) => {
+        for (let i = 0; i < presses; i++) {
+          await page.keyboard.press(key);
+          const stop = await page.evaluate(focused);
+          if (!stop) {break;}
+          if (stop.behind) {behind.add(stop.name);}
+        }
+      };
+      await walk("Tab", 140);
+      await walk("Shift+Tab", 140);
+      assert.deepEqual([...behind], [], path);
+    });
+  }
+});
+
+test("the frame passes axe", async () => {
+  for (const locale of LOCALES) {
+    for (const path of [WORDS[locale].path, LOST[locale]]) {
+      for (const colorScheme of ["light", "dark"]) {
+        for (const width of [360, 1440]) {
+          await onPage(path, { viewport: { width, height: 900 }, colorScheme, reducedMotion: "reduce" }, async (page) => {
+            assert.deepEqual(await axeFindings(page), [], `${path} ${colorScheme} ${width}`);
+          });
+        }
+      }
+    }
+  }
+});

@@ -43,7 +43,7 @@ export default function GlobalNotFound() {
   return (
     <SiteDocument locale="en" head={<script dangerouslySetInnerHTML={{ __html: PICK_LANGUAGE }} />}>
       {LOCALES.map((locale) => (
-        <div key={locale} lang={locale} data-language={locale} className="contents">
+        <div key={locale} lang={locale} data-frame={locale} className="contents">
           <SkipLink href={`#content-${locale}`}>{getDictionary(locale).site.bar.skip}</SkipLink>
           <SiteBar {...siteBarProps(locale)} lost />
           <main id={`content-${locale}`}>
