@@ -28,7 +28,7 @@ export async function SiteFooterView({ locale, wide = false }: Readonly<{ locale
       current="ui"
       variant={wide ? "docs" : "site"}
       version={version}
-      className="kz-site-foot mt-auto"
+      className="kz-site-foot mt-auto border-t-0"
       config={{
         label: words.label,
         columns: [],
