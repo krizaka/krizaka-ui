@@ -59,10 +59,11 @@ function AreaName({ name, center: [lng, lat] }: Readonly<ServedArea>) {
 }
 
 /** The view holds these bounds, whatever the size of the frame. */
-function Fit({ bounds: [[west, south], [east, north]], padding, maxZoom }: Readonly<{ bounds: Bounds; padding?: number; maxZoom?: number }>) {
+function Fit({ bounds: [[west, south], [east, north]], padding = 0, maxZoom }: Readonly<{ bounds: Bounds; padding?: number; maxZoom?: number }>) {
   const { map } = useMap();
   React.useEffect(() => {
-    map?.fitBounds([[west, south], [east, north]], { animate: false, padding, maxZoom });
+    // The engine takes an option given as `undefined` for a value: the zoom's limit is left out, never passed empty.
+    map?.fitBounds([[west, south], [east, north]], { animate: false, padding, ...(maxZoom === undefined ? {} : { maxZoom }) });
   }, [map, west, south, east, north, padding, maxZoom]);
   return null;
 }

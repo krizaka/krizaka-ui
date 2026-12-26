@@ -22,7 +22,13 @@ vi.mock("maplibre-gl", () => {
     getStyle() { return { layers: [] }; }
     addSource(id: string, source: object) { this.sources[id] = source; }
     addLayer(layer: never) { asked.layers.push(layer); }
-    fitBounds(bounds: unknown) { asked.bounds.push(bounds); }
+    fitBounds(bounds: unknown, options: object) {
+      // As MapLibre does: an option given as `undefined` replaces its default, and the view becomes (NaN, NaN).
+      if (Object.values(options).includes(undefined)) {
+        throw new Error("Invalid LngLat object: (NaN, NaN)");
+      }
+      asked.bounds.push(bounds);
+    }
     getLayer() { return undefined; }
     isStyleLoaded() { return true; }
     off() {}
