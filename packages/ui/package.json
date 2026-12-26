@@ -932,6 +932,10 @@
       "types": "./dist/shop/look.d.ts",
       "import": "./dist/shop/look.js"
     },
+    "./shop/tv": {
+      "types": "./dist/shop/tv.d.ts",
+      "import": "./dist/shop/tv.js"
+    },
     "./shop/map-gate": {
       "types": "./dist/shop/map-gate.d.ts",
       "import": "./dist/shop/map-gate.js"
@@ -2004,7 +2008,7 @@
     {
       "name": "./reviews",
       "path": "dist/reviews.js",
-      "limit": "5.2 kB",
+      "limit": "2.7 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2026,7 +2030,7 @@
     {
       "name": "./shop-gallery",
       "path": "dist/shop-gallery.js",
-      "limit": "6.5 kB",
+      "limit": "6.1 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2139,7 +2143,7 @@
     {
       "name": "./opening-hours",
       "path": "dist/opening-hours.js",
-      "limit": "2 kB",
+      "limit": "1.2 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2159,7 +2163,7 @@
     {
       "name": "./slot-picker",
       "path": "dist/slot-picker.js",
-      "limit": "4 kB",
+      "limit": "2.2 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3109,7 +3113,7 @@
     {
       "name": "./shop/hero",
       "path": "dist/shop/hero.js",
-      "limit": "1.6 kB",
+      "limit": "3.2 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3142,7 +3146,7 @@
     {
       "name": "./shop/gallery",
       "path": "dist/shop/gallery.js",
-      "limit": "2.5 kB",
+      "limit": "2.3 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3252,7 +3256,7 @@
     {
       "name": "./shop/policies",
       "path": "dist/shop/policies.js",
-      "limit": "1.5 kB",
+      "limit": "1.6 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3263,7 +3267,7 @@
     {
       "name": "./shop/look",
       "path": "dist/shop/look.js",
-      "limit": "2.6 kB",
+      "limit": "2.3 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3276,9 +3280,20 @@
       ]
     },
     {
+      "name": "./shop/tv",
+      "path": "dist/shop/tv.js",
+      "limit": "0.6 kB",
+      "gzip": true,
+      "ignore": [
+        "tailwind-variants",
+        "clsx",
+        "@krizaka/ui"
+      ]
+    },
+    {
       "name": "./shop/map-gate",
       "path": "dist/shop/map-gate.js",
-      "limit": "1.6 kB",
+      "limit": "3.6 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3319,7 +3334,7 @@
     {
       "name": "./shop-composer",
       "path": "dist/shop-composer.js",
-      "limit": "26 kB",
+      "limit": "27.7 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",

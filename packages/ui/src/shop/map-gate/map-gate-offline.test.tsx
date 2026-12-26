@@ -5,14 +5,13 @@ import { axeViolations } from "../../test/axe";
 
 // The map's file, whose download fails until `online`.
 const network = vi.hoisted(() => ({ online: false }));
-vi.mock("@krizaka/ui/map", () => ({
-  get Map() {
+vi.mock("./gate-map", () => ({
+  get default() {
     if (!network.online) {
       throw new TypeError("Failed to fetch dynamically imported module");
     }
     return ({ label }: { label: string }) => <section aria-label={label} tabIndex={0} />;
   },
-  StaticMap: () => null,
 }));
 
 import { MapGate } from "./index";
@@ -20,7 +19,7 @@ import { MapGate } from "./index";
 const gate = (
   <>
     <h1>The shop</h1>
-    <MapGate label="Areas served" center={[-73.58, 45.48]} showLabel="Show the map" />
+    <MapGate label="Areas served" areas={[{ name: "Saint-Henri", center: [-73.58, 45.48], radiusMeters: 800 }]} showLabel="Show the map" />
   </>
 );
 
@@ -59,7 +58,7 @@ describe("the map gate when the map's file cannot be downloaded (krizaka-interna
     expect(button.className).toContain("@min-[40rem]:hidden");
     see();
     await vi.waitFor(() => expect(button.className).not.toContain("@min-[40rem]:hidden"));
-    expect(frame.className).not.toContain("@min-[40rem]:block");
+    expect(frame.parentElement!.className).toBe("hidden");
     expect(screen.getByRole("heading", { name: "The shop" })).toBeTruthy();
   });
 

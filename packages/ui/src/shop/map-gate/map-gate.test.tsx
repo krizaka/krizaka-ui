@@ -10,12 +10,14 @@ vi.mock("@krizaka/ui/map", () => {
   return {
     Map: ({ label, className }: { label: string; className?: string }) => <section aria-label={label} tabIndex={0} data-testid="live" className={className} />,
     StaticMap: () => <div data-testid="still" />,
+    RadiusCircle: () => null,
+    useMap: () => ({}),
   };
 });
 
 import { MapGate } from "./index";
 
-const props = { label: "Areas served", center: [-73.58, 45.48] as [number, number], showLabel: "Show the map" };
+const props = { label: "Areas served", places: [{ position: [-73.58, 45.48] as [number, number], label: "Salon" }], showLabel: "Show the map" };
 
 let see: () => void;
 beforeEach(() => {
@@ -55,6 +57,22 @@ describe("the map gate", () => {
     expect(document.activeElement).toBe(live);
   });
 
+  it("gives the map its focus in the step that draws it: no moment, however slow the machine, when the map is there and the focus is not (krizaka-internal#8471)", async () => {
+    const { container } = render(<MapGate {...props} />);
+    const focused: (Element | null)[] = [];
+    // Called right after the page changes, before anything React has put off to a later task.
+    const watch = new MutationObserver(() => {
+      if (screen.queryByTestId("live")) {
+        focused.push(document.activeElement);
+      }
+    });
+    watch.observe(container, { childList: true, subtree: true });
+    fireEvent.click(screen.getByRole("button", { name: "Show the map" }));
+    const live = await screen.findByTestId("live");
+    watch.disconnect();
+    expect(focused[0]).toBe(live);
+  });
+
   it("keeps the map it opened, and its focus, when the frame it opened is then seen: the map is asked for once", async () => {
     render(<MapGate {...props} />);
     fireEvent.click(screen.getByRole("button", { name: "Show the map" }));
@@ -72,7 +90,7 @@ describe("the map gate", () => {
     see();
     const live = await screen.findByTestId("live");
     expect(document.activeElement).toBe(document.body);
-    const frame = live.closest("[data-map-frame]")!;
+    const frame = live.closest("[data-map-frame]")!.parentElement!;
     expect(frame.className.split(" ")).toEqual(expect.arrayContaining(["hidden", "data-[open]:block", "@min-[40rem]:block"]));
   });
 
@@ -88,5 +106,10 @@ describe("the map gate", () => {
     render(<MapGate {...props} map={{ className: "h-40" }} />);
     see();
     expect((await screen.findByTestId("live")).className).toBe("h-40");
+  });
+
+  it("renders nothing with no area and no place, even with a centre (krizaka-internal#8240)", () => {
+    expect(render(<MapGate {...props} places={[]} center={[-73.58, 45.48]} />).container.innerHTML).toBe("");
+    expect(render(<MapGate {...props} places={undefined} areas={[]} />).container.innerHTML).toBe("");
   });
 });

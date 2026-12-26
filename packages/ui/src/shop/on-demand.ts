@@ -1,5 +1,5 @@
 // A component whose file is downloaded only when it is asked for. `React.lazy` throws a download that fails at the page, and
-// keeps the failure for good; here the caller is told, and may ask again.
+// keeps the failure for good; here the caller is told, and may ask again: the map of the gate, the television.
 import * as React from "react";
 
 export function useOnDemand<P>(load: () => Promise<React.ComponentType<P>>) {

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect } from "storybook/test";
+import * as React from "react";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import BookingClosing from "../../registry/examples/shop/booking-closing";
 import BookingClosingClosed from "../../registry/examples/shop/booking-closing-closed";
@@ -17,6 +18,9 @@ import GalleryGrid from "../../registry/examples/shop/gallery-grid";
 import GalleryMosaic from "../../registry/examples/shop/gallery-mosaic";
 import GalleryWall from "../../registry/examples/shop/gallery-wall";
 import BannerExample from "../../registry/examples/shop/hero-banner";
+import HeroIdentity from "../../registry/examples/shop/hero-identity";
+import HeroIdentityInitials from "../../registry/examples/shop/hero-identity-initials";
+import HeroIdentityLongName from "../../registry/examples/shop/hero-identity-long-name";
 import PosterExample from "../../registry/examples/shop/hero-poster";
 import SplitExample from "../../registry/examples/shop/hero-split";
 import TvExample from "../../registry/examples/shop/hero-tv";
@@ -25,7 +29,7 @@ import Menu from "../../registry/examples/shop/menu";
 import MenuColumns from "../../registry/examples/shop/menu-columns";
 import MenuLongNames from "../../registry/examples/shop/menu-long-names";
 import Page from "../../registry/examples/shop/page";
-import { expectInScreen, expectOneRow, expectReadWhole, expectThumbTargets } from "../test/measures";
+import { expectEdgeSeen, expectInScreen, expectOneRow, expectReadWhole, expectThumbTargets } from "../test/measures";
 
 /** Shop page. Each story renders a named example of the registry (`registry/examples/shop/*`), in both themes. */
 const meta = { title: "Primitives/Shop", parameters: { layout: "fullscreen" } } satisfies Meta;
@@ -60,6 +64,106 @@ export const HeroSplit: Story = { name: "Hero · split", render: () => <SplitExa
 export const HeroSplitPhone: Story = { name: "Hero · split (phone)", render: () => <SplitExample />, parameters: { phone: true, noOverflow: true } };
 export const HeroBanner: Story = { name: "Hero · banner", render: () => <BannerExample /> };
 export const HeroTv: Story = { name: "Hero · tv", render: () => <TvExample />, parameters: { screenshot: false } };
+
+/** The band's height, and every text under it: nothing is written over the photo (krizaka-internal#8246). */
+const textUnderBand = (width: number, band: { px: number; exact?: boolean }): Story["play"] => async ({ canvasElement }) => {
+  await expect(window.innerWidth).toBe(width);
+  const photo = canvasElement.querySelector("[data-band]")!.getBoundingClientRect();
+  await expect(photo.height).toBeGreaterThan(0);
+  await expect(photo.height).toBeLessThanOrEqual(band.px);
+  if (band.exact) {
+    await expect(photo.height).toBe(band.px);
+  }
+  const texts = canvasElement.querySelectorAll("h1, p, dt, dd, a");
+  await expect(texts.length).toBeGreaterThan(4);
+  for (const text of texts) {
+    await expect(text.getBoundingClientRect().top).toBeGreaterThanOrEqual(photo.bottom);
+  }
+  await expectInScreen(texts);
+};
+export const HeroIdentityPhone: Story = { name: "Hero · identity (phone)", render: () => <HeroIdentity />, parameters: { phone: true, noOverflow: true }, play: textUnderBand(390, { px: 144 }) };
+export const HeroIdentityLaptop: Story = { name: "Hero · identity (laptop)", render: () => <HeroIdentity />, parameters: { viewportWidth: 1440 }, play: textUnderBand(1440, { px: 280, exact: true }) };
+export const HeroIdentityInitialsPhone: Story = { name: "Hero · identity, no photo (phone)", render: () => <HeroIdentityInitials />, parameters: { phone: true, noOverflow: true }, play: textUnderBand(390, { px: 144 }) };
+export const HeroIdentityInitialsLaptop: Story = { name: "Hero · identity, no photo (laptop)", render: () => <HeroIdentityInitials />, parameters: { viewportWidth: 1440 }, play: textUnderBand(1440, { px: 280 }) };
+export const HeroIdentityLongName_: Story = {
+  name: "Hero · identity, a long name (360 px)",
+  render: () => <HeroIdentityLongName />,
+  parameters: { viewportWidth: 360, noOverflow: true },
+  play: async ({ canvasElement }) => {
+    await expect(window.innerWidth).toBe(360);
+    const name = canvasElement.querySelector("h1")!;
+    await expect(name.textContent!.length).toBeGreaterThanOrEqual(40);
+    await expect(Math.max(...name.textContent!.split(/\s/).map((word) => word.length))).toBeGreaterThanOrEqual(30);
+    await expectReadWhole(name, name.closest("header")!);
+    await expectInScreen(canvasElement.querySelectorAll("header *:not([aria-hidden], [aria-hidden] *)"));
+  },
+};
+/** The mark's edge is seen at 3:1 or more on what is around it: the band above, the page below (WCAG 1.4.11, krizaka-internal#8246). */
+const markEdges: Story["play"] = async ({ canvasElement }) => {
+  const marks = [...canvasElement.querySelectorAll("[data-mark]")];
+  await expect(marks).toHaveLength(2);
+  for (const mark of marks) {
+    const page = mark.closest("header")!;
+    const band = page.querySelector("[data-band]")!;
+    await expect(mark.getBoundingClientRect().top).toBeLessThan(band.getBoundingClientRect().bottom);
+    await expect(mark.getBoundingClientRect().bottom).toBeGreaterThan(band.getBoundingClientRect().bottom);
+    await expectEdgeSeen(mark, [page, band], 3);
+  }
+};
+/** The same hero in Folioviv's green, dark then light whatever the theme around: in a product's register, or on a Krizaka site (two pages in one: each in its `article`). */
+const inBothThemes = (register: { "data-surface"?: "product" }) => (
+  <div {...register}>
+    <article className="theme-dark brand-folioviv bg-surface-0"><HeroIdentityInitials /></article>
+    <article className="theme-light brand-folioviv bg-surface-0"><HeroIdentityInitials /></article>
+  </div>
+);
+export const HeroIdentityMarkEdge: Story = { name: "Hero · identity, the mark's edge (a product, both themes)", render: () => inBothThemes({ "data-surface": "product" }), parameters: { screenshot: false }, play: markEdges };
+export const HeroIdentityMarkEdgeSite: Story = { name: "Hero · identity, the mark's edge (a site, both themes)", render: () => inBothThemes({}), parameters: { screenshot: false }, play: markEdges };
+
+/** The television's hero, drawn again on demand: what its first drawing holds is measured before anything has loaded. */
+function TvDrawnAgain({ seen }: Readonly<{ seen: (drawn: HTMLElement) => void }>) {
+  const [drawing, draw] = React.useReducer((n: number) => n + 1, 0);
+  const root = React.useRef<HTMLDivElement>(null);
+  React.useLayoutEffect(() => seen(root.current!), [drawing, seen]);
+  return (
+    <>
+      <div key={drawing} ref={root}><TvExample /></div>
+      <button type="button" className="m-4 min-h-11 text-fg" onClick={draw}>Draw again</button>
+    </>
+  );
+}
+const drawings: { box: boolean; television: boolean; tv: DOMRect; text: DOMRect }[] = [];
+const measureTv = (root: HTMLElement) => {
+  const tv = root.querySelector("[data-tv-box], .kz-rtv")!;
+  return { box: tv.matches("[data-tv-box]"), television: tv.matches(".kz-rtv"), tv: tv.getBoundingClientRect(), text: root.querySelector("h1")!.getBoundingClientRect() };
+};
+const noteDrawing = (root: HTMLElement) => {
+  drawings.push(measureTv(root));
+};
+/** The television arrives in a box of its own size: nothing around it moves (krizaka-internal#8263). */
+const tvArrives = (width: number): Story["play"] => async ({ canvasElement }) => {
+  await expect(window.innerWidth).toBe(width);
+  const arrived = () => waitFor(() => expect(canvasElement.querySelector(".kz-rtv")).toBeTruthy(), { timeout: 10_000 });
+  await arrived();
+  await document.fonts.ready;
+  drawings.length = 0;
+  await userEvent.click(within(canvasElement).getByRole("button", { name: "Draw again" }));
+  await arrived();
+  const [before] = drawings;
+  await expect(before).toMatchObject({ box: true, television: false });
+  const after = measureTv(canvasElement);
+  await expect(after).toMatchObject({ box: false, television: true });
+  await expect(after.tv.toJSON()).toEqual(before!.tv.toJSON());
+  await expect(after.text.toJSON()).toEqual(before!.text.toJSON());
+  await expect(within(canvasElement).getAllByText("CH 3 · Saint-Henri").length).toBeGreaterThan(0);
+  await expect(canvasElement.querySelector(".kz-rtv video")).toBeTruthy();
+  // Its own title and its own control, read inside it: the page around has a button too.
+  const television = within(canvasElement.querySelector<HTMLElement>(".kz-rtv")!);
+  await expect(television.getByRole("region", { name: "Latest video" })).toBeTruthy();
+  await expect(television.getAllByRole("button", { name: /^(Play|Pause)$/ }).length).toBeGreaterThan(0);
+};
+export const HeroTvArrives: Story = { name: "Hero · tv, before and after it arrives", render: () => <TvDrawnAgain seen={noteDrawing} />, parameters: { viewportWidth: 1440, screenshot: false }, play: tvArrives(1440) };
+export const HeroTvArrivesPhone: Story = { name: "Hero · tv, before and after it arrives (phone)", render: () => <TvDrawnAgain seen={noteDrawing} />, parameters: { phone: true, noOverflow: true, screenshot: false }, play: tvArrives(390) };
 
 export const BookingStrip_: Story = { name: "Booking · strip", render: () => <BookingStrip /> };
 export const BookingStripPhone: Story = { name: "Booking · strip (phone)", render: () => <BookingStrip />, parameters: { phone: true, noOverflow: true } };

@@ -97,7 +97,7 @@ const sectionNames: Record<SectionType, string> = {
 };
 
 const variantNames: Record<string, string> = {
-  "hero.poster": "Poster", "hero.split": "Split", "hero.banner": "Banner", "hero.tv": "Television",
+  "hero.poster": "Poster", "hero.split": "Split", "hero.banner": "Banner", "hero.tv": "Television", "hero.identity": "Name and answers",
   "services.menu": "Menu", "services.cards": "Cards", "services.index": "Index cards", "services.carousel": "Carousel",
   "booking.strip": "Next times", "booking.panel": "Closing call", "booking.sticky": "Phone bar",
   "gallery.mosaic": "Mosaic", "gallery.filmstrip": "Filmstrip", "gallery.wall": "Wall", "gallery.grid": "Grid",
@@ -108,7 +108,7 @@ const variantNames: Record<string, string> = {
   "visit.card": "Card", "visit.map": "Map", "visit.split": "Hours and map",
   "story.quote": "Quote", "story.owner": "Owner",
   "social.links": "Links", "social.facade": "Latest reel",
-  "faq.list": "List", "policies.inline": "Inline",
+  "faq.list": "List", "policies.inline": "Inline", "policies.steps": "Steps and rules",
 };
 
 export const defaultShopComposerMessages: ShopComposerMessages = {

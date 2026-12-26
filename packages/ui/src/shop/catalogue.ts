@@ -20,7 +20,7 @@ export const platforms = ["tiktok", "youtube-shorts", "instagram"] as const;
 
 export const heroSection = defineSection({
   type: "hero",
-  variants: ["poster", "split", "banner", "tv"],
+  variants: ["poster", "split", "banner", "tv", "identity"],
   settings: z.object({
     /** The cover: a media id. Absent, the product's default for the trade. */
     media: z.optional(ref),
@@ -149,7 +149,7 @@ export const faqSection = defineSection({
 
 export const policiesSection = defineSection({
   type: "policies",
-  variants: ["inline"],
+  variants: ["inline", "steps"],
   settings: z.object({ show: z.array(z.enum(["cancellation", "prices", "booking-window"])).check(z.maxLength(3)) }),
   settingsDefault: { show: ["cancellation", "prices", "booking-window"] },
 });

@@ -36,7 +36,7 @@ function Demo({ type, variant }: Readonly<{ type: SectionType; variant: string }
   const v = variant as never;
   switch (type) {
     case "hero":
-      return <HeroSection variant={v} title={shop.name} eyebrow={shop.eyebrow} lead={shop.promise} cover={shop.cover} actions={<Button variant="primary">Book</Button>} tv={{ poster: shop.cover.src, title: "Latest video" } as never} />;
+      return <HeroSection variant={v} title={shop.name} eyebrow={shop.eyebrow} lead={shop.promise} cover={shop.cover} status={shop.status} answers={[{ id: "where", term: "Where", value: shop.address }, { id: "much", term: "How much", value: shop.services[0]?.price }]} actions={<Button variant="primary">Book</Button>} tv={{ poster: shop.cover.src, title: "Latest video" } as never} />;
     case "services":
       return <ServicesSection variant={v} title="Services" services={shop.services} chooseLabel="Choose" popularLabel="Popular" />;
     case "booking":
@@ -52,7 +52,7 @@ function Demo({ type, variant }: Readonly<{ type: SectionType; variant: string }
     case "team":
       return <TeamSection variant={v} title="Team" members={shop.team.map((t) => ({ id: t.id, name: t.name, role: "Stylist" }))} />;
     case "visit":
-      return <VisitSection variant={v} title="Visit" hours={shop.hours} status={shop.status} hoursLabel="Hours" address={shop.address} phone={{ href: "tel:5145550110", label: shop.phone }} map={{ label: "Map", center: [-73.58, 45.48], showLabel: "Show the map" }} />;
+      return <VisitSection variant={v} title="Visit" hours={shop.hours} status={shop.status} hoursLabel="Hours" address={shop.address} phone={{ href: "tel:5145550110", label: shop.phone }} map={{ label: "Map", places: [{ position: [-73.58, 45.48], label: shop.name }], showLabel: "Show the map" }} />;
     case "story":
       return <StorySection variant={v} title="Our story" quote="Cuts that last, advice that is honest." body="Three friends opened the salon in 2019, on the corner where the old bakery stood." owner={{ name: "Jade" }} />;
     case "social":
@@ -60,7 +60,7 @@ function Demo({ type, variant }: Readonly<{ type: SectionType; variant: string }
     case "faq":
       return <FaqSection title="Questions" questions={[{ id: "q", question: "Do I need to book?", answer: "Yes, pick a time online." }, { id: "q2", question: "Can I cancel?", answer: "Up to 24 hours before." }]} />;
     case "policies":
-      return <PoliciesSection title="Policies" items={[{ id: "p", term: "Cancellation", details: "Free up to 24 h before" }, { id: "p2", term: "Prices", details: "Before taxes" }]} />;
+      return <PoliciesSection variant={v} title="Policies" steps={[{ id: "s1", title: "Pick a service and a time" }, { id: "s2", title: "Get a reminder" }]} items={[{ id: "p", term: "Cancellation", details: "Free up to 24 h before" }, { id: "p2", term: "Prices", details: "Before taxes" }]} />;
   }
 }
 
