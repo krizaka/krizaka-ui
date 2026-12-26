@@ -89,7 +89,7 @@ export function VisitSection({ variant = "card", title, hours, today, status, ho
         </div>
       )}
       {drawn === "split" && (
-        <div className="grid items-start gap-4 @min-[48rem]:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] @min-[48rem]:gap-8">
+        <div className="grid items-start gap-4 @min-[40rem]:grid-cols-[minmax(0,1fr)_20rem] @min-[40rem]:gap-6">
           <div className="grid gap-3">
             {places}
             {opening}

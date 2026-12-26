@@ -92,6 +92,6 @@ describe("the areas on the gate's map (krizaka-internal#8240)", () => {
     vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
     const { container } = render(<GateMap label="Map" center={[-73.58, 45.48]} areas={areas} language="en" />);
     expect(container.querySelectorAll("svg path")).toHaveLength(3);
-    expect([...container.querySelectorAll("svg ~ span")].map((t) => t.textContent)).toEqual(areas.map((a) => a.name));
+    expect([...container.querySelector("svg")!.parentElement!.querySelectorAll("span")].map((t) => t.textContent)).toEqual(areas.map((a) => a.name));
   });
 });
