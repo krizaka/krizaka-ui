@@ -65,8 +65,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/icons
       '@krizaka/org':
-        specifier: ^1.13.0
-        version: 1.13.0
+        specifier: ^1.14.1
+        version: 1.14.1
       '@krizaka/query':
         specifier: workspace:*
         version: link:../../packages/query
@@ -80,8 +80,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/ui
       '@krizaka/ui-builder':
-        specifier: 0.4.0
-        version: 0.4.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(immer@11.2.10)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+        specifier: 0.4.2
+        version: 0.4.2(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(immer@11.2.10)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
       fumadocs-core:
         specifier: 16.17.7
         version: 16.17.7(@mdx-js/mdx@3.1.1)(@types/estree-jsx@1.0.5)(@types/hast@3.0.5)(@types/mdast@4.0.4)(@types/react@19.3.0)(lucide-react@1.61.0(@types/react@19.3.0)(react@19.3.1))(next@16.4.6(@types/node@22.20.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)
@@ -1322,8 +1322,8 @@ importers:
         specifier: workspace:^
         version: link:../intl
       '@krizaka/organize':
-        specifier: ^0.6.0
-        version: 0.6.0(vitest@5.0.5)
+        specifier: ^0.6.1
+        version: 0.6.1(vitest@5.0.5)
       '@krizaka/pacer':
         specifier: workspace:^
         version: link:../pacer
@@ -1389,8 +1389,8 @@ importers:
         specifier: ^0.29.3
         version: 0.29.3(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
       '@krizaka/org':
-        specifier: ^1.1.0
-        version: 1.11.0
+        specifier: ^1.14.1
+        version: 1.14.1
       '@krizaka/query':
         specifier: workspace:*
         version: link:../query
@@ -2848,22 +2848,18 @@ packages:
       prettier:
         optional: true
 
-  '@krizaka/db@0.3.1':
-    resolution: {integrity: sha512-51ouJYSak2hJE8Rb6Ui5p+ZL2Yc2IlvY+qLGo99c6TiyOUKfb6ak4GMXEunTAng173ID7JZaqEPjlNPBXcn1nw==}
-    engines: {node: '>=22'}
-
-  '@krizaka/org@1.11.0':
-    resolution: {integrity: sha512-GWCmVU7hRi1kblkjhB3gsqVUwtm4ln7l5vxIBWS7bS92L6RZsxl2PX8HJHpKgIiHDqSm323S4z9pcUyqjx4jGA==}
+  '@krizaka/db@0.4.0':
+    resolution: {integrity: sha512-5tSg4gzvkjhQE/soXo7c1QcJ4LnZNKnZ1Xtf5BciW4rlQy1xqbxWksrRcoFnVjoqno9YvYT4b9s7Q/89IEUIJA==}
     engines: {node: '>=22'}
     hasBin: true
 
-  '@krizaka/org@1.13.0':
-    resolution: {integrity: sha512-OdNO/g2TpeKWYLHKMZqgCZfNwExZuCiIPij9nK2R+enUWNeJQmduDrq5jOxCRx1ZN9/gbVdJGcQPyNGxYq8OXg==}
+  '@krizaka/org@1.14.1':
+    resolution: {integrity: sha512-x/1UQsTTixoeMW+Z1ofiWxUJfIcjK1cAm3JXTbBZ3CUG75ufJwXFY22o0y2nfLD3+nqa7QhFBZ+fxK5Fcxykrg==}
     engines: {node: '>=22'}
     hasBin: true
 
-  '@krizaka/organize@0.6.0':
-    resolution: {integrity: sha512-N7WMUxJ7nj7+8Hpoiua73dSXUH+Fss2mbPK5lQyUO5/jKYsswgvoJoFoDeeQ1vWaUNc2rKGoOwRAjVdmbjZr4A==}
+  '@krizaka/organize@0.6.1':
+    resolution: {integrity: sha512-O0FA4Iz/H4WURLqg9ZT9KVdnEqwGnvBDYFs9BlnIPceKZJzSq89KkzMWhX0VYnjqJ8iKJagUxLjtZtDykrmMnQ==}
     engines: {node: '>=22'}
     peerDependencies:
       vitest: '>=4'
@@ -2871,8 +2867,8 @@ packages:
       vitest:
         optional: true
 
-  '@krizaka/ui-builder@0.4.0':
-    resolution: {integrity: sha512-2pBKKCccWCsbXUXql1OdsptI+XnA3iPn57ms6zB4ZhqSYfwVhiTky+Hjzx9vAb5W0ysqyeZtqkwcUm2GaxP/Cw==}
+  '@krizaka/ui-builder@0.4.2':
+    resolution: {integrity: sha512-ipWM3RJ620OwGsBEsqiBYL7JBIgpXnlQLglDrZic2vASU15HKsaUe6Xs8RjzmEs4NtVAYVYvOiLZCqtwU23s/w==}
     engines: {node: '>=20.0.0'}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
@@ -12754,19 +12750,17 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@krizaka/db@0.3.1': {}
+  '@krizaka/db@0.4.0': {}
 
-  '@krizaka/org@1.11.0': {}
+  '@krizaka/org@1.14.1': {}
 
-  '@krizaka/org@1.13.0': {}
-
-  '@krizaka/organize@0.6.0(vitest@5.0.5)':
+  '@krizaka/organize@0.6.1(vitest@5.0.5)':
     dependencies:
-      '@krizaka/db': 0.3.1
+      '@krizaka/db': 0.4.0
     optionalDependencies:
       vitest: 5.0.5(@types/node@22.20.5)(@vitest/coverage-v8@5.0.5)(happy-dom@21.0.4)(vite@8.3.8(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.3)(yaml@2.9.1))
 
-  '@krizaka/ui-builder@0.4.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(immer@11.2.10)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))':
+  '@krizaka/ui-builder@0.4.2(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(immer@11.2.10)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))':
     dependencies:
       '@dnd-kit/abstract': 0.4.0
       '@dnd-kit/dom': 0.4.0
