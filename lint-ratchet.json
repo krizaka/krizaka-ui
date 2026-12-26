@@ -1,9 +1,5 @@
 {
-  "globs": [
-    "packages/*/src/**/*.tsx",
-    "apps/*/app/**/*.tsx",
-    "apps/*/components/**/*.tsx"
-  ],
+  "globs": ["packages/*/src/**/*.tsx", "apps/*/app/**/*.tsx", "apps/*/components/**/*.tsx"],
   "stackGlobs": [
     "packages/*/src/**/*.{js,jsx,mjs,ts,tsx,mts}",
     "apps/*/app/**/*.{js,jsx,mjs,ts,tsx,mts}",
