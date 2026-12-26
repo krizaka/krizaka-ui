@@ -3,10 +3,9 @@
 import { useTheme } from "@krizaka/ui/theme";
 import { useCallback, useEffect, useSyncExternalStore } from "react";
 
-/* The site's view of the @krizaka/ui theme (ThemeProvider + ThemeScript in the locale layout, persisted as
-   `kz-theme`): the mode resolved to the theme actually shown, a dark ⇄ light toggle for the nav buttons, and
-   the two things the primitive leaves to the page — the browser's theme-color and the `dark` class Fumadocs
-   reads for its own dark variants (code highlighting). */
+/* The site's view of the @krizaka/ui theme (ThemeProvider + ThemeScript in SiteDocument.tsx, persisted as `kz-theme`): the mode
+   resolved to the theme actually shown, for the builder's demo, and the two things the primitive leaves to the page — the browser's
+   theme-color and the `dark` class Fumadocs reads for its own dark variants (until krizaka-internal#8114). */
 
 const DARK_QUERY = "(prefers-color-scheme: dark)";
 
@@ -25,15 +24,23 @@ export function useSiteTheme() {
   return { theme, toggleTheme };
 }
 
-/** Keeps `<meta name="theme-color">` and Fumadocs' `dark` class on the theme shown. Renders nothing. */
+/** Puts Fumadocs' `dark` class and every `<meta name="theme-color">` on the theme `html.light` says. */
+function follow() {
+  const root = document.documentElement;
+  const dark = !root.classList.contains("light");
+  if (root.classList.contains("dark") !== dark) {root.classList.toggle("dark", dark);}
+  // The page surface token (not the body's colour: it transitions between themes).
+  const surface = getComputedStyle(root).getPropertyValue("--kz-surface-0").trim();
+  if (surface) {document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.setAttribute("content", surface));}
+}
+
+/** Keeps both in step while the page is open: a choice in the bar, a change of the system. Renders nothing. */
 export function ThemeSync() {
-  const { theme } = useSiteTheme();
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
-    const meta = document.querySelector('meta[name="theme-color"]');
-    // The page surface token (not the body's colour: it transitions between themes).
-    const surface = getComputedStyle(document.documentElement).getPropertyValue("--kz-surface-0").trim();
-    if (meta && surface) {meta.setAttribute("content", surface);}
-  }, [theme]);
+    follow();
+    const observer = new MutationObserver(follow);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
   return null;
 }

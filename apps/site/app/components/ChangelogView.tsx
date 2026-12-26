@@ -38,6 +38,7 @@ export async function ChangelogView({ locale }: Readonly<{ locale: Locale }>) {
   }));
   return (
     <ChangelogPage
+      id="nd-page"
       back={{ href: localePath(locale, "/"), label: c.back }}
       linkAs={Link}
       eyebrow={c.eyebrow}

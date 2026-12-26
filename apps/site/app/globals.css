@@ -25,14 +25,29 @@
 :root {
   --kz-page-max: 72rem;                           /* the content of a page (1152 px) */
   --kz-page-max-docs: 88rem;                      /* the documentation: sidebar · page · table of contents */
-  --kz-hero-top: clamp(112px, 14vw, 156px);       /* a hero clears the floating bar */
-  --kz-anchor-offset: 96px;                       /* an anchor lands under the bar */
+  --kz-anchor-offset: 6rem;                       /* what the sticky bar covers: anchors and keyboard stops land under it */
 }
-/* The bar is as wide as the page under it (the frame of the docs on /docs): its edges are the content's edges. Not
-   in a layer, so it wins over NavBar's own max-width utilities; it keeps that width when it tightens on scroll. */
-.kz-site-bar-wrap { padding-inline: var(--kz-page-gutter, clamp(16px, 3.2vw, 32px)); }
-.kz-site-bar, .kz-site-bar[data-compact] { max-width: var(--kz-page-max); }
-.kz-site-bar[data-frame="docs"] { max-width: var(--kz-page-max-docs); }
+/* On a phone the documentation has a second bar, Fumadocs', under the first (until krizaka-internal#8114). */
+@media (max-width: 767.98px) { html:has(#nd-subnav) { --kz-anchor-offset: 9.5rem; } }
+
+/* The frame's targets are 44 px high until the library does it (krizaka-internal#8092). */
+.kz-site-foot a, .kz-site-bar :is(a, button) { min-height: 2.75rem; }
+.kz-site-foot a { display: inline-flex; align-items: center; justify-content: center; min-width: 1.5rem; }
+/* The signature stays on the frame's edge, and the wrapped rows of the legal line keep the distance of the boards. */
+.kz-site-foot a[aria-label="Krizaka"] { margin-inline: -3px; }
+.kz-site-foot div:has(> a[aria-label="Krizaka"]) { row-gap: 0; }
+.kz-site-bar button { min-width: 2.75rem; }
+/* The version keeps the badge of the library, drawn at its own height in the middle of the target. */
+.kz-site-foot a[href*="/changelog"].font-mono { position: relative; isolation: isolate; border-color: transparent; background: none; }
+.kz-site-foot a[href*="/changelog"].font-mono::before {
+  content: "";
+  position: absolute;
+  inset: 0.625rem 0;
+  z-index: -1;
+  border: 1px solid var(--kz-border-subtle);
+  border-radius: var(--kz-radius-sm);
+  background: var(--kz-surface-2);
+}
 /* A subject's hue (a building block…): its rail, icon tile, bird, light and numbers — the --kz-hue contract of the
    blocks. Krizaka palette only (blues and ink, never a product colour); --kz-hue is decorative (≥ 3:1 on the surfaces),
    --kz-hue-text is for small text (≥ 4.5:1 on surface-0, -1 and -2, both themes). Without a hue, blocks fall back to
@@ -149,7 +164,7 @@ html.light #nd-toc { --color-fd-primary: var(--kz-accent-text); }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: var(--kz-anchor-offset);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -284,13 +299,10 @@ body {
    DOCUMENTATION (/docs — Fumadocs + live previews)
    ═══════════════════════════════════════════════════════════════════ */
 
-:root {
-  /* The fixed site navigation (12px offset + 52px bar) plus air: Fumadocs sticky sidebar and TOC start below it. */
-  --kz-docs-top: 76px;
-}
-
+/* The sticky parts of Fumadocs (its sidebar, its table of contents, its phone bar) start where the site's bar ends. */
 .kz-docs {
-  padding-top: var(--kz-docs-top);
+  padding-top: 0.75rem;
+  --fd-banner-height: 5rem;
   font-family: var(--kz-font-sans);
   letter-spacing: normal;
 }
@@ -302,6 +314,8 @@ body {
 @media (min-width: 768px) { .kz-docs { padding-inline: var(--kz-page-gutter, clamp(16px, 3.2vw, 32px)); } }
 .kz-docs #nd-sidebar:not([data-collapsed="true"]) { background: transparent; }
 .kz-docs [data-layout-main] { justify-items: start; }
+/* Fumadocs' own skip link never shows, even with the focus: the frame's leads to the same article, in the language of the page. */
+.kz-docs > a[href="#nd-page"] { display: none; }
 
 /* Live preview */
 .kz-preview {
@@ -611,31 +625,6 @@ html::view-transition-new(.kz-page) {
   to { transform: translate3d(0, 14%, 0); }
 }
 
-/* Long reads: a hairline that fills with the page (docs; scroll-driven, no JS, absent where unsupported). */
-.kz-read-progress {
-  display: none;
-}
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .kz-read-progress {
-      display: block;
-      position: fixed;
-      inset: 0 0 auto 0;
-      z-index: 60;
-      height: 2px;
-      pointer-events: none;
-      background: linear-gradient(90deg, var(--kz-accent), var(--kz-accent-2));
-      transform-origin: 0 50%;
-      transform: scaleX(0);
-      animation: kz-read linear both;
-      animation-timeline: scroll(root block);
-    }
-  }
-}
-@keyframes kz-read {
-  to { transform: scaleX(1); }
-}
-
 /* Reduced motion: still, and everything readable. */
 @media (prefers-reduced-motion: reduce) {
   [data-reveal],
@@ -695,13 +684,12 @@ html::view-transition-new(.kz-page) {
 .kz-icons-actions button:hover { color: var(--kz-text-primary); border-color: var(--kz-border-strong); }
 
 
-/* ═══ The 404 of ui.krizaka.com (the footer is @krizaka/ui's SiteFooter) ═══ */
-.kz-not-found { display: grid; place-items: center; min-height: 100dvh; padding: 24px; text-align: center; }
-.kz-not-found main { display: grid; gap: 12px; max-width: 40ch; }
-.kz-not-found h1 { font-family: var(--kz-font-display); font-size: clamp(1.5rem, 4vw, 2.25rem); }
-.kz-not-found p { color: var(--kz-text-secondary); }
-.kz-not-found a { color: var(--kz-accent-text); font-weight: 700; text-decoration: none; }
-.kz-not-found-code { font-family: var(--kz-font-mono); color: var(--kz-accent-text) !important; }
+/* ─── The page of an unknown address ─── */
+/* `ErrorPage` draws its code as a large outline in the accent. Until krizaka-internal#8094: a small « 404 » in ink. */
+.kz-tpl-error .kz-tpl-error-code[aria-hidden] { font-family: var(--kz-font-sans); font-size: var(--kz-type-body-sm-size); line-height: var(--kz-type-body-sm-line-height); font-weight: 600; letter-spacing: 0; color: var(--kz-text-primary); -webkit-text-stroke: 0; }
+/* The one 404.html holds both languages: the address picks one (app/global-not-found.tsx); without JavaScript, English. */
+html:not([data-address="fr"]) [data-language="fr"],
+html[data-address="fr"] [data-language="en"] { display: none; }
 
 /* ═══ Ported with the rest of the docs: the brand marks, the catalogue (v2) and the strip of the home. ═══ */
 /* ui.krizaka.com/brand-marks. */
@@ -785,12 +773,6 @@ html.light .kz-hero-strip .kz-shot-light { display: block; }
 .kz-home > * { min-width: 0; }
 /* The home is a landing, not a docs page: no sidebar, no second bar (Fumadocs' own) on it. */
 .kz-docs:has(.kz-home) { --fd-sidebar-width: 0px !important; --fd-header-height: 0px !important; }
-/* A docs page on a phone: the site's bar scrolls away with the page, the docs bar (the tree, the search) and the
-   page's contents stick at the top — 96 px of chrome while reading instead of 172. The home keeps its floating bar. */
-@media (max-width: 767.98px) {
-  html:not(:has(.kz-home)) .kz-site-bar-wrap { position: absolute; }
-  .kz-docs:not(:has(.kz-home)) { --fd-banner-height: 0px !important; }
-}
 .kz-docs:has(.kz-home) > [class*="grid-area:sidebar"], .kz-docs:has(.kz-home) > #nd-subnav, .kz-docs:has(.kz-home) > .fixed { display: none; }
 /* The first screen. On a phone and a tablet one column, the figure under the text; from 1024 px two columns — the text
    on the left, ONE figure on the right (the specimen sheet), the three ways in running under both. */
@@ -1090,13 +1072,13 @@ html:not(.light) .kz-builder-editor {
 
 /* The workspace page (the builder demo, krizaka-ui#3549): the whole width and the height of the window, no docs menu.
    The first screen is the title and the editor, together one window tall; the editor's slot takes what the title leaves
-   (never under 560 px). The title is the Cahier's: Young Serif, one weight. Nothing here moves. */
+   (never under 560 px). The title wears the register's title face. Nothing here moves. */
 .kz-workspace-gutter { padding-inline: var(--kz-page-gutter, clamp(16px, 3.2vw, 32px)); }
-.kz-builder-screen { display: flex; flex-direction: column; min-height: 100dvh; padding-top: var(--kz-docs-top); }
+.kz-builder-screen { display: flex; flex-direction: column; min-height: calc(100dvh - 4.25rem); padding-top: 0.75rem; }
 .kz-builder-head { display: grid; gap: 4px; padding-block: 8px 2px; }
 .kz-builder-crumb { margin: 0; font-size: 0.875rem; line-height: 1.5rem; color: var(--kz-text-secondary); }
 .kz-builder-crumb a { color: var(--kz-accent-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.kz-workspace-title { margin: 0; max-width: 48rem; font-family: var(--kz-font-display); font-size: clamp(1.375rem, 2.6vw, 2rem); font-weight: 400; line-height: 1.15; text-wrap: balance; color: var(--kz-text-primary); }
+.kz-workspace-title { margin: 0; max-width: 48rem; font-family: var(--kz-font-display); font-size: clamp(1.375rem, 2.6vw, 2rem); font-weight: var(--kz-type-display-md-weight); letter-spacing: var(--kz-type-display-md-tracking); line-height: 1.15; text-wrap: balance; color: var(--kz-text-primary); }
 .kz-builder-lead { margin: 0; max-width: 60rem; font-size: 0.9375rem; line-height: 1.4rem; color: var(--kz-text-secondary); }
 .kz-builder-lead strong { font-weight: 600; color: var(--kz-text-primary); }
 .kz-builder-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px var(--kz-page-gutter, clamp(16px, 3.2vw, 32px)); }

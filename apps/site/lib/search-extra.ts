@@ -9,6 +9,7 @@ export const ALIASES: Readonly<Record<string, readonly string[]>> = {
   "action-sheet": ["bottom sheet", "actions menu"],
   switch: ["toggle", "on off"],
   toast: ["snackbar", "notification", "flash message"],
+  button: ["bouton", "cta", "call to action", "submit"],
   "dropdown-menu": ["menu", "context menu", "overflow menu", "kebab"],
   popover: ["popup", "flyout"],
   tooltip: ["hint", "title"],
