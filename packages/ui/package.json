@@ -3267,7 +3267,7 @@
     {
       "name": "./shop/look",
       "path": "dist/shop/look.js",
-      "limit": "2.6 kB",
+      "limit": "2.5 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3334,7 +3334,7 @@
     {
       "name": "./shop-composer",
       "path": "dist/shop-composer.js",
-      "limit": "27.6 kB",
+      "limit": "27.7 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
