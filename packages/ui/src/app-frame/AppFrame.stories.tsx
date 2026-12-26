@@ -31,11 +31,11 @@ function shown(word: HTMLElement): "whole" | "cut" | "absent" {
   return word.scrollWidth > word.clientWidth ? "cut" : "whole";
 }
 
-/** `floor`: the least side of the links, the 44 px of `touchTargets`; 0 for a frame without it. */
-type Bar = { name: "whole" | "absent"; floor?: number };
+/** `name`: what the width leaves of it, said only where the letters of any font give the same answer. `floor`: the least side of the links, the 44 px of `touchTargets`; 0 for a frame without it. */
+type Bar = { name?: "whole" | "absent"; floor?: number };
 
 /** The bar on a phone: every control whole and on screen, the product's name whole or absent (never cut), the mark always whole. */
-async function expectBar(canvasElement: HTMLElement, { name, floor = 44 }: Bar) {
+async function expectBar(canvasElement: HTMLElement, { name, floor = 44 }: Bar = {}) {
   const banner = within(canvasElement).getByRole("banner");
   const bar = within(banner);
   const home = bar.getByRole("link", { name: "Folioviv" });
@@ -43,7 +43,11 @@ async function expectBar(canvasElement: HTMLElement, { name, floor = 44 }: Bar) 
     const { width, height } = link.getBoundingClientRect();
     await expect(Math.min(width, height)).toBeGreaterThanOrEqual(floor);
   }
-  await expect(shown(within(home).getByText("Folioviv"))).toBe(name);
+  const word = shown(within(home).getByText("Folioviv"));
+  await expect(word).not.toBe("cut");
+  if (name) {
+    await expect(word).toBe(name);
+  }
   const mark = home.querySelector("[data-brand-mark]")!.getBoundingClientRect();
   await expect(home.getBoundingClientRect().right).toBeGreaterThanOrEqual(mark.right);
   const edges = [...banner.querySelectorAll("a, button, [data-slot=chips] > *")].map((el) => el.getBoundingClientRect());
@@ -59,10 +63,11 @@ export const HelpPhone360: Story = {
   parameters: phone(360),
   play: ({ canvasElement }) => expectBar(canvasElement, { name: "absent" }),
 };
+/** 390 px is the edge: a few pixels of the font decide between whole and absent. */
 export const HelpPhone390: Story = {
   render: () => <HelpExample />,
   parameters: phone(390),
-  play: ({ canvasElement }) => expectBar(canvasElement, { name: "absent" }),
+  play: ({ canvasElement }) => expectBar(canvasElement),
 };
 /** The same bar with no chip, as in production: the name keeps its place. */
 export const HelpPhone360NoChip: Story = {
