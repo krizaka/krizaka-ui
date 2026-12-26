@@ -197,7 +197,7 @@ an entry with itself over time, not with its budget).
 | `shop/policies` | Commerce | — | Ak 1 | — | 2 | 1.0 / 1.6 | 10 | 4 | 2026-12-26 | **keep** | 1 live importer file(s) |
 | `shop/reviews` | Commerce | — | Ak 1 | — | 2 | 1.4 / 1.9 | 10 | 4 | 2026-12-26 | **keep** | 1 live importer file(s) |
 | `shop/services` | Commerce | — | Ak 1 | — | 2 | 2.5 / 3.2 | 10 | 4 | 2026-12-26 | **keep** | 1 live importer file(s) |
-| `shop/social` | Commerce | — | Ak 1 | — | 1 | 0.8 / 1.4 | 10 | 4 | 2026-12-26 | **keep** | 1 live importer file(s) |
+| `shop/social` | Commerce | — | Ak 1 | — | 1 | 0.8 / 1.3 | 10 | 4 | 2026-12-26 | **keep** | 1 live importer file(s) |
 | `shop/story` | Commerce | — | Ak 1 | — | 2 | 0.9 / 1.4 | 10 | 4 | 2026-12-26 | **keep** | 1 live importer file(s) |
 | `shop/team` | Commerce | — | Ak 1 | — | 2 | 0.7 / 1.3 | 10 | 4 | 2026-12-26 | **keep** | 1 live importer file(s) |
 | `shop/tv` | Commerce | — | — | — | 1 | 0.4 / 0.6 | 10 | 4 | 2026-12-26 | **keep** | built on by shop-composer |
