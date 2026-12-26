@@ -137,7 +137,7 @@ export function RailNavRoot({
         onKeyDown={(e) => {
           onKeyDown?.(e);
           // ↑ ↓ on the rail, ← → on the tab bar: both always work.
-          if (!e.defaultPrevented) focusWithin(e, "[data-rail-item]", { keys: { ...HORIZONTAL, ...VERTICAL, ...ENDS }, enter: true });
+          if (!e.defaultPrevented) focusWithin(e, e.currentTarget.querySelectorAll<HTMLElement>("[data-rail-item]"), { keys: { ...HORIZONTAL, ...VERTICAL, ...ENDS }, enter: true });
         }}
         {...props}
       >

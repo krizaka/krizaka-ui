@@ -6,12 +6,12 @@ import * as React from "react";
 import { tv } from "tailwind-variants";
 
 import { BlockLink, type LinkComponent } from "../block-link";
-import { FOCUSABLE, focusWithin, HORIZONTAL, VERTICAL } from "../roving";
+import { FOCUSABLE, focusWithin, HORIZONTAL, type RovingKeys, VERTICAL } from "../roving";
 
 export const slotPicker = tv({
   slots: {
     root: "flex min-w-0 flex-col gap-3",
-    days: "flex gap-2 overflow-x-auto p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+    days: "flex min-w-0 gap-2 overflow-x-auto p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
     day:
       "flex min-h-12 min-w-[4.5rem] shrink-0 cursor-pointer flex-col items-center justify-center rounded-xl border border-border-default bg-surface-1 px-3 py-1.5 text-center leading-tight text-fg-secondary " +
       "transition-colors hover:border-border-strong hover:text-fg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring " +
@@ -37,6 +37,11 @@ export const slotPicker = tv({
   },
 });
 const s = slotPicker();
+
+/** Moves the focus along the list a day or a time is in. */
+const along = (keys: RovingKeys) => (e: React.KeyboardEvent<HTMLElement>) => focusWithin(e, e.currentTarget.closest("fieldset, ul")!.querySelectorAll<HTMLElement>(FOCUSABLE), { keys });
+const alongDays = along(HORIZONTAL);
+const alongTimes = along({ ...HORIZONTAL, ...VERTICAL });
 
 export type PickerSlot = {
   /** A stable id (the slot's start as an ISO string). */
@@ -84,7 +89,7 @@ export type SlotPickerProps = Omit<React.ComponentProps<"div">, "onChange" | "de
   onValueChange?: (id: string) => void;
   /** The first day shown. Default: the first of `days`. */
   defaultDay?: string;
-  /** The app's link component for the times that have an `href`, and for the week buttons when `weekHref` is set. */
+  /** The app's link component for the times that have an `href`, and for the week buttons when `weekHref` is set. It passes on every prop it receives (the arrows are heard by the time itself). */
   linkAs?: LinkComponent;
   /** The week shown, the ISO date of its first day (`2026-10-19`; controlled). Setting it turns on ← Today →. */
   week?: string;
@@ -152,17 +157,24 @@ export function SlotPicker({
   const prevOff = !!prev && !!minWeek && prev < minWeek;
   const nextOff = !!next && !!maxWeek && next > maxWeek;
   const todayOff = !current || current === week;
-  const go = (to: string | undefined, off: boolean) => {
-    if (to && !off) onWeekChange?.(to);
-  };
 
-  const weekButton = (kind: "previous" | "today" | "next", to: string | undefined, off: boolean, text: string, shown: React.ReactNode) =>
+  const weekButton = (to: string | undefined, off: boolean, text: string, shown: React.ReactNode) =>
     weekHref && to && !off ? (
-      <BlockLink key={kind} href={weekHref(to)} linkAs={linkAs} aria-label={text} className={s.weekBtn()}>
+      <BlockLink href={weekHref(to)} linkAs={linkAs} aria-label={text} className={s.weekBtn()}>
         {shown}
       </BlockLink>
     ) : (
-      <button key={kind} type="button" aria-label={text} aria-disabled={off || undefined} onClick={() => go(to, off)} className={s.weekBtn()}>
+      <button
+        type="button"
+        aria-label={text}
+        aria-disabled={off || undefined}
+        onClick={() => {
+          if (to && !off) {
+            onWeekChange?.(to);
+          }
+        }}
+        className={s.weekBtn()}
+      >
         {shown}
       </button>
     );
@@ -177,16 +189,16 @@ export function SlotPicker({
   };
 
   const timeList = (slots: readonly PickerSlot[], name: string) => (
-    <ul className={s.times()} aria-label={name} onKeyDown={(e) => focusWithin(e, FOCUSABLE, { keys: { ...HORIZONTAL, ...VERTICAL } })}>
+    <ul className={s.times()} aria-label={name}>
       {slots.map((slot) => (
         <li key={slot.id}>
           {slot.href && !slot.disabled ? (
-            <BlockLink href={slot.href} linkAs={linkAs} className={s.time()}>
+            <BlockLink href={slot.href} linkAs={linkAs} onKeyDown={alongTimes} className={s.time()}>
               {slot.label}
               {slot.note && <span className={s.note()}>{slot.note}</span>}
             </BlockLink>
           ) : (
-            <button type="button" aria-pressed={value === slot.id} disabled={slot.disabled} onClick={() => onValueChange?.(slot.id)} className={s.time({ className: "group" })}>
+            <button type="button" aria-pressed={value === slot.id} disabled={slot.disabled} onClick={() => onValueChange?.(slot.id)} onKeyDown={alongTimes} className={s.time({ className: "group" })}>
               {slot.label}
               {slot.note && <span className={s.note()}>{slot.note}</span>}
             </button>
@@ -208,9 +220,9 @@ export function SlotPicker({
             </p>
           )}
           <div className={s.weekNav()}>
-            {weekButton("previous", prev, prevOff, weekButtons.previous, <span aria-hidden="true">←</span>)}
-            {weekButton("today", current, todayOff, weekButtons.today, weekButtons.today)}
-            {weekButton("next", next, nextOff, weekButtons.next, <span aria-hidden="true">→</span>)}
+            {weekButton(prev, prevOff, weekButtons.previous, <span aria-hidden="true">←</span>)}
+            {weekButton(current, todayOff, weekButtons.today, weekButtons.today)}
+            {weekButton(next, nextOff, weekButtons.next, <span aria-hidden="true">→</span>)}
           </div>
         </div>
       )}
@@ -218,14 +230,14 @@ export function SlotPicker({
         <p className={s.empty()}>{emptyLabel}</p>
       ) : (
         <>
-          <div className={s.days()} role="group" aria-label={label} onKeyDown={(e) => focusWithin(e, FOCUSABLE, { keys: HORIZONTAL })}>
+          <fieldset className={s.days()} aria-label={label}>
             {days.map((day) => (
-              <button key={day.id} type="button" data-day="" aria-pressed={day.id === active.id} onClick={() => setDayId(day.id)} className={s.day()}>
+              <button key={day.id} type="button" data-day="" aria-pressed={day.id === active.id} onClick={() => setDayId(day.id)} onKeyDown={alongDays} className={s.day()}>
                 <span className={s.dayName()}>{day.label}</span>
                 {day.sub && <span className={s.daySub()}>{day.sub}</span>}
               </button>
             ))}
-          </div>
+          </fieldset>
           {active.groups ? (
             <ul className={s.groups()} aria-label={dayName}>
               {active.groups.map((group) => (

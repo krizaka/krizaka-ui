@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { vi } from "vitest";
 
 import { axeViolations } from "../test/axe";
@@ -115,6 +115,17 @@ describe("SlotPicker weeks", () => {
     first.focus();
     fireEvent.keyDown(first, { key: "ArrowRight" });
     expect(document.activeElement?.textContent).toContain("Tue");
+  });
+
+  it("names the days as one group, and moves with the arrows among times that are links", () => {
+    const slots = [{ id: "a", label: "9:00 AM", href: "/book?a" }, { id: "b", label: "9:30 AM", href: "/book?b" }];
+    render(<SlotPicker {...props} days={[{ id: "d", label: "Today", slots }, ...days]} />);
+    const group = within(screen.getByRole("group", { name: "Available times" }));
+    expect(group.getAllByRole("button").map((day) => day.textContent)).toEqual(["Today", "TodayOct 19", "TueOct 20"]);
+    const nine = screen.getByRole("link", { name: "9:00 AM" });
+    nine.focus();
+    fireEvent.keyDown(nine, { key: "ArrowDown" });
+    expect(document.activeElement).toBe(screen.getByRole("link", { name: "9:30 AM" }));
   });
 
   it("goes round the ends, up and down inside a day only, and leaves Home and End alone", () => {

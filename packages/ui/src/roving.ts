@@ -43,14 +43,14 @@ export type FocusOptions = RovingOptions & {
   enter?: boolean;
 };
 
-/** Moves the focus along `items` (a selector) under `event.currentTarget`; returns the index focused, or `null` when the key did nothing. */
-export function focusWithin(event: React.KeyboardEvent<HTMLElement>, items: string, options: FocusOptions): number | null {
-  const all = [...event.currentTarget.querySelectorAll<HTMLElement>(items)];
+/** Moves the focus along `items`, the ones of the list a key event is heard in; returns the index focused, or `null` when the key did nothing. */
+export function focusWithin(event: React.KeyboardEvent, items: Iterable<HTMLElement>, options: FocusOptions): number | null {
+  const all = [...items];
   const here = all.findIndex((el) => el.contains(document.activeElement));
   const to = here >= 0 || options.enter ? nextIndex(event.key, here, all.length, options) : null;
   if (to !== null) {
     event.preventDefault();
-    all[to]?.focus();
+    all[to]!.focus();
   }
   return to;
 }

@@ -93,6 +93,31 @@ describe("ChipRow", () => {
     }
   });
 
+  it("runs a chip's own key handler first, which may keep the key, and moves from your router's link too", async () => {
+    const user = userEvent.setup();
+    const heard = vi.fn();
+    render(
+      <ChipRow label="Tags">
+        <ChipRow.Item href="#a" onKeyDown={(event) => (event.key === "End" ? event.stopPropagation() : heard(event.key))}>
+          First
+        </ChipRow.Item>
+        <ChipRow.Item asChild>
+          <a href="/b">Second</a>
+        </ChipRow.Item>
+        <ChipRow.Item href="#c">Third</ChipRow.Item>
+      </ChipRow>,
+    );
+    const [first, second, third] = screen.getAllByRole("link");
+    first!.focus();
+    await user.keyboard("{End}");
+    expect(document.activeElement).toBe(first);
+    await user.keyboard("{ArrowRight}");
+    expect(heard).toHaveBeenCalledExactlyOnceWith("ArrowRight");
+    expect(document.activeElement).toBe(second);
+    await user.keyboard("{ArrowRight}");
+    expect(document.activeElement).toBe(third);
+  });
+
   it("scrolls the chip it focuses into view", async () => {
     const user = userEvent.setup();
     render(row);

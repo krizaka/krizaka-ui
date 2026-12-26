@@ -22,7 +22,7 @@ an entry with itself over time, not with its budget).
 | Feedback & overlays | 14 | 26.8 | 114.4 |
 | Geolocation & maps | 5 | 24.5 | 34.1 |
 | Media | 10 | 49.0 | 59.9 |
-| Commerce | 30 | 129.6 | 120.3 |
+| Commerce | 30 | 129.7 | 120.3 |
 | Identity & people | 7 | 35.0 | 13.6 |
 | Abuse protection | 1 | 5.9 | 5.0 |
 | Conversation & AI | 7 | 74.4 | 36.7 |
@@ -42,7 +42,7 @@ an entry with itself over time, not with its budget).
 | `card` | Foundations | stable | Yo 15 Ak 30 Oz 27 Oz-mac 6 console 1 www 1 blog 1 ui 3 motion 4 cockpit 2 (native: Yo 7 Ak 8 Oz-phone 6) | — | 3 | 2.2 / 3.0 | 1 | 2 | 2026-11-15 | **keep** | 107 live importer file(s) |
 | `chip` | Foundations | beta | Yo 4 Ak 3 Oz 3 www 2 ui 1 java 1 motion 4 (native: Yo 1 Ak 2 Oz-phone 2) | — | 8 | 3.8 / 13.0 | 2 | 2 | 2026-11-16 | **keep** | 19 live importer file(s) |
 | `chip-link` | Foundations | beta | Yo 3 Ak 5 www 1 cockpit 2 | — | 2 | 0.8 / 2.0 | 1 | 1 | 2026-11-15 | **keep** | 11 live importer file(s) |
-| `chip-row` | Foundations | beta | console 1 | — | — | 2.9 / 3.0 | 1 | 1 | 2026-12-26 | **merge** → `chip` | ADR-006 merge (#675), or deprecated in favour of another entry |
+| `chip-row` | Foundations | beta | console 1 | — | — | 3.0 / 3.0 | 1 | 1 | 2026-12-26 | **merge** → `chip` | ADR-006 merge (#675), or deprecated in favour of another entry |
 | `cn` | Foundations | stable | Ak 4 Oz 32 console 4 agents 1 www 4 blog 2 ui 3 java 3 ts 2 cockpit 2 | — | 86 | 0.5 / 14.0 | — | — | 2026-12-25 | **keep** | 57 live importer file(s) |
 | `copy-button` | Foundations | beta | console 1 cockpit 1 | — | — | 5.4 / 4.0 | 1 | 1 | 2026-11-15 | **keep** | 2 live importer file(s) |
 | `kbd` | Foundations | stable | www 2 ui 4 java 1 ts 1 | — | 4 | 0.4 / 0.4 | 1 | 1 | 2026-11-15 | **keep** | 8 live importer file(s) |

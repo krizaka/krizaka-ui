@@ -5,7 +5,7 @@ const SCOPES = ".kz-backdrop, [data-motion-scope], main > section, main > header
 const REVEAL = "[data-reveal]:not(.kz-in, [data-revealed])";
 /** Marks an element as seen: `data-revealed` keeps it visible (React owns the classes, and writes the whole list again when one changes), `kz-in` is what a page draws with. */
 const show = (el: Element) => {
-  el.setAttribute("data-revealed", "");
+  (el as HTMLElement).dataset.revealed = "";
   el.classList.add("kz-in");
 };
 /** How long after `load` the first screen's loops wait before they start (LCP first). */

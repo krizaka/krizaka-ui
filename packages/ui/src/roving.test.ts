@@ -74,7 +74,7 @@ describe("focusWithin", () => {
   const press = (list: HTMLElement, key: string, options: Parameters<typeof focusWithin>[2]) => {
     let index: number | null = null;
     const listen = (event: Event) => {
-      index = focusWithin(event as unknown as Parameters<typeof focusWithin>[0], "button", options);
+      index = focusWithin(event as unknown as Parameters<typeof focusWithin>[0], list.querySelectorAll("button"), options);
     };
     list.addEventListener("keydown", listen);
     const event = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
