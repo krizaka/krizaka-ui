@@ -49,5 +49,9 @@ export const Scrolls: Story = {
     const code = wide.querySelector("code")!;
     await expect(wide.scrollWidth - code.offsetWidth).toBe(36);
     await expect(wide.scrollHeight).toBe(wide.clientHeight);
+    // A page that wraps its code (the documentation site) has no line cut at the edge.
+    code.style.cssText = "white-space: pre-wrap; overflow-wrap: anywhere";
+    await waitFor(() => expect(wide.scrollWidth).toBe(wide.clientWidth));
+    code.style.cssText = "";
   },
 };

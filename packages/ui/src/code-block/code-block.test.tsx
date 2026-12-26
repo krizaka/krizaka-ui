@@ -126,8 +126,8 @@ describe("the scroll bar of a code sample", () => {
     expect(css).toMatch(/@media \(hover: hover\) and \(pointer: fine\) \{ @container scroll-state\(scrollable: x\) \{ \.kz-code pre > code \{ padding-bottom: 5px; \}/);
   });
 
-  it("keeps the room at the end of the longest line: the code is as wide as its text, never narrower than the frame", () => {
-    expect(code).toContain("width: max-content;");
+  it("keeps the room at the end of the longest line, and lets a page wrap its code: as wide as its text needs, never narrower than the frame", () => {
+    expect(code).toContain("width: fit-content;");
     expect(code).toContain("min-width: 100%;");
   });
 });

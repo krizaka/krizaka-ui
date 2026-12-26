@@ -942,7 +942,7 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
 /* 16 px under the last line: 3 lift the bar off the frame's round corners, 13 are the code's. Where the sample scrolls, the bar takes
    most of them instead of adding its own strip (Chromium; elsewhere it stands under them, on the sample's own surface). A phone's
    bar floats: nothing to give. */
-.kz-code pre > code { display: block; width: max-content; min-width: 100%; padding-bottom: 13px; }
+.kz-code pre > code { display: block; width: fit-content; min-width: 100%; padding-bottom: 13px; }
 @media (hover: hover) and (pointer: fine) { @container scroll-state(scrollable: x) { .kz-code pre > code { padding-bottom: 5px; } } }
 .kz-code pre:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); outline-offset: -2px; }
 /* The code's colours: TanStack Highlight's `th-*` classes on the tokens' text roles (each ≥ 4.5:1 on the code surface,

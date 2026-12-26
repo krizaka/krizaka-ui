@@ -95,7 +95,8 @@
     "$description": "Curseur d'une barre de défilement, ≥ 3:1. Un ton moyen : Chromium le renforce sous le pointeur, il affaiblirait une encre",
     "$extensions": {
       "com.krizaka": {
-        "light": "hsl(212 10% 51%)"
+        "light": "hsl(212 10% 51%)",
+        "web": true
       }
     }
   },
