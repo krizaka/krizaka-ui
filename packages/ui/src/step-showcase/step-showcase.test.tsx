@@ -110,6 +110,8 @@ describe("StepShowcase", () => {
     tabs()[2].focus();
     await user.keyboard("{ArrowRight}");
     expect(current()).toBe(0);
+    expect(fireEvent.keyDown(tabs()[0], { key: "ArrowDown" }), "the page does not scroll").toBe(false);
+    expect(fireEvent.keyDown(tabs()[1], { key: "Home" }), "Home stays with the browser").toBe(true);
   });
 
   it("holds on hover and keeps a visible play / pause button", async () => {

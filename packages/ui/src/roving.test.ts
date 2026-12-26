@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { ENDS, HORIZONTAL, nextIndex, VERTICAL } from "./roving";
+import { ENDS, focusWithin, HORIZONTAL, nextIndex, VERTICAL } from "./roving";
 
 const both = { keys: { ...HORIZONTAL, ...VERTICAL, ...ENDS } };
 
@@ -66,6 +66,51 @@ describe("nextIndex", () => {
     expect(nextIndex("ArrowUp", 0, 1, both)).toBe(0);
     expect(nextIndex("Home", 0, 1, both)).toBe(0);
     expect(nextIndex("End", 0, 1, both)).toBe(0);
+  });
+});
+
+describe("focusWithin", () => {
+  /** Presses a key on the element that has the focus; says what the rule answered and whether the key was taken from the browser. */
+  const press = (list: HTMLElement, key: string, options: Parameters<typeof focusWithin>[2]) => {
+    let index: number | null = null;
+    const listen = (event: Event) => {
+      index = focusWithin(event as unknown as Parameters<typeof focusWithin>[0], "button", options);
+    };
+    list.addEventListener("keydown", listen);
+    const event = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
+    (list.contains(document.activeElement) ? document.activeElement! : list).dispatchEvent(event);
+    list.removeEventListener("keydown", listen);
+    return { index, taken: event.defaultPrevented };
+  };
+  const draw = () => {
+    document.body.innerHTML = '<div id="list"><button>a</button><button>b</button><input /></div>';
+    const list = document.getElementById("list")!;
+    return { list, first: list.children[0] as HTMLElement, second: list.children[1] as HTMLElement, field: list.children[2] as HTMLElement };
+  };
+
+  it("moves the focus and takes the key from the browser", () => {
+    const { list, first, second } = draw();
+    first.focus();
+    expect(press(list, "ArrowDown", { keys: VERTICAL })).toEqual({ index: 1, taken: true });
+    expect(document.activeElement).toBe(second);
+  });
+
+  it("leaves a key the list does not answer to the browser", () => {
+    const { list, first } = draw();
+    first.focus();
+    expect(press(list, "ArrowRight", { keys: VERTICAL })).toEqual({ index: null, taken: false });
+    expect(document.activeElement).toBe(first);
+  });
+
+  it("does nothing while the focus is on none of the items, unless the list is entered by its keys", () => {
+    const { list, second, field } = draw();
+    field.focus();
+    for (const key of ["ArrowUp", "ArrowDown", "Home", "End"]) {
+      expect(press(list, key, { keys: { ...VERTICAL, ...ENDS } })).toEqual({ index: null, taken: false });
+    }
+    expect(document.activeElement).toBe(field);
+    expect(press(list, "ArrowUp", { keys: VERTICAL, enter: true })).toEqual({ index: 1, taken: true });
+    expect(document.activeElement).toBe(second);
   });
 });
 

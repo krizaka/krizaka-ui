@@ -30,7 +30,7 @@ export function nextIndex(key: string, at: number, count: number, { keys, wrap =
   if (!step) return null;
   const outside = step > 0 ? -1 : count;
   let to = at < 0 || key in ENDS ? outside : at;
-  for (let left = count; left > 0; left -= 1) {
+  for (let tried = 0; tried < count; tried += 1) {
     to += step;
     to = wrap ? (to + count) % count : Math.min(count - 1, Math.max(0, to));
     if (!isDisabled?.(to)) return to;
@@ -38,13 +38,19 @@ export function nextIndex(key: string, at: number, count: number, { keys, wrap =
   return null;
 }
 
+export type FocusOptions = RovingOptions & {
+  /** The keys also enter the list while the focus is on none of its items. By default they are left to what has the focus: a field of the list, a button it draws through a portal (React events cross portals). */
+  enter?: boolean;
+};
+
 /** Moves the focus along `items` (a selector) under `event.currentTarget`; returns the index focused, or `null` when the key did nothing. */
-export function focusWithin(event: React.KeyboardEvent<HTMLElement>, items: string, options: RovingOptions): number | null {
+export function focusWithin(event: React.KeyboardEvent<HTMLElement>, items: string, options: FocusOptions): number | null {
   const all = [...event.currentTarget.querySelectorAll<HTMLElement>(items)];
   const here = all.findIndex((el) => el.contains(document.activeElement));
-  const to = nextIndex(event.key, here, all.length, options);
-  if (to === null) return null;
-  event.preventDefault();
-  all[to]?.focus();
+  const to = here >= 0 || options.enter ? nextIndex(event.key, here, all.length, options) : null;
+  if (to !== null) {
+    event.preventDefault();
+    all[to]?.focus();
+  }
   return to;
 }

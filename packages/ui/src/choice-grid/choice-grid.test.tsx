@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import { ChoiceGrid } from "./index";
@@ -33,5 +33,7 @@ describe("ChoiceGrid", () => {
     expect(focused()).toBe("A");
     expect(onValueChange).toHaveBeenLastCalledWith("a");
     expect(onValueChange).toHaveBeenCalledTimes(6);
+    expect(fireEvent.keyDown(document.activeElement!, { key: "ArrowRight" }), "the page does not scroll").toBe(false);
+    expect(fireEvent.keyDown(document.activeElement!, { key: "a" }), "another key stays with the browser").toBe(true);
   });
 });

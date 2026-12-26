@@ -71,6 +71,19 @@ describe("RailNav", () => {
     expect(names()).toBe("Chat, 2 unread");
   });
 
+  it("is entered by the arrows from its mark: ↓ at the first item, ↑ at the last", async () => {
+    const user = userEvent.setup();
+    render(<Layout />);
+    const names = () => (document.activeElement as HTMLElement).getAttribute("aria-label");
+    const home = screen.getByRole("link", { name: "Sovkora, home" });
+    home.focus();
+    await user.keyboard("{ArrowDown}");
+    expect(names()).toBe("Home");
+    home.focus();
+    await user.keyboard("{ArrowUp}");
+    expect(names()).toBe("Settings");
+  });
+
   it("is not expandable unless asked; then a toggle widens it and says so", () => {
     const { rerender } = render(<Layout />);
     expect(screen.queryByRole("button")).toBeNull();

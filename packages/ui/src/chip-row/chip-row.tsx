@@ -36,8 +36,6 @@ export type ChipRowProps = Omit<React.ComponentProps<"nav">, "aria-label"> & {
 function ChipRowRoot({ label, hint, className, children, ...props }: Readonly<ChipRowProps>) {
   const id = React.useId();
   const move = (event: React.KeyboardEvent<HTMLUListElement>) => {
-    // A control of the row that is not a chip (a field) keeps its keys.
-    if (!(event.target as HTMLElement).matches(FOCUSABLE)) return;
     if (focusWithin(event, FOCUSABLE, { keys: { ...HORIZONTAL, ...ENDS }, wrap: false }) === null) return;
     (document.activeElement as HTMLElement | null)?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
   };
