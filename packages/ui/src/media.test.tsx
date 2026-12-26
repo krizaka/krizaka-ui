@@ -87,6 +87,8 @@ const REPLAY = { label: "Session", playLabel: "Play", pauseLabel: "Pause", repla
 
 /** Each component that follows what is on screen, and how its page shows that it reads « on ». */
 const FOLLOWERS: readonly { name: string; ui: React.ReactElement; reads: (container: HTMLElement) => boolean; ready?: () => void }[] = [
+  // A figure climbs from 0 the first time it is seen, unless it was there at once.
+  { name: "the number", ui: <NumberTicker value={1200} locale="en" />, reads: (c) => c.querySelector(".kz-count-ghost + *")!.textContent === "0" },
   { name: "the terminal replay", ui: <TerminalReplay steps={[{ command: "ls", output: ["a"] }]} {...REPLAY} />, reads: (c) => c.querySelector("figure")?.dataset.state === "playing" },
   { name: "the motion tier", ui: <DepthField>layers</DepthField>, reads: (c) => c.querySelector(".kz-depth")!.hasAttribute("data-live") },
   { name: "the step showcase", ui: <StepShowcase label="Tour" device="phone" steps={STEPS} />, reads: (c) => c.querySelector("video") !== null },
@@ -134,14 +136,6 @@ describe("what is on screen now", () => {
       expect(reads(container), `${name}: off, then on`).toBe(true);
       unmount();
     }
-  });
-
-  it("a figure that left the screen in the call it entered waits, and climbs when it is seen", async () => {
-    const { container } = render(<NumberTicker value={1200} locale="en" />);
-    const live = container.querySelector(".kz-count-ghost + *")!;
-    await batch(ON, OFF);
-    await batch(ON);
-    expect(live.textContent).toBe("0");
   });
 
   it("the table of contents marks the section seen last, not one that left in the same call", async () => {
