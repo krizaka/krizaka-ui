@@ -55,6 +55,27 @@ describe("ChipRow", () => {
     expect(document.activeElement).toBe(screen.getByRole("link", { name: "Tenants" }));
   });
 
+  it("stops at the first chip, and leaves the keys to a control that is not a chip", async () => {
+    const user = userEvent.setup();
+    render(
+      <ChipRow label="Tags">
+        <ChipRow.Item href="#a">First</ChipRow.Item>
+        <ChipRow.Item href="#b">Second</ChipRow.Item>
+        <li>
+          <input aria-label="Other" />
+        </li>
+      </ChipRow>,
+    );
+    const first = screen.getByRole("link", { name: "First" });
+    first.focus();
+    await user.keyboard("{ArrowLeft}");
+    expect(document.activeElement).toBe(first);
+    const other = screen.getByRole("textbox", { name: "Other" });
+    other.focus();
+    await user.keyboard("{ArrowRight}{ArrowLeft}{Home}{End}");
+    expect(document.activeElement).toBe(other);
+  });
+
   it("renders your router's link with asChild", () => {
     render(
       <ChipRow label="Tags">
