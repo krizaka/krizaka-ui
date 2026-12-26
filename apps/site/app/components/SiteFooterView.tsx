@@ -5,7 +5,7 @@ import { loadReleases, releaseId } from "@/lib/changelog";
 import { changelogHref } from "@/lib/changelog-link";
 import { format, getDictionary, type Locale } from "@/lib/i18n";
 import { packageVersion } from "@/lib/package-version";
-import { localePath } from "@/lib/urls";
+import { servedPath } from "@/lib/urls";
 
 import { FamilyStrip } from "./FamilyStrip";
 
@@ -16,7 +16,7 @@ export async function SiteFooterView({ locale, wide = false }: Readonly<{ locale
   const words = getDictionary(locale).site.footer;
   const { source, license, legal, social } = footerFor("ui");
   if (!source || !license) {throw new Error("@krizaka/org gives this site no source or no licence");}
-  const notes = localePath(locale, "/changelog");
+  const notes = servedPath(locale, "/changelog");
   const version = packageVersion("ui");
   const own = [
     { label: words.source, href: source },
@@ -28,7 +28,7 @@ export async function SiteFooterView({ locale, wide = false }: Readonly<{ locale
       current="ui"
       variant={wide ? "docs" : "site"}
       version={version}
-      className="kz-site-foot mt-auto border-t-0"
+      className="kz-site-foot border-t-0"
       config={{
         label: words.label,
         columns: [],

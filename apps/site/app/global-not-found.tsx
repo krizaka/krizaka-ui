@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import { LOCALES } from "@/lib/locales";
 import { siteBarProps } from "@/lib/site-bar";
-import { localePath } from "@/lib/urls";
+import { servedPath } from "@/lib/urls";
 
 import { SiteBar } from "./components/SiteBar";
 import { SiteDocument } from "./components/SiteDocument";
@@ -32,7 +32,7 @@ function Missing({ locale }: Readonly<{ locale: Locale }>) {
       text={t.lead}
       actions={
         <Button asChild variant="primary" size="lg">
-          <a href={localePath(locale, "/components")}>{t.components}</a>
+          <a href={servedPath(locale, "/components")}>{t.components}</a>
         </Button>
       }
     />

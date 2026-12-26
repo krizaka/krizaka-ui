@@ -80,12 +80,12 @@ export function resolveDocHref(href: string | undefined, locale: string): string
 /** The address of a component's page. */
 export const componentPath = (locale: string, name: string) => localePath(locale, `/components/${name}`);
 
-/** The absolute address of a page as the static host serves it (one folder per page: a trailing slash). */
-export function absoluteUrl(locale: string, path: string): string {
-  const p = localePath(locale, path);
-  const normalized = p.endsWith("/") ? p : `${p}/`;
-  return `${SITE_URL}${normalized}`;
-}
+/** The address of a page as the static host serves it (one folder per page: a trailing slash), for a plain `<a>`; Next's `Link` adds
+    the slash itself. */
+export const servedPath = (locale: string, path: string) => localePath(locale, path).replace(/\/?$/, "/");
+
+/** The absolute address of a page as the static host serves it. */
+export const absoluteUrl = (locale: string, path: string) => `${SITE_URL}${servedPath(locale, path)}`;
 
 /** The address of a domain's page (ADR-008 §3). */
 export const domainPath = (locale: string, domain: string) => localePath(locale, `/domains/${domain}`);
