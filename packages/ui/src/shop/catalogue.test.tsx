@@ -15,6 +15,7 @@ import { demoPets, demoSalon, type DemoShop } from "./demo";
 import { faqJsonLd,FaqSection } from "./faq";
 import { GallerySection } from "./gallery";
 import { HeroSection } from "./hero";
+import { initialsOf } from "./hero/initials";
 import { PoliciesSection } from "./policies";
 import { ReviewsSection } from "./reviews";
 import { ServicesSection } from "./services";
@@ -34,7 +35,7 @@ noMotion();
 /** Every type × variant the catalogue draws, with the demo data of a shop. */
 const renderers: Record<string, Record<string, (shop: DemoShop) => React.ReactElement>> = {
   hero: Object.fromEntries(
-    (["poster", "split", "banner", "tv"] as const).map((variant) => [
+    (["poster", "split", "banner", "tv", "identity"] as const).map((variant) => [
       variant,
       (shop: DemoShop) => (
         <HeroSection
@@ -77,7 +78,18 @@ const reviewList = [
   { id: "b", author: "Léo P.", date: "October 2026", dateTime: "2026-10", service: "Balayage", rating: 5, ratingText: "5 out of 5", text: "Jade listened, never pushed." },
 ];
 const hoursProps = (shop: DemoShop) => ({ hours: shop.hours, status: shop.status, hoursLabel: "Hours", address: shop.address, phone: { href: "tel:5145550110", label: shop.phone } });
-const mapProps = { label: "Where the salon is", center: [-73.58, 45.48] as [number, number], showLabel: "Show the map" };
+const mapProps = { label: "Where the salon is", center: [-73.58, 45.48] as [number, number], places: [{ position: [-73.58, 45.48] as [number, number], label: "Salon" }], showLabel: "Show the map" };
+
+const rules = [
+  { id: "cancel", term: "Cancellation", details: "Free up to 24 h before" },
+  { id: "price", term: "Prices", details: "Before taxes" },
+  { id: "window", term: "Booking", details: "Up to 60 days ahead" },
+];
+const steps = [
+  { id: "pick", title: "You pick a service and a time", details: "The times shown are free." },
+  { id: "reminder", title: "You get a reminder by e-mail" },
+  { id: "report", title: "After the walk, a report", details: "A photo and a word." },
+];
 
 Object.assign(renderers, {
   video: {
@@ -94,7 +106,7 @@ Object.assign(renderers, {
     facade: () => <SocialSection variant="facade" title="Follow us" links={[{ id: "a", platform: "tiktok", url: reel.url }]} playLabels={play} />,
   },
   faq: { list: () => <FaqSection title="Questions" questions={[{ id: "q", question: "Do I need to book?", answer: "Yes." }]} /> },
-  policies: { inline: () => <PoliciesSection title="Policies" items={[{ id: "p", term: "Cancellation", details: "Free up to 24 h before" }]} /> },
+  policies: Object.fromEntries((["inline", "steps"] as const).map((variant) => [variant, () => <PoliciesSection variant={variant} title="Policies" items={rules} steps={steps} />])),
 });
 
 const cases = Object.entries(renderers).flatMap(([type, variants]) => Object.keys(variants).map((variant) => ({ type, variant })));
@@ -301,6 +313,13 @@ describe("visit · the areas in words (krizaka-internal#7387)", () => {
     }
   });
 
+  it("keeps the product's own check under the names, before the map (krizaka-internal#8240)", () => {
+    const { container } = render(<VisitSection variant="map" title="Areas served" {...hoursProps(demoPets)} areas={areas} areasLabel="Areas" areasCheck={<label>Postal code<input /></label>} map={{ ...mapProps, places: [], areas: [{ name: "Saint-Henri", center: [-73.59, 45.477], radiusMeters: 800 }] }} />);
+    const check = screen.getByRole("textbox", { name: "Postal code" });
+    expect(screen.getByRole("list", { name: "Areas" }).compareDocumentPosition(check) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(check.compareDocumentPosition(container.querySelector("[data-map-frame]")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it("map: with names and no place to draw, it says the areas and holds no map and no hours", () => {
     render(<VisitSection variant="map" title="Areas served" {...hoursProps(demoPets)} areas={areas} areasLabel="Areas" />);
     expect(screen.getByRole("list", { name: "Areas" })).toBeTruthy();
@@ -485,5 +504,89 @@ describe("shop sections follow their container, not the window (#7385)", () => {
   it("each section is a size container", () => {
     const css = readFileSync(join(process.cwd(), "src/blocks.css"), "utf8");
     expect(css).toMatch(/\.kz-shop-section\s*\{[^}]*container-type:\s*inline-size/);
+  });
+});
+
+describe("hero · identity (krizaka-internal#8246)", () => {
+  const answers = [
+    { id: "where", term: "Where", value: "At your door", details: "Saint-Henri, Griffintown" },
+    { id: "much", term: "How much", value: "From $18" },
+    { id: "when", term: "When", value: "Monday, 9:30 am" },
+  ];
+
+  it.each([
+    ["Pattes de Saint-Henri", "PS"],
+    ["Le Salon du Coin", "SC"],
+    ["Cèdre & Ciseaux", "CC"],
+    ["les Écuries et la Forge", "ÉF"],
+    ["Zen", "Z"],
+    ["Le La", "LL"],
+  ])("the initials of « %s » are %s", (name, initials) => {
+    expect(initialsOf(name)).toBe(initials);
+  });
+
+  it("with no cover: the band is the shop's initials and no image is requested", () => {
+    const { container } = render(<HeroSection variant="identity" title="Pattes de Saint-Henri" />);
+    expect(container.querySelector("[data-band=initials]")!.textContent).toBe("PS");
+    expect(container.querySelectorAll("img, image, video, source, [style*='url(']")).toHaveLength(0);
+  });
+
+  it("with no logo: the mark is the same initials on the accent-soft surface, with a cover too; a logo takes its place", () => {
+    const { container, rerender } = render(<HeroSection variant="identity" title="Pattes de Saint-Henri" cover={demoPets.cover} />);
+    const mark = () => container.querySelector("[data-mark]")!;
+    expect(mark().textContent).toBe("PS");
+    expect(mark().firstElementChild!.className).toContain("bg-accent-soft");
+    expect(mark().querySelector("img")).toBeNull();
+    rerender(<HeroSection variant="identity" title="Pattes de Saint-Henri" cover={demoPets.cover} mark={<img src="/logo.svg" alt="" />} />);
+    expect(mark().textContent).toBe("");
+    expect(mark().querySelector("img")!.getAttribute("src")).toBe("/logo.svg");
+  });
+
+  it("each answer is a dt / dd pair, three at most, and a row with no value is not drawn", async () => {
+    const { container, rerender } = render(<HeroSection variant="identity" title="Pattes" answers={answers} />);
+    const pairs = () => [...container.querySelectorAll("dl > div")].map((row) => [...row.children].map((el) => `${el.tagName}:${el.textContent}`));
+    expect(pairs()).toEqual([
+      ["DT:Where", "DD:At your doorSaint-Henri, Griffintown"],
+      ["DT:How much", "DD:From $18"],
+      ["DT:When", "DD:Monday, 9:30 am"],
+    ]);
+    expect(await axeViolations(container)).toEqual([]);
+    rerender(<HeroSection variant="identity" title="Pattes" answers={[answers[0]!, { id: "much", term: "How much" }]} />);
+    expect(pairs()).toHaveLength(1);
+    rerender(<HeroSection variant="identity" title="Pattes" answers={[{ id: "much", term: "How much" }]} />);
+    expect(container.querySelector("dl")).toBeNull();
+    rerender(<HeroSection variant="identity" title="Pattes" answers={[...answers, { id: "4", term: "Why", value: "No" }]} />);
+    expect(pairs()).toHaveLength(3);
+  });
+
+  it("says the open state and the score as text, the score leading to the reviews", async () => {
+    const { container } = render(<HeroSection variant="identity" title="Pattes" status={{ open: false, label: "Closed", detail: "opens Monday at 9 am" }} score={{ value: "4.5", label: "8 verified reviews", href: "#reviews" }} />);
+    expect(screen.getByText("Closed").parentElement!.textContent).toBe("Closed · opens Monday at 9 am");
+    expect(screen.getByRole("link", { name: "4.5 · 8 verified reviews" }).getAttribute("href")).toBe("#reviews");
+    expect(await axeViolations(container)).toEqual([]);
+  });
+});
+
+describe("policies · steps (krizaka-internal#8247)", () => {
+  it("draws an ordered list of the three steps and a description list of the three rules", async () => {
+    const { container } = render(<PoliciesSection variant="steps" title="How it goes" items={rules} steps={steps} />);
+    expect(container.querySelectorAll("ol > li")).toHaveLength(3);
+    expect(container.querySelectorAll("dl dt")).toHaveLength(3);
+    expect(container.querySelectorAll("dl dd")).toHaveLength(3);
+    expect(await axeViolations(container)).toEqual([]);
+  });
+
+  it("with no step, draws the rules exactly as `inline` does", () => {
+    // The heading's id is React's own: the rest is compared to the letter.
+    const drawn = (section: React.ReactElement) => render(section).container.innerHTML.replaceAll(/_r_\w+_/g, "");
+    expect(drawn(<PoliciesSection variant="steps" title="Policies" items={rules} />)).toBe(drawn(<PoliciesSection title="Policies" items={rules} />));
+    expect(drawn(<PoliciesSection title="Policies" items={rules} steps={steps} />)).toBe(drawn(<PoliciesSection title="Policies" items={rules} />));
+  });
+
+  it("with neither a step nor a rule, renders nothing; with steps alone, the steps", () => {
+    expect(render(<PoliciesSection variant="steps" title="How it goes" items={[]} />).container.innerHTML).toBe("");
+    const { container } = render(<PoliciesSection variant="steps" title="How it goes" items={[]} steps={steps} />);
+    expect(container.querySelector("ol")).toBeTruthy();
+    expect(container.querySelector("dl")).toBeNull();
   });
 });

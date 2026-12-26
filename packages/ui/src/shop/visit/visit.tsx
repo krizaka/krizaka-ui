@@ -1,10 +1,12 @@
 // Server-safe (the map is a client island). How to come and when (ADR-007 §3): `card` — the hours, the address and a call;
 // `map` — the place on a map (on a phone behind a button), the address under it; `split` — the hours beside the map. The
-// areas served are said in words first, in every variant: the map only illustrates them. The hours are the shop's own, the status is its own words: the section draws them, it never reads the clock.
+// areas served are said in words first, in every variant: the map only illustrates them. `map` with areas is one card: the names
+// (and the product's own check) beside a small map. The hours are the shop's own, the status is its own words: the section draws them, it never reads the clock.
 import { type OpeningDay, OpeningHours, type OpeningStatus } from "@krizaka/ui/opening-hours";
 import { MapGate, type MapGateProps } from "@krizaka/ui/shop/map-gate";
 import * as React from "react";
 
+import { cn } from "../../cn";
 import { ShopSection } from "../frame";
 
 export type VisitVariant = "card" | "map" | "split";
@@ -26,6 +28,8 @@ export type VisitSectionProps = Omit<React.ComponentProps<"section">, "title"> &
   areas?: readonly string[];
   /** The accessible name of that list (`Areas served`). */
   areasLabel?: string;
+  /** Under the names: the product's own check (« Is my postal code served? »). */
+  areasCheck?: React.ReactNode;
   /** `map` and `split`: the place. Without it `split` draws as a `card`, and so does `map` unless it has `areas` to say. */
   map?: Omit<MapGateProps, "className">;
 };
@@ -43,7 +47,9 @@ function Areas({ areas, label }: Readonly<{ areas: readonly string[]; label?: st
 }
 
 /** Where and when: hours, address, call, and the place on a map. */
-export function VisitSection({ variant = "card", title, hours, today, status, hoursLabel, address, phone, areas = [], areasLabel, map, className, ...props }: Readonly<VisitSectionProps>) {
+export function VisitSection({ variant = "card", title, hours, today, status, hoursLabel, address, phone, areas = [], areasLabel, areasCheck, map: place, className, ...props }: Readonly<VisitSectionProps>) {
+  // Nothing to draw on it: no map, and the section says the rest.
+  const map = place && (place.places?.length || place.areas?.length) ? place : undefined;
   const places = <Areas areas={areas} label={areasLabel} />;
   const details = (address || phone) && (
     <div className="flex flex-col gap-2 text-sm text-fg-secondary">
@@ -66,11 +72,20 @@ export function VisitSection({ variant = "card", title, hours, today, status, ho
           {details}
         </div>
       )}
-      {drawn === "map" && (
+      {drawn === "map" && areas.length === 0 && (
         <div className="grid gap-3">
-          {places}
-          {map && <MapGate {...map} />}
+          <MapGate {...map!} />
           {details}
+        </div>
+      )}
+      {drawn === "map" && areas.length > 0 && (
+        <div className={cn("grid gap-4 rounded-xl border border-border-default bg-surface-1 p-4 shadow-raised @min-[40rem]:gap-6 @min-[40rem]:p-5", map && "@min-[40rem]:grid-cols-[minmax(0,1fr)_19rem] @min-[40rem]:items-start")}>
+          <div className="grid gap-4">
+            {places}
+            {areasCheck}
+            {details}
+          </div>
+          {map && <MapGate {...map} />}
         </div>
       )}
       {drawn === "split" && (

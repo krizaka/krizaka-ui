@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect } from "storybook/test";
+import { expect, waitFor, within } from "storybook/test";
 
 import BookingClosing from "../../registry/examples/shop/booking-closing";
 import BookingClosingClosed from "../../registry/examples/shop/booking-closing-closed";
@@ -17,6 +17,9 @@ import GalleryGrid from "../../registry/examples/shop/gallery-grid";
 import GalleryMosaic from "../../registry/examples/shop/gallery-mosaic";
 import GalleryWall from "../../registry/examples/shop/gallery-wall";
 import BannerExample from "../../registry/examples/shop/hero-banner";
+import HeroIdentity from "../../registry/examples/shop/hero-identity";
+import HeroIdentityInitials from "../../registry/examples/shop/hero-identity-initials";
+import HeroIdentityLongName from "../../registry/examples/shop/hero-identity-long-name";
 import PosterExample from "../../registry/examples/shop/hero-poster";
 import SplitExample from "../../registry/examples/shop/hero-split";
 import TvExample from "../../registry/examples/shop/hero-tv";
@@ -58,6 +61,51 @@ export const HeroSplit: Story = { name: "Hero · split", render: () => <SplitExa
 export const HeroSplitPhone: Story = { name: "Hero · split (phone)", render: () => <SplitExample />, parameters: { phone: true, noOverflow: true } };
 export const HeroBanner: Story = { name: "Hero · banner", render: () => <BannerExample /> };
 export const HeroTv: Story = { name: "Hero · tv", render: () => <TvExample />, parameters: { screenshot: false } };
+
+/** The band's height, and every text under it: nothing is written over the photo (krizaka-internal#8246). */
+const textUnderBand = (width: number, band: { px: number; exact?: boolean }): Story["play"] => async ({ canvasElement }) => {
+  await expect(window.innerWidth).toBe(width);
+  const photo = canvasElement.querySelector("[data-band]")!.getBoundingClientRect();
+  await expect(photo.height).toBeGreaterThan(0);
+  await expect(photo.height).toBeLessThanOrEqual(band.px);
+  if (band.exact) await expect(photo.height).toBe(band.px);
+  const texts = canvasElement.querySelectorAll("h1, p, dt, dd, a");
+  await expect(texts.length).toBeGreaterThan(4);
+  for (const text of texts) await expect(text.getBoundingClientRect().top).toBeGreaterThanOrEqual(photo.bottom);
+  await expectInScreen(texts);
+};
+export const HeroIdentityPhone: Story = { name: "Hero · identity (phone)", render: () => <HeroIdentity />, parameters: { phone: true, noOverflow: true }, play: textUnderBand(390, { px: 144 }) };
+export const HeroIdentityLaptop: Story = { name: "Hero · identity (laptop)", render: () => <HeroIdentity />, parameters: { viewportWidth: 1440 }, play: textUnderBand(1440, { px: 280, exact: true }) };
+export const HeroIdentityInitialsPhone: Story = { name: "Hero · identity, no photo (phone)", render: () => <HeroIdentityInitials />, parameters: { phone: true, noOverflow: true }, play: textUnderBand(390, { px: 144 }) };
+export const HeroIdentityInitialsLaptop: Story = { name: "Hero · identity, no photo (laptop)", render: () => <HeroIdentityInitials />, parameters: { viewportWidth: 1440 }, play: textUnderBand(1440, { px: 280 }) };
+export const HeroIdentityLongName_: Story = {
+  name: "Hero · identity, a long name (360 px)",
+  render: () => <HeroIdentityLongName />,
+  parameters: { viewportWidth: 360, noOverflow: true },
+  play: async ({ canvasElement }) => {
+    await expect(window.innerWidth).toBe(360);
+    const name = canvasElement.querySelector("h1")!;
+    await expect(name.textContent!.length).toBeGreaterThanOrEqual(40);
+    await expectReadWhole(name, name.closest("header")!);
+    await expectInScreen(canvasElement.querySelectorAll("header *"));
+  },
+};
+/** The television arrives in a box of its own size: nothing around it moves (krizaka-internal#8263). */
+export const HeroTvArrives: Story = {
+  name: "Hero · tv, before and after it arrives",
+  render: () => <TvExample />,
+  parameters: { screenshot: false },
+  play: async ({ canvasElement }) => {
+    const text = canvasElement.querySelector("h1")!;
+    const seen = () => ({ tv: canvasElement.querySelector("[data-tv-box], .kz-rtv")!.getBoundingClientRect().toJSON() as object, text: text.getBoundingClientRect().toJSON() as object });
+    const before = seen();
+    await waitFor(() => expect(canvasElement.querySelector(".kz-rtv")).toBeTruthy(), { timeout: 10_000 });
+    await expect(seen()).toEqual(before);
+    await expect(within(canvasElement).getAllByText("CH 3 · Saint-Henri").length).toBeGreaterThan(0);
+    await expect(canvasElement.querySelector(".kz-rtv video")).toBeTruthy();
+    await expect(within(canvasElement).getAllByRole("button").length).toBeGreaterThan(0);
+  },
+};
 
 export const BookingStrip_: Story = { name: "Booking · strip", render: () => <BookingStrip /> };
 export const BookingStripPhone: Story = { name: "Booking · strip (phone)", render: () => <BookingStrip />, parameters: { phone: true, noOverflow: true } };

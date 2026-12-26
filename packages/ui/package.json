@@ -932,6 +932,10 @@
       "types": "./dist/shop/look.d.ts",
       "import": "./dist/shop/look.js"
     },
+    "./shop/tv": {
+      "types": "./dist/shop/tv.d.ts",
+      "import": "./dist/shop/tv.js"
+    },
     "./shop/map-gate": {
       "types": "./dist/shop/map-gate.d.ts",
       "import": "./dist/shop/map-gate.js"
@@ -3273,6 +3277,17 @@
         "@krizaka/ui/mascots",
         "zod",
         "zod/mini"
+      ]
+    },
+    {
+      "name": "./shop/tv",
+      "path": "dist/shop/tv.js",
+      "limit": "0.5 kB",
+      "gzip": true,
+      "ignore": [
+        "tailwind-variants",
+        "clsx",
+        "@krizaka/ui"
       ]
     },
     {

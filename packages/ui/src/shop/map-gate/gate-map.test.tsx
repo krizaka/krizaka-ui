@@ -1,0 +1,97 @@
+import { render, screen, waitFor } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import { distanceMeters } from "../../map/geo";
+import { mapStyle } from "../../map/style";
+import { axeViolations } from "../../test/axe";
+
+// The engine: a MapLibre stand-in that records what the areas ask of it, as in map.test.tsx (happy-dom has no WebGL).
+type Bounds = [[number, number], [number, number]];
+const asked = vi.hoisted(() => ({ style: undefined as unknown, layers: [] as { type: string; paint: Record<string, unknown> }[], bounds: [] as unknown[], names: [] as string[] }));
+vi.mock("maplibre-gl", () => {
+  class FakeMap {
+    sources: Record<string, object> = {};
+    constructor(options: { style: unknown }) { asked.style = options.style; }
+    on(event: string, handler: () => void) { if (event === "load") setTimeout(handler, 0); }
+    getCanvas() { return document.createElement("canvas"); }
+    getSource(id: string) { return this.sources[id]; }
+    getStyle() { return { layers: [] }; }
+    addSource(id: string, source: object) { this.sources[id] = source; }
+    addLayer(layer: never) { asked.layers.push(layer); }
+    fitBounds(bounds: unknown) { asked.bounds.push(bounds); }
+    getLayer() { return undefined; }
+    isStyleLoaded() { return true; }
+    off() {}
+    once() {}
+    remove() {}
+    removeLayer() {}
+    removeSource() {}
+    setStyle() {}
+  }
+  class FakeMarker {
+    constructor(options: { element: HTMLElement }) { asked.names.push(options.element.textContent!); }
+    setLngLat() { return this; }
+    addTo() { return this; }
+    remove() {}
+  }
+  return { default: { Map: FakeMap, Marker: FakeMarker, addProtocol: () => undefined, getVersion: () => "6", setWorkerUrl: () => undefined } };
+});
+vi.mock("pmtiles", () => ({ Protocol: class { tile = () => undefined; } }));
+
+import GateMap from "./gate-map";
+
+const areas = [
+  { name: "Saint-Henri", center: [-73.5866, 45.4772], radiusMeters: 900 },
+  { name: "Griffintown", center: [-73.5618, 45.4908], radiusMeters: 600 },
+  { name: "Pointe-Saint-Charles", center: [-73.5663, 45.4788], radiusMeters: 1000 },
+] as const satisfies readonly { name: string; center: readonly [number, number]; radiusMeters: number }[];
+
+beforeEach(() => {
+  Object.assign(asked, { style: undefined, layers: [], bounds: [], names: [] });
+  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({} as never);
+});
+
+describe("the areas on the gate's map (krizaka-internal#8240)", () => {
+  it("asks for the style in the page's language", async () => {
+    render(<GateMap label="Carte" center={[-73.58, 45.48]} areas={areas} language="fr" />);
+    await waitFor(() => expect(asked.style).toBeTruthy());
+    expect(asked.style).toEqual(mapStyle({ scheme: "dark", lang: "fr" }));
+    expect(asked.style).not.toEqual(mapStyle({ scheme: "dark", lang: "en" }));
+  });
+
+  it("fills three areas, writes their names, and fits the view to them with a margin of at most 25 %", async () => {
+    render(<GateMap label="Map" center={[-73.58, 45.48]} areas={areas} language="en" />);
+    await waitFor(() => expect(asked.layers.filter((l) => l.type === "fill")).toHaveLength(3));
+    expect(asked.layers.filter((l) => l.type === "line")).toHaveLength(3);
+    expect(asked.names).toEqual(areas.map((a) => a.name));
+    const [[west, south], [east, north]] = asked.bounds[0] as Bounds;
+    // The furthest edge of the areas on each side, in metres from the fitted bounds: inside, and never far.
+    const lat = 45.48;
+    const width = distanceMeters([west, lat], [east, lat]);
+    const height = distanceMeters([west, south], [west, north]);
+    const spare = {
+      west: Math.min(...areas.map((a) => distanceMeters([west, a.center[1]], a.center) - a.radiusMeters)),
+      east: Math.min(...areas.map((a) => distanceMeters([east, a.center[1]], a.center) - a.radiusMeters)),
+      south: Math.min(...areas.map((a) => distanceMeters([a.center[0], south], a.center) - a.radiusMeters)),
+      north: Math.min(...areas.map((a) => distanceMeters([a.center[0], north], a.center) - a.radiusMeters)),
+    };
+    for (const side of Object.values(spare)) expect(side).toBeGreaterThan(0);
+    expect((spare.west + spare.east) / width).toBeLessThanOrEqual(0.25);
+    expect((spare.south + spare.north) / height).toBeLessThanOrEqual(0.25);
+  });
+
+  it("has one name, which lists the areas", async () => {
+    const { container } = render(<GateMap label="Map of the areas served" center={[-73.58, 45.48]} areas={areas} language="en" />);
+    expect(screen.getAllByRole("region")).toHaveLength(1);
+    expect(screen.getByRole("region", { name: "Map of the areas served (Saint-Henri, Griffintown, Pointe-Saint-Charles)" })).toBeTruthy();
+    expect(screen.queryByRole("img")).toBeNull();
+    expect(await axeViolations(container)).toEqual([]);
+  });
+
+  it("draws the same areas without an engine (no WebGL, offline): never an empty box", () => {
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+    const { container } = render(<GateMap label="Map" center={[-73.58, 45.48]} areas={areas} language="en" />);
+    expect(container.querySelectorAll("svg path")).toHaveLength(3);
+    expect([...container.querySelectorAll("svg text")].map((t) => t.textContent)).toEqual(areas.map((a) => a.name));
+  });
+});

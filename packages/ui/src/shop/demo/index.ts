@@ -7,6 +7,7 @@ import type { ShopService } from "../services/services";
 import { DEMO_PHOTOS, type DemoPhoto } from "./media";
 
 export { DEMO_PHOTOS, type DemoPhoto } from "./media";
+export { demoAdviser, type DemoPage, demoWalker } from "./pages";
 
 /** A demo photo with its words. */
 export const demoPhoto = (name: DemoPhoto, alt: string): ShopPhoto => ({ src: DEMO_PHOTOS[name], alt });

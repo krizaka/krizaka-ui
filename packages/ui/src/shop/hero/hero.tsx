@@ -1,9 +1,10 @@
 // Server-safe (the poster's cover and the TV are client islands imported through their own entries). The first section of
 // a shop page (ADR-007 §3): `poster` (the cover, the name over it), `split` (the title in the frame beside a 4:5 photo),
-// `banner` (a 21:9 photo, the name under it), `tv` (the shop's sign and its latest video in the old TV). The name is the
-// page's `h1` in every variant; the first image is the page's LCP (high priority, a fixed box).
+// `banner` (a 21:9 photo, the name under it), `tv` (the shop's sign and its latest video in the old TV), `identity` (a band, the
+// mark, the name, then where, how much and when: it needs no photo). The name is the page's `h1` in every variant; the first image is the page's LCP (high priority, a fixed box).
 import { CoverHero } from "@krizaka/ui/cover-hero";
-import { RetroTv, type RetroTvProps } from "@krizaka/ui/retro-tv";
+import type { RetroTvProps } from "@krizaka/ui/retro-tv";
+import { ShopTv } from "@krizaka/ui/shop/tv";
 import { ShopSign } from "@krizaka/ui/wall";
 import * as React from "react";
 
@@ -11,10 +12,11 @@ import { cn } from "../../cn";
 import { Page } from "../../page/page";
 import type { ShopPhoto } from "../frame";
 import { Photo } from "../photo";
+import { IdentityHero, type IdentityHeroProps } from "./identity";
 
-export type HeroVariant = "poster" | "split" | "banner" | "tv";
+export type HeroVariant = "poster" | "split" | "banner" | "tv" | "identity";
 
-export type HeroSectionProps = Omit<React.ComponentProps<"header">, "title"> & {
+export type HeroSectionProps = Omit<React.ComponentProps<"header">, "title"> & Pick<IdentityHeroProps, "mark" | "status" | "score" | "answers"> & {
   /** The drawing. @default "poster" */
   variant?: HeroVariant;
   /** The shop's name: the page's `h1`. */
@@ -73,8 +75,11 @@ function PosterHero({ title, eyebrow, lead: leadText, facts, actions, cover, foc
   );
 }
 
-/** The first section of a shop page: poster, split, banner or tv. */
-export function HeroSection({ variant = "poster", title, eyebrow, lead: leadText, facts, actions, cover, focus = "center", tv, className, ...props }: Readonly<HeroSectionProps>) {
+/** The first section of a shop page: poster, split, banner, tv or identity. */
+export function HeroSection({ variant = "poster", title, eyebrow, lead: leadText, facts, actions, cover, focus = "center", tv, mark, status, score, answers, className, ...props }: Readonly<HeroSectionProps>) {
+  if (variant === "identity") {
+    return <IdentityHero title={title} eyebrow={eyebrow} lead={leadText} facts={facts} actions={actions} cover={cover} focus={focus} mark={mark} status={status} score={score} answers={answers} className={className} {...props} />;
+  }
   if (variant === "poster") {
     return <PosterHero title={title} eyebrow={eyebrow} lead={leadText} facts={facts} actions={actions} cover={cover} focus={focus} className={className} {...props} />;
   }
@@ -115,7 +120,7 @@ export function HeroSection({ variant = "poster", title, eyebrow, lead: leadText
             {facts && <div className="flex flex-wrap items-center gap-2">{facts}</div>}
             {actions && <div className="flex flex-wrap items-center gap-3 pt-1">{actions}</div>}
           </div>
-          {tv && <RetroTv {...tv} className={cn("mx-auto w-56 @min-[48rem]:w-full", tv.className)} />}
+          {tv && <ShopTv {...tv} className={cn("mx-auto w-56 @min-[48rem]:w-full", tv.className)} />}
         </div>
       </Page>
     </header>

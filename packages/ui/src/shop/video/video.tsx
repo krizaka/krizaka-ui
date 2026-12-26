@@ -2,7 +2,8 @@
 // §3): `tv` — the old television with the shop's latest video (its own clip, or a platform's short behind its facade);
 // `shorts` — another channel's reels, each behind a facade. Nothing is requested from a platform before the click.
 import { EmbedFacade, type EmbedPlatform } from "@krizaka/ui/embed-facade";
-import { RetroTv, type RetroTvProps } from "@krizaka/ui/retro-tv";
+import type { RetroTvProps } from "@krizaka/ui/retro-tv";
+import { ShopTv } from "@krizaka/ui/shop/tv";
 import * as React from "react";
 
 import { ShopSection } from "../frame";
@@ -61,8 +62,8 @@ export function VideoSection({ variant = "tv", title, lead, reels = [], clip, pl
   } else {
     const first = reels[0];
     let tv: React.ReactNode = null;
-    if (clip) tv = <RetroTv {...clip} variant={cabinet} channel={channel} />;
-    else if (first) tv = <RetroTv title={first.title} variant={cabinet} channel={channel}>{facade(first)}</RetroTv>;
+    if (clip) tv = <ShopTv {...clip} variant={cabinet} channel={channel} />;
+    else if (first) tv = <ShopTv title={first.title} variant={cabinet} channel={channel}>{facade(first)}</ShopTv>;
     body = (
       <div className="grid items-center gap-6 @min-[48rem]:grid-cols-[minmax(0,1fr)_17rem] @min-[48rem]:gap-12">
         <div className="order-2 @min-[48rem]:order-1">{aside}</div>
