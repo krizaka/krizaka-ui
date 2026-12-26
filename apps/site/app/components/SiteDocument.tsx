@@ -28,7 +28,7 @@ export function SiteDocument({ locale, head, children }: Readonly<{ locale: Loca
         <script dangerouslySetInnerHTML={{ __html: DARK_CLASS }} />
         {head}
       </head>
-      <body className="min-h-dvh flex flex-col antialiased">
+      <body className="min-h-dvh flex flex-col">
         <ThemeProvider defaultMode="system">
           <ThemeSync />
           {children}

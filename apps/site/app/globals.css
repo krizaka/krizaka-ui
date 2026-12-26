@@ -165,8 +165,6 @@ html.light #nd-toc { --color-fd-primary: var(--kz-accent-text); }
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--kz-anchor-offset);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
