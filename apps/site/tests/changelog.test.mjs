@@ -26,7 +26,7 @@ test("the footer shows the installed @krizaka/ui version and links /changelog#<v
   assert.equal(changelogHref("/en/changelog", "3.38.0", ["3.37.0", "3.38.0"]), "/en/changelog#3.38.0");
   assert.equal(changelogHref("/fr/changelog", "3.38.0", ["3.37.0"]), "/fr/changelog", "a release npm does not know yet has no entry: no dead anchor");
   const footer = read("app/components/SiteFooterView.tsx");
-  assert.match(footer, /const notes = localePath\(locale, "\/changelog"\)/);
+  assert.match(footer, /const notes = servedPath\(locale, "\/changelog"\)/);
   assert.match(footer, /const version = packageVersion\("ui"\)/);
   assert.match(footer, /versionHref: changelogHref\(notes, version, /);
   assert.match(read("lib/changelog.ts"), /source === "@krizaka\/ui" \? r\.version/);

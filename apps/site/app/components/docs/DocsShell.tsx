@@ -11,6 +11,7 @@ import { RoutePageTransition } from "../RoutePageTransition";
 import { SiteBar } from "../SiteBar";
 import { SiteFooterView } from "../SiteFooterView";
 import { DocsChrome } from "./DocsChrome";
+import { DocsSubnav } from "./DocsSubnav";
 import { DocsLayout } from "./fumadocs/server";
 
 /* The layout of the documentation pages (the route group `(docs)` of each language): the site's frame, and in it Fumadocs' docs
@@ -28,6 +29,7 @@ export function DocsShell({ locale, children }: Readonly<{ locale: Locale; child
         nav={{ title: <><KrizakaLogo size={18} animated={false} /> {t.docs.sections.ui.title}</>, url: localePath(locale, "/") }}
         themeSwitch={{ enabled: false }}
         searchToggle={{ enabled: false }}
+        slots={{ header: DocsSubnav }}
         containerProps={{ className: "kz-docs" }}
       >
         <RoutePageTransition>{children}</RoutePageTransition>

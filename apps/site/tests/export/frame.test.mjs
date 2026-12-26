@@ -98,9 +98,8 @@ test("the phone menu holds the same links", async () => {
       const toggle = bar.getByRole("button", { name: w.open });
       await toggle.click();
       const menu = page.locator(`[id="${await bar.locator("button[aria-expanded=true]").getAttribute("aria-controls")}"]`);
-      assert.deepEqual(await linksOf(menu), [...w.links.map((name, i) => [name, `/${locale}${LINK_PATHS[i]}`]), [w.repo, "https://github.com/krizaka/krizaka-ui"]], locale);
+      assert.deepEqual(await linksOf(menu), [...w.links.map((name, i) => [name, `/${locale}${LINK_PATHS[i]}`]), [w.repo, "https://github.com/krizaka/krizaka-ui"], ["Français", "/fr/installation/"], ["English", "/en/installation/"]], locale);
       assert.ok(await menu.getByRole("button", { name: w.theme }).isVisible(), `${locale}: the theme`);
-      assert.ok(await menu.getByRole("button", { name: w.language }).isVisible(), `${locale}: the language`);
       await page.keyboard.press("Escape");
       await menu.waitFor({ state: "detached", timeout: 5000 });
       assert.ok(await toggle.evaluate((button) => button === document.activeElement), "the focus is back on the menu's button");
@@ -114,9 +113,8 @@ test("the search finds a synonym and a token", async () => {
       await page.keyboard.press("ControlOrMeta+k");
       const dialog = page.getByRole("dialog", { name: WORDS[locale].search });
       await dialog.getByRole("combobox").fill(word);
-      const best = dialog.getByRole("option", { selected: true });
       await page.waitForFunction((wanted) => document.querySelector('[role=option][aria-selected=true]')?.getAttribute("data-value")?.endsWith(wanted), path.slice(0, -1), { timeout: 10000 }).catch(async () => assert.fail(`${locale} « ${word} » proposes ${JSON.stringify(await dialog.getByRole("option").allInnerTexts())}`));
-      assert.equal(await dialog.getByRole("group").filter({ has: best }).evaluate((el) => document.getElementById(el.getAttribute("aria-labelledby"))?.textContent), group, `${locale} « ${word} »`);
+      assert.equal(await dialog.getByRole("group").filter({ has: page.getByRole("option", { selected: true }) }).evaluate((el) => document.getElementById(el.getAttribute("aria-labelledby"))?.textContent), group, `${locale} « ${word} »`);
       await page.keyboard.press("Enter");
       assert.equal(await addressOnce(page, `/${locale}${path}`), `/${locale}${path}`);
       assert.equal(await dialog.count(), 0, "the palette closes on the page it opens");
