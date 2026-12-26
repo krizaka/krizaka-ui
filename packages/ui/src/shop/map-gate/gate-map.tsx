@@ -53,7 +53,9 @@ function AreaName({ name, center: [lng, lat] }: Readonly<ServedArea>) {
     el.className = NAME;
     el.setAttribute("aria-hidden", "true");
     const label = new lib.Marker({ element: el, anchor: "center" }).setLngLat([lng, lat]).addTo(map);
-    return () => void label.remove();
+    return () => {
+      label.remove();
+    };
   }, [map, lib, name, lng, lat]);
   return null;
 }

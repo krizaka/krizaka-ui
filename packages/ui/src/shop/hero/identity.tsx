@@ -86,7 +86,7 @@ function Score({ value, label, href }: Readonly<NonNullable<IdentityHeroProps["s
 /** Who, where, how much, when — with or without a photo. */
 export function IdentityHero({ title, eyebrow, lead, facts, actions, cover, focus = "center", mark, status, score, answers = [], className, ...props }: Readonly<IdentityHeroProps>) {
   const initials = initialsOf(title);
-  const told = answers.filter((answer) => answer.value).slice(0, 3);
+  const told = answers.filter((answer) => Boolean(answer.value)).slice(0, 3);
   return (
     <header data-first="" data-variant="identity" className={cn("kz-shop-section", className)} {...props}>
       <Page>
