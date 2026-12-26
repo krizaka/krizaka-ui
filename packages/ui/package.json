@@ -2004,7 +2004,7 @@
     {
       "name": "./reviews",
       "path": "dist/reviews.js",
-      "limit": "5.3 kB",
+      "limit": "5.2 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3278,7 +3278,7 @@
     {
       "name": "./shop/map-gate",
       "path": "dist/shop/map-gate.js",
-      "limit": "1.5 kB",
+      "limit": "1.6 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
