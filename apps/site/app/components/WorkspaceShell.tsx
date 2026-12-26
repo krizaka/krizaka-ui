@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { packageVersion } from "@/lib/package-version";
 
 import { FieldsShortcut } from "./builder/FieldsShortcut";
+import { RoutePageTransition } from "./RoutePageTransition";
 import { SiteBar } from "./SiteBar";
 
 /* The layout of a workspace page (the route group `(workspace)` of each language — the builder demo): the site's bar, no
@@ -15,7 +16,7 @@ export function WorkspaceShell({ children }: Readonly<{ children: ReactNode }>) 
       {/* A hairline that fills as the page is read (globals.css; scroll-driven, absent under reduced motion). */}
       <div className="kz-read-progress" aria-hidden />
       <SiteBar version={packageVersion("ui")} />
-      {children}
+      <RoutePageTransition>{children}</RoutePageTransition>
     </>
   );
 }
