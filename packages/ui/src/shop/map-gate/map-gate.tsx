@@ -123,8 +123,8 @@ export function MapGate({ label, center, zoom, places = [], areas = [], language
           data-map-frame=""
           className={cn(
             "relative aspect-[16/10] max-h-60 w-full overflow-hidden rounded-md border border-border-default bg-surface-2 @min-[40rem]:max-w-80",
-            // The frame clips what it holds, so it draws the focus ring of its map itself.
-            "has-[section:focus-visible]:outline-2 has-[section:focus-visible]:outline-offset-2 has-[section:focus-visible]:outline-ring",
+            // The frame clips what it holds, so it draws the focus ring of its map itself, in place of the map's own.
+            "[&_section]:outline-none has-[section:focus-visible]:outline-2 has-[section:focus-visible]:outline-offset-2 has-[section:focus-visible]:outline-ring",
           )}
         >
           {GateMap ? (
