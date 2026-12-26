@@ -4,12 +4,10 @@
 // drawn, no engine file, no tile, no request (krizaka-internal#7387). Under it the map opens and takes the focus. From 40 rem
 // of section the frame is there at once, 300 px high at most, and the map loads when it nears the screen. The tiles are the
 // Krizaka CDN's: no third party.
-import { buttonVariants } from "@krizaka/ui/button";
 import type { MapProps, StaticMapProps } from "@krizaka/ui/map";
 import * as React from "react";
 
-import { cn } from "../../cn";
-import { ChevronGlyph } from "../../glyphs";
+import { MapGlyph } from "../../glyphs";
 
 export type MapGateProps = {
   /** The map's accessible name (`Where the salon is`): the map takes the focus under this name when the button opens it. */
@@ -72,10 +70,10 @@ export function MapGate({ label, center, zoom = 14, places, showLabel, map, clas
           setOpen((was) => !was);
           setWanted(true);
         }}
-        className={cn(buttonVariants({ variant: "secondary", size: "md" }), "min-h-11 @min-[40rem]:hidden")}
+        className="inline-flex min-h-11 items-center gap-2 rounded-sm text-base font-semibold text-fg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring @min-[40rem]:hidden"
       >
+        <MapGlyph aria-hidden className="h-4 w-4" />
         {showLabel}
-        <ChevronGlyph aria-hidden className={cn("h-4 w-4", open && "rotate-180")} />
       </button>
       <div
         ref={frame}
