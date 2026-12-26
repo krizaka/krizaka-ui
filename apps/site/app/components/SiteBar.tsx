@@ -41,8 +41,8 @@ export function SiteBar({ locale, words, proposals, wide = false, lost = false }
   const pathname = barePath(usePathname() ?? "/");
   const page = lost ? "/" : pathname;
   const links = LINKS.map(({ id, path, match }) => ({ id, href: localePath(locale, path), label: words[id], active: match.some((start) => page.startsWith(start)) }));
-  // The same page in each language, each named in its own.
-  const languages = LOCALES.map((code) => ({ code, name: languageNames[code] ?? code, href: localePath(code, page) }));
+  // The same page in each language, each named in its own, French first, as on the boards.
+  const languages = LOCALES.toReversed().map((code) => ({ code, name: languageNames[code] ?? code, href: localePath(code, page) }));
   const theme = <ThemeToggle variant="ghost" label={words.theme} className="size-11" />;
   const language = <NavBar.Language label={words.language} current={locale} languages={languages} />;
   return (
