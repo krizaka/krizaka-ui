@@ -130,9 +130,29 @@ test("the editor's stylesheet is the one that asks no font from another site", (
   assert.doesNotMatch(demo, /ui-builder\/puck\.css/);
 });
 
+// A version, alone or behind `^` or `~`, is what the npm registry answers. Any other source has a protocol, a slash or a tag.
+const NPM_VERSION = /^[\^~]?\d+\.\d+\.\d+(-[\w.]+)?$/;
+
 test("the demo runs the npm package, never a copy of it", () => {
   const pkg = JSON.parse(source("package.json"));
-  assert.equal(pkg.dependencies["@krizaka/ui-builder"], "0.4.0");
+  assert.match(pkg.dependencies["@krizaka/ui-builder"], NPM_VERSION);
+});
+
+test("the npm check takes any version, and refuses a copy, a link, git, a URL and an alias", () => {
+  for (const spec of ["0.4.0", "0.4.2", "^1.0.0", "~2.3.4", "1.0.0-beta.1"]) assert.match(spec, NPM_VERSION);
+  const elsewhere = [
+    "workspace:*",
+    "workspace:^0.4.0",
+    "file:../ui-builder",
+    "link:../ui-builder",
+    "portal:../ui-builder",
+    "git+https://github.com/krizaka/krizaka-ui-builder.git#v0.4.0",
+    "krizaka/krizaka-ui-builder",
+    "github:krizaka/krizaka-ui-builder#v0.4.0",
+    "https://example.com/ui-builder-0.4.0.tgz",
+    "npm:another-builder@0.4.0",
+  ];
+  for (const spec of elsewhere) assert.doesNotMatch(spec, NPM_VERSION);
 });
 
 // ── One verdict, plurals, sentences (krizaka-internal#3237) ─────────────────────────────────────────────────────────
