@@ -1,15 +1,10 @@
 "use client";
 
+import { CalendarIcon, HomeIcon } from "@krizaka/icons";
 import { ProductLogo } from "@krizaka/ui";
 import { AppFrame, type AppFrameProps } from "@krizaka/ui/app-frame";
 import { Badge } from "@krizaka/ui/badge";
 import { Button } from "@krizaka/ui/button";
-
-const icon = (d: string) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d={d} />
-  </svg>
-);
 
 // One address, `help`: « ? » in the top bar at every width (« ? Aide » from 1024 px) and the same link in the account menu.
 export default function AppFrameHelp(props: Readonly<Partial<AppFrameProps>>) {
@@ -22,8 +17,8 @@ export default function AppFrameHelp(props: Readonly<Partial<AppFrameProps>>) {
       locale="fr"
       help={{ href: "https://docs.example.com/fr" }}
       sections={[
-        { id: "home", label: "Accueil", href: "#home", icon: icon("M4 11 12 4l8 7v9H4z") },
-        { id: "agenda", label: "Agenda", href: "#agenda", icon: icon("M4 6h16v14H4zM4 10h16M8 3v4M16 3v4") },
+        { id: "home", label: "Accueil", href: "#home", icon: <HomeIcon /> },
+        { id: "agenda", label: "Agenda", href: "#agenda", icon: <CalendarIcon /> },
       ]}
       currentId="home"
       chips={<Badge>Dev</Badge>}

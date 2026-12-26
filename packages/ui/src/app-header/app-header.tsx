@@ -56,10 +56,7 @@ export type AppHeaderProps = Omit<React.ComponentProps<"header">, "children"> & 
   messages?: React.ReactNode;
   /** Notifications: an `AppHeaderCount` (or the trigger of the host's popover). Empty: hidden. */
   notifications?: React.ReactNode;
-  /**
-   * The one primary action of the app (« New check », #588), before the account. On a phone it is one short word or an icon
-   * with its accessible name: the bar also holds the search, the help and the account, and longer words end in an ellipsis.
-   */
+  /** The one primary action of the app (« New check », #588), before the account: on a phone one short word or an icon, for longer words end in an ellipsis. */
   primary?: React.ReactNode;
   /** The account, last: `AccountMenu` with `showName` (the name from `sm`), or the visitor's Sign in. */
   account?: React.ReactNode;
