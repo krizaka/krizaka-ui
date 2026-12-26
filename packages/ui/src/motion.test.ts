@@ -25,6 +25,9 @@ describe("motion.css", () => {
     // A second change of the same row washes again: its mark (`arriveMark`) has a second value, with the same keyframes under another name.
     const wash = /@keyframes kz-arrive-flash (\{.*\})/.exec(css)?.[1];
     expect(css).toContain(`@keyframes kz-arrive-flash-again ${wash}`);
+    // It ends on the row's own colour (selected, hovered), and leaves nothing on the row once done.
+    expect(wash).not.toMatch(/\bto \{/);
+    expect(css).toMatch(/\{ animation-name: kz-arrive-flash; [^}]*animation-fill-mode: backwards; \}/);
     expect(css).toMatch(/\[data-kz-arrival="flash"\] :is\(\[data-kz-arrive="again"\][^{]*\{ animation-name: kz-arrive-flash-again; \}/);
     const reduced = css.slice(css.indexOf("prefers-reduced-motion: reduce"));
     expect(reduced).toMatch(/\[data-kz-arrive\]/);

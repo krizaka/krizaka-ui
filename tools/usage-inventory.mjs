@@ -252,7 +252,7 @@ export function readMeta(text) {
     platforms: str("platforms"),
     deprecatedUse: deprecation ? (/\buse: "([^"]+)"/.exec(deprecation)?.[1] ?? null) : null,
     nativeImports: nativeImports ? [...nativeImports.matchAll(/"([^"]+)"/g)].map((m) => m[1]) : [],
-    // A trial of the beta path (ADR-011): the day it is judged.
+    // A trial of the beta path (docs/agents.md § 3.0): the day it is judged.
     ...(trial ? { reviewBy: /\breviewBy: "([^"]+)"/.exec(trial)?.[1] ?? null } : {}),
   };
 }
@@ -420,7 +420,7 @@ function reasonToStay(e, kept, usedSubs) {
   return web && kept.has(web) ? `the native twin of \`${web}\`, which is kept (parity)` : null;
 }
 
-/** A trial nobody imports yet waits for its product until its review date (ADR-011). */
+/** A trial nobody imports yet waits for its product until its review date (docs/agents.md § 3.0). */
 const trialVerdict = (reviewBy, today) =>
   today <= reviewBy ? { verdict: "keep", why: `a trial until ${reviewBy}` } : { verdict: "retire", why: `a trial past its review date (${reviewBy}), with no importer` };
 
@@ -968,7 +968,7 @@ const BUDGETS_FILE = "packages/ui/size-budgets.json";
 /**
  * The size budget of each domain (ADR-008 §5): the sum of the size-limit rows of its entries that stay (verdict keep or
  * ask; an entry not in the inventory yet counts, so a new one has to fit). A trial has its own row and no part here: no
- * stable entry carries it (ADR-011). Bytes.
+ * stable entry carries it (docs/agents.md § 3.0). Bytes.
  */
 export function domainBudgets({ rows, inventory, sizeLimit }) {
   const verdicts = new Map(inventory.entries.map((e) => [e.name, e.verdict]));

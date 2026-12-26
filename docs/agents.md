@@ -113,7 +113,7 @@ product's identity or domain?"* → level 2. Otherwise → level 3. Only levels 
 
 ## 3.0 The beta path: a trial, never a forgotten component
 
-The one place where these rules are written ([ADR-011](https://github.com/krizaka/krizaka-internal/tree/main/docs/adr/krizaka-ui); krizaka-ts follows them the day it has a trial).
+The one place where these rules are written (krizaka-ts follows them the day it has a trial).
 
 - **The path is the contract.** A trial ships in the same package and version as `@krizaka/ui/beta/<name>` (source:
   `packages/ui/src/beta/<name>/`). It may change or leave in a minor. No stable entry imports or re-exports it. `status: "beta"` on a

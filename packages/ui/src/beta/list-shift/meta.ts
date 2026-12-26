@@ -19,6 +19,8 @@ export const meta = {
     "Give each row a stable key (`getRowId` for `DataTable`), never its index.",
     "Keep it mounted around the list, also when the list is empty.",
     "Count the changes with `useChangedRows`, and put `changedMark` in the row: it washes once per change, never at a sort.",
+    "Call `useChangedRows` once the data is there, in a component `key`ed by the page or the day: else every row that loads counts as added.",
+    "Let the list scroll, or the page: never the `ListShift` element itself.",
   ],
   accessibility: {
     keyboard: [],

@@ -1,4 +1,4 @@
-// The rules of the beta path (ADR-011 of krizaka-ui): a trial ships at `@krizaka/ui/beta/<name>` (source: `src/beta/<name>/`),
+// The rules of the beta path (docs/agents.md § 3.0): a trial ships at `@krizaka/ui/beta/<name>` (source: `src/beta/<name>/`),
 // and nobody mistakes it for a stable component or forgets it. Pure functions; `registry.test.mjs` runs them on the package.
 
 /** How far ahead a review date may be: a trial is judged within a quarter. */

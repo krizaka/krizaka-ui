@@ -78,6 +78,75 @@ describe("ListShift", () => {
     expect(container.querySelectorAll("li")).toHaveLength(2);
   });
 
+  it("the image of a row that left holds no answer of the form: no name, no field, no choice taken from a live row", async () => {
+    const Choice = ({ ids, chosen }: Readonly<{ ids: readonly string[]; chosen: string }>) => (
+      <form aria-label="Address">
+        <ListShift>
+          <ul>
+            {ids.map((id) => (
+              <li key={id}>
+                <input type="radio" name="address" value={id} aria-label={id} checked={id === chosen} onChange={() => {}} />
+                <input type="hidden" name="seen" value={id} />
+              </li>
+            ))}
+          </ul>
+        </ListShift>
+      </form>
+    );
+    const { container, rerender } = render(<Choice ids={["home", "work", "shop"]} chosen="work" />);
+    await settle();
+    // The chosen address is removed, and another one is chosen in the same change.
+    rerender(<Choice ids={["home", "shop"]} chosen="home" />);
+    await settle();
+    expect(fades(1), "the image is there, fading").toHaveLength(1);
+    const image = container.querySelector<HTMLElement>("[data-shift-ghost]")!;
+    expect(image.querySelectorAll("[name]")).toHaveLength(0);
+    expect([...image.querySelectorAll("input")].map((field) => field.getAttribute("form"))).toEqual(["", ""]);
+    expect(screen.getByRole<HTMLInputElement>("radio", { name: "home" }).checked).toBe(true);
+    expect(new FormData(container.querySelector("form")!).getAll("seen")).toEqual(["home", "shop"]);
+  });
+
+  it("the image of a row that left draws the row only: not the frame of its list, not a wash", async () => {
+    const Framed = ({ ids }: Readonly<{ ids: readonly string[] }>) => (
+      <ListShift data-kz-arrival="flash">
+        <ul style={{ background: "white", border: "1px solid black", boxShadow: "0 0 4px black" }}>
+          {ids.map((id) => (
+            <li key={id} {...changedMark(1)}>
+              <span {...changedMark(2)}>{id}</span>
+            </li>
+          ))}
+        </ul>
+      </ListShift>
+    );
+    const { container, rerender } = render(<Framed ids={["a", "b", "c"]} />);
+    await settle();
+    rerender(<Framed ids={["a", "c"]} />);
+    await settle();
+    const image = container.querySelector<HTMLElement>("[data-shift-ghost]")!;
+    expect(image.style.background).not.toContain("white");
+    expect(image.style.borderColor).toBe("transparent");
+    expect(image.style.boxShadow).toBe("none");
+    expect(image.querySelectorAll("[data-kz-arrive]")).toHaveLength(0);
+  });
+
+  it("a list that scrolls by itself: its scroll is not a move, and the image of a row is where the row was", async () => {
+    const view = render(<Runs ids={["a", "b", "c", "d"]} />);
+    const list = screen.getByRole("list");
+    motion.layout((el) => {
+      const isRow = el.matches("li") && el.parentElement === list;
+      return { x: 0, y: isRow ? [...list.children].indexOf(el) * ROW - list.scrollTop : 0, width: 300, height: ROW };
+    });
+    await settle();
+    list.scrollTop = 30;
+    view.rerender(<Runs ids={["a", "c", "d"]} />);
+    await settle();
+    expect(slides().map((a) => [a.target.textContent, a.frames[0]])).toEqual([
+      ["Run c", { translate: `0px ${ROW}px` }],
+      ["Run d", { translate: `0px ${ROW}px` }],
+    ]);
+    expect(view.container.querySelector<HTMLElement>("[data-shift-ghost]")!.style.translate).toBe(`0px ${ROW - 30}px`);
+  });
+
   it("a row moved again on its way goes on from where it is: no jump", async () => {
     const view = await change(["a", "b"], ["b", "a"]);
     const first = slides().find((a) => a.target.textContent === "Run a")!;
@@ -151,10 +220,13 @@ describe("ListShift", () => {
     expect(played).toEqual([]);
   });
 
-  it("does not play an old wash again when a sort moves the row, and plays a new one", async () => {
-    const washes: string[] = [];
+  it("does not play an old wash again when a sort moves the row, and leaves alone a wash that is playing", async () => {
+    // Where the wash of each row is: 0, just restarted by the move of its node; more, on its way.
+    const at: Record<string, number> = {};
+    const ended: string[] = [];
     vi.spyOn(Element.prototype, "getAnimations").mockImplementation(function (this: Element) {
-      return [{ animationName: "kz-arrive-flash", finish: () => washes.push(this.textContent) }] as unknown as Animation[];
+      const id = this.textContent;
+      return [{ animationName: "kz-arrive-flash", currentTime: at[id] ?? 0, finish: () => ended.push(id) }] as unknown as Animation[];
     });
     const Rows = ({ ids, marked }: Readonly<{ ids: readonly string[]; marked: readonly string[] }>) => (
       <ListShift data-kz-arrival="flash">
@@ -169,12 +241,13 @@ describe("ListShift", () => {
     );
     const { rerender } = render(<Rows ids={["a", "b", "c"]} marked={[]} />);
     await settle();
-    rerender(<Rows ids={["b", "a", "c"]} marked={["a"]} />);
+    rerender(<Rows ids={["b", "a", "c"]} marked={["a", "c"]} />);
     await settle();
-    expect(washes, "a has just changed: its wash plays").toEqual([]);
-    rerender(<Rows ids={["a", "b", "c"]} marked={["a"]} />);
+    expect(ended, "a and c have just changed: their wash plays").toEqual([]);
+    at.c = 300;
+    rerender(<Rows ids={["a", "b", "c"]} marked={["a", "c"]} />);
     await settle();
-    expect(washes, "a only moved: its old wash is over").toEqual(["a"]);
+    expect(ended, "a only moved: its old wash is over; the wash of c goes on").toEqual(["a"]);
   });
 });
 

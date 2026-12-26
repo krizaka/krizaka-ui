@@ -73,6 +73,14 @@ it("shows everything at once under reduced motion, and still after React writes 
   expect(opacityOf(card)).toBe("1");
 });
 
+it.each([false, true])("also sets the class `kz-in`, which a page can draw with (reduced motion: %s)", (reduce) => {
+  preferReducedMotion(reduce);
+  render(<Page className="card" />);
+  const card = screen.getByText("First result");
+  scrollTo(card);
+  expect([...card.classList]).toEqual(["card", "kz-in"]);
+});
+
 it("leaves alone an element whose page sets `kz-in` itself", () => {
   preferReducedMotion(false);
   render(

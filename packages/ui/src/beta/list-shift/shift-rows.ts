@@ -13,7 +13,7 @@ const MARK = "data-kz-arrive";
 type Place = { x: number; y: number };
 /** Two layouts of the same place differ by a fraction of a pixel: not a move. */
 const isSamePlace = (a: Place, b: Place) => Math.abs(a.x - b.x) < 0.5 && Math.abs(a.y - b.y) < 0.5;
-/** The list as it is laid out: each row's place in it (its running slide left out) and its mark of a change. */
+/** The list as it is laid out: each row's place in its content (its running slide and the list's own scroll left out) and its mark of a change. */
 type Look = { list: HTMLElement | null; rows: readonly HTMLElement[]; places: ReadonlyMap<HTMLElement, Place>; marks: ReadonlyMap<HTMLElement, string | null> };
 
 /** The computed `translate` of an element: `none`, `0px`, `0px 12px`. */
@@ -40,7 +40,7 @@ function lookAt(root: HTMLElement, selector: string | undefined): Look {
   const placeOf = (row: HTMLElement) => {
     const box = row.getBoundingClientRect();
     const slid = translateOf(row);
-    return { x: box.x - origin.x - slid.x, y: box.y - origin.y - slid.y };
+    return { x: box.x - origin.x - slid.x + list.scrollLeft, y: box.y - origin.y - slid.y + list.scrollTop };
   };
   return { list, rows, places: new Map(rows.map((row) => [row, placeOf(row)])), marks: new Map(rows.map((row) => [row, markOf(row)])) };
 }
@@ -50,10 +50,23 @@ const sameRows = (a: Look, b: Look) => a.rows.length === b.rows.length && a.rows
 /** The rows of one list that changed — not another page of results, a list that appears or goes, or a window over a long one. */
 const isShift = (before: Look, after: Look) => after.rows.some((row) => before.places.has(row)) && after.places.size > 0 && !after.list?.closest("[aria-rowcount]");
 
+/** A copy that only draws: its fields leave the form (their names, their answers, the choice of a radio group), its marks wash nothing. */
+function inertCopy(row: HTMLElement): HTMLElement {
+  const copy = row.cloneNode(true) as HTMLElement;
+  for (const el of [copy, ...copy.querySelectorAll(`[name], [${MARK}], input, select, textarea, button`)]) {
+    el.removeAttribute("name");
+    el.removeAttribute(MARK);
+    if (el.matches("input, select, textarea, button")) {
+      el.setAttribute("form", "");
+    }
+  }
+  return copy;
+}
+
 /** The image of a row that left, in a copy of its empty list (a table keeps its columns), out of everybody's reach. */
 function ghostOf(row: HTMLElement, list: HTMLElement, model: HTMLElement | undefined): HTMLElement {
   const table = list instanceof HTMLTableSectionElement ? list.closest("table") : null;
-  const copy = row.cloneNode(true) as HTMLElement;
+  const copy = inertCopy(row);
   const body = list.cloneNode(false) as HTMLElement;
   body.append(copy);
   const ghost = table ? (table.cloneNode(false) as HTMLElement) : body;
@@ -68,6 +81,8 @@ function ghostOf(row: HTMLElement, list: HTMLElement, model: HTMLElement | undef
   });
   for (const el of [ghost, body]) {
     el.removeAttribute("id");
+    // The frame of the list is already drawn, by the list: here it would cover the live rows.
+    Object.assign(el.style, { background: "none", borderColor: "transparent", boxShadow: "none" });
   }
   ghost.setAttribute(GHOST, "");
   ghost.setAttribute("aria-hidden", "true");
@@ -122,7 +137,7 @@ function fadeOut({ root, ghosts }: Stage, row: HTMLElement, place: Place, { list
   const copy = (ghost.querySelector("tbody") ?? ghost).firstElementChild as HTMLElement;
   const origin = list.getBoundingClientRect();
   const drawn = copy.getBoundingClientRect();
-  ghost.style.translate = `${origin.x + place.x - drawn.x}px ${origin.y + place.y - drawn.y}px`;
+  ghost.style.translate = `${origin.x + place.x - list.scrollLeft - drawn.x}px ${origin.y + place.y - list.scrollTop - drawn.y}px`;
   const animation = copy.animate([{ opacity: 1 }, { opacity: 0 }], { ...timingOf(root, "leave"), fill: "forwards" });
   animation.addEventListener("finish", () => {
     ghost.remove();
@@ -130,10 +145,10 @@ function fadeOut({ root, ghosts }: Stage, row: HTMLElement, place: Place, { list
   });
 }
 
-/** Moving a node restarts its CSS animations: a wash the reader has already seen is ended. */
+/** Moving a node restarts its CSS animations: a wash that starts again (its time is 0) is ended. One still playing, on a row whose node did not move, goes on. */
 function endOldWash(row: HTMLElement) {
   for (const animation of row.getAnimations({ subtree: true })) {
-    if ((animation as CSSAnimation).animationName?.startsWith("kz-arrive")) {
+    if ((animation as CSSAnimation).animationName?.startsWith("kz-arrive") && !animation.currentTime) {
       animation.finish();
     }
   }

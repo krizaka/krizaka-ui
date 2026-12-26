@@ -364,7 +364,7 @@ export interface KeyboardInteraction {
 }
 
 /**
- * What makes a beta (`@krizaka/ui/beta/<name>`, ADR-011) a trial and not a forgotten component. The path is the contract:
+ * What makes a beta (`@krizaka/ui/beta/<name>`, docs/agents.md § 3.0) a trial and not a forgotten component. The path is the contract:
  * no stable entry imports it, and it may change or leave in a minor. `scripts/registry.test.mjs` fails without these four
  * fields, and once the date has passed: then it is promoted, reworked or removed.
  */

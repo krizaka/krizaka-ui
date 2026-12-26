@@ -59,7 +59,11 @@ export type AgendaItem = {
   status?: React.ReactNode;
   /** An address for the row (the app's URL state, `?appointment=…`); rendered with `linkAs`. */
   href?: string;
-  /** It has just changed: its row washes once (motion.css). A number counts its changes, and each new one washes again. */
+  /**
+   * It has just changed: its row washes once (motion.css). A number counts its changes, and each new one washes again.
+   * Without `ListShift` around the agenda, a marked row that is put back or changes place can wash again. The selected row
+   * has its own colour: its wash shows beside its content only.
+   */
   changed?: boolean | number;
 };
 

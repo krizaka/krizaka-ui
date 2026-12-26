@@ -54,7 +54,7 @@ const CONST_DECLARATIONS = new Set(["const"]);
 const STATUSES = new Set(["experimental", "beta", "stable", "deprecated"]);
 const plain = (text) => text.replaceAll("`", "");
 
-/** A beta is a trial (ADR-011): whoever finds it in the catalogue reads for which screen, and until when. */
+/** A beta is a trial (the beta path, docs/agents.md § 3.0): whoever finds it in the catalogue reads for which screen, and until when. */
 const trialRule = ({ screen, reviewBy, issue }) => ({ when: `On another screen: it is a trial for ${screen}, until ${reviewBy} (${issue}), and may change in a minor.` });
 
 function rulesOf(item) {

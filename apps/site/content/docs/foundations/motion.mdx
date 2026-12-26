@@ -61,6 +61,11 @@ review date, and it may change or leave in a minor version.
 | `ListShift` (`@krizaka/ui/beta/list-shift`) | A row that arrives fades in, one that leaves fades out, the others slide to their place. | The final list. |
 | `StepTransition` (`@krizaka/ui/beta/step-transition`) | The next step arrives in the direction of travel and the height follows. | The final step; the focus still goes to its heading. |
 
+`useChangedRows` counts what changed since its first read. Call it once the data is there, in a component with a `key` for the
+page or the day it shows: otherwise every row that loads counts as added, and washes. The `ListShift` element does not scroll:
+the list in it, or the page, does. `Agenda` washes a row with `changed`; without `ListShift` around it, a marked row that is put
+back or changes place can wash again, and on the selected row the wash shows beside its content only.
+
 ## What the conductor guarantees
 
 Mount `MotionObserver` once. Every primitive that loops is a `[data-motion-scope]`: it gets `data-offscreen` while off

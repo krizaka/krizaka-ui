@@ -357,7 +357,7 @@ export default defineConfig([
     banner: { js: '"use client";' },
   },
   {
-    // Client — the trials (`src/beta/*`, ADR-011), in their own build: no chunk is shared with a stable entry, and a trial leaves with its line.
+    // Client — the trials (`src/beta/*`, docs/agents.md § 3.0), in their own build: no chunk is shared with a stable entry, and a trial leaves with its line.
     ...shared,
     entry: {
       "beta/list-shift": "src/beta/list-shift/index.ts",

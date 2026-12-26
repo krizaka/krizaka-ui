@@ -13,7 +13,8 @@ export type ListShiftProps = React.ComponentProps<"div"> & {
 /**
  * Wrap a list or a table once: when its rows change, a new one fades in, one that left fades out, the others slide to their
  * place. It watches the page, so a sort inside `DataTable` is seen. The change is instant under reduced motion, above 100
- * rows, for a virtualized table, and when no row is common to before and after.
+ * rows, for a virtualized table, and when no row is common to before and after. The list may scroll by itself; this element
+ * may not (no `overflow` on it): the image of a row that left is placed in it.
  */
 export function ListShift({ list, className, children, ref, ...props }: Readonly<ListShiftProps>) {
   const root = React.useRef<HTMLDivElement>(null);

@@ -16,6 +16,9 @@ function countChanges(before: Signatures, now: Signatures, changes: Changes): Ch
 /**
  * Row id → how many times the row changed, or was added, since the page was first read; the first read counts for nothing.
  * `signature` is what makes a row different for the reader (its state, its amount). Give the count to `changedMark`, or to `Agenda`.
+ *
+ * Call it once the data is there, in a component `key`ed by what the list shows (the page, the day): rows that load after an
+ * empty first read, and the rows of another page, would all count as added.
  */
 export function useChangedRows<T>(rows: readonly T[], key: (row: T) => string, signature: (row: T) => string): ReadonlyMap<string, number> {
   const signatures: Signatures = new Map(rows.map((row) => [key(row), signature(row)]));
