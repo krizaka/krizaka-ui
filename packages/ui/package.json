@@ -3267,7 +3267,7 @@
     {
       "name": "./shop/look",
       "path": "dist/shop/look.js",
-      "limit": "2.5 kB",
+      "limit": "2.3 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3282,7 +3282,7 @@
     {
       "name": "./shop/tv",
       "path": "dist/shop/tv.js",
-      "limit": "0.5 kB",
+      "limit": "0.6 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3293,7 +3293,7 @@
     {
       "name": "./shop/map-gate",
       "path": "dist/shop/map-gate.js",
-      "limit": "3.5 kB",
+      "limit": "3.6 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",

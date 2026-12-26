@@ -23,7 +23,8 @@ export type PoliciesSectionProps = Omit<React.ComponentProps<"section">, "title"
 
 function Steps({ steps }: Readonly<{ steps: readonly ShopStep[] }>) {
   return (
-    <ol className="m-0 list-none rounded-xl border border-border-default bg-surface-1 px-4 py-1 shadow-raised @min-[40rem]:px-5">
+    // `role="list"`: a list without its own numbers is still a list to VoiceOver.
+    <ol role="list" className="m-0 list-none rounded-xl border border-border-default bg-surface-1 px-4 py-1 shadow-raised @min-[40rem]:px-5">
       {steps.map((step, i) => (
         <li key={step.id} className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-3 border-t border-border-default py-3 first:border-t-0">
           <span aria-hidden className="grid h-7 w-7 place-items-center rounded-full bg-accent-soft font-display text-sm font-bold leading-none text-fg-accent">{i + 1}</span>

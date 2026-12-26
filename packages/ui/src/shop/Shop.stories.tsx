@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, waitFor, within } from "storybook/test";
+import * as React from "react";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import BookingClosing from "../../registry/examples/shop/booking-closing";
 import BookingClosingClosed from "../../registry/examples/shop/booking-closing-closed";
@@ -28,7 +29,7 @@ import Menu from "../../registry/examples/shop/menu";
 import MenuColumns from "../../registry/examples/shop/menu-columns";
 import MenuLongNames from "../../registry/examples/shop/menu-long-names";
 import Page from "../../registry/examples/shop/page";
-import { expectInScreen, expectOneRow, expectReadWhole, expectThumbTargets } from "../test/measures";
+import { expectEdgeSeen, expectInScreen, expectOneRow, expectReadWhole, expectThumbTargets } from "../test/measures";
 
 /** Shop page. Each story renders a named example of the registry (`registry/examples/shop/*`), in both themes. */
 const meta = { title: "Primitives/Shop", parameters: { layout: "fullscreen" } } satisfies Meta;
@@ -92,26 +93,73 @@ export const HeroIdentityLongName_: Story = {
     await expect(window.innerWidth).toBe(360);
     const name = canvasElement.querySelector("h1")!;
     await expect(name.textContent!.length).toBeGreaterThanOrEqual(40);
+    await expect(Math.max(...name.textContent!.split(/\s/).map((word) => word.length))).toBeGreaterThanOrEqual(30);
     await expectReadWhole(name, name.closest("header")!);
     await expectInScreen(canvasElement.querySelectorAll("header *:not([aria-hidden], [aria-hidden] *)"));
   },
 };
-/** The television arrives in a box of its own size: nothing around it moves (krizaka-internal#8263). */
-export const HeroTvArrives: Story = {
-  name: "Hero · tv, before and after it arrives",
-  render: () => <TvExample />,
-  parameters: { screenshot: false },
-  play: async ({ canvasElement }) => {
-    const text = canvasElement.querySelector("h1")!;
-    const seen = () => ({ tv: canvasElement.querySelector("[data-tv-box], .kz-rtv")!.getBoundingClientRect().toJSON() as object, text: text.getBoundingClientRect().toJSON() as object });
-    const before = seen();
-    await waitFor(() => expect(canvasElement.querySelector(".kz-rtv")).toBeTruthy(), { timeout: 10_000 });
-    await expect(seen()).toEqual(before);
-    await expect(within(canvasElement).getAllByText("CH 3 · Saint-Henri").length).toBeGreaterThan(0);
-    await expect(canvasElement.querySelector(".kz-rtv video")).toBeTruthy();
-    await expect(within(canvasElement).getAllByRole("button").length).toBeGreaterThan(0);
-  },
+/** The mark's edge is seen at 3:1 or more on what is around it: the band above, the page below (WCAG 1.4.11, krizaka-internal#8246). */
+const markEdges: Story["play"] = async ({ canvasElement }) => {
+  const marks = [...canvasElement.querySelectorAll("[data-mark]")];
+  await expect(marks).toHaveLength(2);
+  for (const mark of marks) {
+    const page = mark.closest("header")!;
+    const band = page.querySelector("[data-band]")!;
+    await expect(mark.getBoundingClientRect().top).toBeLessThan(band.getBoundingClientRect().bottom);
+    await expect(mark.getBoundingClientRect().bottom).toBeGreaterThan(band.getBoundingClientRect().bottom);
+    await expectEdgeSeen(mark, [page, band], 3);
+  }
 };
+/** The same hero in Folioviv's green, dark then light whatever the theme around: in a product's register, or on a Krizaka site (two pages in one: each in its `article`). */
+const inBothThemes = (register: { "data-surface"?: "product" }) => (
+  <div {...register}>
+    <article className="theme-dark brand-folioviv bg-surface-0"><HeroIdentityInitials /></article>
+    <article className="theme-light brand-folioviv bg-surface-0"><HeroIdentityInitials /></article>
+  </div>
+);
+export const HeroIdentityMarkEdge: Story = { name: "Hero · identity, the mark's edge (a product, both themes)", render: () => inBothThemes({ "data-surface": "product" }), parameters: { screenshot: false }, play: markEdges };
+export const HeroIdentityMarkEdgeSite: Story = { name: "Hero · identity, the mark's edge (a site, both themes)", render: () => inBothThemes({}), parameters: { screenshot: false }, play: markEdges };
+
+/** The television's hero, drawn again on demand: what its first drawing holds is measured before anything has loaded. */
+function TvDrawnAgain({ seen }: Readonly<{ seen: (drawn: HTMLElement) => void }>) {
+  const [drawing, draw] = React.useReducer((n: number) => n + 1, 0);
+  const root = React.useRef<HTMLDivElement>(null);
+  React.useLayoutEffect(() => seen(root.current!), [drawing, seen]);
+  return (
+    <>
+      <div key={drawing} ref={root}><TvExample /></div>
+      <button type="button" className="m-4 min-h-11 text-fg" onClick={draw}>Draw again</button>
+    </>
+  );
+}
+const drawings: { box: boolean; television: boolean; tv: DOMRect; text: DOMRect }[] = [];
+const measureTv = (root: HTMLElement) => {
+  const tv = root.querySelector("[data-tv-box], .kz-rtv")!;
+  return { box: tv.matches("[data-tv-box]"), television: tv.matches(".kz-rtv"), tv: tv.getBoundingClientRect(), text: root.querySelector("h1")!.getBoundingClientRect() };
+};
+const noteDrawing = (root: HTMLElement) => {
+  drawings.push(measureTv(root));
+};
+/** The television arrives in a box of its own size: nothing around it moves (krizaka-internal#8263). */
+const tvArrives = (width: number): Story["play"] => async ({ canvasElement }) => {
+  await expect(window.innerWidth).toBe(width);
+  const arrived = () => waitFor(() => expect(canvasElement.querySelector(".kz-rtv")).toBeTruthy(), { timeout: 10_000 });
+  await arrived();
+  await document.fonts.ready;
+  drawings.length = 0;
+  await userEvent.click(within(canvasElement).getByRole("button", { name: "Draw again" }));
+  await arrived();
+  const [before] = drawings;
+  await expect(before).toMatchObject({ box: true, television: false });
+  const after = measureTv(canvasElement);
+  await expect(after).toMatchObject({ box: false, television: true });
+  await expect(after.tv.toJSON()).toEqual(before!.tv.toJSON());
+  await expect(after.text.toJSON()).toEqual(before!.text.toJSON());
+  await expect(within(canvasElement).getAllByText("CH 3 · Saint-Henri").length).toBeGreaterThan(0);
+  await expect(canvasElement.querySelector(".kz-rtv video")).toBeTruthy();
+};
+export const HeroTvArrives: Story = { name: "Hero · tv, before and after it arrives", render: () => <TvDrawnAgain seen={noteDrawing} />, parameters: { viewportWidth: 1440, screenshot: false }, play: tvArrives(1440) };
+export const HeroTvArrivesPhone: Story = { name: "Hero · tv, before and after it arrives (phone)", render: () => <TvDrawnAgain seen={noteDrawing} />, parameters: { phone: true, noOverflow: true, screenshot: false }, play: tvArrives(390) };
 
 export const BookingStrip_: Story = { name: "Booking · strip", render: () => <BookingStrip /> };
 export const BookingStripPhone: Story = { name: "Booking · strip (phone)", render: () => <BookingStrip />, parameters: { phone: true, noOverflow: true } };

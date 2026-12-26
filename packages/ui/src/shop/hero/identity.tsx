@@ -62,10 +62,11 @@ function Band({ cover, focus, initials }: Readonly<{ cover?: ShopPhoto; focus: "
   );
 }
 
+/** The logo or the initials on an opaque tile. Its edge has the ink of the small text: seen at 3:1 on the page and on the band, whatever the accent. */
 function Mark({ mark, initials }: Readonly<{ mark?: React.ReactNode; initials: string }>) {
   return (
-    <div data-mark="" aria-hidden className="relative -mt-12 mb-1 grid h-16 w-16 place-items-center rounded-md border border-border-control bg-surface-1 p-[3px] font-display text-[1.375rem] font-extrabold leading-none tracking-tight text-fg-accent shadow-md @min-[40rem]:-mt-15 @min-[40rem]:h-20 @min-[40rem]:w-20 @min-[40rem]:text-[1.75rem]">
-      <span className={cn("grid h-full w-full place-items-center overflow-hidden rounded-xs [&>:is(img,svg)]:h-full [&>:is(img,svg)]:w-full [&>:is(img,svg)]:object-contain", !mark && "bg-accent-soft")}>{mark ?? initials}</span>
+    <div data-mark="" aria-hidden className="relative -mt-12 mb-1 grid h-16 w-16 place-items-center rounded-md border border-fg-muted bg-surface-1 p-[3px] font-display text-[1.375rem] font-extrabold leading-none tracking-tight text-fg-accent shadow-md @min-[40rem]:-mt-15 @min-[40rem]:h-20 @min-[40rem]:w-20 @min-[40rem]:text-[1.75rem]">
+      <span className={cn("grid h-full w-full place-items-center overflow-hidden rounded-xs [&>:is(img,svg)]:h-full [&>:is(img,svg)]:w-full [&>:is(img,svg)]:object-contain", !mark && "bg-accent-soft")}>{mark || initials}</span>
     </div>
   );
 }
@@ -92,10 +93,10 @@ export function IdentityHero({ title, eyebrow, lead, facts, actions, cover, focu
     <header data-first="" data-variant="identity" className={cn("kz-shop-section", className)} {...props}>
       <Page>
         <Band cover={cover} focus={focus} initials={initials} />
-        <div className="grid justify-items-start gap-2 @min-[40rem]:px-5">
+        <div className="grid grid-cols-[minmax(0,1fr)] justify-items-start gap-2 wrap-anywhere @min-[40rem]:px-5">
           <Mark mark={mark} initials={initials} />
           {eyebrow && <p className="m-0 text-sm font-medium text-fg-secondary">{eyebrow}</p>}
-          <h1 className="kz-shop-title m-0 max-w-full text-balance break-words font-display text-3xl leading-[1.12] tracking-tight text-fg @min-[40rem]:text-[2.75rem] @min-[40rem]:leading-[1.08]">{title}</h1>
+          <h1 className="kz-shop-title m-0 max-w-full text-balance font-display text-3xl leading-[1.12] tracking-tight text-fg @min-[40rem]:text-[2.75rem] @min-[40rem]:leading-[1.08]">{title}</h1>
           {lead && <p className="m-0 max-w-xl text-pretty text-base leading-normal text-fg-secondary @min-[40rem]:text-lg">{lead}</p>}
           {(status || score) && (
             <p className="m-0 flex flex-wrap gap-x-4 gap-y-1 pt-0.5 text-sm text-fg-secondary">

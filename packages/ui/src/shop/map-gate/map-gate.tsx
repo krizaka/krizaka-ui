@@ -10,9 +10,9 @@ import * as React from "react";
 
 import { cn } from "../../cn";
 import { MapGlyph } from "../../glyphs";
+import { useOnDemand } from "../on-demand";
 import type { ServedArea } from "./area-view";
 import type { GateMapProps } from "./gate-map";
-import { useOnDemand } from "./on-demand";
 
 export type MapGateProps = {
   /** The map's accessible name (`Where the salon is`): the map takes the focus under this name when the button opens it. */
@@ -34,7 +34,7 @@ export type MapGateProps = {
   caption?: React.ReactNode;
   /** The button's words (`Show the map`). */
   showLabel: string;
-  /** More props of the live map (`brand`, `labels`). Its `className` replaces the default `h-full w-full`: the map fills the gate's frame. */
+  /** More props of the live map (`brand`, `labels`: without its `places`, the list read in place of the map is headed by `label`). Its `className` replaces the default `h-full w-full`: the map fills the gate's frame. */
   map?: Partial<Omit<MapProps, "label" | "center" | "zoom" | "fallback">>;
   className?: string;
 };

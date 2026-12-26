@@ -98,6 +98,40 @@ const smallMap = (width: number): Story["play"] => async ({ canvasElement }) => 
 // The tiles come from the CDN: the map itself is not screenshot-compared, its frame is measured.
 export const VisitAreasTablet: Story = { name: "Visit · the areas in words (tablet)", render: () => <VisitAreas />, parameters: { viewportWidth: 768, screenshot: false }, play: smallMap(768) };
 export const VisitAreasLaptop: Story = { name: "Visit · the areas in words (laptop)", render: () => <VisitAreas />, parameters: { viewportWidth: 1440, screenshot: false }, play: smallMap(1440) };
+/**
+ * Without an engine, in the widest frame a phone's map has (more than 384 px, under 40 rem): the drawing keeps its own ratio, so
+ * each name is on its circle (krizaka-internal#8240).
+ */
+export const VisitAreasStill: Story = {
+  name: "Visit · the areas without an engine (600 px)",
+  beforeEach: () => {
+    const { getContext } = HTMLCanvasElement.prototype;
+    HTMLCanvasElement.prototype.getContext = () => null;
+    return () => {
+      HTMLCanvasElement.prototype.getContext = getContext;
+    };
+  },
+  render: () => <VisitAreas />,
+  parameters: { viewportWidth: 600, noOverflow: true, screenshot: false },
+  play: async ({ canvasElement }) => {
+    await expect(window.innerWidth).toBe(600);
+    await userEvent.click(within(canvasElement).getByRole("button", { name: "Voir la carte" }));
+    const frame = canvasElement.querySelector("[data-map-frame]")!;
+    await waitFor(() => expect(frame.querySelectorAll("path")).toHaveLength(3), { timeout: 10_000 });
+    await expect(frame.getBoundingClientRect().width).toBeGreaterThan(384);
+    const middle = (el: Element) => {
+      const { left, top, width, height } = el.getBoundingClientRect();
+      return [left + width / 2, top + height / 2] as const;
+    };
+    const names = [...frame.querySelectorAll("svg ~ span")];
+    await expect(names).toHaveLength(3);
+    for (const [i, circle] of [...frame.querySelectorAll("path")].entries()) {
+      const [[x, y], [nameX, nameY]] = [middle(circle), middle(names[i]!)];
+      await expect(Math.abs(x - nameX)).toBeLessThanOrEqual(2);
+      await expect(Math.abs(y - nameY)).toBeLessThanOrEqual(2);
+    }
+  },
+};
 /** The steps and the rules: one under the other on a phone, side by side from 40 rem, nothing sticking out (krizaka-internal#8247). */
 const stepsAndRules = (width: number, sideBySide: boolean): Story["play"] => async ({ canvasElement }) => {
   await expect(window.innerWidth).toBe(width);

@@ -6,7 +6,7 @@ import { Map as LiveMap, Marker, RadiusCircle, StaticMap, useMap } from "@krizak
 import * as React from "react";
 
 import { cn } from "../../cn";
-import { project } from "../../map/geo";
+import { type LngLat, project } from "../../map/geo";
 import { around, type Bounds, boundsOf, outlineOf, type ServedArea, viewOf } from "./area-view";
 import type { MapGateProps } from "./map-gate";
 
@@ -27,16 +27,19 @@ function AreasStill({ areas }: Readonly<{ areas: readonly ServedArea[] }>) {
     return [x - cx + W / 2, y - cy + H / 2] as const;
   };
   return (
-    <div aria-hidden className="absolute inset-0 bg-surface-2">
-      <svg viewBox={`0 0 ${W} ${H}`} className="h-full w-full">
-        {areas.map((area) => (
-          <path key={area.name} d={`M${outlineOf(area).map((p) => at(p).map((n) => n.toFixed(1)).join(" ")).join("L")}Z`} className="fill-accent stroke-accent" fillOpacity={0.16} strokeWidth={1.5} />
-        ))}
-      </svg>
-      {areas.map((area) => {
-        const [x, y] = at(area.center);
-        return <span key={area.name} className={cn(NAME, "absolute -translate-1/2")} style={{ left: `${(100 * x) / W}%`, top: `${(100 * y) / H}%` }}>{area.name}</span>;
-      })}
+    <div aria-hidden className="absolute inset-0 grid justify-items-center bg-surface-2">
+      {/* The drawing's own ratio, in a frame of any width: the names are placed on the circles, not on the frame. */}
+      <div className="relative aspect-[16/10] h-full">
+        <svg viewBox={`0 0 ${W} ${H}`} className="h-full w-full">
+          {areas.map((area) => (
+            <path key={area.name} d={`M${outlineOf(area).map((p) => at(p).map((n) => n.toFixed(1)).join(" ")).join("L")}Z`} className="fill-accent stroke-accent" fillOpacity={0.16} strokeWidth={1.5} />
+          ))}
+        </svg>
+        {areas.map((area) => {
+          const [x, y] = at(area.center);
+          return <span key={area.name} className={cn(NAME, "absolute -translate-1/2")} style={{ left: `${(100 * x) / W}%`, top: `${(100 * y) / H}%` }}>{area.name}</span>;
+        })}
+      </div>
     </div>
   );
 }
@@ -83,13 +86,24 @@ function Places({ places, zoom }: Readonly<{ places: NonNullable<MapGateProps["p
   );
 }
 
+/** The still of the places is 640 units wide; in the widest frame, 240 px high, its middle 240 are seen. */
+const [STILL_W, STILL_H] = [640, 240];
+
+/** The places without an engine: several are all in view, a single one keeps the host's centre and zoom, as on the live map. */
+function PlacesStill({ label, center, zoom, places }: Readonly<{ label: string; center: LngLat; zoom: number; places: NonNullable<MapGateProps["places"]> }>) {
+  const held = places.length > 1 ? viewOf(around(places.map((place) => place.position)), STILL_W - 2 * PLACE_ROOM, STILL_H - 2 * PLACE_ROOM) : { center, zoom };
+  return <StaticMap label={label} center={held.center} zoom={Math.min(zoom, held.zoom)} places={places} />;
+}
+
 export type GateMapProps = Pick<MapGateProps, "label" | "zoom" | "places" | "areas" | "language" | "map"> & { center: NonNullable<MapGateProps["center"]> };
 
 export default function GateMap({ label, center, zoom = 14, places = [], areas = [], language, map }: Readonly<GateMapProps>) {
   const className = map?.className ?? "h-full w-full";
+  // The list read in place of the map: headed by the map's own name, in the page's language, unless the app gives its words.
+  const labels = { places: label, ...map?.labels };
   if (areas.length === 0) {
     return (
-      <LiveMap label={label} center={center} zoom={zoom} lang={language} fallback={<StaticMap label={label} center={center} zoom={zoom} places={places} />} {...map} className={className}>
+      <LiveMap label={label} center={center} zoom={zoom} lang={language} fallback={<PlacesStill label={label} center={center} zoom={zoom} places={places} />} {...map} labels={labels} className={className}>
         <Places places={places} zoom={zoom} />
         {map?.children}
       </LiveMap>
@@ -99,7 +113,7 @@ export default function GateMap({ label, center, zoom = 14, places = [], areas =
   // One name says it all, once: what the map shows, then the areas.
   const name = `${label} (${new Intl.ListFormat(language, { type: "unit" }).format(areas.map((area) => area.name))})`;
   return (
-    <LiveMap label={name} center={view.center} zoom={view.zoom - ENGINE_TILE} lang={language} controls={false} fallback={<AreasStill areas={areas} />} {...map} className={className}>
+    <LiveMap label={name} center={view.center} zoom={view.zoom - ENGINE_TILE} lang={language} controls={false} fallback={<AreasStill areas={areas} />} {...map} labels={labels} className={className}>
       <Fit bounds={boundsOf(areas)} />
       {areas.map((area) => (
         <React.Fragment key={area.name}>

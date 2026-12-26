@@ -120,7 +120,7 @@ export function HeroSection({ variant = "poster", title, eyebrow, lead: leadText
             {facts && <div className="flex flex-wrap items-center gap-2">{facts}</div>}
             {actions && <div className="flex flex-wrap items-center gap-3 pt-1">{actions}</div>}
           </div>
-          {tv && <ShopTv {...tv} className={cn("mx-auto w-56 @min-[48rem]:w-full", tv.className)} />}
+          {tv && <div className="mx-auto w-56 @min-[48rem]:w-full"><ShopTv {...tv} /></div>}
         </div>
       </Page>
     </header>

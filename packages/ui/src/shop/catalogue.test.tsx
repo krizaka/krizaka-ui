@@ -315,11 +315,18 @@ describe("visit · the areas in words (krizaka-internal#7387)", () => {
     }
   });
 
-  it("keeps the product's own check under the names, before the map (krizaka-internal#8240)", () => {
-    const { container } = render(<VisitSection variant="map" title="Areas served" {...hoursProps(demoPets)} areas={areas} areasLabel="Areas" areasCheck={<label>Postal code<input /></label>} map={{ ...mapProps, places: [], areas: [{ name: "Saint-Henri", center: [-73.59, 45.477], radiusMeters: 800 }] }} />);
-    const check = screen.getByRole("textbox", { name: "Postal code" });
-    expect(screen.getByRole("list", { name: "Areas" }).compareDocumentPosition(check) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(check.compareDocumentPosition(container.querySelector("[data-map-frame]")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  it("keeps the product's own check under the names, before the map, in every variant (krizaka-internal#8240)", () => {
+    for (const variant of ["card", "map", "split"] as const) {
+      const { container, unmount } = render(<VisitSection variant={variant} title="Areas served" {...hoursProps(demoPets)} areas={areas} areasLabel="Areas" areasCheck={<label>Postal code<input /></label>} map={{ ...mapProps, places: [], areas: [{ name: "Saint-Henri", center: [-73.59, 45.477], radiusMeters: 800 }] }} />);
+      const check = screen.getByRole("textbox", { name: "Postal code" });
+      expect(screen.getByRole("list", { name: "Areas" }).compareDocumentPosition(check) & Node.DOCUMENT_POSITION_FOLLOWING, variant).toBeTruthy();
+      const frame = container.querySelector("[data-map-frame]");
+      expect(Boolean(frame), variant).toBe(variant !== "card");
+      if (frame) {
+        expect(check.compareDocumentPosition(frame) & Node.DOCUMENT_POSITION_FOLLOWING, variant).toBeTruthy();
+      }
+      unmount();
+    }
   });
 
   it("map: with names and no place to draw, it says the areas and holds no map and no hours", () => {
@@ -391,11 +398,12 @@ describe("third parties load on a click, never before (Law 25)", () => {
     expect(html).not.toMatch(/tiktok\.com\/embed|youtube\.com\/embed|instagram\.com\/(p|reel)\/[^"]*embed|<script[^>]+(tiktok|instagram|youtube)/i);
   };
 
-  it("video · tv and video · shorts hold no frame and no platform script before the click", () => {
+  it("video · tv and video · shorts hold no frame and no platform script before the click", async () => {
     for (const variant of ["tv", "shorts"] as const) {
       const { container, unmount } = render(<VideoSection variant={variant} title="Reels" reels={[reel]} playLabels={play} />);
+      // The television is drawn once its file is there: read the page with it, not with its empty box.
+      expect(await screen.findByRole("button", { name: "Load TikTok and play" })).toBeTruthy();
       noThirdParty(container.innerHTML);
-      expect(screen.getByRole("button", { name: "Load TikTok and play" })).toBeTruthy();
       unmount();
     }
   });
@@ -523,6 +531,11 @@ describe("hero · identity (krizaka-internal#8246)", () => {
     ["les Écuries et la Forge", "ÉF"],
     ["Zen", "Z"],
     ["Le La", "LL"],
+    // What an apostrophe joins is a small word too, straight or curly: the name starts after it.
+    ["L'Atelier d'Élise", "AÉ"],
+    ["L’Atelier d’Élise", "AÉ"],
+    ["Qu’est-ce qu'Oscar", "EO"],
+    ["Quai d'en face", "QE"],
   ])("the initials of « %s » are %s", (name, initials) => {
     expect(initialsOf(name)).toBe(initials);
   });
@@ -545,6 +558,12 @@ describe("hero · identity (krizaka-internal#8246)", () => {
     rerender(<HeroSection variant="identity" title="Pattes de Saint-Henri" cover={demoPets.cover} mark={<img src="/logo.svg" alt="" />} />);
     expect(mark().textContent).toBe("");
     expect(mark().querySelector("img")!.getAttribute("src")).toBe("/logo.svg");
+    // « No logo », however the page says it: never an empty tile.
+    for (const none of [false, "", null]) {
+      rerender(<HeroSection variant="identity" title="Pattes de Saint-Henri" mark={none} />);
+      expect(mark().textContent).toBe("PS");
+      expect(mark().firstElementChild!.className).toContain("bg-accent-soft");
+    }
   });
 
   it("each answer is a dt / dd pair, three at most, and a row with no value is not drawn", async () => {
@@ -576,6 +595,8 @@ describe("policies · steps (krizaka-internal#8247)", () => {
   it("draws an ordered list of the three steps and a description list of the three rules", async () => {
     const { container } = render(<PoliciesSection variant="steps" title="How it goes" items={rules} steps={steps} />);
     expect(container.querySelectorAll("ol > li")).toHaveLength(3);
+    // A list without its numbers' style is still a list to VoiceOver when it says so.
+    expect(container.querySelector("ol")!.getAttribute("role")).toBe("list");
     expect(container.querySelectorAll("dl dt")).toHaveLength(3);
     expect(container.querySelectorAll("dl dd")).toHaveLength(3);
     expect(await axeViolations(container)).toEqual([]);

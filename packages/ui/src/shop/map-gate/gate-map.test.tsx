@@ -94,13 +94,17 @@ describe("the areas on the gate's map (krizaka-internal#8240)", () => {
 
   it("gives the live map the places of its preview: each on the map, and in the list a screen reader hears", async () => {
     const places = areas.map(({ name, center }) => ({ position: center, label: name }));
-    const { rerender } = render(<GateMap label="Map" center={[-73.58, 45.48]} places={places} language="en" />);
+    const { rerender } = render(<GateMap label="Où nous trouver" center={[-73.58, 45.48]} places={places} language="fr" />);
     await waitFor(() => expect(asked.points).toEqual(places.map((place) => place.position)));
     expect(screen.getAllByRole("listitem").map((item) => item.textContent)).toEqual(places.map((place) => place.label));
     // All in view, however close the host's zoom is.
     expect(asked.bounds).toEqual([[[-73.5866, 45.4772], [-73.5618, 45.4908]]]);
-    rerender(<GateMap label="Map" center={[-73.58, 45.48]} places={places} language="en" map={{ children: <p>The host's own layer</p> }} />);
+    // Read in place of the map, the list has the words of the page, not the map's English; the app may give its own.
+    const heading = () => screen.getByRole("list").previousElementSibling!.textContent;
+    expect(heading()).toBe("Où nous trouver");
+    rerender(<GateMap label="Où nous trouver" center={[-73.58, 45.48]} places={places} language="fr" map={{ labels: { places: "Trois adresses" }, children: <p>The host's own layer</p> }} />);
     expect(screen.getByText("The host's own layer")).toBeTruthy();
+    expect(heading()).toBe("Trois adresses");
   });
 
   it("has one name, which lists the areas", async () => {
@@ -116,5 +120,27 @@ describe("the areas on the gate's map (krizaka-internal#8240)", () => {
     const { container } = render(<GateMap label="Map" center={[-73.58, 45.48]} areas={areas} language="en" />);
     expect(container.querySelectorAll("svg path")).toHaveLength(3);
     expect([...container.querySelector("svg")!.parentElement!.querySelectorAll("span")].map((t) => t.textContent)).toEqual(areas.map((a) => a.name));
+  });
+
+  it("holds every place without an engine too, in the lowest frame as in the highest", () => {
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+    const places = areas.map(({ name, center }) => ({ position: center, label: name }));
+    const still = (at: typeof places) => {
+      const { container, unmount } = render(<GateMap label="Map" center={[-73.58, 45.48]} places={at} language="en" />);
+      const dots = [...container.querySelectorAll("svg circle[r='7']")].map((dot) => [Number(dot.getAttribute("cx")), Number(dot.getAttribute("cy"))] as const);
+      unmount();
+      return dots;
+    };
+    const dots = still(places);
+    expect(dots).toHaveLength(3);
+    // The still is 640 × 400, cut to its middle 240 when the frame is wide and low (240 px high at most).
+    for (const [x, y] of dots) {
+      expect(x).toBeGreaterThanOrEqual(12);
+      expect(x).toBeLessThanOrEqual(628);
+      expect(y).toBeGreaterThanOrEqual(92);
+      expect(y).toBeLessThanOrEqual(308);
+    }
+    // A single place keeps the host's centre.
+    expect(still([{ position: [-73.58, 45.48], label: "Here" }] as never)).toEqual([[320, 200]]);
   });
 });
