@@ -1018,7 +1018,7 @@
     "@jest/globals": "30.5.2",
     "@krizaka/architecture": "0.4.0",
     "@krizaka/config": "^0.29.3",
-    "@krizaka/org": "^1.1.0",
+    "@krizaka/org": "^1.14.1",
     "@krizaka/query": "workspace:*",
     "@maplibre/maplibre-react-native": "11.5.0",
     "@react-native/babel-preset": "0.86.3",
@@ -3375,7 +3375,7 @@
   "dependencies": {
     "@krizaka/icons": "workspace:^",
     "@krizaka/intl": "workspace:^",
-    "@krizaka/organize": "^0.6.0",
+    "@krizaka/organize": "^0.6.1",
     "@krizaka/pacer": "workspace:^",
     "@krizaka/tokens": "workspace:^",
     "@protomaps/basemaps": "5.7.2",
