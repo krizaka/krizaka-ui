@@ -10,7 +10,7 @@ import * as React from "react";
 
 import { BlockLink, type LinkComponent } from "../../block-link";
 import { cn } from "../../cn";
-import { ChevronGlyph } from "../../glyphs";
+import { CheckGlyph, ChevronGlyph } from "../../glyphs";
 import type { ShopPhoto } from "../frame";
 import { ShopSection } from "../frame";
 import { SHOP_LIMITS } from "../limits";
@@ -32,7 +32,7 @@ export type ShopService = {
   capacity?: string;
   /** What it is, in one line (the menu draws two lines at most). */
   description?: string;
-  /** What is included, one short line each (cards and index). */
+  /** What is included, one short line each (cards and index; the menu when `showIncluded`). */
   included?: readonly string[];
   /** The shop's category (`cuts`): the menu's group. */
   category?: string;
@@ -57,6 +57,8 @@ export type ServicesSectionProps = Omit<React.ComponentProps<"section">, "title"
   columns?: 1 | 2;
   /** `menu`: the hours, the team and the address, beside the list from `lg` (sticky), below it on a phone. */
   aside?: React.ReactNode;
+  /** `menu`: each service says what is included, under its description (consulting: a session, then a written report). @default false */
+  showIncluded?: boolean;
   /** The action's words (`Choose`); its accessible name is « Choose Short cut ». */
   chooseLabel: string;
   /** « Popular ». */
@@ -83,7 +85,7 @@ function groupsOf(services: readonly ShopService[], by: "category" | "none") {
 
 // The whole row is the link: it lies over the row, so the touch lands anywhere, and its words name the service. What the
 // eye reads (« Choose » from 40 rem, a chevron on a phone) is decorative: one link, said once.
-function MenuRow({ service, chooseLabel, popularLabel, linkAs }: Readonly<{ service: ShopService; chooseLabel: string; popularLabel: string; linkAs?: LinkComponent }>) {
+function MenuRow({ service, showIncluded, chooseLabel, popularLabel, linkAs }: Readonly<{ service: ShopService; showIncluded?: boolean; chooseLabel: string; popularLabel: string; linkAs?: LinkComponent }>) {
   const facts = [service.duration, service.capacity].filter(Boolean).join(" · ");
   return (
     <li
@@ -98,6 +100,13 @@ function MenuRow({ service, chooseLabel, popularLabel, linkAs }: Readonly<{ serv
         {service.popular && <> <Badge tone="accent" size="sm" className="align-text-bottom">{popularLabel}</Badge></>}
         {facts && <p className="m-0 mt-0.5 tabular-nums">{facts}</p>}
         {service.description && <p className="m-0 mt-1 line-clamp-2">{service.description}</p>}
+        {showIncluded && service.included && service.included.length > 0 && (
+          <ul className="m-0 mt-1.5 grid list-none gap-0.5 p-0">
+            {service.included.map((line) => (
+              <li key={line} className="flex items-baseline gap-1.5"><CheckGlyph aria-hidden className="h-3 w-3 shrink-0 translate-y-px text-fg-accent" />{line}</li>
+            ))}
+          </ul>
+        )}
       </div>
       <p className="m-0 shrink-0 whitespace-nowrap text-base font-bold leading-tight tabular-nums text-fg">
         {service.priceFrom && <span className="mr-1 text-xs font-medium text-fg-secondary">{service.priceFrom}</span>}
@@ -116,7 +125,7 @@ function MenuRow({ service, chooseLabel, popularLabel, linkAs }: Readonly<{ serv
   );
 }
 
-function Menu({ services, groupBy, columns, aside, chooseLabel, popularLabel, listLabel, linkAs }: Readonly<Required<Pick<ServicesSectionProps, "services" | "groupBy" | "columns" | "chooseLabel" | "popularLabel">> & Pick<ServicesSectionProps, "aside" | "listLabel" | "linkAs">>) {
+function Menu({ services, groupBy, columns, aside, chooseLabel, popularLabel, listLabel, linkAs, showIncluded }: Readonly<Required<Pick<ServicesSectionProps, "services" | "groupBy" | "columns" | "chooseLabel" | "popularLabel">> & Pick<ServicesSectionProps, "aside" | "listLabel" | "linkAs" | "showIncluded">>) {
   const groups = groupsOf(services, groupBy);
   const uid = React.useId();
   const list = (
@@ -126,7 +135,7 @@ function Menu({ services, groupBy, columns, aside, chooseLabel, popularLabel, li
           {g.name && <p className={GROUP_NOTE} id={`${uid}-grp-${i}`}>{g.name}</p>}
           <ul aria-label={g.name ? undefined : listLabel} aria-labelledby={g.name ? `${uid}-grp-${i}` : undefined} className="m-0 list-none rounded-xl border border-border-default bg-surface-1 p-0 shadow-raised">
             {g.items.map((s) => (
-              <MenuRow key={s.id} service={s} chooseLabel={chooseLabel} popularLabel={popularLabel} linkAs={linkAs} />
+              <MenuRow key={s.id} service={s} showIncluded={showIncluded} chooseLabel={chooseLabel} popularLabel={popularLabel} linkAs={linkAs} />
             ))}
           </ul>
         </div>
@@ -143,7 +152,7 @@ function Menu({ services, groupBy, columns, aside, chooseLabel, popularLabel, li
 }
 
 /** The services of a shop: the price board by default, or cards, index cards, a carousel. */
-export function ServicesSection({ variant = "menu", services, title, lead, groupBy = "category", columns = 1, aside, chooseLabel, popularLabel, listLabel, linkAs, className, ...props }: Readonly<ServicesSectionProps>) {
+export function ServicesSection({ variant = "menu", services, title, lead, groupBy = "category", columns = 1, aside, chooseLabel, popularLabel, listLabel, linkAs, showIncluded, className, ...props }: Readonly<ServicesSectionProps>) {
   const card = (s: ShopService, i: number, extra?: string) => (
     <ServiceCard
       key={s.id}
@@ -167,7 +176,7 @@ export function ServicesSection({ variant = "menu", services, title, lead, group
   );
   let body: React.ReactNode;
   if (variant === "menu") {
-    body = <Menu services={services} groupBy={groupBy} columns={columns} aside={aside} chooseLabel={chooseLabel} popularLabel={popularLabel} listLabel={listLabel} linkAs={linkAs} />;
+    body = <Menu services={services} groupBy={groupBy} columns={columns} aside={aside} chooseLabel={chooseLabel} popularLabel={popularLabel} listLabel={listLabel} linkAs={linkAs} showIncluded={showIncluded} />;
   } else if (variant === "carousel") {
     body = (
       <div role="group" aria-label={listLabel ?? (typeof title === "string" ? title : undefined)} tabIndex={0} className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring @min-[40rem]:mx-0 @min-[40rem]:px-0">

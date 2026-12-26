@@ -25,7 +25,7 @@
     "radius": "xs"
   },
   "variants": {
-    "hero": "banner",
+    "hero": "identity",
     "services": "menu",
     "booking": "strip",
     "gallery": "grid",

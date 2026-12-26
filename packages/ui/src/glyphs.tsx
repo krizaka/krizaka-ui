@@ -60,6 +60,11 @@ export const MapGlyph = (p: Readonly<GlyphProps>) => (
     <path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14" />
   </Glyph>
 );
+export const PhoneGlyph = (p: Readonly<GlyphProps>) => (
+  <Glyph {...p}>
+    <path d="M5 4h4l1.6 4.4-2.3 1.5a12 12 0 0 0 5.8 5.8l1.5-2.3L20 15v4a1.6 1.6 0 0 1-1.7 1.6A15.6 15.6 0 0 1 3.4 5.7 1.6 1.6 0 0 1 5 4Z" />
+  </Glyph>
+);
 export const CalendarGlyph = (p: Readonly<GlyphProps>) => (
   <Glyph {...p}>
     <rect x="3" y="5" width="18" height="16" rx="2" />

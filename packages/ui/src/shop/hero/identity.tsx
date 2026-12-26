@@ -8,6 +8,7 @@ import { Page } from "../../page/page";
 import { FactsCard } from "../facts-card";
 import type { ShopPhoto } from "../frame";
 import { Photo } from "../photo";
+import { StarGlyph } from "../star";
 import { initialsOf } from "./initials";
 
 /** One of the answers a client looks for first; without a `value` the row is not drawn. */
@@ -19,6 +20,8 @@ export type HeroAnswer = {
   value?: React.ReactNode;
   /** What completes it (`Saint-Henri, Griffintown`, a link to check a postal code). */
   details?: React.ReactNode;
+  /** The booking card beside the page says it too (`ShopFrame aside`): where the card is drawn, this row is not. */
+  onCard?: boolean;
 };
 
 export type IdentityHeroProps = Omit<React.ComponentProps<"header">, "title"> & {
@@ -42,7 +45,6 @@ export type IdentityHeroProps = Omit<React.ComponentProps<"header">, "title"> & 
 };
 
 const FOCUS = { center: "", top: "[&>img]:object-top", bottom: "[&>img]:object-bottom" } as const;
-const STAR = "M8 1.6l1.9 4.1 4.5.5-3.3 3 .9 4.4L8 11.4 4 13.6l.9-4.4-3.3-3 4.5-.5Z";
 // The band reaches the edges of a phone's screen; from 40 rem it is a card of the page.
 const BAND = "relative -mx-(--kz-gutter,0px) w-auto overflow-hidden @min-[40rem]:mx-0 @min-[40rem]:rounded-xl @min-[40rem]:border @min-[40rem]:border-border-default";
 
@@ -74,7 +76,7 @@ function Mark({ mark, initials }: Readonly<{ mark?: React.ReactNode; initials: s
 function Score({ value, label, href }: Readonly<NonNullable<IdentityHeroProps["score"]>>) {
   const words = (
     <>
-      <svg aria-hidden viewBox="0 0 16 16" className="h-3.5 w-3.5 fill-current text-fg-warning"><path d={STAR} /></svg>
+      <StarGlyph className="h-3.5 w-3.5 text-fg-warning" />
       <span><strong className="font-semibold tabular-nums text-fg">{value}</strong> · {label}</span>
     </>
   );
@@ -118,6 +120,7 @@ export function IdentityHero({ title, eyebrow, lead, facts, actions, cover, focu
             facts={told.map((answer) => ({
               id: answer.id,
               term: answer.term,
+              onCard: answer.onCard,
               details: (
                 <>
                   <strong className="block text-base font-bold tabular-nums text-fg">{answer.value}</strong>

@@ -2002,6 +2002,30 @@ svg[data-bird="beaver"]{--kzb-pivot:60px 56px;--kzb-head-a:kzb-beaver-head 10s e
 .kz-shop [data-shop-photo] { box-shadow: var(--kz-shop-photo-frame, none); }
 .kz-shop-section .kz-heading-title { letter-spacing: var(--kz-shop-title-tracking, inherit); }
 @media (min-width: 64rem) { .kz-shop-aside { position: sticky; top: var(--kz-anchor-offset, 96px); } }
+/* The booking card beside the page (`ShopFrame aside`, krizaka-internal#8245): from 64 rem the content column and a 22 rem card that stays in
+   view — sticky, never fixed, so it covers no title. The sections are cards on one calm rhythm, with no hairline. What the card
+   says (the hero's actions, the next free time) is not said twice; under 64 rem the card is not drawn and the phone bar is. */
+.kz-shop-beside { display: none; }
+.kz-shop[data-aside][data-density="airy"] { --kz-shop-gap: 36px; }
+.kz-shop[data-aside] .kz-shop-section::before { display: none; }
+.kz-shop[data-aside] .kz-shop-section[data-first] { padding-bottom: calc(var(--kz-shop-gap) / 2); }
+.kz-shop[data-aside] .kz-shop-section .kz-heading { margin-bottom: 14px; }
+.kz-shop[data-aside] .kz-shop-section .kz-heading-title { font-size: 1.3125rem; font-weight: var(--kz-shop-title-weight, 700); }
+.kz-shop[data-aside] .kz-shop-section .kz-heading-lead { font-size: 15px; line-height: 1.5; }
+.kz-shop[data-aside] [data-variant="sticky"] { display: block; }
+/* A control reached with the keyboard stops above the phone bar, never under it (WCAG 2.2 SC 2.4.11). */
+@media (max-width: 63.99rem) { html:has(.kz-shop [data-variant="sticky"]) { scroll-padding-bottom: 5.5rem; } }
+@media (min-width: 64rem) {
+  .kz-shop[data-aside] {
+    display: grid; grid-template-columns: minmax(0, 1fr) 22rem; column-gap: 3.5rem; align-items: start;
+    padding: 2rem max(var(--kz-shop-g), calc((100% - var(--kz-page-max, 72rem)) / 2)) 4rem;
+  }
+  .kz-shop[data-aside][data-density="airy"] { --kz-shop-gap: 48px; }
+  .kz-shop[data-aside] > .kz-shop-main .kz-frame { --kz-gutter: 0px; }
+  .kz-shop[data-aside] > .kz-shop-beside { display: block; position: sticky; top: 24px; }
+  .kz-shop[data-aside] .kz-shop-section .kz-heading-title { font-size: 1.5rem; }
+  .kz-shop[data-aside] :is([data-hero-actions], [data-on-card], [data-narrow], [data-variant="sticky"]) { display: none; }
+}
 
 /* The look presets' typography and photo treatment (@krizaka/tokens `shop-presets.css`, krizaka-ui#745): the title weight and the
    grain are the preset's (`--kz-shop-title-weight`, `--kz-shop-grain`); without a preset the page keeps its default. */

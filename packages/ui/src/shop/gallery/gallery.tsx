@@ -1,6 +1,6 @@
 // Server-safe (the wall and the grid are client islands imported through their own entries). The photos of a shop
 // (ADR-007 §3): `mosaic` (one 4:5 lead and four squares), `filmstrip` (3:4, a snap strip), `wall` (polaroids, notes and the
-// sign on a textured wall) and `grid` (today's media gallery). A photo appears once: the product's resolver hands each id at
+// sign on a textured wall), `grid` (today's media gallery) and `tiles` (a calm grid that follows the count, right with one photo). A photo appears once: the product's resolver hands each id at
 // most once, and a section that runs out shows fewer tiles — never a repeat.
 import { MediaGallery } from "@krizaka/ui/media-gallery";
 import { Wall, type WallItem } from "@krizaka/ui/wall";
@@ -12,7 +12,7 @@ import { ShopSection } from "../frame";
 import { SHOP_LIMITS } from "../limits";
 import { Photo } from "../photo";
 
-export type GalleryVariant = "mosaic" | "filmstrip" | "wall" | "grid";
+export type GalleryVariant = "mosaic" | "filmstrip" | "wall" | "grid" | "tiles";
 
 export type ShopGalleryPhoto = {
   id: string;
@@ -72,6 +72,29 @@ function Mosaic({ photos }: Readonly<{ photos: readonly ShopGalleryPhoto[] }>) {
   );
 }
 
+/** The grid follows the count: one photo is large, two stand side by side, more start with a large one on a phone when none is left alone. */
+function Tiles({ photos }: Readonly<{ photos: readonly ShopGalleryPhoto[] }>) {
+  const alone = photos.length === 1;
+  const pairs = photos.length === 2 || photos.length === 4;
+  return (
+    <ul className={cn("m-0 grid list-none grid-cols-2 gap-2 p-0 @min-[40rem]:gap-3", !pairs && "@min-[40rem]:grid-cols-3")}>
+      {photos.map((p, i) => {
+        const large = i === 0 && photos.length % 2 === 1;
+        return (
+          <li key={p.id} className={cn(large && "col-span-2", large && !alone && "@min-[40rem]:col-span-1")}>
+            <Photo
+              photo={p.photo}
+              ratio={large ? "3/2" : "1/1"}
+              sizes={large ? "(min-width: 40rem) 32rem, 100vw" : "(min-width: 40rem) 16rem, 50vw"}
+              className={alone ? "@min-[40rem]:aspect-video" : "@min-[40rem]:aspect-[4/3]"}
+            />
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 function Filmstrip({ photos, label }: Readonly<{ photos: readonly ShopGalleryPhoto[]; label: string }>) {
   return (
     <div role="group" aria-label={label} tabIndex={0} className="-mx-4 overflow-x-auto px-4 pb-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring @min-[40rem]:mx-0 @min-[40rem]:px-0">
@@ -102,11 +125,15 @@ function ShopWall({ photos, notes, sign, texture, label }: Readonly<{ photos: re
   return <Wall aria-label={label} items={items} texture={texture} itemWidth={220} max={SHOP_LIMITS.photos + 2} />;
 }
 
-/** The photos of a shop: a mosaic, a filmstrip, a wall or a grid. */
+/** The photos of a shop: a mosaic, a filmstrip, a wall, a grid or tiles. With no photo (and nothing else to hang on the wall) nothing is drawn. */
 export function GallerySection({ variant = "mosaic", photos, title, lead, label, notes = [], sign, texture = "plaster", className, ...props }: Readonly<GallerySectionProps>) {
   const shown = photos.slice(0, SHOP_LIMITS.photos);
+  if (shown.length === 0 && !(variant === "wall" && (sign || notes.length > 0))) {
+    return null;
+  }
   const bodies: Record<GalleryVariant, React.ReactNode> = {
     mosaic: <Mosaic photos={shown} />,
+    tiles: <Tiles photos={shown} />,
     filmstrip: <Filmstrip photos={shown} label={label} />,
     wall: <ShopWall photos={shown} notes={notes} sign={sign} texture={texture} label={label} />,
     grid: (

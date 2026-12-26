@@ -42,6 +42,8 @@ export const servicesSection = defineSection({
     columns: oneOf(1, 2),
     /** `menu` only: the shop's hours, team and address beside the list (the host draws them from its own data). */
     aside: z.enum(["hours", "none"]),
+    /** `menu` only: each service says what is included. */
+    included: z.optional(z.boolean()),
   }),
   settingsDefault: { source: "all", groupBy: "category", columns: 1, aside: "hours" },
   blocks: { service: z.object({ serviceId: ref }) },
@@ -53,7 +55,7 @@ export const servicesSection = defineSection({
 
 export const bookingSection = defineSection({
   type: "booking",
-  variants: ["strip", "panel", "closing", "sticky"],
+  variants: ["strip", "panel", "closing", "sticky", "next"],
   settings: z.object({
     /** A service the times are for; absent, the next free times of any service. */
     serviceId: z.optional(ref),
@@ -65,7 +67,7 @@ export const bookingSection = defineSection({
 
 export const gallerySection = defineSection({
   type: "gallery",
-  variants: ["mosaic", "filmstrip", "wall", "grid"],
+  variants: ["mosaic", "filmstrip", "wall", "grid", "tiles"],
   settings: z.object({
     source,
     /** `wall` only. */
@@ -93,7 +95,7 @@ export const videoSection = defineSection({
 
 export const reviewsSection = defineSection({
   type: "reviews",
-  variants: ["summary-cards", "quote", "strip"],
+  variants: ["summary-cards", "quote", "strip", "cards"],
   settings: z.object({ rule: z.enum(["best", "latest"]), count: oneOf(1, 2, 3) }),
   settingsDefault: { rule: "best", count: 2 },
 });
@@ -126,7 +128,7 @@ export const visitSection = defineSection({
 
 export const storySection = defineSection({
   type: "story",
-  variants: ["quote", "owner"],
+  variants: ["quote", "owner", "card"],
   settings: z.object({ body: localizedText }),
   settingsDefault: { body: {} },
 });

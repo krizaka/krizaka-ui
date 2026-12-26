@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { savedPetsJournal, savedSalon } from "../test/shop-pages";
 import { SECTION_DEFINITIONS, SECTION_TYPES, sectionDefinition } from "./catalogue";
 import { SHOP_LIMITS } from "./limits";
 import { createMigrator, migrateShopPage, SHOP_MIGRATIONS } from "./migrate";
@@ -7,7 +8,7 @@ import { parseShopPage, type ShopPage } from "./schema";
 import { shopStarters } from "./starters";
 
 const clone = <T,>(v: T): T => structuredClone(v);
-const base = (): ShopPage => clone(shopStarters.salonCompact);
+const base = (): ShopPage => clone(savedSalon);
 const pathsOf = (input: unknown) => {
   const r = parseShopPage(input);
   return r.ok ? [] : r.issues.map((i) => i.path);
@@ -19,8 +20,30 @@ describe("the shop page document", () => {
     expect(r.ok ? [] : r.issues).toEqual([]);
   });
 
-  it.each(Object.entries(shopStarters))("%s says its services second (krizaka-internal#7387)", (_name, doc) => {
+  it.each(Object.entries(shopStarters))("%s starts with the identity hero, then the services (krizaka-internal#8243)", (_name, doc) => {
     expect(doc.sections.slice(0, 2).map((s) => s.type)).toEqual(["hero", "services"]);
+    expect(doc.sections[0]!.variant).toBe("identity");
+  });
+
+  it("offers one base page in three orders, by how the trade meets its client", () => {
+    const orders = Object.fromEntries(Object.entries(shopStarters).map(([id, doc]) => [id, doc.sections.map((s) => s.type).join(" ")]));
+    expect(orders).toEqual({
+      baseAtHome: "hero services visit policies story gallery reviews booking booking",
+      baseStudio: "hero services gallery reviews team visit policies booking booking",
+      baseAdvice: "hero services policies story reviews booking booking",
+    });
+  });
+
+  it("baseAdvice has no place to show: no visit, no gallery", () => {
+    const types = shopStarters.baseAdvice.sections.map((s) => s.type);
+    expect(types).not.toContain("visit");
+    expect(types).not.toContain("gallery");
+  });
+
+  it("a page saved from petsJournal parses without a change", () => {
+    const saved = JSON.stringify(savedPetsJournal);
+    const r = parseShopPage(JSON.parse(saved));
+    expect(r.ok ? JSON.stringify(r.page) : r.issues).toBe(saved);
   });
 
   it("knows the 13 section types of the ADR, each with a default variant first", () => {
@@ -130,9 +153,9 @@ describe("the shop page document", () => {
 
 describe("the migrations of the document", () => {
   it("returns a current document as it is", () => {
-    const r = migrateShopPage(shopStarters.petsRoute);
+    const r = migrateShopPage(shopStarters.baseAtHome);
     expect(r.ok && r.from).toBe(1);
-    expect(r.ok && r.doc).toEqual(shopStarters.petsRoute);
+    expect(r.ok && r.doc).toEqual(shopStarters.baseAtHome);
   });
 
   it("refuses a newer schema, no schema and a non-object", () => {

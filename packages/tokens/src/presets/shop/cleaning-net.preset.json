@@ -24,7 +24,7 @@
     "radius": "xs"
   },
   "variants": {
-    "hero": "poster",
+    "hero": "identity",
     "services": "menu",
     "booking": "strip",
     "reviews": "strip",

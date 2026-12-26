@@ -4,12 +4,13 @@ import { SECTION_DEFINITIONS } from "../shop/catalogue";
 import { SHOP_LIMITS } from "../shop/limits";
 import { parseShopPage, type ShopPage } from "../shop/schema";
 import { shopStarters } from "../shop/starters";
+import { savedSalon } from "../test/shop-pages";
 import { applyCommand, type Command } from "./commands";
 import { diffPages } from "./diff";
 import { canRedo, canUndo, createHistory, HISTORY_LIMIT, redo, run, undo } from "./history";
 import { newKey } from "./keys";
 
-const start = (): ShopPage => structuredClone(shopStarters.salonCompact);
+const start = (): ShopPage => structuredClone(savedSalon);
 const keys = (p: ShopPage) => p.sections.map((s) => s.key);
 
 describe("the composer's commands", () => {
@@ -26,6 +27,17 @@ describe("the composer's commands", () => {
     const page = start();
     expect(applyCommand(page, { type: "patchSettings", key: "s_services", patch: { source: "all", columns: 1 } })).toBe(page);
     expect(applyCommand(page, { type: "patchSettings", key: "s_services", patch: { columns: 2 } })).not.toBe(page);
+  });
+
+  it("starts from another order: its sections and drawing, the owner's words, items and choices kept (krizaka-internal#8243)", () => {
+    const page = start();
+    const own: ShopPage = { ...page, accent: "krizaka", sections: page.sections.map((s) => (s.type === "gallery" ? { ...s, text: { title: { fr: "Nos photos" } }, settings: { ...s.settings, source: "pick" }, blocks: [{ key: "b_1", type: "photo", settings: { mediaId: "m1" } }] } : s)) };
+    const next = applyCommand(own, { type: "startFrom", starter: shopStarters.baseStudio });
+    expect(next.sections.map((s) => [s.key, s.type, s.variant])).toEqual(shopStarters.baseStudio.sections.map((s) => [s.key, s.type, s.variant]));
+    expect(next.sections.find((s) => s.type === "gallery")).toMatchObject({ variant: "tiles", text: { title: { fr: "Nos photos" } }, settings: { source: "pick" }, blocks: [{ key: "b_1" }] });
+    expect([next.preset.id, next.density, next.accent]).toEqual(["salon-vitrine", "airy", undefined]);
+    expect(parseShopPage(next).ok).toBe(true);
+    expect(own.sections[0]!.variant).toBe("poster");
   });
 
   it("keeps the hero first: nothing moves above it, a second hero is refused, a new hero goes first", () => {
@@ -135,7 +147,7 @@ describe("history", () => {
         return state / 4294967296;
       };
       const pick = <T,>(xs: readonly T[]): T => xs[Math.floor(rnd() * xs.length)]!;
-      let h = createHistory(structuredClone(shopStarters[pick(Object.keys(shopStarters) as (keyof typeof shopStarters)[])]));
+      let h = createHistory(structuredClone(pick([savedSalon, ...Object.values(shopStarters)]) as ShopPage));
       const initial = structuredClone(h.present);
       for (let step = 0; step < 60; step++) {
         const page = h.present;

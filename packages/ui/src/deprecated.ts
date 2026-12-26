@@ -37,3 +37,16 @@ export function withoutIgnoredProps<T extends object>(props: T, keys: readonly s
 export function resetDeprecationWarnings(): void {
   warned.clear();
 }
+
+/**
+ * The five former starters of a shop page (krizaka-internal#8243), each with the base page of its trade: the old id still
+ * reads one, for one minor, then leaves in the next major.
+ */
+export const DEPRECATED_SHOP_STARTERS = {
+  salonCompact: "baseStudio",
+  salonEditorial: "baseStudio",
+  salonGallery: "baseStudio",
+  petsRoute: "baseAtHome",
+  petsJournal: "baseAtHome",
+} as const;
+export type DeprecatedShopStarterId = keyof typeof DEPRECATED_SHOP_STARTERS;

@@ -38,13 +38,29 @@ export type ShopFrameProps = React.HTMLAttributes<HTMLDivElement> & {
    * @see @krizaka/tokens `shopPresets`
    */
   motion?: "still" | "soft" | "paper" | "lively";
+  /**
+   * What stays in view beside the page from 64 rem (a `BookingCard`): the page is then the content column and a 22 rem one, and the hero's
+   * own actions, which the card repeats, are not drawn. Under 64 rem it is not drawn: the phone bar (`BookingSection` `sticky`) books.
+   */
+  aside?: React.ReactNode;
 };
 
 const PAPERS = { plain: undefined, seyes: "ruled", kraft: "kraft", washi: "washi" } as const;
 
 /** The page: sets the look preset, the accent, the paper and the density the sections below read. */
-export function ShopFrame({ preset, density = "compact", accent, paper = "plain", motion, className, ...props }: Readonly<ShopFrameProps>) {
-  return <div data-shop-preset={preset} data-shop-accent={accent} data-paper={PAPERS[paper]} data-density={density} data-shop-motion={motion} className={cn("kz-shop", className)} {...props} />;
+export function ShopFrame({ preset, density = "compact", accent, paper = "plain", motion, aside, className, children, ...props }: Readonly<ShopFrameProps>) {
+  return (
+    <div data-shop-preset={preset} data-shop-accent={accent} data-paper={PAPERS[paper]} data-density={density} data-shop-motion={motion} data-aside={aside ? "" : undefined} className={cn("kz-shop", className)} {...props}>
+      {aside ? (
+        <>
+          <div className="kz-shop-main">{children}</div>
+          <div className="kz-shop-beside">{aside}</div>
+        </>
+      ) : (
+        children
+      )}
+    </div>
+  );
 }
 
 export type ShopSectionProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> & {

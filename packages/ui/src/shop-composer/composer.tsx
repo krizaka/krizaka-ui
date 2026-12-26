@@ -14,6 +14,7 @@ import { cn } from "../cn";
 import { SECTION_DEFINITIONS, type SectionType } from "../shop/catalogue";
 import { postToPreview } from "../shop/preview";
 import { parseShopPage, type ShopPage } from "../shop/schema";
+import { type BaseStarterId, SHOP_STARTER_IDS, shopStarters } from "../shop/starters";
 import { type Command } from "./commands";
 import { type DiffEntry, diffPages } from "./diff";
 import { canRedo, canUndo, createHistory, type History, redo, run, undo } from "./history";
@@ -104,6 +105,7 @@ export function ShopComposer({ value, resetKey, onChange, onPublish, onDiscard, 
   const [live, setLive] = React.useState("");
   const [status, setStatus] = React.useState<"idle" | "saving" | "saved" | "error">("idle");
   const [adding, setAdding] = React.useState(false);
+  const [starting, setStarting] = React.useState(false);
   const [publishing, setPublishing] = React.useState(false);
   const [device, setDevice] = React.useState<"phone" | "desktop">("desktop");
   const [previewOpen, setPreviewOpen] = React.useState(false);
@@ -185,6 +187,14 @@ export function ShopComposer({ value, resetKey, onChange, onPublish, onDiscard, 
     announce(fill(m.announceAdded, { name: m.sectionNames[type], n: at + 1 }));
   };
 
+  const startFrom = (id: BaseStarterId) => {
+    exec({ type: "startFrom", starter: shopStarters[id] });
+    setStarting(false);
+    setInvalid(new Set());
+    setSelected(shopStarters[id].sections[0]!.key);
+    announce(fill(m.startFrom!.announce, { name: m.startFrom!.pages[id].name }));
+  };
+
   // Undo and redo hand the form a document it did not write: what it said was invalid is no longer true.
   const step_ = (direction: "undo" | "redo") => {
     dispatch({ type: direction });
@@ -244,6 +254,7 @@ export function ShopComposer({ value, resetKey, onChange, onPublish, onDiscard, 
 
       <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[18rem_minmax(0,1fr)_24rem]">
         <aside aria-label={m.sections} className={cn("flex min-h-0 flex-col gap-4 overflow-y-auto", step === "section" && "hidden lg:flex")}>
+          {m.startFrom && <Button variant="secondary" size="sm" className="self-start" onClick={() => setStarting(true)}>{m.startFrom.action}</Button>}
           <Outline sections={page.sections} selected={selected} onSelect={select} run={exec} messages={m} announce={announce} onAdd={() => setAdding(true)} focusRequest={focusRequest} />
           <details className="rounded-lg border border-border-default p-3" open>
             <summary className="min-h-9 cursor-pointer text-sm font-semibold text-fg">{m.look}</summary>
@@ -337,6 +348,27 @@ export function ShopComposer({ value, resetKey, onChange, onPublish, onDiscard, 
           </Dialog.Body>
         </Dialog.Content>
       </Dialog.Root>
+
+      {m.startFrom && <Dialog.Root open={starting} onOpenChange={setStarting}>
+        <Dialog.Content closeLabel={m.cancel}>
+          <Dialog.Header>
+            <Dialog.Title>{m.startFrom.action}</Dialog.Title>
+            <Dialog.Description>{m.startFrom.what}</Dialog.Description>
+          </Dialog.Header>
+          <Dialog.Body>
+            <ul className="m-0 grid list-none gap-2 p-0">
+              {SHOP_STARTER_IDS.map((id) => (
+                <li key={id}>
+                  <Button variant="secondary" className="h-auto w-full flex-col items-start gap-0.5 whitespace-normal py-2 text-start" onClick={() => startFrom(id)}>
+                    {m.startFrom!.pages[id].name}
+                    <span className="text-xs font-normal text-fg-secondary">{m.startFrom!.pages[id].description}</span>
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          </Dialog.Body>
+        </Dialog.Content>
+      </Dialog.Root>}
 
       <Dialog.Root open={publishing} onOpenChange={setPublishing}>
         <Dialog.Content closeLabel={m.cancel}>

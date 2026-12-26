@@ -1,0 +1,6 @@
+---
+"@krizaka/ui": minor
+"@krizaka/tokens": minor
+---
+
+One base page for a shop, in three orders by how the trade meets its client: `shopStarters.baseAtHome`, `baseStudio` and `baseAdvice` replace the five former starters. The five ids still read (`shopStarters.petsRoute`), each as the base page of its trade; they are deprecated and leave in the next major. **A product that draws a starter for a shop that never saved a page draws the base page from this version; a saved document draws as saved**, and every variant stays in the catalogue. The booking action stays at hand: `ShopFrame` takes an `aside`, a `BookingCard` that stays in view beside the page from 64 rem; under it the phone bar slides out of the screen while the hero's own action is in view, with no transition under reduced motion, and a control reached with the keyboard never stops under it. New variants for a page of cards: gallery `tiles`, reviews `cards`, story `card`, booking `next`; `ServicesSection` takes `showIncluded` (the setting `included` of a services section), `VisitSection` a `lead`, and `HoursSection` draws the week on a phone. A gallery with no photo draws nothing. The composer offers « Start from » when its messages hold `startFrom`. The trade presets start a hero as `identity`.

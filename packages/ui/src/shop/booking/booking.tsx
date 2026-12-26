@@ -1,5 +1,5 @@
 // Server-safe (the phone bar is a client island imported through its own entry). The way to book (ADR-007 §3): `strip` —
-// the next free times, one tap each, in one line; `panel` — the closing call in a box; `closing` — the closing call of a look (the shop's photo or mark, the next free time, Book); `sticky` — the phone bar, held at the bottom
+// the next free times, one tap each, in one line; `panel` — the closing call in a box; `next` — the closing call that leads with the next free time, in the hue of the page; `closing` — the closing call of a look (the shop's photo or mark, the next free time, Book); `sticky` — the phone bar, held at the bottom
 // edge and never over content. The times are resolved by the product: the section draws them, it never fetches.
 import { buttonVariants } from "@krizaka/ui/button";
 import { CtaPanel } from "@krizaka/ui/cta-panel";
@@ -12,7 +12,7 @@ import { Page } from "../../page/page";
 import { type ShopPhoto, ShopSection, type ShopSectionProps } from "../frame";
 import { Photo } from "../photo";
 
-export type BookingVariant = "strip" | "panel" | "closing" | "sticky";
+export type BookingVariant = "strip" | "panel" | "closing" | "sticky" | "next";
 
 /** `closing`: the second action beside « Book » (`Call`, `Directions`): the host chooses it from the shop's settings. */
 export type BookingSecondary = { label: string; href: string };
@@ -38,7 +38,7 @@ export type BookingSectionProps = Omit<React.ComponentProps<"section">, "title">
   href: string;
   /** The words of that link / button. */
   actionLabel: string;
-  /** `panel`: the invitation (`Ready when you are`), and why. */
+  /** `panel` and `next`: the invitation (`Ready when you are`, `Next free time: Monday 9:30`), and why. */
   title?: React.ReactNode;
   body?: React.ReactNode;
   /** `closing`: the shop's photo, one the page does not already show (the host plans it). Wins over `mark`. */
@@ -169,6 +169,19 @@ export function BookingSection({ variant = "strip", times = [], label, emptyLabe
   }
   if (variant === "closing") {
     return <ClosingCall title={title ?? label} body={body} photo={photo} mark={mark} nextTime={nextTime} nextTimeLabel={nextTimeLabel} secondary={secondary} href={href} actionLabel={actionLabel} linkAs={linkAs} className={className} {...props} />;
+  }
+  if (variant === "next") {
+    return (
+      <ShopSection aria-label={label} data-variant="next" className={className} {...props}>
+        <div className="grid gap-3.5 rounded-xl border border-border-strong bg-accent-soft px-4 py-4.5 shadow-raised">
+          <div>
+            <h2 className="m-0 font-display text-[1.1875rem] font-bold leading-tight tracking-tight tabular-nums text-fg">{title ?? label}</h2>
+            {body && <p className="m-0 text-[15px] leading-normal text-fg-secondary">{body}</p>}
+          </div>
+          {action("lg")}
+        </div>
+      </ShopSection>
+    );
   }
   if (variant === "panel") {
     return (

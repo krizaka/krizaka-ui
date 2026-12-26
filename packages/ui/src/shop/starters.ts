@@ -1,88 +1,87 @@
-// The starter documents (ADR-007 §4, §8): the five compositions of the ADR as data — a section list and a preset. A
-// product's template becomes one of these; the composer's « Start from » lists them. They hold no price, no text of a
-// shop and no photo: references and rules only. The services always come second: what is sold is read before a map, a wall
-// or a gallery. A published page is its owner's document: changing a starter never changes it.
+// The starter documents (ADR-007 §4, §8; krizaka-internal#8243): one base page, made of the same blocks, in three orders by how the
+// trade meets its client. They hold no price, no text of a shop and no photo: references and rules only. A section with nothing to
+// show is not drawn, so each order is right with 0, 1 or 12 photos. A published page is its owner's document: changing a starter
+// never changes it, and every variant the former five used (`poster`, `split`, `tv`, `wall`, `filmstrip`…) stays in the catalogue.
+import { DEPRECATED_SHOP_STARTERS, type DeprecatedShopStarterId } from "../deprecated";
 import type { SectionOf, ShopPage } from "./schema";
 
-const s = (key: string) => key;
-const doc = (preset: string, density: "compact" | "airy", sections: ShopPage["sections"]): ShopPage => ({
-  schema: 1,
-  preset: { id: preset, version: 1 },
-  density,
-  sections,
-});
-const hero = (variant: "poster" | "split" | "banner" | "tv"): SectionOf<"hero"> => ({
-  key: s("s_hero"),
+const doc = (preset: string, sections: ShopPage["sections"]): ShopPage => ({ schema: 1, preset: { id: preset, version: 1 }, density: "airy", sections });
+
+const hero: SectionOf<"hero"> = {
+  key: "s_hero",
   type: "hero",
-  variant,
+  variant: "identity",
   settings: { focus: "center" },
   blocks: [
     { key: "b_open", type: "fact", settings: { kind: "open-now" } },
     { key: "b_area", type: "fact", settings: { kind: "area" } },
     { key: "b_score", type: "fact", settings: { kind: "score" } },
   ],
-});
-const menu = (columns: 1 | 2, aside: "hours" | "none"): SectionOf<"services"> => ({
-  key: s("s_services"),
+};
+const services = (extra: Partial<SectionOf<"services">["settings"]> = {}): SectionOf<"services"> => ({
+  key: "s_services",
   type: "services",
   variant: "menu",
-  settings: { source: "all", groupBy: "category", columns, aside },
+  settings: { source: "all", groupBy: "none", columns: 1, aside: "none", ...extra },
 });
-const booking = (variant: "strip" | "panel" | "sticky", key: string): SectionOf<"booking"> => ({ key, type: "booking", variant, settings: { count: 4 } });
-const gallery = (variant: "mosaic" | "filmstrip" | "wall" | "grid", key: string, extra: Partial<Pick<SectionOf<"gallery">, "settings" | "blocks">> = {}): SectionOf<"gallery"> => ({
-  key,
-  type: "gallery",
-  variant,
-  settings: { source: "all", texture: "plaster" },
-  ...extra,
-});
+const steps: SectionOf<"policies"> = { key: "s_steps", type: "policies", variant: "steps", settings: { show: ["cancellation", "prices", "booking-window"] } };
+const owner: SectionOf<"story"> = { key: "s_story", type: "story", variant: "card", settings: { body: {} } };
+const photos: SectionOf<"gallery"> = { key: "s_photos", type: "gallery", variant: "tiles", settings: { source: "all", texture: "plaster" } };
+const reviews: SectionOf<"reviews"> = { key: "s_reviews", type: "reviews", variant: "cards", settings: { rule: "best", count: 2 } };
+const booking = (variant: "next" | "sticky", key: string): SectionOf<"booking"> => ({ key, type: "booking", variant, settings: { count: 4 } });
+const last = [booking("next", "s_book"), booking("sticky", "s_sticky")] as const;
 
-/** The salon, compact: the poster, the price board beside the hours, the next free times, a filmstrip, the reviews. */
-export const salonCompact = doc("salon-vitrine", "compact", [
-  hero("poster"),
-  menu(1, "hours"),
-  booking("strip", "s_times"),
-  gallery("filmstrip", "s_photos"),
-  { key: "s_reviews", type: "reviews", variant: "summary-cards", settings: { rule: "best", count: 2 } },
-  booking("panel", "s_book"),
-]);
-
-/** The salon, editorial: a split hero, the two-column menu, the quote, the mosaic, the visit. */
-export const salonEditorial = doc("salon-atelier", "airy", [
-  hero("split"),
-  menu(2, "none"),
-  { key: "s_story", type: "story", variant: "quote", settings: { body: {} } },
-  gallery("mosaic", "s_photos"),
-  { key: "s_visit", type: "visit", variant: "split", settings: { showPhone: true } },
-  booking("panel", "s_book"),
-]);
-
-/** The salon, gallery first: the sign and the old TV, the menu, the mosaic, the wall. */
-export const salonGallery = doc("salon-atelier", "compact", [
-  hero("tv"),
-  menu(1, "hours"),
-  gallery("mosaic", "s_photos"),
-  gallery("wall", "s_wall", { blocks: [{ key: "b_note", type: "note", settings: { text: "Merci Jade !", signature: "Nadia" } }] }),
-  booking("sticky", "s_sticky"),
-]);
-
-/** The dog walker, route: the poster, the menu, the areas, the next free times, a filmstrip. */
-export const petsRoute = doc("pets-canal", "compact", [
-  hero("poster"),
-  menu(1, "none"),
+/** The shop comes to the client (pets, cleaning): the areas served, how it goes and who comes, before the photos. */
+export const baseAtHome = doc("pets-canal", [
+  hero,
+  services(),
   { key: "s_visit", type: "visit", variant: "map", settings: { showPhone: false } },
-  booking("strip", "s_times"),
-  gallery("filmstrip", "s_photos"),
+  steps,
+  owner,
+  photos,
+  reviews,
+  ...last,
 ]);
 
-/** The dog walker, journal: a hero on paper, the menu, the notebook wall, the TV with notes. */
-export const petsJournal = doc("pets-carnet", "airy", [
-  hero("split"),
-  menu(1, "none"),
-  gallery("wall", "s_wall", { settings: { source: "all", texture: "ridge" } }),
-  { key: "s_tv", type: "video", variant: "tv", settings: { cabinet: "portable" } },
-  booking("panel", "s_book"),
+/** The client comes to the shop (salon, workshop, coaching): the place's photos and people, then where and when. */
+export const baseStudio = doc("salon-vitrine", [
+  hero,
+  services(),
+  photos,
+  reviews,
+  { key: "s_team", type: "team", variant: "cards", settings: { source: "all" } },
+  { key: "s_visit", type: "visit", variant: "split", settings: { showPhone: true } },
+  steps,
+  ...last,
 ]);
 
-export const shopStarters = { salonCompact, salonEditorial, salonGallery, petsRoute, petsJournal } as const;
-export type ShopStarterId = keyof typeof shopStarters;
+/** No place to come to (consulting): what each service includes, how it goes, who you work with. No map, no gallery. */
+export const baseAdvice: ShopPage = { ...doc("consulting-bureau", [hero, services({ included: true }), steps, owner, reviews, ...last]), accent: "krizaka" };
+
+const base = { baseAtHome, baseStudio, baseAdvice } as const;
+
+/** The former starters, by id: the same key still reads a page, the base one of its trade. */
+type FormerStarters = {
+  /** @deprecated Use `baseStudio`; removed in the next major. */
+  readonly salonCompact: ShopPage;
+  /** @deprecated Use `baseStudio`; removed in the next major. */
+  readonly salonEditorial: ShopPage;
+  /** @deprecated Use `baseStudio`; removed in the next major. */
+  readonly salonGallery: ShopPage;
+  /** @deprecated Use `baseAtHome`; removed in the next major. */
+  readonly petsRoute: ShopPage;
+  /** @deprecated Use `baseAtHome`; removed in the next major. */
+  readonly petsJournal: ShopPage;
+};
+
+/** The three base pages by id. The five former ids still read (`shopStarters.petsRoute`), and are not listed (`Object.keys`), as a defined property is not enumerable: « Start from » offers three. */
+export const shopStarters: typeof base & FormerStarters = Object.defineProperties(
+  { ...base },
+  Object.fromEntries(Object.entries(DEPRECATED_SHOP_STARTERS).map(([id, now]) => [id, { value: base[now] }])),
+) as typeof base & FormerStarters;
+
+export type BaseStarterId = keyof typeof base;
+/** A starter's id; the five former ones are deprecated. */
+export type ShopStarterId = BaseStarterId | DeprecatedShopStarterId;
+/** The ids to offer, in order. */
+export const SHOP_STARTER_IDS = Object.keys(base) as readonly BaseStarterId[];
