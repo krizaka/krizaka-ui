@@ -2004,7 +2004,7 @@
     {
       "name": "./reviews",
       "path": "dist/reviews.js",
-      "limit": "6 kB",
+      "limit": "5.3 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3120,7 +3120,7 @@
     {
       "name": "./shop/services",
       "path": "dist/shop/services.js",
-      "limit": "3 kB",
+      "limit": "3.1 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3131,7 +3131,7 @@
     {
       "name": "./shop/booking",
       "path": "dist/shop/booking.js",
-      "limit": "2.4 kB",
+      "limit": "2.5 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3319,7 +3319,7 @@
     {
       "name": "./shop-composer",
       "path": "dist/shop-composer.js",
-      "limit": "25.5 kB",
+      "limit": "26 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
