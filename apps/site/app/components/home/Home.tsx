@@ -2,7 +2,6 @@ import { footerFor } from "@krizaka/org";
 import { Button } from "@krizaka/ui/button";
 import { CodeBlock, CodeTabs } from "@krizaka/ui/code-block";
 import { DescriptionList } from "@krizaka/ui/description-list";
-import { List } from "@krizaka/ui/list";
 import { Section } from "@krizaka/ui/page";
 import { PageHero } from "@krizaka/ui/page-hero";
 import Link from "next/link";
@@ -17,6 +16,7 @@ import { exampleSource, getRegistryItem } from "@/lib/ui-registry";
 import { GET_STARTED_PATH, localePath } from "@/lib/urls";
 
 import { SHOWN_EXAMPLES } from "./examples";
+import { Sentences } from "./Sentences";
 import { Showcase, type ShownExample } from "./Showcase";
 
 type Words = ReturnType<typeof getDictionary>["home"];
@@ -53,9 +53,6 @@ function State({ sentences, className = "" }: Readonly<{ sentences: readonly str
     </p>
   );
 }
-
-/** Whole sentences between hairlines. */
-const Sentences = ({ rows, label }: Readonly<{ rows: readonly string[]; label: string }>) => <List variant="plain" aria-label={label} items={rows} getId={(row) => row} row={(title) => ({ title })} />;
 
 /** The home of ui.krizaka.com: the boards `accueil-*`, section for section and word for word (krizaka-internal#8113). */
 export function Home({ locale }: Readonly<{ locale: Locale }>) {
