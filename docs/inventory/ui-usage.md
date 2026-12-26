@@ -190,10 +190,10 @@ an entry with itself over time, not with its budget).
 | `shop/bulletin` | Commerce | — | Ak 1 | — | 1 | 0.7 / 1.5 | 9 | 3 | 2026-12-26 | **keep** | 1 live importer file(s) |
 | `shop/demo` | Commerce | — | — | — | 2 | 3.2 / 3.3 | 9 | 3 | 2026-12-26 | **keep** | built on by shop, shop-composer |
 | `shop/faq` | Commerce | — | Ak 1 | — | 1 | 0.9 / 1.5 | 9 | 3 | 2026-12-26 | **keep** | 1 live importer file(s) |
-| `shop/gallery` | Commerce | — | Ak 1 | — | 1 | 1.6 / 2.5 | 9 | 3 | 2026-12-26 | **keep** | 1 live importer file(s) |
+| `shop/gallery` | Commerce | — | Ak 1 | — | 1 | 1.6 / 2.3 | 9 | 3 | 2026-12-26 | **keep** | 1 live importer file(s) |
 | `shop/hero` | Commerce | — | Ak 1 | — | 1 | 3.0 / 3.2 | 9 | 3 | 2026-12-26 | **keep** | 1 live importer file(s) |
 | `shop/look` | Commerce | — | — | — | 1 | 1.0 / 2.6 | 9 | 3 | 2026-12-26 | **keep** | built on by shop-composer |
-| `shop/map-gate` | Commerce | — | — | — | 1 | 1.7 / 3.3 | 9 | 3 | 2026-12-26 | **keep** | built on by shop-composer |
+| `shop/map-gate` | Commerce | — | — | — | 1 | 1.7 / 3.5 | 9 | 3 | 2026-12-26 | **keep** | built on by shop-composer |
 | `shop/policies` | Commerce | — | Ak 1 | — | 1 | 0.9 / 1.6 | 9 | 3 | 2026-12-26 | **keep** | 1 live importer file(s) |
 | `shop/reviews` | Commerce | — | Ak 1 | — | 1 | 1.0 / 1.5 | 9 | 3 | 2026-12-26 | **keep** | 1 live importer file(s) |
 | `shop/services` | Commerce | — | Ak 1 | — | 1 | 2.6 / 3.1 | 9 | 3 | 2026-12-26 | **keep** | 1 live importer file(s) |

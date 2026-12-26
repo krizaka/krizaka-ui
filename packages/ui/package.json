@@ -3146,7 +3146,7 @@
     {
       "name": "./shop/gallery",
       "path": "dist/shop/gallery.js",
-      "limit": "2.5 kB",
+      "limit": "2.3 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3293,7 +3293,7 @@
     {
       "name": "./shop/map-gate",
       "path": "dist/shop/map-gate.js",
-      "limit": "3.3 kB",
+      "limit": "3.5 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
