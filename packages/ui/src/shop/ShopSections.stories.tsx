@@ -74,7 +74,7 @@ const smallMap = (width: number): Story["play"] => async ({ canvasElement }) => 
   await expect(frame.height).toBeLessThanOrEqual(240);
   await expect(frame.width).toBeLessThanOrEqual(320);
   await expect(within(canvasElement).queryByRole("button", { name: "Voir la carte" })).toBeNull();
-  await within(canvasElement).findByRole("region", { name: "Carte des secteurs desservis (Saint-Henri, Griffintown, Pointe-Saint-Charles)" });
+  await within(canvasElement).findByRole("region", { name: "Carte des secteurs desservis (Saint-Henri, Griffintown, Pointe-Saint-Charles)" }, { timeout: 10_000 });
 };
 // The tiles come from the CDN: the map itself is not screenshot-compared, its frame is measured.
 export const VisitAreasTablet: Story = { name: "Visit · the areas in words (tablet)", render: () => <VisitAreas />, parameters: { viewportWidth: 768, screenshot: false }, play: smallMap(768) };

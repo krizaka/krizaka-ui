@@ -5,6 +5,7 @@
 import { Map as LiveMap, RadiusCircle, StaticMap, useMap } from "@krizaka/ui/map";
 import * as React from "react";
 
+import { cn } from "../../cn";
 import { project } from "../../map/geo";
 import { boundsOf, outlineOf, type ServedArea, viewOf } from "./area-view";
 import type { MapGateProps } from "./map-gate";
@@ -13,6 +14,9 @@ const W = 320;
 const H = 200;
 /** MapLibre counts its zooms in 512 px tiles. */
 const ENGINE_TILE = 1;
+
+/** An area's name, at its centre: a long one goes to the line. Decorative: the map's own name lists the areas. */
+const NAME = "pointer-events-none max-w-20 text-center text-[11px] font-bold leading-tight text-fg [text-shadow:0_0_3px_var(--kz-surface-0),0_0_3px_var(--kz-surface-0)]";
 
 /** The areas drawn without an engine: what shows while the map loads, and for good without WebGL or offline. */
 function AreasStill({ areas }: Readonly<{ areas: readonly ServedArea[] }>) {
@@ -23,26 +27,28 @@ function AreasStill({ areas }: Readonly<{ areas: readonly ServedArea[] }>) {
     return [x - cx + W / 2, y - cy + H / 2] as const;
   };
   return (
-    <svg aria-hidden viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full bg-surface-2">
-      {areas.map((area) => (
-        <path key={area.name} d={`M${outlineOf(area).map((p) => at(p).map((n) => n.toFixed(1)).join(" ")).join("L")}Z`} className="fill-accent stroke-accent" fillOpacity={0.16} strokeWidth={1.5} />
-      ))}
+    <div aria-hidden className="absolute inset-0 bg-surface-2">
+      <svg viewBox={`0 0 ${W} ${H}`} className="h-full w-full">
+        {areas.map((area) => (
+          <path key={area.name} d={`M${outlineOf(area).map((p) => at(p).map((n) => n.toFixed(1)).join(" ")).join("L")}Z`} className="fill-accent stroke-accent" fillOpacity={0.16} strokeWidth={1.5} />
+        ))}
+      </svg>
       {areas.map((area) => {
         const [x, y] = at(area.center);
-        return <text key={area.name} x={x} y={y} textAnchor="middle" dominantBaseline="middle" className="fill-fg stroke-surface-2 text-[11px] font-bold" strokeWidth={3} strokeLinejoin="round" paintOrder="stroke">{area.name}</text>;
+        return <span key={area.name} className={cn(NAME, "absolute -translate-1/2")} style={{ left: `${(100 * x) / W}%`, top: `${(100 * y) / H}%` }}>{area.name}</span>;
       })}
-    </svg>
+    </div>
   );
 }
 
-/** The name of an area, written at its centre. Decorative: the map's own name lists the areas. */
+/** The same name, held by the engine at its place on the map. */
 function AreaName({ name, center: [lng, lat] }: Readonly<ServedArea>) {
   const { map, lib } = useMap();
   React.useEffect(() => {
     if (!map || !lib) return;
     const el = document.createElement("span");
     el.textContent = name;
-    el.className = "pointer-events-none text-[11px] font-bold text-fg [text-shadow:0_0_3px_var(--kz-surface-0),0_0_3px_var(--kz-surface-0)]";
+    el.className = NAME;
     el.setAttribute("aria-hidden", "true");
     const label = new lib.Marker({ element: el, anchor: "center" }).setLngLat([lng, lat]).addTo(map);
     return () => void label.remove();

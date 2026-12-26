@@ -52,9 +52,9 @@ export const demoWalker: DemoPage & { areas: ServedArea[] } = {
   rules,
   phone: { label: "514-555-0100", href: "tel:5145550100" },
   areas: [
-    { name: "Saint-Henri", center: [-73.5866, 45.4772], radiusMeters: 900 },
+    { name: "Saint-Henri", center: [-73.5895, 45.4775], radiusMeters: 800 },
     { name: "Griffintown", center: [-73.5618, 45.4908], radiusMeters: 600 },
-    { name: "Pointe-Saint-Charles", center: [-73.5663, 45.4788], radiusMeters: 1000 },
+    { name: "Pointe-Saint-Charles", center: [-73.5655, 45.4775], radiusMeters: 900 },
   ],
 };
 
