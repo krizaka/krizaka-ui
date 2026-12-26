@@ -2,8 +2,8 @@
   "generated": "2026-12-25",
   "package": {
     "name": "@krizaka/ui",
-    "version": "5.14.0",
-    "distMeasured": "packages/ui/dist (@krizaka/ui@5.14.0)"
+    "version": "5.15.0",
+    "distMeasured": "packages/ui/dist (@krizaka/ui@5.15.0)"
   },
   "consumers": [
     {
