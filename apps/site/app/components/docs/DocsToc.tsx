@@ -15,7 +15,7 @@ export function DocsToc(props: ComponentProps<typeof TOC>) {
 export function DocsTocPopover(props: ComponentProps<typeof TOCPopover>) {
   const { t } = useI18n();
   return (
-    <nav aria-label={t.docs.chrome.onThisPage} className="contents">
+    <nav aria-label={t.docs.chrome.onThisPage} className="contents xl:hidden">
       <TOCPopover {...props} />
     </nav>
   );
