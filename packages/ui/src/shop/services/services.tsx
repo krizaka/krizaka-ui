@@ -67,7 +67,7 @@ export type ServicesSectionProps = Omit<React.ComponentProps<"section">, "title"
   linkAs?: LinkComponent;
 };
 
-const GROUP_NOTE = "m-0 mb-1.5 font-mono text-[13px] lowercase text-fg-secondary";
+const GROUP_NOTE = "m-0 mb-1 font-mono text-[13px] lowercase text-fg-secondary";
 
 function groupsOf(services: readonly ShopService[], by: "category" | "none") {
   if (by === "none") return [{ name: undefined as string | undefined, items: services }];
@@ -87,7 +87,7 @@ function MenuRow({ service, chooseLabel, popularLabel, linkAs }: Readonly<{ serv
   const facts = [service.duration, service.capacity].filter(Boolean).join(" · ");
   return (
     <li
-      className="relative flex min-h-14 items-start gap-3 border-t border-border-default px-4 py-3.5 first:rounded-t-xl first:border-t-0 last:rounded-b-xl has-[a:hover]:bg-surface-2 @min-[40rem]:items-center @min-[40rem]:gap-5 @min-[40rem]:px-5"
+      className="relative flex min-h-14 items-start gap-3 border-t border-border-default px-4 py-3.5 first:rounded-t-xl first:border-t-0 last:rounded-b-xl has-[a:hover]:bg-surface-2 @min-[40rem]:items-center @min-[40rem]:gap-5 @min-[40rem]:px-5 @min-[40rem]:py-4 @min-[40rem]:in-data-[density=compact]:py-2.5"
       data-service={service.id}
     >
       {service.photo && (
@@ -95,7 +95,7 @@ function MenuRow({ service, chooseLabel, popularLabel, linkAs }: Readonly<{ serv
       )}
       <div className="min-w-0 flex-1 text-sm leading-snug text-fg-secondary">
         <h3 className="m-0 inline break-words text-base font-bold leading-tight text-fg">{service.name}</h3>
-        {service.popular && <Badge tone="accent" size="sm" className="ml-1.5 align-text-bottom">{popularLabel}</Badge>}
+        {service.popular && <> <Badge tone="accent" size="sm" className="align-text-bottom">{popularLabel}</Badge></>}
         {facts && <p className="m-0 mt-0.5 tabular-nums">{facts}</p>}
         {service.description && <p className="m-0 mt-1 line-clamp-2">{service.description}</p>}
       </div>
@@ -122,7 +122,7 @@ function Menu({ services, groupBy, columns, aside, chooseLabel, popularLabel, li
   const list = (
     <div className={cn("grid gap-x-12", !aside && columns === 2 && "@min-[64rem]:grid-cols-2")}>
       {groups.map((g, i) => (
-        <div key={g.name ?? i} className="mb-5 min-w-0 last:mb-0">
+        <div key={g.name ?? i} className="mb-4 min-w-0 last:mb-0">
           {g.name && <p className={GROUP_NOTE} id={`${uid}-grp-${i}`}>{g.name}</p>}
           <ul aria-label={g.name ? undefined : listLabel} aria-labelledby={g.name ? `${uid}-grp-${i}` : undefined} className="m-0 list-none rounded-xl border border-border-default bg-surface-1 p-0 shadow-raised">
             {g.items.map((s) => (
