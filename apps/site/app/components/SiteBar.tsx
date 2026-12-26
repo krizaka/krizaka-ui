@@ -41,11 +41,11 @@ export function SiteBar({ version }: Readonly<{ version: string }>) {
   const language = { label: b.language, current: locale, languages: LOCALES.map((code) => ({ code, name: languageNames[code] ?? code, href: localePath(code, path) })) };
 
   return (
-    <div className="kz-site-bar-wrap pointer-events-none fixed inset-x-0 top-3 z-50">
+    <div className="kz-site-bar-wrap pointer-events-none fixed inset-x-0 top-3 z-50 [view-transition-name:site-bar]">
       <NavBar.Root label={b.mainAria} className="kz-site-bar pointer-events-auto" data-frame="docs">
         <NavBar.Brand asChild>
           <Link href={localePath(locale, "/")}>
-            <KrizakaLogo size={26} />
+            <KrizakaLogo size={26} animated={false} />
             {b.label}
           </Link>
         </NavBar.Brand>

@@ -6,6 +6,7 @@ import { getDictionary, type Locale } from "@/lib/i18n";
 import { packageVersion } from "@/lib/package-version";
 import { localePath } from "@/lib/urls";
 
+import { RoutePageTransition } from "../RoutePageTransition";
 import { SiteBar } from "../SiteBar";
 import { DocsLayout } from "./fumadocs/server";
 
@@ -25,7 +26,7 @@ export function DocsShell({ locale, children }: Readonly<{ locale: Locale; child
         themeSwitch={{ enabled: false }}
         containerProps={{ className: "kz-docs", style: { "--fd-banner-height": "var(--kz-docs-top)" } as CSSProperties }}
       >
-        {children}
+        <RoutePageTransition>{children}</RoutePageTransition>
       </DocsLayout>
     </>
   );

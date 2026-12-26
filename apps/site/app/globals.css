@@ -575,6 +575,28 @@ html:not([data-motion="ready"]) :is(main > header, main > section:first-of-type)
   animation-play-state: paused !important;
 }
 
+/* From one page to the next (krizaka-internal#8359): PageTransition fades the content and here nothing rises with it: a public page
+   changes in opacity only (`html` outweighs the library's rule, which blocks.css brings again after this file). */
+html::view-transition-new(.kz-page) {
+  animation-name: site-page-in;
+}
+@keyframes site-page-in {
+  from { opacity: 0; }
+}
+/* On an inside link the pictures let a click through to what has none (the footer); the page and the bar take one again when the
+   change ends, 250 ms. A change of language pictures the whole document: nothing takes a click before its end. */
+::view-transition {
+  pointer-events: none;
+}
+/* The bar has its own picture, above the page's: a page left while scrolled would else fade over it. It keeps its place. */
+::view-transition-group(site-bar) {
+  animation-name: none;
+}
+/* The other language is another document (two root layouts): the browser cross-fades them, instead of a blank between. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
 /* Depth: the blurred footage behind a hero drifts a little slower than the page (scroll-driven, no JS). */
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
