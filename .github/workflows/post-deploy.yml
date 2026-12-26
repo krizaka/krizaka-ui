@@ -1,6 +1,6 @@
 # DigitalOcean builds ui.krizaka.com on every push to main (apps/site/deploy/app.yaml): wait until the live site serves this commit
 # (/build.json, apps/site/scripts/build-info.mjs), then IndexNow (changed URLs only) and the family's SEO guard on the live host.
-# Red opens one issue here (krizaka/.github#438).
+# Red files one alert in krizaka-internal, never an issue in this public repository.
 name: post-deploy
 
 on:
@@ -19,8 +19,9 @@ jobs:
   post-deploy:
     permissions:
       contents: read
-      issues: write # this job comments on or opens issues
     uses: krizaka/.github/.github/workflows/post-deploy.yml@734d86b5a26a7e8f800596ac0f978eb0d43d58e2
+    secrets:
+      RELEASE_APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }} # the org app that files a red check in krizaka-internal
     with:
       site-url: https://ui.krizaka.com
       version-url: https://ui.krizaka.com/build.json
