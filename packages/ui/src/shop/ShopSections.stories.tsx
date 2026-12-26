@@ -83,10 +83,12 @@ export const VisitAreasKeyboard: Story = {
     await expectRingInSight(frame);
   },
 };
-/** From 40 rem: a small map of the areas is there at once, 320 × 240 px at most, and the button is gone (krizaka-internal#8240). */
+/** From 40 rem: a small map of the areas is there at once, 320 × 240 px at most, beside the names in words, and the button is gone (krizaka-internal#8240). */
 const smallMap = (width: number): Story["play"] => async ({ canvasElement }) => {
   await expect(window.innerWidth).toBe(width);
-  const frame = canvasElement.querySelector("[data-map-frame]")!.getBoundingClientRect();
+  const shown = canvasElement.querySelector("[data-map-frame]")!;
+  await expectOneRow(within(canvasElement).getByRole("list", { name: "Quartiers desservis" }), shown);
+  const frame = shown.getBoundingClientRect();
   await expect(frame.height).toBeGreaterThan(0);
   await expect(frame.height).toBeLessThanOrEqual(240);
   await expect(frame.width).toBeLessThanOrEqual(320);
