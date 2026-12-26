@@ -62,7 +62,7 @@ function Band({ cover, focus, initials }: Readonly<{ cover?: ShopPhoto; focus: "
   );
 }
 
-/** The logo or the initials on an opaque tile. Its edge has the ink of the small text: seen at 3:1 on the page and on the band, whatever the accent. */
+/** The logo or the initials on an opaque tile. Its edge has the ink of the small text, seen at 3:1 on the page and on the band of initials. */
 function Mark({ mark, initials }: Readonly<{ mark?: React.ReactNode; initials: string }>) {
   return (
     <div data-mark="" aria-hidden className="relative -mt-12 mb-1 grid h-16 w-16 place-items-center rounded-md border border-fg-muted bg-surface-1 p-[3px] font-display text-[1.375rem] font-extrabold leading-none tracking-tight text-fg-accent shadow-md @min-[40rem]:-mt-15 @min-[40rem]:h-20 @min-[40rem]:w-20 @min-[40rem]:text-[1.75rem]">

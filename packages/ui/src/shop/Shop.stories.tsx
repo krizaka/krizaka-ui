@@ -157,6 +157,10 @@ const tvArrives = (width: number): Story["play"] => async ({ canvasElement }) =>
   await expect(after.text.toJSON()).toEqual(before!.text.toJSON());
   await expect(within(canvasElement).getAllByText("CH 3 · Saint-Henri").length).toBeGreaterThan(0);
   await expect(canvasElement.querySelector(".kz-rtv video")).toBeTruthy();
+  // Its own title and its own control, read inside it: the page around has a button too.
+  const television = within(canvasElement.querySelector<HTMLElement>(".kz-rtv")!);
+  await expect(television.getByRole("region", { name: "Latest video" })).toBeTruthy();
+  await expect(television.getAllByRole("button", { name: /^(Play|Pause)$/ }).length).toBeGreaterThan(0);
 };
 export const HeroTvArrives: Story = { name: "Hero · tv, before and after it arrives", render: () => <TvDrawnAgain seen={noteDrawing} />, parameters: { viewportWidth: 1440, screenshot: false }, play: tvArrives(1440) };
 export const HeroTvArrivesPhone: Story = { name: "Hero · tv, before and after it arrives (phone)", render: () => <TvDrawnAgain seen={noteDrawing} />, parameters: { phone: true, noOverflow: true, screenshot: false }, play: tvArrives(390) };
