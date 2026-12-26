@@ -58,8 +58,8 @@ jobs:
       # Pull requests check the packages the change touches (and what depends on them); main and manual runs check everything.
       - name: Select the packages to check
         run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"   # every event: the tool tests below ask git too (krizaka-internal#8490)
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
-            git config --global --add safe.directory "$GITHUB_WORKSPACE"
             git diff --name-only -z "origin/$GITHUB_BASE_REF...HEAD" | node tools/ci-filter.mjs "$GITHUB_BASE_REF" >> "$GITHUB_ENV"
           else
             echo "TURBO_FILTER=*" >> "$GITHUB_ENV"
