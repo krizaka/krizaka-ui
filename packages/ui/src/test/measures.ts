@@ -48,3 +48,17 @@ export async function expectOneRow(...elements: readonly Element[]) {
     await expect(Math.min(box(el).bottom, box(before).bottom)).toBeGreaterThan(Math.max(box(el).top, box(before).top));
   }
 }
+
+/** The keyboard's place is seen: `shown` draws a ring of 2 px or more, and nothing around it cuts it off (WCAG 2.4.7). */
+export async function expectRingInSight(shown: Element) {
+  const { outlineStyle, outlineWidth, outlineOffset } = getComputedStyle(shown);
+  await expect(outlineStyle).not.toBe("none");
+  await expect(parseFloat(outlineWidth)).toBeGreaterThanOrEqual(2);
+  const reach = parseFloat(outlineWidth) + parseFloat(outlineOffset);
+  for (let el = shown.parentElement; el; el = el.parentElement) {
+    if (getComputedStyle(el).overflowX !== "visible") {
+      await expect(box(el).left).toBeLessThanOrEqual(box(shown).left - reach);
+      await expect(box(el).right).toBeGreaterThanOrEqual(box(shown).right + reach);
+    }
+  }
+}

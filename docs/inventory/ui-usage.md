@@ -183,26 +183,26 @@ an entry with itself over time, not with its budget).
 | `quota-meter` | Commerce | beta | — | — | — | 3.3 / 2.3 | 1 | 1 | 2026-11-15 | **retire** | no live importer left to move: `meter` replaces it |
 | `reviews` | Commerce | beta | Ak 1 | — | 1 | 4.4 / 2.7 | 1 | 1 | 2026-11-14 | **keep** | 1 live importer file(s) |
 | `service-card` | Commerce | beta | — | — | 1 | 8.1 / 3.0 | 1 | 1 | 2026-11-29 | **keep** | built on by shop |
-| `shop` | Commerce | beta | Ak 10 ui 1 | — | 1 | 7.0 / 4.3 | 8 | 3 | 2026-12-25 | **keep** | 11 live importer file(s) |
+| `shop` | Commerce | beta | Ak 10 ui 1 | — | 1 | 7.0 / 4.3 | 9 | 3 | 2026-12-25 | **keep** | 11 live importer file(s) |
 | `shop-composer` | Commerce | beta | Ak 1 | — | — | 33.7 / 27.6 | 3 | 1 | 2026-12-25 | **keep** | 1 live importer file(s) |
-| `shop-gallery` | Commerce | experimental | Ak 1 | — | — | 2.8 / 6.5 | 1 | 1 | 2026-11-15 | **keep** | 1 live importer file(s) |
-| `shop/booking` | Commerce | — | Ak 3 | — | 1 | 1.8 / 2.5 | 8 | 3 | 2026-12-25 | **keep** | 3 live importer file(s) |
-| `shop/bulletin` | Commerce | — | Ak 1 | — | 1 | 0.7 / 1.5 | 8 | 3 | 2026-12-25 | **keep** | 1 live importer file(s) |
-| `shop/demo` | Commerce | — | — | — | 2 | 3.2 / 3.3 | 8 | 3 | 2026-12-25 | **keep** | built on by shop, shop-composer |
-| `shop/faq` | Commerce | — | Ak 1 | — | 1 | 0.9 / 1.5 | 8 | 3 | 2026-12-25 | **keep** | 1 live importer file(s) |
-| `shop/gallery` | Commerce | — | Ak 1 | — | 1 | 1.6 / 2.5 | 8 | 3 | 2026-12-25 | **keep** | 1 live importer file(s) |
-| `shop/hero` | Commerce | — | Ak 1 | — | 1 | 3.0 / 3.2 | 8 | 3 | 2026-12-25 | **keep** | 1 live importer file(s) |
-| `shop/look` | Commerce | — | — | — | 1 | 1.0 / 2.6 | 8 | 3 | 2026-12-25 | **keep** | built on by shop-composer |
-| `shop/map-gate` | Commerce | — | — | — | 1 | 1.2 / 2.9 | 8 | 3 | 2026-12-25 | **keep** | built on by shop-composer |
-| `shop/policies` | Commerce | — | Ak 1 | — | 1 | 0.9 / 1.6 | 8 | 3 | 2026-12-25 | **keep** | 1 live importer file(s) |
-| `shop/reviews` | Commerce | — | Ak 1 | — | 1 | 1.0 / 1.5 | 8 | 3 | 2026-12-25 | **keep** | 1 live importer file(s) |
-| `shop/services` | Commerce | — | Ak 1 | — | 1 | 2.6 / 3.1 | 8 | 3 | 2026-12-25 | **keep** | 1 live importer file(s) |
-| `shop/social` | Commerce | — | Ak 1 | — | 1 | 0.8 / 1.5 | 8 | 3 | 2026-12-25 | **keep** | 1 live importer file(s) |
-| `shop/story` | Commerce | — | Ak 1 | — | 1 | 0.7 / 1.5 | 8 | 3 | 2026-12-25 | **keep** | 1 live importer file(s) |
-| `shop/team` | Commerce | — | Ak 1 | — | 1 | 0.7 / 1.5 | 8 | 3 | 2026-12-25 | **keep** | 1 live importer file(s) |
-| `shop/tv` | Commerce | — | — | — | 1 | 0.4 / 0.5 | 8 | 3 | 2026-12-25 | **keep** | built on by shop-composer |
-| `shop/video` | Commerce | — | Ak 1 | — | 1 | 0.8 / 1.5 | 8 | 3 | 2026-12-25 | **keep** | 1 live importer file(s) |
-| `shop/visit` | Commerce | — | Ak 1 | — | 1 | 1.0 / 1.5 | 8 | 3 | 2026-12-25 | **keep** | 1 live importer file(s) |
+| `shop-gallery` | Commerce | experimental | Ak 1 | — | — | 2.8 / 6.1 | 1 | 1 | 2026-11-15 | **keep** | 1 live importer file(s) |
+| `shop/booking` | Commerce | — | Ak 3 | — | 1 | 1.8 / 2.5 | 9 | 3 | 2026-12-25 | **keep** | 3 live importer file(s) |
+| `shop/bulletin` | Commerce | — | Ak 1 | — | 1 | 0.7 / 1.5 | 9 | 3 | 2026-12-25 | **keep** | 1 live importer file(s) |
+| `shop/demo` | Commerce | — | — | — | 2 | 3.2 / 3.3 | 9 | 3 | 2026-12-25 | **keep** | built on by shop, shop-composer |
+| `shop/faq` | Commerce | — | Ak 1 | — | 1 | 0.9 / 1.5 | 9 | 3 | 2026-12-25 | **keep** | 1 live importer file(s) |
+| `shop/gallery` | Commerce | — | Ak 1 | — | 1 | 1.6 / 2.5 | 9 | 3 | 2026-12-25 | **keep** | 1 live importer file(s) |
+| `shop/hero` | Commerce | — | Ak 1 | — | 1 | 3.0 / 3.2 | 9 | 3 | 2026-12-25 | **keep** | 1 live importer file(s) |
+| `shop/look` | Commerce | — | — | — | 1 | 1.0 / 2.6 | 9 | 3 | 2026-12-25 | **keep** | built on by shop-composer |
+| `shop/map-gate` | Commerce | — | — | — | 1 | 1.2 / 3.3 | 9 | 3 | 2026-12-25 | **keep** | built on by shop-composer |
+| `shop/policies` | Commerce | — | Ak 1 | — | 1 | 0.9 / 1.6 | 9 | 3 | 2026-12-25 | **keep** | 1 live importer file(s) |
+| `shop/reviews` | Commerce | — | Ak 1 | — | 1 | 1.0 / 1.5 | 9 | 3 | 2026-12-25 | **keep** | 1 live importer file(s) |
+| `shop/services` | Commerce | — | Ak 1 | — | 1 | 2.6 / 3.1 | 9 | 3 | 2026-12-25 | **keep** | 1 live importer file(s) |
+| `shop/social` | Commerce | — | Ak 1 | — | 1 | 0.8 / 1.5 | 9 | 3 | 2026-12-25 | **keep** | 1 live importer file(s) |
+| `shop/story` | Commerce | — | Ak 1 | — | 1 | 0.7 / 1.5 | 9 | 3 | 2026-12-25 | **keep** | 1 live importer file(s) |
+| `shop/team` | Commerce | — | Ak 1 | — | 1 | 0.7 / 1.5 | 9 | 3 | 2026-12-25 | **keep** | 1 live importer file(s) |
+| `shop/tv` | Commerce | — | — | — | 1 | 0.4 / 0.5 | 9 | 3 | 2026-12-25 | **keep** | built on by shop-composer |
+| `shop/video` | Commerce | — | Ak 1 | — | 1 | 0.8 / 1.5 | 9 | 3 | 2026-12-25 | **keep** | 1 live importer file(s) |
+| `shop/visit` | Commerce | — | Ak 1 | — | 1 | 1.0 / 1.5 | 9 | 3 | 2026-12-25 | **keep** | 1 live importer file(s) |
 | `slot-picker` | Commerce | beta | Ak 2 | — | — | 2.9 / 2.2 | 1 | 1 | 2026-11-15 | **keep** | 2 live importer file(s) |
 | `usage` | Commerce | experimental | — | — | — | 7.3 / 5.0 | 1 | 1 | 2026-11-15 | **keep** | filed need krizaka-internal#853 |
 | `account-menu` | Identity & people | beta | Yo 2 Ak 1 Kd 1 | — | 1 | 5.7 / 4.2 | 1 | 1 | 2026-11-14 | **keep** | 4 live importer file(s) |

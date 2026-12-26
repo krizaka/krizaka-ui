@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import BulletinBanner from "../../registry/examples/shop/bulletin-banner";
 import BulletinBoard from "../../registry/examples/shop/bulletin-board";
@@ -21,7 +21,7 @@ import VisitAreas from "../../registry/examples/shop/visit-areas";
 import VisitCard from "../../registry/examples/shop/visit-card";
 import VisitMap from "../../registry/examples/shop/visit-map";
 import VisitSplit from "../../registry/examples/shop/visit-split";
-import { expectInScreen, expectOneRow, expectThumbTargets } from "../test/measures";
+import { expectInScreen, expectOneRow, expectRingInSight, expectThumbTargets } from "../test/measures";
 
 /** Shop page, the rest of the catalogue (U2). Each story renders a named example of the registry. */
 const meta = { title: "Primitives/ShopSections", parameters: { layout: "fullscreen" } } satisfies Meta;
@@ -64,6 +64,23 @@ export const VisitAreasPhone: Story = {
     await expect(canvas.getAllByRole("button")).toHaveLength(1);
     await expect(canvasElement.querySelector("[data-map-frame]")!.getBoundingClientRect().height).toBe(0);
     await expect(canvasElement.querySelector("[data-live]")).toBeNull();
+  },
+};
+/** The keyboard opens the map: the focus goes to it, and its ring is seen whole around the frame that clips the map (WCAG 2.4.7). */
+export const VisitAreasKeyboard: Story = {
+  name: "Visit · the map opened by the keyboard (phone)",
+  render: () => <VisitAreas />,
+  parameters: { phone: true, noOverflow: true, screenshot: false },
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole("button", { name: "Show the map" });
+    const frame = canvasElement.querySelector("[data-map-frame]")!;
+    await expect(getComputedStyle(frame).outlineStyle).toBe("none");
+    await userEvent.tab();
+    await expect(document.activeElement).toBe(button);
+    await userEvent.keyboard("{Enter}");
+    await waitFor(() => expect(document.activeElement).toBe(frame.querySelector("section")), { timeout: 10000 });
+    await expect(document.activeElement!.matches(":focus-visible")).toBe(true);
+    await expectRingInSight(frame);
   },
 };
 /** From 40 rem: a small map of the areas is there at once, 320 × 240 px at most, and the button is gone (krizaka-internal#8240). */

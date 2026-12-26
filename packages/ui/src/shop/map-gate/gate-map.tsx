@@ -1,7 +1,7 @@
 "use client";
 
 // What the gate opens on, in a file of its own: it is the only one that imports the map, and it is asked for only when a map
-// is drawn (`React.lazy` in map-gate.tsx).
+// is drawn (`loadGateMap` in map-gate.tsx).
 import { Map as LiveMap, RadiusCircle, StaticMap, useMap } from "@krizaka/ui/map";
 import * as React from "react";
 
@@ -67,7 +67,7 @@ function FitAreas({ areas }: Readonly<{ areas: readonly ServedArea[] }>) {
   return null;
 }
 
-type GateMapProps = Pick<MapGateProps, "label" | "zoom" | "places" | "areas" | "language" | "map"> & { center: NonNullable<MapGateProps["center"]> };
+export type GateMapProps = Pick<MapGateProps, "label" | "zoom" | "places" | "areas" | "language" | "map"> & { center: NonNullable<MapGateProps["center"]> };
 
 export default function GateMap({ label, center, zoom = 14, places, areas = [], language, map }: Readonly<GateMapProps>) {
   const className = map?.className ?? "h-full w-full";
