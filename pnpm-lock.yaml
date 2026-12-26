@@ -1322,8 +1322,8 @@ importers:
         specifier: workspace:^
         version: link:../intl
       '@krizaka/organize':
-        specifier: ^0.4.0
-        version: 0.4.0(vitest@5.0.5)
+        specifier: ^0.6.0
+        version: 0.6.0(vitest@5.0.5)
       '@krizaka/pacer':
         specifier: workspace:^
         version: link:../pacer
@@ -1383,8 +1383,8 @@ importers:
         specifier: 30.5.2
         version: 30.5.2
       '@krizaka/architecture':
-        specifier: 0.3.0
-        version: 0.3.0(bundle-require@5.1.0(esbuild@0.28.2))(esbuild@0.28.2)
+        specifier: 0.4.0
+        version: 0.4.0(bundle-require@5.1.0(esbuild@0.28.2))(esbuild@0.28.2)
       '@krizaka/config':
         specifier: ^0.29.3
         version: 0.29.3(eslint-config-next@16.4.6(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0))(prettier@3.9.10)(typescript@5.9.3)
@@ -2828,8 +2828,8 @@ packages:
     peerDependencies:
       solid-js: ^1.8.8
 
-  '@krizaka/architecture@0.3.0':
-    resolution: {integrity: sha512-EbVU/bT5foI2Co7SJJk75Ef9gcJGEpn2Oyq61niPdwxrNc+9SeD5BXDT5vIzxGBdJYUbVM2TChaMn5KBcMTebw==}
+  '@krizaka/architecture@0.4.0':
+    resolution: {integrity: sha512-iNhiAs4pM4Cvvrt62MDT0bgRr9JJ1gWFApmMhvF8rMV7+ZsKS9dEWDk2qHUfekdFUhjJ06C4pf2kygZR7htjTg==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -2848,6 +2848,10 @@ packages:
       prettier:
         optional: true
 
+  '@krizaka/db@0.3.1':
+    resolution: {integrity: sha512-51ouJYSak2hJE8Rb6Ui5p+ZL2Yc2IlvY+qLGo99c6TiyOUKfb6ak4GMXEunTAng173ID7JZaqEPjlNPBXcn1nw==}
+    engines: {node: '>=22'}
+
   '@krizaka/org@1.11.0':
     resolution: {integrity: sha512-GWCmVU7hRi1kblkjhB3gsqVUwtm4ln7l5vxIBWS7bS92L6RZsxl2PX8HJHpKgIiHDqSm323S4z9pcUyqjx4jGA==}
     engines: {node: '>=22'}
@@ -2858,8 +2862,8 @@ packages:
     engines: {node: '>=22'}
     hasBin: true
 
-  '@krizaka/organize@0.4.0':
-    resolution: {integrity: sha512-6b9tjOfsCsiawp4mMSNKK3N2UvOdg90PRyYUXJuD2bZccGSsnYWzvaSuJHSiK+4mKR81iu6ioEf4YWtR1Hg1pg==}
+  '@krizaka/organize@0.6.0':
+    resolution: {integrity: sha512-N7WMUxJ7nj7+8Hpoiua73dSXUH+Fss2mbPK5lQyUO5/jKYsswgvoJoFoDeeQ1vWaUNc2rKGoOwRAjVdmbjZr4A==}
     engines: {node: '>=22'}
     peerDependencies:
       vitest: '>=4'
@@ -8686,6 +8690,7 @@ packages:
   marked-terminal@7.3.0:
     resolution: {integrity: sha512-t4rBvPsHc57uE/2nJOLmMbZCQ4tgAccAED3ngXQqW6g+TxA488JzJ+FK3lQkzBQOI1mRV/r/Kq+1ZlJ4D0owQw==}
     engines: {node: '>=16.0.0'}
+    deprecated: Contains a bug, please upgrade to 7.3.1
     peerDependencies:
       marked: '>=1 <16'
 
@@ -11080,14 +11085,17 @@ packages:
   yuku-analyzer@0.19.0:
     resolution: {integrity: sha512-Iu7DV5cWOQ3ERSA7oBquz/RT5IEGsUyUeCivYs9lQaZ4nSjM31yD17mH616JKcTyVoVWYivsFZ+twT3UyBosTA==}
     engines: {node: '>=14.18.0'}
+    deprecated: 'Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.'
 
   yuku-ast@0.19.0:
     resolution: {integrity: sha512-PyCsiScaelhxBGzL8dyeJkLqvRZycoh78R31Vrt/WqYrm0hMFoKwIw/X7Dx5mBKLWAMlV9I9HEyBOHnj2gZVyw==}
     engines: {node: '>=14.18.0'}
+    deprecated: 'Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.'
 
   yuku-core@0.19.0:
     resolution: {integrity: sha512-kYK9e1XdfirNhkipzW0wmMcSWcVF/CWnuugodfVYRCUwvoBefweL9HzB96OiKEhsx78V5WbUxbJqlizMX869Qg==}
     engines: {node: '>=14.18.0'}
+    deprecated: 'Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.'
 
   zbsearch@4.0.1:
     resolution: {integrity: sha512-lmnEEnb93QQcNv7qARDr7jBVPxYdZbZ9XdZ0dbZ0qaOvGne4jJMW4fjwPfVaUKQXv3FNWvGbDwRDgyaSb1pc8w==}
@@ -12698,7 +12706,7 @@ snapshots:
       '@solid-primitives/utils': 6.4.1(solid-js@1.9.17)
       solid-js: 1.9.17
 
-  '@krizaka/architecture@0.3.0(bundle-require@5.1.0(esbuild@0.28.2))(esbuild@0.28.2)':
+  '@krizaka/architecture@0.4.0(bundle-require@5.1.0(esbuild@0.28.2))(esbuild@0.28.2)':
     dependencies:
       '@likec4/language-services': 1.60.0(bundle-require@5.1.0(esbuild@0.28.2))(esbuild@0.28.2)
       fast-xml-parser: 5.12.1
@@ -12746,11 +12754,15 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@krizaka/db@0.3.1': {}
+
   '@krizaka/org@1.11.0': {}
 
   '@krizaka/org@1.13.0': {}
 
-  '@krizaka/organize@0.4.0(vitest@5.0.5)':
+  '@krizaka/organize@0.6.0(vitest@5.0.5)':
+    dependencies:
+      '@krizaka/db': 0.3.1
     optionalDependencies:
       vitest: 5.0.5(@types/node@22.20.5)(@vitest/coverage-v8@5.0.5)(happy-dom@21.0.4)(vite@8.3.8(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.3)(yaml@2.9.1))
 
@@ -18873,7 +18885,7 @@ snapshots:
       vscode-languageserver: 10.1.2
       vscode-languageserver-protocol: 3.18.5
       vscode-languageserver-textdocument: 1.0.16
-      vscode-languageserver-types: 3.18.4
+      vscode-languageserver-types: 3.18.5
       vscode-uri: 3.1.0
 
   language-subtag-registry@0.3.23: {}

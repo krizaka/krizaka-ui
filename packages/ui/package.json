@@ -1016,7 +1016,7 @@
     "@arethetypeswrong/cli": "^0.18.5",
     "@babel/core": "^7.29.7",
     "@jest/globals": "30.5.2",
-    "@krizaka/architecture": "0.3.0",
+    "@krizaka/architecture": "0.4.0",
     "@krizaka/config": "^0.29.3",
     "@krizaka/org": "^1.1.0",
     "@krizaka/query": "workspace:*",
@@ -3375,7 +3375,7 @@
   "dependencies": {
     "@krizaka/icons": "workspace:^",
     "@krizaka/intl": "workspace:^",
-    "@krizaka/organize": "^0.4.0",
+    "@krizaka/organize": "^0.6.0",
     "@krizaka/pacer": "workspace:^",
     "@krizaka/tokens": "workspace:^",
     "@protomaps/basemaps": "5.7.2",
