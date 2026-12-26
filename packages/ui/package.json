@@ -1021,7 +1021,7 @@
     "@babel/core": "^7.29.7",
     "@jest/globals": "30.5.2",
     "@krizaka/architecture": "0.4.0",
-    "@krizaka/config": "^0.29.3",
+    "@krizaka/config": "^0.30.0",
     "@krizaka/org": "^1.14.1",
     "@krizaka/query": "workspace:*",
     "@maplibre/maplibre-react-native": "11.5.0",
