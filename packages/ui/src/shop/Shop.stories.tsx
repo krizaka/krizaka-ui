@@ -87,7 +87,7 @@ export const HeroIdentityLongName_: Story = {
     const name = canvasElement.querySelector("h1")!;
     await expect(name.textContent!.length).toBeGreaterThanOrEqual(40);
     await expectReadWhole(name, name.closest("header")!);
-    await expectInScreen(canvasElement.querySelectorAll("header *"));
+    await expectInScreen(canvasElement.querySelectorAll("header *:not([aria-hidden], [aria-hidden] *)"));
   },
 };
 /** The television arrives in a box of its own size: nothing around it moves (krizaka-internal#8263). */

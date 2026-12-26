@@ -49,8 +49,8 @@ const BAND = "relative -mx-(--kz-gutter,0px) w-auto overflow-hidden @min-[40rem]
 function Band({ cover, focus, initials }: Readonly<{ cover?: ShopPhoto; focus: "center" | "top" | "bottom"; initials: string }>) {
   if (cover) {
     return (
-      <div data-band="photo" className={cn(BAND, "bg-surface-2")}>
-        <Photo photo={cover} ratio="21/9" priority sizes="(min-width: 72rem) 72rem, 100vw" className={cn("aspect-auto h-36 rounded-none! @min-[40rem]:h-70", FOCUS[focus])} />
+      <div data-band="photo" className={cn(BAND, "h-36 bg-surface-2 @min-[40rem]:h-70")}>
+        <Photo photo={cover} ratio="21/9" priority sizes="(min-width: 72rem) 72rem, 100vw" className={cn("aspect-auto h-full rounded-none!", FOCUS[focus])} />
       </div>
     );
   }
