@@ -1,9 +1,11 @@
 // The usage inventory (krizaka-ui#837, ADR-008): parsing, resolution, sizes and the verdict rules, on fixtures.
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 
 import { budgets, builtOn, carryFacts, checkBudgets, checkInventory, clonePlan, closureSize, CONSUMERS, decideAll, domainBudgets, domainOf, DOMAINS, entryOf, gitHead, locate, lowerBudgets, parseImports, parseLimit, PAUSED, pinnedHeads, readDecisions, readMeta, readMockups, readPriorAudit, rederive, restoredScan, toMarkdown, verdict, walk } from "./usage-inventory.mjs";
 
@@ -323,6 +325,12 @@ test("the committed inventory is exactly what its own facts regenerate (no hand 
   assert.deepEqual(rederive({ inventory, markdown: read("docs/inventory/ui-usage.md"), decisions: readDecisions(), mockups: readMockups() }), []);
   assert.match(read(".github/workflows/usage-inventory.yml"), /usage-inventory\.mjs --latest --keep-local/);
   assert.match(read(".github/workflows/usage-inventory.yml"), /fetch-depth: 0/);
+});
+
+test("the size-limit rows of the repository keep every domain within its frozen total (krizaka-internal#4546)", () => {
+  const { status, stderr } = spawnSync(process.execPath, [fileURLToPath(new URL("usage-inventory.mjs", import.meta.url)), "--budgets"], { encoding: "utf8", timeout: 30_000 });
+  assert.equal(stderr, "");
+  assert.equal(status, 0);
 });
 
 test("captcha is in its own domain abuse, with its own frozen 5 kB, and identity never goes back above its 24.9 kB (krizaka-internal#2285)", () => {

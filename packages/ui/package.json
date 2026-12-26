@@ -1556,7 +1556,7 @@
     {
       "name": "./switch",
       "path": "dist/switch.js",
-      "limit": "6 kB",
+      "limit": "5.9 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1706,7 +1706,7 @@
     {
       "name": "./nav-bar (Radix NavigationMenu, Slot, the family's marks)",
       "path": "dist/nav-bar.js",
-      "limit": "27.6 kB",
+      "limit": "27.5 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1792,7 +1792,7 @@
     {
       "name": "./step-showcase",
       "path": "dist/step-showcase.js",
-      "limit": "3.34 kB",
+      "limit": "3.35 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1832,7 +1832,7 @@
     {
       "name": "./chip-row",
       "path": "dist/chip-row.js",
-      "limit": "3 kB",
+      "limit": "3.05 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2265,7 +2265,7 @@
     {
       "name": "./rail-nav",
       "path": "dist/rail-nav.js",
-      "limit": "3.04 kB",
+      "limit": "3.14 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2725,7 +2725,7 @@
     {
       "name": "./choice-grid",
       "path": "dist/choice-grid.js",
-      "limit": "2.24 kB",
+      "limit": "2.34 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2842,7 +2842,7 @@
     {
       "name": "./docs-article-page",
       "path": "dist/docs-article-page.js",
-      "limit": "0.56 kB",
+      "limit": "0.55 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3347,7 +3347,7 @@
     {
       "name": "./copy-button",
       "path": "dist/copy-button.js",
-      "limit": "4 kB",
+      "limit": "3.95 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",

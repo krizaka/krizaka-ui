@@ -1,5 +1,6 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { createPortal } from "react-dom";
 
 import { axeViolations } from "../test/axe";
 import { ChipRow } from "./index";
@@ -53,6 +54,54 @@ describe("ChipRow", () => {
     expect(document.activeElement).toBe(screen.getByRole("link", { name: /Agencies/ }));
     await user.keyboard("{Home}");
     expect(document.activeElement).toBe(screen.getByRole("link", { name: "Tenants" }));
+  });
+
+  it("stops at the first chip, and leaves the keys to a control that is not a chip", async () => {
+    const user = userEvent.setup();
+    render(
+      <ChipRow label="Tags">
+        <ChipRow.Item href="#a">First</ChipRow.Item>
+        <ChipRow.Item href="#b">Second</ChipRow.Item>
+        <li>
+          <input aria-label="Other" />
+        </li>
+      </ChipRow>,
+    );
+    const first = screen.getByRole("link", { name: "First" });
+    first.focus();
+    await user.keyboard("{ArrowLeft}");
+    expect(document.activeElement).toBe(first);
+    const other = screen.getByRole("textbox", { name: "Other" });
+    other.focus();
+    await user.keyboard("{ArrowRight}{ArrowLeft}{Home}{End}");
+    expect(document.activeElement).toBe(other);
+  });
+
+  it("leaves the keys to a button drawn from the row through a portal (a popover, a dialog)", () => {
+    render(
+      <ChipRow label="Tags">
+        <ChipRow.Item href="#a">First</ChipRow.Item>
+        <ChipRow.Item href="#b">Second</ChipRow.Item>
+        <li>{createPortal(<button type="button">Apply</button>, document.body)}</li>
+      </ChipRow>,
+    );
+    const apply = screen.getByRole("button", { name: "Apply" });
+    apply.focus();
+    for (const key of ["ArrowRight", "ArrowLeft", "Home", "End"]) {
+      expect(fireEvent.keyDown(apply, { key }), `${key} stays with the browser`).toBe(true);
+      expect(document.activeElement).toBe(apply);
+    }
+  });
+
+  it("scrolls the chip it focuses into view", async () => {
+    const user = userEvent.setup();
+    render(row);
+    const next = screen.getByRole("link", { name: "Landlords" });
+    const scroll = vi.fn();
+    next.scrollIntoView = scroll;
+    screen.getByRole("link", { name: "Tenants" }).focus();
+    await user.keyboard("{ArrowRight}");
+    expect(scroll).toHaveBeenCalledExactlyOnceWith({ block: "nearest", inline: "nearest" });
   });
 
   it("renders your router's link with asChild", () => {

@@ -95,6 +95,25 @@ describe("StepShowcase", () => {
     expect(tabs()[0].getAttribute("aria-selected")).toBe("true");
   });
 
+  it("goes back with ↑ and ←, round the start, and leaves Home and End alone", async () => {
+    const user = userEvent.setup();
+    render(tour());
+    const current = () => tabs().findIndex((tab) => tab.getAttribute("aria-selected") === "true");
+    await user.click(tabs()[1]);
+    await user.keyboard("{End}{Home}");
+    expect(current()).toBe(1);
+    await user.keyboard("{ArrowUp}");
+    expect(current()).toBe(0);
+    tabs()[0].focus();
+    await user.keyboard("{ArrowLeft}");
+    expect(current()).toBe(2);
+    tabs()[2].focus();
+    await user.keyboard("{ArrowRight}");
+    expect(current()).toBe(0);
+    expect(fireEvent.keyDown(tabs()[0], { key: "ArrowDown" }), "the page does not scroll").toBe(false);
+    expect(fireEvent.keyDown(tabs()[1], { key: "Home" }), "Home stays with the browser").toBe(true);
+  });
+
   it("holds on hover and keeps a visible play / pause button", async () => {
     const user = userEvent.setup();
     const { container } = render(tour());

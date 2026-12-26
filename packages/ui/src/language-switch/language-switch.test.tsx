@@ -64,6 +64,28 @@ describe("LanguageSwitch", () => {
     expect(document.activeElement).toBe(trigger);
   });
 
+  it("goes round the ends of the open list, jumps with Home, and ignores ← and →", async () => {
+    render(<LanguageSwitch label="Langue" current="fr" languages={languages} />);
+    await userEvent.click(screen.getByRole("button", { name: "Langue: Français" }));
+    const at = () => document.activeElement?.getAttribute("hreflang");
+    screen.getByRole("link", { name: "Français" }).focus();
+    await userEvent.keyboard("{ArrowDown}");
+    expect(at()).toBe("en");
+    await userEvent.keyboard("{ArrowRight}{ArrowLeft}");
+    expect(at()).toBe("en");
+    await userEvent.keyboard("{ArrowUp}");
+    expect(at()).toBe("fr");
+    await userEvent.keyboard("{Home}");
+    expect(at()).toBe("en");
+  });
+
+  it("enters the open list from its trigger at the last language with ↑", async () => {
+    render(<LanguageSwitch label="Langue" current="fr" languages={languages} />);
+    await userEvent.click(screen.getByRole("button", { name: "Langue: Français" }));
+    await userEvent.keyboard("{ArrowUp}");
+    expect(document.activeElement?.getAttribute("hreflang")).toBe("fr");
+  });
+
   it("closes on a press outside and when the focus leaves it", async () => {
     render(
       <div>

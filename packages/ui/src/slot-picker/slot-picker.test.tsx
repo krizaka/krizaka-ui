@@ -117,6 +117,22 @@ describe("SlotPicker weeks", () => {
     expect(document.activeElement?.textContent).toContain("Tue");
   });
 
+  it("goes round the ends, up and down inside a day only, and leaves Home and End alone", () => {
+    const day = { id: "d", label: "Today", slots: [{ id: "a", label: "9:00 AM" }, { id: "b", label: "9:30 AM" }, { id: "c", label: "10:00 AM" }] };
+    render(<SlotPicker {...props} days={[day, ...days]} />);
+    const press = (key: string) => {
+      fireEvent.keyDown(document.activeElement as Element, { key });
+      return document.activeElement?.textContent;
+    };
+    screen.getByRole("button", { name: "9:00 AM" }).focus();
+    expect(press("ArrowUp")).toBe("10:00 AM");
+    expect(press("ArrowDown")).toBe("9:00 AM");
+    expect(press("End")).toBe("9:00 AM");
+    screen.getByRole("button", { name: "Today Oct 19" }).focus();
+    expect(press("ArrowDown")).toContain("Oct 19");
+    expect(press("Home")).toContain("Oct 19");
+  });
+
   it("announces a full slot with its reason, struck out and disabled — not by colour alone", () => {
     render(<SlotPicker {...props} days={[{ id: "d", label: "Today", slots: [{ id: "x", label: "9:00 AM", note: "Full", disabled: true }] }]} />);
     const full = screen.getByRole("button", { name: "9:00 AM Full" }) as HTMLButtonElement;
