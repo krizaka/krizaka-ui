@@ -5,9 +5,22 @@ import * as React from "react";
 export function useOnDemand<P>(load: () => Promise<React.ComponentType<P>>) {
   const [Loaded, setLoaded] = React.useState<React.ComponentType<P> | null>(null);
   const [failed, setFailed] = React.useState(false);
+  // Asked for once, whoever asks (the button, then the frame it opened coming into view): a second component would replace the
+  // first on the page, and take the focus with it.
+  const asked = React.useRef(false);
   const ask = React.useCallback(() => {
+    if (asked.current) {
+      return;
+    }
+    asked.current = true;
     setFailed(false);
-    load().then((component) => setLoaded(() => component), () => setFailed(true));
+    load().then(
+      (component) => setLoaded(() => component),
+      () => {
+        asked.current = false;
+        setFailed(true);
+      },
+    );
   }, [load]);
   return { Loaded, failed, ask };
 }

@@ -993,7 +993,7 @@
     "build": "node -e \"const fs=require('node:fs');fs.rmSync('dist',{recursive:true,force:true});for(const f of fs.readdirSync('registry/examples',{recursive:true}))if(/\\.(js|d\\.ts)$/.test(f))fs.rmSync('registry/examples/'+f)\" && node scripts/build-js.mjs && node -e \"require('node:fs').copyFileSync('src/motion.css','dist/motion.css');require('node:fs').copyFileSync('src/blocks.css','dist/blocks.css');require('node:fs').copyFileSync('src/story.css','dist/story.css');require('node:fs').copyFileSync('src/product-page.css','dist/product-page.css')\" && node scripts/build-registry.mjs && node scripts/build-catalog.mjs",
     "lint": "eslint . --max-warnings 0 && tsc --noEmit --noUnusedParameters --noFallthroughCasesInSwitch --noImplicitReturns",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --coverage && jest --coverage",
+    "test": "vitest run --coverage && jest --coverage ${VITEST_MAX_WORKERS:+--maxWorkers=$VITEST_MAX_WORKERS}",
     "size": "size-limit && node ../../tools/usage-inventory.mjs --budgets",
     "publint": "publint && attw --pack . --profile esm-only --exclude-entrypoints ./motion.css ./blocks.css ./story.css ./product-page.css ./tailwind.css ./catalog.json && node scripts/consumer.mjs && node scripts/native-dist.mjs && node scripts/shell-chunks.mjs",
     "prepublishOnly": "pnpm run build"
@@ -1022,7 +1022,7 @@
     "@jest/globals": "30.5.2",
     "@krizaka/architecture": "0.4.0",
     "@krizaka/config": "^0.30.0",
-    "@krizaka/org": "^1.14.1",
+    "@krizaka/org": "^1.15.0",
     "@krizaka/query": "workspace:*",
     "@maplibre/maplibre-react-native": "11.5.0",
     "@react-native/babel-preset": "0.86.3",

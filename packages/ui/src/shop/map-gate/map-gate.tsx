@@ -108,9 +108,7 @@ export function MapGate({ label, center, zoom, places = [], areas = [], language
         aria-controls={id}
         onClick={() => {
           setOpen(!shown);
-          if (!GateMap) {
-            ask();
-          }
+          ask();
         }}
         className={cn("inline-flex min-h-11 items-center gap-2 rounded-sm text-base font-semibold text-fg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring", !failed && "@min-[40rem]:hidden")}
       >

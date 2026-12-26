@@ -57,6 +57,17 @@ describe("the map gate", () => {
     expect(document.activeElement).toBe(live);
   });
 
+  it("keeps the map it opened, and its focus, when the frame it opened is then seen: the map is asked for once", async () => {
+    render(<MapGate {...props} />);
+    fireEvent.click(screen.getByRole("button", { name: "Show the map" }));
+    see();
+    const live = await screen.findByTestId("live");
+    see();
+    await act(() => new Promise((resolve) => setTimeout(resolve, 20)));
+    expect(screen.getByTestId("live")).toBe(live);
+    expect(document.activeElement).toBe(live);
+  });
+
   it("draws the live map when its frame is seen, without taking the focus: a wide section shows it, a phone hides the frame", async () => {
     render(<MapGate {...props} />);
     expect(screen.queryByTestId("live")).toBeNull();
