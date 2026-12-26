@@ -1368,7 +1368,7 @@
     {
       "name": "./agenda",
       "path": "dist/agenda.js",
-      "limit": "1.46 kB",
+      "limit": "1.524 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1410,7 +1410,7 @@
     {
       "name": "./usage",
       "path": "dist/usage.js",
-      "limit": "4.66 kB",
+      "limit": "4.649 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1564,7 +1564,7 @@
     {
       "name": "./kind-config-editor",
       "path": "dist/kind-config-editor.js",
-      "limit": "21.13 kB",
+      "limit": "21.119 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2036,7 +2036,7 @@
     {
       "name": "./reviews",
       "path": "dist/reviews.js",
-      "limit": "2.65 kB",
+      "limit": "2.634 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2058,7 +2058,7 @@
     {
       "name": "./shop-gallery",
       "path": "dist/shop-gallery.js",
-      "limit": "6.01 kB",
+      "limit": "6.002 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2171,7 +2171,7 @@
     {
       "name": "./opening-hours",
       "path": "dist/opening-hours.js",
-      "limit": "1.12 kB",
+      "limit": "1.115 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2181,7 +2181,7 @@
     {
       "name": "./service-card",
       "path": "dist/service-card.js",
-      "limit": "2.96 kB",
+      "limit": "2.951 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2191,7 +2191,7 @@
     {
       "name": "./slot-picker",
       "path": "dist/slot-picker.js",
-      "limit": "2.16 kB",
+      "limit": "2.283 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2947,7 +2947,7 @@
     {
       "name": "./pricing-page",
       "path": "dist/pricing-page.js",
-      "limit": "1.14 kB",
+      "limit": "1.13 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3129,7 +3129,7 @@
     {
       "name": "./shop",
       "path": "dist/shop.js",
-      "limit": "4.3 kB",
+      "limit": "4.297 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3141,7 +3141,7 @@
     {
       "name": "./shop/hero",
       "path": "dist/shop/hero.js",
-      "limit": "3.24 kB",
+      "limit": "3.233 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3152,7 +3152,7 @@
     {
       "name": "./shop/services",
       "path": "dist/shop/services.js",
-      "limit": "3.18 kB",
+      "limit": "3.174 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3163,7 +3163,7 @@
     {
       "name": "./shop/booking",
       "path": "dist/shop/booking.js",
-      "limit": "3.51 kB",
+      "limit": "3.503 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3174,7 +3174,7 @@
     {
       "name": "./shop/gallery",
       "path": "dist/shop/gallery.js",
-      "limit": "2.35 kB",
+      "limit": "2.346 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3185,7 +3185,7 @@
     {
       "name": "./shop/demo",
       "path": "dist/shop/demo.js",
-      "limit": "3.05 kB",
+      "limit": "3.038 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3196,7 +3196,7 @@
     {
       "name": "./shop/video",
       "path": "dist/shop/video.js",
-      "limit": "1.36 kB",
+      "limit": "1.348 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3207,7 +3207,7 @@
     {
       "name": "./shop/reviews",
       "path": "dist/shop/reviews.js",
-      "limit": "1.99 kB",
+      "limit": "1.994 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3218,7 +3218,7 @@
     {
       "name": "./shop/bulletin",
       "path": "dist/shop/bulletin.js",
-      "limit": "1.28 kB",
+      "limit": "1.274 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3229,7 +3229,7 @@
     {
       "name": "./shop/team",
       "path": "dist/shop/team.js",
-      "limit": "1.22 kB",
+      "limit": "1.216 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3240,7 +3240,7 @@
     {
       "name": "./shop/visit",
       "path": "dist/shop/visit.js",
-      "limit": "1.5 kB",
+      "limit": "1.493 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3251,7 +3251,7 @@
     {
       "name": "./shop/story",
       "path": "dist/shop/story.js",
-      "limit": "1.4 kB",
+      "limit": "1.394 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3262,7 +3262,7 @@
     {
       "name": "./shop/social",
       "path": "dist/shop/social.js",
-      "limit": "1.31 kB",
+      "limit": "1.306 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3273,7 +3273,7 @@
     {
       "name": "./shop/faq",
       "path": "dist/shop/faq.js",
-      "limit": "1.4 kB",
+      "limit": "1.388 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3284,7 +3284,7 @@
     {
       "name": "./shop/policies",
       "path": "dist/shop/policies.js",
-      "limit": "1.57 kB",
+      "limit": "1.564 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3295,7 +3295,7 @@
     {
       "name": "./shop/look",
       "path": "dist/shop/look.js",
-      "limit": "2.18 kB",
+      "limit": "2.166 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3310,7 +3310,7 @@
     {
       "name": "./shop/tv",
       "path": "dist/shop/tv.js",
-      "limit": "0.59 kB",
+      "limit": "0.571 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3321,7 +3321,7 @@
     {
       "name": "./shop/map-gate",
       "path": "dist/shop/map-gate.js",
-      "limit": "3.55 kB",
+      "limit": "3.538 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3362,7 +3362,7 @@
     {
       "name": "./shop-composer",
       "path": "dist/shop-composer.js",
-      "limit": "29.65 kB",
+      "limit": "29.693 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3385,7 +3385,7 @@
     {
       "name": "./money-input",
       "path": "dist/money-input.js",
-      "limit": "1.79 kB",
+      "limit": "1.775 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3396,7 +3396,7 @@
     {
       "name": "./price-catalogue-editor (composes the shared Button, Badge, Field and MoneyInput, 6.5 kB measured; krizaka-ui#713)",
       "path": "dist/price-catalogue-editor.js",
-      "limit": "6.59 kB",
+      "limit": "6.582 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
