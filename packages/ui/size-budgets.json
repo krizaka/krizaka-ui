@@ -1,19 +1,19 @@
 {
   "unit": "bytes",
-  "note": "ADR-008 §5: only goes down. node tools/usage-inventory.mjs --budgets --update",
+  "note": "ADR-008 §5: only goes down. node tools/usage-inventory.mjs --budgets --update. Raised once by hand for three entries kept for a filed ticket (krizaka-internal#8089): schema-form (forms), usage (commerce), proposal (conversation).",
   "domains": {
     "foundations": 111000,
-    "forms": 192490,
-    "data-display": 75500,
-    "navigation-shell": 225100,
+    "forms": 202990,
+    "data-display": 73500,
+    "navigation-shell": 196800,
     "feedback": 112900,
     "maps": 34100,
-    "media": 65600,
-    "commerce": 115300,
-    "identity": 18050,
+    "media": 59900,
+    "commerce": 120300,
+    "identity": 13600,
     "abuse": 5000,
-    "conversation": 32650,
-    "page-blocks": 123180,
-    "cahier": 76900
+    "conversation": 36700,
+    "page-blocks": 117630,
+    "cahier": 70600
   }
 }

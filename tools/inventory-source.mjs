@@ -72,8 +72,8 @@ export function definitions(text) {
   }
   return [...new Set(names)];
 }
-/** `createStore(…)`: a call to a library's factory. */
-const FACTORY_CALL = /^create[A-Z]\w*\(/;
+/** `createStore(…)` or `createStore<Params>(…)`: a call to a library's factory, with or without a type argument. */
+const FACTORY_CALL = /^create[A-Z]\w*(?:<[^(\n]*>)?\(/;
 /** A component: a name that starts with a capital. */
 const COMPONENT_NAME = /^[A-Z]/;
 

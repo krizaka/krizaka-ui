@@ -23,6 +23,8 @@
             [--out <dir>]            report.json, report.md and the screenshots of the pages with problems
             [--playwright <path>]    where to require playwright from
    Exit code 1 when a problem is found, unless it matches TOLERATED (the reasons are written there, in one place).
+   Never checked: a link to a sample host of RFC 2606 (example.com, .org, .net; isCheckedLink). Tried once more before it
+   counts: a GET dropped by a transient network error (TRANSIENT_NETWORK_ERRORS, failedRequestCounts).
 
    Why: the docs of ui.krizaka.com are the product's face; a broken example or dead link must fail the PR, not be found by a reader.
    Owner: krizaka-ui (lane platform). How it is split (ADR-026 phase D): docs-crawl-verdicts.mjs (what is a problem, what is
@@ -35,7 +37,9 @@ import { DEBUG, interact } from "./docs-crawl-interact.mjs";
 import { parseArgs, pathsOfSitemap, pickShard, pickSubset } from "./docs-crawl-pages.mjs";
 import { buildReport } from "./docs-crawl-report.mjs";
 import {
+  failedRequestCounts,
   htmlDeclaresAnchor,
+  isCheckedLink,
   isDeadLink,
   isFailedResourceLine,
   isReactError,
@@ -113,7 +117,8 @@ async function main() {
   const crawlPage = async (context, view, path) => {
     const page = await context.newPage();
     let phase = "load";
-    const note = (category, detail) => add(path, view, category, phase === "interaction" ? `[during an interaction] ${detail}` : detail);
+    const note = (category, detail, at = phase) => add(path, view, category, at === "interaction" ? `[during an interaction] ${detail}` : detail);
+    const retries = []; // failed requests tried once more: settled before the page is judged
     // A React error is one whatever the phase; any other error raised during an interaction is the interaction's.
     const errorCategory = (message, otherwise) => {
       if (isReactError(message)) return "react-error";
@@ -133,9 +138,19 @@ async function main() {
     });
     page.on("pageerror", (e) => note(errorCategory(e.message, "page-error"), e.message.slice(0, 220)));
     // A request that a third-party frame sends (an embed's telemetry, its CSP reports) is marked, and TOLERATED lists it without counting it.
+    // A GET dropped by a transient network error is tried once more, and counts only when that try fails too.
     page.on("requestfailed", (r) => {
-      const detail = `${r.method()} ${r.url().replace(origin, "")} — ${r.failure()?.errorText}`;
-      note("failed-request", isThirdPartyFrame(frameUrlOf(r), origin) ? `${THIRD_PARTY_FRAME} ${detail}` : detail);
+      const errorText = r.failure()?.errorText;
+      const detail = `${r.method()} ${r.url().replace(origin, "")} — ${errorText}`;
+      if (isThirdPartyFrame(frameUrlOf(r), origin)) {
+        note("failed-request", `${THIRD_PARTY_FRAME} ${detail}`);
+        return;
+      }
+      const at = phase;
+      const counted = failedRequestCounts(r.method(), errorText, () => fetchStatus(r.url())).then((counts) => {
+        if (counts) note("failed-request", detail, at);
+      });
+      retries.push(counted);
     });
     page.on("response", (r) => {
       if (r.status() >= 400 && !r.url().startsWith("data:")) note("http-error", `${r.status()} ${r.url().replace(origin, "")}`);
@@ -149,6 +164,7 @@ async function main() {
     } catch (e) {
       add(path, view, "http-error", `the page did not load: ${String(e.message).split("\n")[0]}`);
       await page.close();
+      await Promise.all(retries);
       return;
     }
     if (!response || response.status() !== 200) add(path, view, "http-error", `the page answers ${response?.status()}`);
@@ -212,10 +228,12 @@ async function main() {
     phase = "load";
     if (DEBUG) console.log(`  ${view} ${path}: interactions ${Date.now() - t0} ms`);
 
+    await Promise.all(retries);
     if (opts.out && problems.some((p) => p.page === path && p.view === view && !p.tolerated)) {
       await page.screenshot({ path: `${opts.out}/${view}${path.replaceAll("/", "_") || "_"}.png` }).catch(() => {});
     }
     await page.close();
+    await Promise.all(retries); // a request that failed while the page closed
   };
 
   const jobs = opts.views.flatMap((view) => paths.map((path) => ({ view, path })));
@@ -239,7 +257,7 @@ async function main() {
   await Promise.all(Array.from({ length: Math.max(1, opts.concurrency) }, worker));
 
   // Links, once each, in parallel. Other sites often refuse a robot (403, 429, 999): only a 404/410 or an unresolvable host is dead there.
-  const hrefs = [...linkRefs.keys()].filter((h) => opts.external || new URL(h).origin === origin);
+  const hrefs = [...linkRefs.keys()].filter((h) => isCheckedLink(h, origin, opts.external));
   let cursor = 0;
   const checkWorker = async () => {
     while (cursor < hrefs.length) {

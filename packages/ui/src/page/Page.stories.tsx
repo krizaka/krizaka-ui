@@ -7,6 +7,7 @@ import FrameExample from "../../registry/examples/page/frame";
 import KraftExample from "../../registry/examples/page/kraft";
 import PapersExample from "../../registry/examples/page/papers";
 import SectionsExample from "../../registry/examples/page/sections";
+import SplitExample from "../../registry/examples/page/split";
 import { Page } from "./page";
 
 /** Page — a page block. Each story renders a named example. */
@@ -27,3 +28,6 @@ export const FactsMeasured: Story = { render: () => <FactsMeasuredExample /> };
 export const FactsMeasured360: Story = { render: () => <FactsMeasuredExample />, parameters: { viewportWidth: 360, noOverflow: true, contain: true } };
 export const Papers: Story = { render: () => <PapersExample /> };
 export const Kraft: Story = { render: () => <KraftExample /> };
+// The heading beside its content from 64rem, above it at a phone's 360 px.
+export const Split: Story = { render: () => <SplitExample />, parameters: { viewportWidth: 1280 } };
+export const Split360: Story = { render: () => <SplitExample />, parameters: { viewportWidth: 360, noOverflow: true } };

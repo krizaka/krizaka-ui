@@ -39,8 +39,9 @@ export const meta = {
   web: {
     imports: ["shopPageSchema", "parseShopPage", "migrateShopPage", "defineSection", "ShopFrame", "ShopSection", "shopStarters"],
     examples: [
-      { name: "menu", title: "Services · menu", description: "The compact price board, the default of every preset: a thumbnail only for a service's own photo, a dotted leader, tabular prices, a button that names its service — beside the hours." },
+      { name: "menu", title: "Services · menu", description: "The compact price board, the default of every preset: a thumbnail only for a service's own photo, the whole name, tabular prices, a row that is one link naming its service — beside the hours." },
       { name: "menu-columns", title: "Services · menu in two columns", description: "With nothing beside it, the menu takes two columns from a laptop." },
+      { name: "menu-long-names", title: "Services · menu, long names", description: "A name wraps and is never cut; the price stays on its first line and the touch lands anywhere on the row." },
       { name: "cards", title: "Services · cards", description: "Cards with a 4:3 photo, six at most." },
       { name: "index", title: "Services · index cards", description: "The Cahier's stamped cards, for a shop that wears the notebook." },
       { name: "carousel", title: "Services · carousel", description: "A snap strip, phone first." },
@@ -54,6 +55,7 @@ export const meta = {
       { name: "booking-closing-closed", title: "Booking · closing, closed today", description: "On a closed day the call shows the next opening's first free time, never an empty bar." },
       { name: "booking-closing-mark", title: "Booking · closing, mark only", description: "Without a photo or a free time: the shop's mark, the title and the primary action alone, never an empty box." },
       { name: "booking-sticky", title: "Booking · sticky", description: "The phone bar, held at the bottom edge and never over content." },
+      { name: "booking-sticky-next", title: "Booking · sticky, the next free time", description: "The phone bar says when at the left of its action, on one row down to 360 px." },
       { name: "booking-sticky-scrolled", title: "Booking · sticky, after scrolling", description: "The phone bar stays at the bottom edge of the screen once the page has scrolled." },
       { name: "container-narrow", title: "Section in a narrow container", description: "A section follows the width of its container, not of the window: a 390 px column draws one column." },
       { name: "gallery-mosaic", title: "Gallery · mosaic", description: "One 4:5 lead and four squares." },
@@ -70,7 +72,8 @@ export const meta = {
       { name: "team-row", title: "Team · row", description: "Avatars and first names in a line." },
       { name: "team-cards", title: "Team · cards", description: "A card each with a role." },
       { name: "visit-card", title: "Visit · card", description: "The hours, the address and a call." },
-      { name: "visit-map", title: "Visit · map", description: "The place on a map: a still and a button on a phone, the live map from 40 rem of the section." },
+      { name: "visit-map", title: "Visit · map", description: "The place on a map: one button on a phone (no map file requested before the press), the map from 40 rem of the section, 300 px high at most." },
+      { name: "visit-areas", title: "Visit · the areas in words", description: "The names of the areas served as a list, always drawn: a phone reads them before the map, or without it." },
       { name: "visit-split", title: "Visit · split", description: "The hours beside the map." },
       { name: "story-quote", title: "Story · quote", description: "A pull quote and a paragraph." },
       { name: "story-owner", title: "Story · owner", description: "The owner's face, a paragraph, a way to call." },

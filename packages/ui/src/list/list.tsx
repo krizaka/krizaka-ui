@@ -3,11 +3,11 @@
 // past a few hundred rows, with its loading, empty and error states. A real `<ul>`: each row a `<li>`, its main action
 // a link or a button that fills the row, its secondary actions beside it (never nested in the main one).
 import * as React from "react";
-import { tv } from "tailwind-variants";
 
 import { Checkbox } from "../checkbox";
 import { ChevronGlyph } from "../glyphs";
 import { useControllable } from "../media";
+import { tv } from "../tv";
 
 export const list = tv({
   slots: {
@@ -34,7 +34,23 @@ export const list = tv({
       comfortable: { item: "min-h-16 py-2.5" },
       compact: { item: "min-h-11 py-1.5", description: "line-clamp-1" },
     },
+    variant: {
+      boxed: {},
+      // Whole sentences between hairlines: no box, nothing cut, the title at the reading size.
+      plain: {
+        root: "overflow-visible rounded-none border-0 bg-transparent",
+        ul: "divide-border-default border-y border-border-default",
+        item: "items-baseline gap-4 px-0 py-5 has-[[data-main]:hover]:bg-transparent",
+        main: "items-baseline gap-4 focus-visible:after:-inset-x-2",
+        title: "max-w-[58ch] text-clip text-pretty text-body-lg font-normal [[data-main]:hover_&]:underline",
+        description: "mt-1 line-clamp-none max-w-[58ch] text-body-sm",
+        meta: "text-body-sm",
+        message: "px-0 text-left",
+        footer: "border-t-0 px-0",
+      },
+    },
   },
+  compoundVariants: [{ variant: "plain", density: "compact", class: { item: "py-4", title: "text-body-md" } }],
   defaultVariants: { density: "comfortable" },
 });
 
@@ -77,6 +93,11 @@ export type ListProps<T> = {
   "aria-label": string;
   /** comfortable (default: 64 px rows with a line) · compact (44 px: dense admin lists). */
   density?: "comfortable" | "compact";
+  /**
+   * boxed (default: records in a frame, their titles on one line) · plain (whole sentences between hairlines, no box, never
+   * cut; 18 px, or 16 px with `density="compact"`). Not with `virtualize`, whose rows have one height.
+   */
+  variant?: "boxed" | "plain";
   /** A checkbox per row. */
   selectable?: boolean;
   /** The ids selected (controlled). */
@@ -131,6 +152,7 @@ export function List<T>({
   row,
   "aria-label": label,
   density,
+  variant,
   selectable,
   selected: selectedProp,
   defaultSelected = [],
@@ -146,7 +168,7 @@ export function List<T>({
   className,
 }: Readonly<ListProps<T>>) {
   const labels = { ...listLabels, ...given };
-  const s = list({ density });
+  const s = list({ density, variant });
   const [selected, setSelected] = useControllable<readonly string[]>(selectedProp, defaultSelected, onSelectedChange as (next: readonly string[]) => void);
   const [scrollTop, setScrollTop] = React.useState(0);
   const chosen = new Set(selected);

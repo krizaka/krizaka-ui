@@ -246,7 +246,7 @@
 .kz-section[data-divider] > .kz-frame {
   background: linear-gradient(var(--kz-border-subtle), var(--kz-border-subtle)) top center / calc(100% - 2 * var(--kz-gutter)) 1px no-repeat;
 }
-.kz-section :is(h2, h3)[id] { scroll-margin-top: var(--kz-anchor-offset, 96px); }
+.kz-section[id], .kz-section :is(h2, h3)[id] { scroll-margin-top: var(--kz-anchor-offset, 96px); }
 
 /* Products wear plain Krizaka UI, in their brand colour (Oussama, 2026-10-22): a product's root carries `data-surface="product"` (an app themed at :root, no brand class) or its `.brand-<id>`; the margin red is the notebook's, for the
    Krizaka sites (www, the blog, ui.). Under a product's brand the margin ink is the brand's accent, so no eyebrow, folio or
@@ -378,6 +378,13 @@
 @media (max-width: 640px) {
   .kz-heading[data-actions] { grid-template-columns: minmax(0, 1fr); }
   .kz-heading-actions { grid-column: 1; grid-row: auto; }
+}
+/* `layout="split"`: the heading beside its content from 64rem, one column below, in the order of the document. */
+.kz-section-split { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 8px 64px; }
+.kz-section-split > .kz-heading { grid-template-columns: minmax(0, 1fr); }
+.kz-section-split > .kz-heading > .kz-heading-actions { grid-column: 1; grid-row: auto; }
+@media (min-width: 64rem) {
+  .kz-section-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
 }
 
 /* ─── Explained figures, next actions and the host's glossary ─── */
@@ -653,10 +660,19 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
 }
 .kz-hero-lead { margin: 16px 0 0; max-width: 680px; font-size: clamp(15px, 1.9vw, 17.5px); line-height: 1.7; color: var(--kz-text-secondary); }
 .kz-hero-extra { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.kz-hero-extra[data-stack] { flex-direction: column; align-items: flex-start; }
+/* The state of the product (« access by invitation »): a sentence in the page's own type, never a badge. */
+.kz-hero-status { margin: 12px 0 0; max-width: 680px; font-size: var(--kz-type-body-sm-size); line-height: var(--kz-type-body-sm-line-height); color: var(--kz-text-secondary); text-wrap: pretty; }
 .kz-hero-aside { display: flex; justify-content: flex-end; }
 @media (max-width: 720px) {
   .kz-hero > .kz-frame { grid-template-columns: minmax(0, 1fr); }
   .kz-hero-aside { order: -1; justify-content: flex-start; }
+}
+/* `asideOn="after"`: the aside keeps its place after the words, and the second column waits for a title that holds beside it. */
+.kz-hero[data-aside-on="after"] .kz-hero-aside { order: 0; }
+@media (max-width: 74.999rem) {
+  .kz-hero[data-aside-on="after"] > .kz-frame { grid-template-columns: minmax(0, 1fr); }
+  .kz-hero[data-aside-on="after"] .kz-hero-aside { justify-content: flex-start; }
 }
 
 /* ─── CardGrid: one column on a phone, cells of a row share their height ─── */
@@ -1018,7 +1034,8 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
 /* ─── ActionBar · CtaPanel ─── */
 .kz-actions { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
 .kz-actions[data-variant="icons"] { gap: 2px; }
-.kz-actions a > svg:first-child { color: var(--kz-hue-text, var(--kz-accent-text)); }
+/* On the primary button the glyph keeps the colour of its words: the accent on the accent would not show. */
+.kz-actions a:where(:not([data-primary])) > svg:first-child { color: var(--kz-hue-text, var(--kz-accent-text)); }
 /* The words of an icon action, as a tooltip on hover and focus (no script, no portal): the accessible name says them too. */
 .kz-actions [data-tip] { position: relative; }
 .kz-actions [data-tip]::after {
@@ -1340,6 +1357,8 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
 @media (prefers-reduced-motion: reduce) { .kz-tpl-collection { transition: none !important; transform: none !important; } }
 .kz-tpl-promise { margin-top: 32px; }
 .kz-hero[data-align="center"] .kz-hero-extra { justify-content: center; }
+.kz-hero[data-align="center"] .kz-hero-extra[data-stack] { align-items: center; }
+.kz-hero[data-align="center"] .kz-hero-status { margin-inline: auto; }
 .kz-tpl-stack { display: grid; gap: 14px; min-width: 0; align-content: start; }
 .kz-tpl-h2 { font-size: clamp(1.15rem, 2.2vw, 1.4rem); max-width: none; }
 .kz-tpl-flush .kz-frame { --kz-gutter: 0px; }

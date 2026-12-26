@@ -31,3 +31,10 @@ test("no example points a media at a root-relative file the docs site does not s
   const missing = sources.flatMap(([file, code]) => [...code.matchAll(media)].map((m) => m[1]).filter((path) => !served.has(path)).map((path) => `${file} → ${path}`));
   assert.deepEqual(missing, []);
 });
+
+// The crawl found github.com/krizaka/ui and github.com/krizaka/lab dead (krizaka-internal#2322): the every-site footer put
+// « Source code » together from the site's id. A repository's address is the family's data (`siteById(id).repo`).
+test("no example puts a repository address together from an id", () => {
+  const built = sources.filter(([, code]) => /github\.com\/krizaka\/\$\{/.test(code)).map(([file]) => file);
+  assert.deepEqual(built, []);
+});

@@ -1,38 +1,41 @@
-import { marks } from "@krizaka/tokens/native";
+import type { MarkGeometry } from "./drawing";
 
 /**
- * The Sovkora mark's geometry — drawn by the web mark (SovkoraLogo) and the native one (SovkoraMark). The same
- * grammar as Krizaka (packages/tokens/BRAND.md, "Marks"): 400×400 view box, dashed orbit and ring, a bold
- * emblem in the brand gradient, a bright core; below 48 px the view box crops to the emblem.
- *
- * The emblem keeps the original idea — three hexagonal shards orbiting a core — drawn as solid shards (the weight of
- * the family's bodies) in the Sovkora orange: the brand's mark gradient (`marks.sovkora` of @krizaka/tokens, the same source
- * as the accent), deep orange → orange on the accent's hue 26 — never the amber of --kz-warning (hue 38). Every stop
- * reads ≥ 3:1 on the page surfaces of both themes (tested in @krizaka/tokens), so one mark serves dark and light.
+ * The Sovkora mark: a long-beaked bird whose body closes into the O of sOvkora — `sovkora-b-nb2-1` (founder,
+ * 2026-12-20; the trademark risk accepted on 2026-12-22, « A : les 6 maintenant »). The ring in orange, the shoulder in
+ * the deep orange. Small: the ring and the head alone.
+ * Its chosen SVGs: `official/sovkora-{light,dark}.svg` and `official/sovkora-small-{light,dark}.svg` (krizaka-internal#3845).
  */
-/** The bright end of the gradient: the halo and the core's glow. */
-const orange = marks.sovkora.at(-1)![1];
-
 export const SOVKORA = {
-  viewBox: "0 0 400 400",
-  croppedViewBox: "76 76 248 248",
-  center: 200,
-  /**
-   * The three shards — a hexagon's cap (from the original 132-unit drawing), scaled ×1.9 around the centre and turned
-   * 0°, 120°, 240° — in view-box coordinates, so that one gradient runs across all three.
-   */
-  shards: [
-    "M154.4,121.2 L200,94.7 L245.6,121.2 L245.6,154.4 L226.6,165.4 L226.6,132.2 L200,116.8 L173.4,132.2 L173.4,165.4 L154.4,154.4 Z",
-    "M291.1,199.9 L291.2,252.6 L245.5,278.9 L216.7,262.3 L216.6,240.3 L245.4,257 L272.1,241.6 L272,210.9 L243.2,194.3 L262.3,183.3 Z",
-    "M154.5,278.9 L108.8,252.6 L108.9,199.9 L137.7,183.3 L156.8,194.3 L128,210.9 L127.9,241.6 L154.6,257 L183.4,240.3 L183.3,262.3 Z",
-  ],
-  shardStroke: 5.7,
-  gradient: { x1: 90, y1: 310, x2: 310, y2: 90, stops: marks.sovkora },
-  core: { r: 21, inner: 7.6 },
-  highlight: "#fff7ed",
-  glow: { color: orange, opacity: 0.16 },
-  /** The core's breathing shadow (web), in the mark's orange. */
-  pulse: { color: orange, low: 0.3, high: 0.6 },
-  orbit: { r: 160, dash: "8 8", width: 1.5 },
-  ring: { r: 134, width: 1 },
-} as const;
+  full: {
+    viewBox: "0 0 64 64",
+    layers: [
+      {
+        transform: "matrix(1.22 0 0 1.22 -7.2 -7)",
+        shapes: [
+          { d: "M17.9 19.1H24.1L25 20.6A13.55 13.55 0 0 0 18.66 29.65L13.04 28.66A19.25 19.25 0 0 1 17.9 19.1Z", fill: "deep" },
+          { d: "M15.85 29.15A16.4 16.4 0 1 0 29.72 15.76", stroke: "orange", width: 5.7, cap: "round" },
+          { d: "M24.6 15.1C25.6 13.5 27.4 12.8 30 12.8L30.6 18.7C28.6 18.9 27.4 19.3 26.4 19.7C25.5 19.4 25 18.9 24.4 18.5ZM24.8 15.2L13.5 16.6L13.5 17L24.4 18.3Z", fill: "orange", stroke: "orange", width: 0.7, join: "round" },
+          { cx: 28.3, cy: 15.4, r: 1.1, fill: "eye" },
+        ],
+      },
+    ],
+  },
+  small: {
+    viewBox: "0 0 64 64",
+    layers: [
+      {
+        transform: "matrix(1.22 0 0 1.22 -7.2 -7)",
+        shapes: [
+          { d: "M15.85 29.15A16.4 16.4 0 1 0 29.72 15.76", stroke: "orange", width: 6.4, cap: "round" },
+          { d: "M24 14.2C25.4 12.6 27.6 11.8 30.4 11.8L30.8 19.4C28.6 19.6 27 20 26 20.6L13.4 18L13.4 16Z", fill: "orange", stroke: "orange", width: 1.6, join: "round" },
+          { cx: 28.3, cy: 15.5, r: 1.5, fill: "eye" },
+        ],
+      },
+    ],
+  },
+  palette: {
+    light: { deep: "#a8480c", orange: "#d56615", eye: "#ffffff" },
+    dark: { deep: "#c65f14", orange: "#ee7f2c", eye: "#ffffff" },
+  },
+} as const satisfies MarkGeometry<"deep" | "orange" | "eye">;

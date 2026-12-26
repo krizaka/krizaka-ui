@@ -1,3 +1,5 @@
+"use client";
+
 import { AccountProfileCard, LanguagePicker } from "@krizaka/ui/account-settings";
 import { Field, Input } from "@krizaka/ui/field";
 import { SettingsLayout, SettingsRow, SettingsSection } from "@krizaka/ui/settings-layout";

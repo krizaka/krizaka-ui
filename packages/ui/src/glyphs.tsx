@@ -55,6 +55,11 @@ export const PlusGlyph = (p: Readonly<GlyphProps>) => (
     <path d="M12 5v14M5 12h14" />
   </Glyph>
 );
+export const MapGlyph = (p: Readonly<GlyphProps>) => (
+  <Glyph {...p}>
+    <path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14" />
+  </Glyph>
+);
 export const CalendarGlyph = (p: Readonly<GlyphProps>) => (
   <Glyph {...p}>
     <rect x="3" y="5" width="18" height="16" rx="2" />

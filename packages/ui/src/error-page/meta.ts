@@ -22,6 +22,7 @@ export const meta = {
   web: {
     imports: ["ErrorPage"],
     examples: [
+      { name: "error-template", title: "Error page from props", description: "What happened, a retry and a way back, from props.", template: true, purpose: "recover", why: "A person who hit an error can try again or leave, never a dead end." },
       { name: "not-found", title: "Not found", description: "The pigeon, a search and three ways back.", template: true, purpose: "recover", why: "A lost visitor gets back on track with a search and a few ways out, never a dead end." },
     ],
   },

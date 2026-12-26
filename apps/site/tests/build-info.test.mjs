@@ -28,3 +28,10 @@ test("the post-deploy workflow waits for the pushed commit on the live site and 
   assert.ok(readdirSync(new URL("../public/", import.meta.url)).includes(`${id}.txt`));
   assert.equal(read(`public/${id}.txt`).trim(), id);
 });
+
+/* The site stayed frozen for a month and nobody was told: the alert step had no key (krizaka-internal#8465). */
+test("the post-deploy workflow passes the org app key, so a red check is filed in krizaka-internal and never here", () => {
+  const workflow = readFileSync(new URL("../../../.github/workflows/post-deploy.yml", import.meta.url), "utf8");
+  assert.match(workflow, /^ {4}secrets:\n {6}RELEASE_APP_PRIVATE_KEY: \$\{\{ secrets\.RELEASE_APP_PRIVATE_KEY \}\}/m);
+  assert.doesNotMatch(workflow, /issues: write/);
+});

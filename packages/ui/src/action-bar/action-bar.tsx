@@ -48,6 +48,7 @@ export function ActionBar({ actions, variant = "buttons", primaryFirst = false, 
     <ul className={cn("kz-actions", className)} data-variant={icons ? "icons" : undefined} aria-label={label} {...props}>
       {actions.map((a, i) => {
         const external = isExternal(a.href);
+        const primary = primaryFirst && i === 0;
         return (
           <li key={a.href}>
             {icons ? (
@@ -66,7 +67,8 @@ export function ActionBar({ actions, variant = "buttons", primaryFirst = false, 
                 href={a.href}
                 linkAs={linkAs}
                 external={external}
-                className={buttonVariants({ variant: primaryFirst && i === 0 ? "primary" : "secondary", size, className: "gap-2" })}
+                data-primary={primary ? "" : undefined}
+                className={buttonVariants({ variant: primary ? "primary" : "secondary", size, className: "gap-2" })}
               >
                 {a.icon}
                 {a.label}

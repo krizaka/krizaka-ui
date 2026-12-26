@@ -15,7 +15,7 @@ static_sites:
       deploy_on_push: true
     source_dir: /
     environment_slug: node-js
-    build_command: corepack enable && pnpm install --frozen-lockfile && pnpm turbo run build --filter=@krizaka/site...
+    build_command: npm install -g "pnpm@$(node -p "require('./package.json').packageManager.split('@')[1]")" && pnpm install --frozen-lockfile && pnpm turbo run build --filter=@krizaka/site...
     output_dir: apps/site/out
     error_document: 404.html
     envs:

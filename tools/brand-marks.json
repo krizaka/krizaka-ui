@@ -2,24 +2,28 @@
   "about": "The declared mark of each brand: the first 10 hex of the sha-256 of brand/<brand>/mark-<theme>.svg, which is the ?v= every consumer pins (krizaka-internal#4592). Changing a mark means changing this file in the same pull request; light and dark may be equal only when the two hashes are.",
   "marks": {
     "krizaka": {
-      "light": "1d570fd0ee",
-      "dark": "6c8fe35353"
+      "light": "c455b3769d",
+      "dark": "57c6a8272f"
     },
     "sovkora": {
-      "light": "5adc3bcf5f",
-      "dark": "5adc3bcf5f"
+      "light": "0879d7b5b1",
+      "dark": "006736363e"
     },
     "verikora": {
-      "light": "c4fbf96eee",
-      "dark": "c4fbf96eee"
+      "light": "b2d4ba27ad",
+      "dark": "18fa2d3003"
     },
     "folioviv": {
-      "light": "8268ecf1bf",
-      "dark": "8268ecf1bf"
+      "light": "a4a54e6be3",
+      "dark": "ae236619f9"
     },
     "kridoc": {
-      "light": "ae779b0ac6",
-      "dark": "ae779b0ac6"
+      "light": "6792a9d233",
+      "dark": "6792a9d233"
+    },
+    "agents": {
+      "light": "92eb25843a",
+      "dark": "bc1d1cb1ed"
     }
   }
 }

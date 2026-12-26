@@ -30,7 +30,7 @@ export const meta = {
   accessibility: {
     keyboard: [],
     notes: [
-      "A `Section` with a title is a `section` named by its heading (`aria-labelledby`); without one it is a plain region of the page.",
+      "A `Section` with a title is a `section` named by its heading (`aria-labelledby`); without one it is a plain region of the page, and its `id` is on the `section` itself.",
       "`SectionHeading` renders a real `h2` (or `h3`): keep the outline in order — one `h1` per page, in the hero.",
       "`Facts` is a list; a fact with `href` opens in a new tab. A measured fact reads value, unit, then a `time` and its source; the source link is the only link of the item. `Ticks` renders `code` elements, read as text.",
     ],
@@ -40,6 +40,7 @@ export const meta = {
     imports: ["Page", "Section", "SectionHeading", "Facts", "Ticks", "PaperGrain"],
     examples: [
       { name: "sections", title: "Sections", description: "Two sections on one rhythm, a hairline between them (`divider`)." },
+      { name: "split", title: "Heading beside its content", description: "`layout=\"split\"`: 1 : 1.6 from 64rem, one column below; then a section without a title, whose `id` is its own anchor." },
       { name: "backdrop", title: "Section on the brand's backdrop", description: "`backdrop`: the colour transition behind a closing call, the actions on the right of the heading." },
       { name: "frame", title: "The frame alone", description: "`Page` in its three widths: narrow, default, wide." },
       { name: "papers", title: "Papers", description: "`paper`: `ruled`, `lines`, `dot-grid` (a dot every 24 px) — absent is plain." },

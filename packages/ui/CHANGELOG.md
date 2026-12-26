@@ -1,5 +1,67 @@
 # @krizaka/ui
 
+## 5.14.0
+
+### Minor Changes
+
+- [#1220](https://github.com/krizaka/krizaka-ui/pull/1220) [`9f02bb8`](https://github.com/krizaka/krizaka-ui/commit/9f02bb8041b15e30bf1d9f8f332cff8e8dab212a) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - `AppFrame` takes `help={{ href }}`: « ? » in the top bar at every width (« ? Help » from 1024 px) and the same link in the account menu, both named « Help (new tab) » / « Aide (nouvel onglet) ». Without it, nothing changes. The shared words gain `help` and `newTab`.
+  
+  `AppHeader` (and `AppFrame`): on a phone the product's name is whole or absent, never cut; with no room for it the mark stands alone and the link still says the name. A primary action of words alone ends in an ellipsis instead of pushing the account off the screen. A header that fits does not move.
+
+- [#1215](https://github.com/krizaka/krizaka-ui/pull/1215) [`4de51bb`](https://github.com/krizaka/krizaka-ui/commit/4de51bb2ccde7add98d436e32cad79a080614fa8) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - The shop page reads whole on a phone. `services · menu`: a name wraps and is never cut, the duration and the description have their own lines, the rows sit on a card and each row is one link (« Choose Short cut »). `booking · sticky` takes `nextTime` and `nextTimeLabel` and says them at the left of its action (`StickyAction` draws its `summary` in `phone` mode too); `booking · strip` with no time and no `emptyLabel` draws nothing. `VisitSection` takes `areas` (and `areasLabel`): the areas served as a list, in every variant. `MapGate`: on a phone, one button and no map file requested until it is pressed, then the map opens under it and takes the focus; from 40 rem the map is 300 px high at most and loads when it nears the screen; its frame shows the focus ring, and a map file that cannot be downloaded leaves the page and the button in place, to be asked for again. `Map`: the zoom buttons are 44 px. `OpeningHours` says « Closed » once. The starters put the services second.
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @krizaka/tailwind@5.14.0
+  - @krizaka/tokens@5.14.0
+
+## 5.13.0
+
+### Minor Changes
+
+- [#1206](https://github.com/krizaka/krizaka-ui/pull/1206) [`0fcaa64`](https://github.com/krizaka/krizaka-ui/commit/0fcaa64f9705d3339bf7e1b0ea3837d34340d71e) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - The parts the approved pages drew by hand are options of the components; every default stays as it was.
+  
+  - `PageHero`: `asideOn="after"` (title, lead, action, then the aside, on a phone too; two columns from 75rem), `status` (the state in one plain sentence), `stack` (what follows the lead in a column).
+  - `Section`: `layout="split"` (the heading beside its content, 1 : 1.6 from 64rem). An `id` without a title is now on the `section` itself; it was dropped.
+  - `List variant="plain"`: whole sentences between hairlines, no box, nothing cut.
+  - `DescriptionList layout="rows"`: a name beside its sentence, at the reading size.
+  - `Tabs.Trigger description` (a second line, the tab's accessible description) and `Tabs.Root orientation={{ base, lg }}` (a direction on a phone, then down from 64rem; the arrow keys follow).
+  
+  Two fixes for everyone: the glyph of a primary `ActionBar` action has the colour of its words (it was the accent on the accent), and `cn` knows the preset's type sizes (`text-body-sm`, `text-caption`…), so a size and a text colour no longer drop each other. A preset size carries its own line height, so `cn` now also drops a `leading-*` placed before it (`cn("leading-none", "text-body-sm")` gives `text-body-sm`): write the `leading-*` after the size to keep it.
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @krizaka/tailwind@5.13.0
+  - @krizaka/tokens@5.13.0
+
+## 5.12.0
+
+### Minor Changes
+
+- [#1201](https://github.com/krizaka/krizaka-ui/pull/1201) [`84262a9`](https://github.com/krizaka/krizaka-ui/commit/84262a9aefbfa43106b352bb9ea85e996ec42ea4) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - The six marks of the 2026-12 family (krizaka-internal#7459): Krizaka (the quill and nib), Kridoc (the crane K), Krizaka Agents (the weaver's A, new id `agents` in `ProductLogo`, `ProductMark` and `MarkId`), Sovkora (the bird of the O), Verikora (the V bird) and Folioviv (the F hummingbird), each drawn from its chosen SVG on the web and on native, in light and in dark, with a small drawing below 32 px. The family frame (orbit, ring, halo, core) is gone; `animated` is now a slow breath of the whole mark. New prop `theme` (`"light" | "dark"`) pins one theme's colours; without it a mark follows the page's color-scheme. The native `neutral` prop no longer has an effect (deprecated). The release's brand export publishes the six marks at their stable CDN URLs (`brand/<id>/…`), `agents` included; the favicon is the small drawing. `BRAND.md` describes the new family.
+
+- [#1173](https://github.com/krizaka/krizaka-ui/pull/1173) [`ffbf0bb`](https://github.com/krizaka/krizaka-ui/commit/ffbf0bbf6f8ba65816aa391133a0d5f1c945e04d) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - Four work-page templates fed by props only: a list page on `DataTable` with its empty and error states, a detail page on `DetailLayout`, an empty page on `EmptyState` and an error page on `ErrorPage`.
+
+### Patch Changes
+
+- [#1199](https://github.com/krizaka/krizaka-ui/pull/1199) [`87d73d6`](https://github.com/krizaka/krizaka-ui/commit/87d73d684a6b7bb214c4641355ef6273d9115197) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - fix(site-footer): the every-site example links each developer site's « Source code » to its real repository (`siteById(id).repo`), not an address put together from the site's id that answers 404.
+
+- [#1200](https://github.com/krizaka/krizaka-ui/pull/1200) [`ce1c0ae`](https://github.com/krizaka/krizaka-ui/commit/ce1c0aeb72b26d1b480827efb85c6aa7e9eaa83d) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - fix(templates): the list page template wears `PageHeader` (the library's page title) and offers its create action in its empty state; the empty and error templates take the product's mark (`icon`, `mascot`); the detail template's status tone is `BadgeVariants["tone"]`; every page template that hands an event handler declares `"use client"`.
+- Updated dependencies [[`84262a9`](https://github.com/krizaka/krizaka-ui/commit/84262a9aefbfa43106b352bb9ea85e996ec42ea4)]:
+  - @krizaka/tokens@5.12.0
+  - @krizaka/tailwind@5.12.0
+
+## 5.11.1
+
+### Patch Changes
+
+- [#1191](https://github.com/krizaka/krizaka-ui/pull/1191) [`ae09357`](https://github.com/krizaka/krizaka-ui/commit/ae09357f90cd40c030aaa80b596ff16b5cef1253) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - fix(prose): headings, paragraphs and numbered steps keep their spacing inside `<section>`s of an article, and a margin class set by a product still wins.
+- Updated dependencies []:
+  - @krizaka/tailwind@5.11.1
+  - @krizaka/tokens@5.11.1
+
 ## 5.11.0
 
 ### Minor Changes

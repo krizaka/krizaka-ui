@@ -1,6 +1,6 @@
 {
   "name": "@krizaka/a11y-audit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "The accessibility guard of every Krizaka product's page audit: axe-core (WCAG 2.1 AA) run on the pages a Playwright crawl already visits, in dark and light, and a ratchet — violations counted per rule in a baseline file, a new one fails, the count only goes down.",
   "keywords": [
     "krizaka",
@@ -54,7 +54,7 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
-    "@krizaka/config": "^0.29.3",
+    "@krizaka/config": "^0.30.0",
     "@size-limit/preset-small-lib": "^14.2.0",
     "@types/node": "^22.15.0",
     "@vitest/coverage-v8": "5.0.5",

@@ -11,6 +11,7 @@ export const meta = {
   whenToUse: [
     "To split a page into sections the user switches between without leaving it: videos, stories, about.",
     "`variant=\"segmented\"` for a view switch (grid, list); `pills` for a feed's sections.",
+    "To pick a step beside what it shows: a `description` on each tab, and `orientation={{ base: \"horizontal\", lg: \"vertical\" }}`.",
     "`variant=\"binder\"` to organise a workspace's collections, tags or statuses as binder dividers (intercalaires): a coloured edge (`hue`), the words and a count; best as routes (`Tabs.Nav`), so the address is the state.",
   ],
   whenNotToUse: [
@@ -27,11 +28,12 @@ export const meta = {
   accessibility: {
     keyboard: [
       { keys: "Tab", action: "Moves to the active tab, then into its panel." },
-      { keys: "Arrow keys / Home / End", action: "Move between tabs and activate them." },
+      { keys: "Arrow keys / Home / End", action: "Move between tabs and activate them; left and right across, up and down when the list runs down." },
     ],
     notes: [
       "Radix Tabs: `tablist`, `tab` with `aria-selected` and `aria-controls`, `tabpanel`; name the list with `aria-label`.",
       "A disabled tab is skipped.",
+      "A `description` is the tab's accessible description, not a part of its name; across on a phone it is read but not drawn: say it in the panel.",
       "A count is part of the tab's name (« Regulars 21 »); a binder divider's colour is decoration (the words say it).",
       "The binder's « + » is a button after the list (a tablist holds only tabs), reached by Tab after the tabs.",
     ],
@@ -44,6 +46,7 @@ export const meta = {
       { name: "segmented", title: "Segmented", description: "A view switch: equal segments in a track." },
       { name: "pills", title: "Pills", description: "A feed's sections, scrolling sideways on a phone." },
       { name: "vertical", title: "Vertical", description: "`orientation=\"vertical\"`: the list on the side." },
+      { name: "steps", title: "Steps", description: "`description`: a second line on each tab. `orientation` per width: across on a phone, down beside the panel from 64rem." },
       { name: "binder", title: "Binder dividers", description: "`variant=\"binder\"` as routes: a client's collections as dividers with their colour and count, « + Divider » after them; they scroll sideways with fading edges when they do not fit." },
       { name: "routes", title: "Tabs as routes", description: "`Tabs.Nav` + `Tabs.NavLink`: each tab is a link, the active one comes from the current route (`aria-current=\"page\"`), the URL is the state." },
     ],
@@ -51,6 +54,7 @@ export const meta = {
   native: {
     imports: ["Tabs"],
     differences: [
+      "No `description` and no `orientation`: a phone's tabs are one line, across.",
       "`items` (value, label, count, content) instead of the web's parts.",
       "The underlined tab list scrolls sideways when it does not fit; for the app's main sections use `TabBar`.",
       "`hue` is on each item; `add` is a prop of `Tabs` (no routes on a phone: the selection is the screen's state).",

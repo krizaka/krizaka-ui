@@ -6,8 +6,8 @@ import type * as React from "react";
 export const ACCOUNT_LINK_IDS = ["profile", "settings", "billing", "administration"] as const;
 export type AccountLinkId = (typeof ACCOUNT_LINK_IDS)[number];
 
-/** The account menu from top to bottom: who you are, the places, the preferences, Sign out. Fixed by the frame, not by the product. */
-export const ACCOUNT_MENU_ORDER = ["identity", "profile", "settings", "billing", "administration", "language", "theme", "signOut"] as const;
+/** The account menu from top to bottom: who you are, the places, the preferences, the help, Sign out. Fixed by the frame, not by the product. */
+export const ACCOUNT_MENU_ORDER = ["identity", "profile", "settings", "billing", "administration", "language", "theme", "help", "signOut"] as const;
 
 /** The most destinations a phone's tab bar carries (the rail's main items; the foot follows them in the same bar). */
 export const MAIN_SECTIONS_MAX = 5;

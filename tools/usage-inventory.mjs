@@ -3,6 +3,7 @@
 // Every exported entry (package.json `exports`, plus the native-only components of the registry) with its importers in
 // the live consumers, its size against its size-limit budget, its tests, stories, last change, category, status and
 // the domain ADR-008 gives it; then a proposed verdict (keep · merge · retire · leave-core · ask) from the data.
+// Two files say what the data cannot: docs/inventory/mockups.json (what an approved mockup draws) and decisions.json.
 // Read-only: it reads checkouts, prints nothing of a consumer but the counts of its imports of @krizaka/*.
 //
 //   node tools/usage-inventory.mjs           # regenerates docs/inventory/ui-usage.{json,md} PINNED: the consumers at the commits
@@ -21,7 +22,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { basename, dirname, join, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { gzipSync } from "node:zlib";
@@ -32,11 +33,19 @@ const CACHE = join(HOME, ".cache/krizaka-inventory");
 /** git at a fixed path: no lookup through PATH. */
 const GIT = "/usr/bin/git";
 
-/** Live consumers (kind: product · site · tool). `ui-site` = ui.krizaka.com's own chrome (examples are not counted). */
+/**
+ * Live consumers (kind: product · site · tool). `ui-site` = ui.krizaka.com's own chrome (examples are not counted).
+ * Several may share one repository, each with its own folder (`sub`).
+ */
 export const CONSUMERS = [
   { name: "verikora", kind: "product", repo: "verikora" },
   { name: "folioviv", kind: "product", repo: "folioviv" },
+  { name: "kridoc", kind: "product", repo: "kridoc" },
   { name: "sovkora-web", kind: "product", repo: "sovkora", sub: "apps/web" },
+  { name: "sovkora-mobile", kind: "product", repo: "sovkora", sub: "apps/mobile" },
+  { name: "sovkora-desktop", kind: "product", repo: "sovkora", sub: "apps/desktop" },
+  { name: "agents-console", kind: "tool", repo: "krizaka-agents", sub: "src/krizaka_agents/console/web/app" },
+  { name: "agents-site", kind: "site", repo: "krizaka-agents-site", sub: "site" },
   { name: "krizaka-com", kind: "site", repo: "krizaka-com" },
   { name: "blog", kind: "site", repo: "krizaka-blog" },
   { name: "ui-site", kind: "site", local: join(ROOT, "apps/site") },
@@ -66,24 +75,31 @@ export function pinnedHeads(list, prior) {
 
 const git = (cwd, ...args) => execFileSync(GIT, args, { cwd, stdio: ["ignore", "ignore", "inherit"] });
 
-/** Puts each remote consumer in the inventory's cache at its pinned commit (main when not pinned, or with --latest). Fixed names, fixed URLs. */
+/** The clones the consumers need: each repository once, at the commit one of its consumers is pinned at, else at main. */
+export function clonePlan(list, pins) {
+  const remote = list.filter((c) => !c.local);
+  return [...new Set(remote.map((c) => c.repo))].map((repo) => {
+    const pinned = remote.find((c) => c.repo === repo && pins[c.name]);
+    return { repo, want: pinned ? pins[pinned.name] : "main" };
+  });
+}
+
+/** Puts each remote repository in the inventory's cache at its commit. Fixed names, fixed URLs. */
 function cloneAt(list, pins) {
   mkdirSync(CACHE, { recursive: true });
-  for (const c of list) {
-    if (c.local) continue;
-    const dir = join(CACHE, c.repo);
-    const want = pins[c.name] ?? "main";
+  for (const { repo, want } of clonePlan(list, pins)) {
+    const dir = join(CACHE, repo);
     if (!existsSync(join(dir, ".git"))) {
       mkdirSync(dir, { recursive: true });
       git(dir, "init", "--quiet");
-      git(dir, "remote", "add", "origin", `https://github.com/krizaka/${c.repo}.git`);
+      git(dir, "remote", "add", "origin", `https://github.com/krizaka/${repo}.git`);
     }
     if (want.length === 40 && gitHead(dir, 40) === want) continue;
     git(dir, "fetch", "--quiet", "--depth", "1", "origin", want);
     git(dir, "checkout", "--quiet", "--force", "FETCH_HEAD");
   }
 }
-/** Consumers whose use alone does not keep an entry: the motion lab only shows things off. */
+/** Consumers whose use alone does not keep an entry: Krizaka Lab only shows things off. */
 export const SHOWCASE = new Set(["motion-lab"]);
 
 /**
@@ -370,30 +386,52 @@ function realUse(e) {
 
 function unusedVerdict(e, newDays, today) {
   if (e.paused > 0) return { verdict: "leave-core", why: `used only by paused products (${e.pausedBy.join(", ")})` };
-  if (e.live > 0) return { verdict: "ask", why: "used only by the motion lab" };
+  if (e.live > 0) return { verdict: "retire", why: "used only by Krizaka Lab, which keeps nothing" };
   if (e.domain === "cahier") return { verdict: "ask", why: "unused, Cahier register (sites)" };
   const age = e.created ? (Date.parse(today) - Date.parse(e.created)) / 864e5 : Infinity;
   if (age <= newDays) return { verdict: "ask", why: `unused, new (${e.created}): its adoption issue?` };
   return { verdict: "retire", why: "no live importer, no paused importer, no filed need, no kept entry built on it" };
 }
 
+/** A package of this repository, as `builtOnBy` names it (`@krizaka/tailwind`); any other name there is an entry. */
+const isPackage = (name) => name.startsWith("@krizaka/");
+
+/** An entry to merge: its importers have to move first; with none left, it is a removal. */
+function mergeVerdict(e, real) {
+  if (real > 0) return { verdict: "merge", into: e.mergeInto, why: "ADR-006 merge (#675), or deprecated in favour of another entry" };
+  return { verdict: "retire", why: `no live importer left to move: \`${e.mergeInto}\` replaces it` };
+}
+
+/** What keeps an entry nobody imports and nothing decides: a kept entry or a package built on it, a filed need, a sub-entry, its web twin. */
+function reasonToStay(e, kept, usedSubs) {
+  const keptBy = e.builtOnBy.filter((d) => isPackage(d) || kept.has(d));
+  if (keptBy.length) return `built on by ${keptBy.slice(0, 3).join(", ")}${keptBy.length > 3 ? "…" : ""}`;
+  if (e.issue) return `filed need ${e.issue}`;
+  if (usedSubs.has(e.name)) return "a sub-entry of it is imported";
+  const web = e.name.startsWith("native/") ? e.name.slice("native/".length) : null;
+  return web && kept.has(web) ? `the native twin of \`${web}\`, which is kept (parity)` : null;
+}
+
 /**
  * The proposed verdict of an entry, from its facts (ADR-008 §2), given the entries already kept (`kept`): « built on »
- * keeps an entry only when the entry built on it is itself kept (ADR-006 §7 rule c).
+ * keeps an entry only when the entry built on it is itself kept (ADR-006 §7 rule c). In this order: a live import, an
+ * approved mockup, a decision, then what a kept entry needs.
  */
-export function verdict(e, { kept = new Set(), usedSubs = new Set(), decisions = new Map(), newDays = 10, today = new Date().toISOString().slice(0, 10) } = {}) {
-  if (e.mergeInto) return { verdict: "merge", into: e.mergeInto, why: "ADR-006 merge (#675), or deprecated in favour of another entry" };
-  if (e.status === "deprecated") return { verdict: "retire", why: "already deprecated (#674), removed in 4.0" };
+export function verdict(e, { kept = new Set(), usedSubs = new Set(), mockups = new Map(), decisions = new Map(), newDays = 10, today = new Date().toISOString().slice(0, 10) } = {}) {
   const real = realUse(e);
+  if (e.mergeInto) return mergeVerdict(e, real);
+  if (e.status === "deprecated") return { verdict: "retire", why: "already deprecated (#674), removed in 4.0" };
   if (real > 0) return { verdict: "keep", why: `${real} live importer file(s)` };
+  const drawnIn = mockups.get(e.name);
+  if (drawnIn) return { verdict: "keep", why: `an approved mockup draws it (${drawnIn.join(", ")})` };
   const decided = decisions.get(e.name);
   if (decided) return { verdict: decided.verdict, why: decided.why };
-  const keptBy = e.builtOnBy.filter((d) => kept.has(d));
-  if (keptBy.length) return { verdict: "keep", why: `built on by ${keptBy.slice(0, 3).join(", ")}${keptBy.length > 3 ? "…" : ""}` };
-  if (e.issue) return { verdict: "keep", why: `filed need ${e.issue}` };
-  if (usedSubs.has(e.name)) return { verdict: "keep", why: "a sub-entry of it is imported" };
-  return unusedVerdict(e, newDays, today);
+  const why = reasonToStay(e, kept, usedSubs);
+  return why ? { verdict: "keep", why } : unusedVerdict(e, newDays, today);
 }
+
+/** The name « built on » knows a kept row by: its component's folder, or its own full name for a native part. */
+const builderName = (name) => (name.startsWith("native") ? name : name.split("/")[0]);
 
 /** Verdicts for all rows: the kept set grows until nothing changes (an entry kept by use keeps what it is built on). */
 export function decideAll(rows, opts = {}) {
@@ -402,7 +440,7 @@ export function decideAll(rows, opts = {}) {
   let out = rows;
   for (let i = 0; i < 10; i++) {
     out = rows.map((r) => ({ ...r, ...verdict(r, { ...opts, kept, usedSubs }) }));
-    const next = new Set(out.filter((r) => r.verdict === "keep" && r.kind === "entry").map((r) => r.name.split("/")[0]));
+    const next = new Set(out.filter((r) => r.verdict === "keep" && r.kind !== "css").map((r) => builderName(r.name)));
     const stable = next.size === kept.size && [...next].every((n) => kept.has(n));
     kept = next;
     if (stable) break;
@@ -453,25 +491,97 @@ function scanConsumer(c, keys, motionKeys, prior = null, restoreLocal = false) {
 }
 
 const RELATIVE_IMPORT = /from ["']\.\.\/(?:\.\.\/)?([\w-]+)/g;
+const SIBLING_IMPORT = /from ["']\.\/([\w-]+)["']/g;
 const OWN_ENTRY_IMPORT = /from ["']@krizaka\/ui\/([\w-]+)["']/g;
+const BARREL_EXPORT = /export \{([^}]*)\} from "\.\/([\w-]+)"/g;
+/** Folders of a package that do not ship: its examples, its scripts, its tests. */
+const NOT_SHIPPED = new Set(["registry", "scripts", "__tests__"]);
 
-/** Which src/<dir> of the package imports which other src/<dir> (relative imports, or its own entries): « built on ». */
-function internalDeps(srcDir, dirs, entryNames) {
+const firstGroups = (text, pattern) => [...text.matchAll(pattern)].map((m) => m[1]);
+const stemOf = (file) => basename(file).split(".")[0];
+/** The sources of a folder that ship: no test, no story. */
+const shippedFiles = (dir) => walk(dir).filter((p) => !/\.(?:test|stories)\./.test(p));
+
+/** What the files of src/<dir> import: other folders or entries, and their own sub-entries (an index only re-exports: it proves nothing). */
+function folderEdges(srcDir, dir) {
+  return shippedFiles(join(srcDir, dir)).flatMap((f) => {
+    const text = readFileSync(f, "utf8");
+    const own = dirname(f) === join(srcDir, dir) && stemOf(f) !== "index" ? firstGroups(text, SIBLING_IMPORT).map((name) => `${dir}/${name}`) : [];
+    return [...firstGroups(text, RELATIVE_IMPORT), ...firstGroups(text, OWN_ENTRY_IMPORT), ...own].map((target) => ({ target, by: dir }));
+  });
+}
+
+/** The part of src/native each name of the native barrel comes from. */
+function barrelParts(nativeDir) {
+  const barrel = join(nativeDir, "index.ts");
+  const parts = new Map();
+  if (!existsSync(barrel)) return parts;
+  for (const [, names, part] of readFileSync(barrel, "utf8").matchAll(BARREL_EXPORT)) {
+    for (const name of namesOf(names)) parts.set(name, part);
+  }
+  return parts;
+}
+
+/**
+ * The row that stands for a part of src/native: its own entry, its native-only row, the web component of the same name,
+ * or the one whose meta lists its names (`tag-chip` → `chip`). A helper without a row belongs to `native` itself.
+ */
+function nativeOwners(rows, parts) {
+  const known = new Set(rows.map((r) => r.name));
+  const documented = new Map(rows.flatMap((r) => (r.meta.nativeImports ?? []).map((name) => [parts.get(name), r.name])));
+  return (part) => [`native/${part}`, `native:${part}`, part].find((name) => known.has(name)) ?? documented.get(part) ?? "native";
+}
+
+/** What each part of src/native imports, part by part. The barrel is not read: it re-exports every part, used or not. */
+function nativeEdges(srcDir, rows) {
+  const nativeDir = join(srcDir, "native");
+  const parts = barrelParts(nativeDir);
+  const ownerOf = nativeOwners(rows, parts);
+  const files = shippedFiles(nativeDir).filter((f) => dirname(f) === nativeDir && stemOf(f) !== "index");
+  return files.flatMap((f) => {
+    const text = readFileSync(f, "utf8");
+    const { specifiers, names } = parseImports(text);
+    const entries = specifiers.filter((s) => s !== "@krizaka/ui/native").map((s) => s.slice("@krizaka/ui/".length));
+    const siblings = [...firstGroups(text, SIBLING_IMPORT), ...names.map(({ name }) => parts.get(name)).filter(Boolean)].map(ownerOf);
+    const targets = [...firstGroups(text, RELATIVE_IMPORT), ...entries, ...siblings].filter((target) => target !== "native");
+    return targets.map((target) => ({ target, by: ownerOf(stemOf(f)) }));
+  });
+}
+
+/** What the other packages of this repository import of @krizaka/ui: they ship to the products too. */
+function packageEdges(root, keys) {
+  const packages = join(root, "packages");
+  return readdirSync(packages).filter((dir) => dir !== "ui" && existsSync(join(packages, dir, "package.json"))).flatMap((dir) => {
+    const by = readJson(join(packages, dir, "package.json")).name;
+    const files = shippedFiles(join(packages, dir)).filter((f) => !relative(packages, f).split(sep).some((part) => NOT_SHIPPED.has(part)));
+    const specifiers = files.flatMap((f) => parseImports(readFileSync(f, "utf8")).specifiers).filter((s) => s.startsWith("@krizaka/ui"));
+    return specifiers.map((s) => ({ target: entryOf(s, keys).entry, by }));
+  });
+}
+
+/**
+ * « Built on »: for each entry or folder of the package, the entries (by folder, or by native part) and the packages of
+ * this repository that import it.
+ */
+export function builtOn(root, rows) {
+  const srcDir = join(root, "packages/ui/src");
+  const dirs = readdirSync(srcDir).filter((d) => d !== "native" && statSync(join(srcDir, d)).isDirectory());
+  const keys = new Set(rows.map((r) => (r.name === "." ? "." : `./${r.name}`)));
+  const known = new Set([...dirs, ...rows.map((r) => r.name)]);
   const dependents = new Map();
-  const known = new Set([...dirs, ...entryNames]);
-  const add = (target, d) => {
-    if (target === d || !known.has(target)) return;
+  for (const { target, by } of [...dirs.flatMap((d) => folderEdges(srcDir, d)), ...nativeEdges(srcDir, rows), ...packageEdges(root, keys)]) {
+    if (target === by || !known.has(target)) continue;
     if (!dependents.has(target)) dependents.set(target, new Set());
-    dependents.get(target).add(d);
-  };
-  for (const d of dirs) {
-    for (const f of walk(join(srcDir, d)).filter((p) => !/\.(?:test|stories)\./.test(p))) {
-      const text = readFileSync(f, "utf8");
-      for (const m of text.matchAll(RELATIVE_IMPORT)) add(m[1], d);
-      for (const m of text.matchAll(OWN_ENTRY_IMPORT)) add(m[1], d);
-    }
+    dependents.get(target).add(by);
   }
   return dependents;
+}
+
+/** Who a row is built on by: what imports it, and for a sub-entry what imports its component (a package names the exact entry). */
+function builtOnBy(r, deps) {
+  const direct = [...(deps.get(r.name) ?? [])];
+  const folder = r.dir === "native" ? [] : [...(deps.get(r.dir) ?? [])].filter((d) => !isPackage(d));
+  return [...new Set([...direct, ...folder])].filter((d) => d !== "test").sort(byText);
 }
 
 /** Files of a scan that take one of `names` from @krizaka/ui/native. */
@@ -520,7 +630,8 @@ function nativeUseOf(r, scans) {
 /** Importers of a row across the scans: per consumer, the total, and which paused products use it. */
 function usage(r, consumers, paused) {
   const names = new Set(r.meta.nativeImports ?? []);
-  const count = r.kind === "native-only" ? (scan) => nativeCount(scan, names) : (scan) => scan.entries.get(`ui:${r.name}`) ?? 0;
+  // A native-only part is used by its name in the barrel, or by its own entry (`native:media-picker`, `native/media-picker`).
+  const count = r.kind === "native-only" ? (scan) => nativeCount(scan, names) + (scan.entries.get(`ui:${r.name.replace(":", "/")}`) ?? 0) : (scan) => scan.entries.get(`ui:${r.name}`) ?? 0;
   const importers = Object.fromEntries(consumers.map((scan) => [scan.name, count(scan)]).filter(([, n]) => n > 0));
   const pausedBy = paused.filter((scan) => count(scan) > 0).map((scan) => scan.name);
   const nativeUse = nativeUseOf(r, [...consumers, ...paused]);
@@ -553,7 +664,7 @@ function describe(r, ctx) {
     domain: r.meta.domain ?? domainOf(r.name, r.meta.category, r.parentCategory),
     adoption: r.meta.adoption ?? null,
     ...usage(r, ctx.consumers, ctx.paused),
-    builtOnBy: [...(ctx.deps.get(r.dir) ?? [])].filter((d) => d !== "test").sort(byText),
+    builtOnBy: builtOnBy(r, ctx.deps),
     issue: ctx.prior.issues.get(r.name) ?? null,
     mergeInto: ctx.prior.merges.get(r.name) ?? r.meta.deprecatedUse ?? null,
     sizeGzip: ctx.hasDist && r.kind === "entry" ? closureSize(ctx.dist, file, ctx.cache) : null,
@@ -593,6 +704,14 @@ export function readDecisions(root = ROOT) {
 }
 
 /**
+ * What the approved mockups import and no page draws yet (docs/inventory/mockups.json): entry name to the mockups' names.
+ * A name leaves its line when its page is built, and the line leaves with its last name.
+ */
+export function readMockups(root = ROOT) {
+  return new Map(Object.entries(readJson(join(root, "docs/inventory/mockups.json"))));
+}
+
+/**
  * What this checkout cannot measure is carried over from the committed row instead of being zeroed: the sizes without a
  * built dist, the dates of the last change and of the first commit in a shallow clone. Otherwise two machines would
  * write two inventories from the same inputs.
@@ -623,6 +742,7 @@ export function buildInventory(opts) {
   const srcDir = join(uiDir, "src");
   const dirs = readdirSync(srcDir).filter((d) => statSync(join(srcDir, d)).isDirectory());
   const dist = join(uiDir, "dist");
+  const rows = collectRows(keys, srcDir);
   const consumers = opts.consumers.map((c) => scanConsumer(c, keys, motionKeys, opts.prior, opts.restoreLocal));
   const paused = opts.paused.map((c) => scanConsumer(c, keys, motionKeys));
   const ctx = {
@@ -637,7 +757,7 @@ export function buildInventory(opts) {
     dist,
     hasDist: existsSync(dist),
     cache: new Map(),
-    deps: internalDeps(srcDir, dirs, [...keys].map((k) => k.slice(2))),
+    deps: builtOn(ROOT, rows),
     storyFiles: [...walk(srcDir), ...walk(join(ROOT, "apps/storybook/src"))].filter((f) => f.includes(".stories.")),
   };
   const today = opts.today ?? opts.prior?.generated ?? new Date().toISOString().slice(0, 10);
@@ -650,7 +770,7 @@ export function buildInventory(opts) {
     package: { name: pkg.name, version: pkg.version, distMeasured: ctx.hasDist ? `packages/ui/dist (@krizaka/ui@${pkg.version})` : (opts.prior?.package?.distMeasured ?? null) },
     consumers: consumers.map(head),
     paused: paused.map(head),
-    entries: decideAll(collectRows(keys, srcDir).map((r) => carried(describe(r, ctx))), { today, decisions: readDecisions() }),
+    entries: decideAll(rows.map((r) => carried(describe(r, ctx))), { today, decisions: readDecisions(), mockups: readMockups() }),
     motion: motionRows(opts.motion, motionPkg, [...consumers, ...paused]),
   };
 }
@@ -675,7 +795,7 @@ export function summarise(inv) {
 }
 
 const kb = (b) => (b == null ? "—" : (b / 1000).toFixed(1));
-const SHORT = { verikora: "Yo", folioviv: "Ak", "sovkora-web": "Oz", "krizaka-com": "www", blog: "blog", "ui-site": "ui", "java-site": "java", "ts-site": "ts", "motion-lab": "motion", cockpit: "cockpit" };
+const SHORT = { verikora: "Yo", folioviv: "Ak", kridoc: "Kd", "sovkora-web": "Oz", "sovkora-mobile": "Oz-phone", "sovkora-desktop": "Oz-mac", "agents-console": "console", "agents-site": "agents", "krizaka-com": "www", blog: "blog", "ui-site": "ui", "java-site": "java", "ts-site": "ts", "motion-lab": "motion", cockpit: "cockpit" };
 const counts = (obj) => Object.entries(obj ?? {}).map(([k, v]) => `${SHORT[k] ?? k} ${v}`).join(" ");
 const listOf = (obj) => Object.entries(obj).map(([k, v]) => k + " " + v).join(" · ");
 const consumerLabel = (c) => (c.absent ? `${c.name} (absent)` : `${c.name} ${c.head ?? ""}`.trim());
@@ -757,10 +877,10 @@ export function checkInventory({ inventory, rows }) {
  * the reasons and the live counts are recomputed from the committed importers, status, budget and dates; the markdown is
  * rendered again from the json. Any difference is a hand edit (or a generator change not regenerated).
  */
-export function rederive({ inventory, markdown, decisions = new Map() }) {
+export function rederive({ inventory, markdown, decisions = new Map(), mockups = new Map() }) {
   const problems = [];
   const bare = inventory.entries.map(({ verdict: _v, into: _i, why: _w, ...facts }) => facts);
-  const again = new Map(decideAll(bare, { today: inventory.generated, decisions }).map((e) => [e.name, e]));
+  const again = new Map(decideAll(bare, { today: inventory.generated, decisions, mockups }).map((e) => [e.name, e]));
   for (const e of inventory.entries) {
     const r = again.get(e.name);
     if (e.verdict !== r.verdict || (e.into ?? null) !== (r.into ?? null) || e.why !== r.why) {
@@ -782,15 +902,16 @@ function staticProblems(inventory) {
   const keys = new Set(Object.keys(pkg.exports));
   const srcDir = join(uiDir, "src");
   const dirs = readdirSync(srcDir).filter((d) => statSync(join(srcDir, d)).isDirectory());
+  const rows = collectRows(keys, srcDir);
   const none = { last: new Map(), first: new Map() };
   const ctx = {
     srcDir, dirs, consumers: [], paused: [], history: none, nativeHistory: none, dist: "", hasDist: false, cache: new Map(),
     prior: readPriorAuditFile(),
     budget: budgets(pkg["size-limit"]),
-    deps: internalDeps(srcDir, dirs, [...keys].map((k) => k.slice(2))),
+    deps: builtOn(ROOT, rows),
     storyFiles: [...walk(srcDir), ...walk(join(ROOT, "apps/storybook/src"))].filter((f) => f.includes(".stories.")),
   };
-  const fresh = new Map(collectRows(keys, srcDir).map((r) => describe(r, ctx)).map((e) => [e.name, e]));
+  const fresh = new Map(rows.map((r) => describe(r, ctx)).map((e) => [e.name, e]));
   const problems = [];
   for (const e of inventory.entries) {
     const f = fresh.get(e.name);
@@ -860,9 +981,9 @@ function budgetsCommand(update) {
   const inventory = readJson(join(ROOT, "docs/inventory/ui-usage.json"));
   const current = domainBudgets({ rows, inventory, sizeLimit: pkg["size-limit"] });
   const file = join(ROOT, BUDGETS_FILE);
-  const frozen = existsSync(file) ? readJson(file).domains : {};
+  const { domains: frozen = {}, note = "ADR-008 §5: only goes down. node tools/usage-inventory.mjs --budgets --update" } = existsSync(file) ? readJson(file) : {};
   if (update) {
-    writeFileSync(file, JSON.stringify({ unit: "bytes", note: "ADR-008 §5: only goes down. node tools/usage-inventory.mjs --budgets --update", domains: lowerBudgets({ current, frozen }) }, null, 2) + "\n");
+    writeFileSync(file, JSON.stringify({ unit: "bytes", note, domains: lowerBudgets({ current, frozen }) }, null, 2) + "\n");
     process.stdout.write(`${BUDGETS_FILE} written\n`);
     return;
   }
@@ -880,7 +1001,7 @@ function check() {
   const rows = collectRows(new Set(Object.keys(pkg.exports)), join(ROOT, "packages/ui/src"));
   const inventory = readJson(join(ROOT, "docs/inventory/ui-usage.json"));
   const markdown = readFileSync(join(ROOT, "docs/inventory/ui-usage.md"), "utf8");
-  const problems = [...checkInventory({ inventory, rows }), ...rederive({ inventory, markdown, decisions: readDecisions() }), ...staticProblems(inventory)];
+  const problems = [...checkInventory({ inventory, rows }), ...rederive({ inventory, markdown, decisions: readDecisions(), mockups: readMockups() }), ...staticProblems(inventory)];
   if (problems.length) {
     const list = problems.map((p) => "  - " + p).join("\n");
     process.stderr.write(`usage inventory: ${problems.length} problem(s)\n${list}\n`);
