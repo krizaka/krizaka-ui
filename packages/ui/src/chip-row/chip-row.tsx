@@ -8,7 +8,7 @@ import { tv } from "tailwind-variants";
 
 import { TagMarker } from "../chip/tag-marker";
 import { chipVariants } from "../chip-link";
-import { focusWithin } from "../roving";
+import { ENDS, FOCUSABLE, focusWithin, HORIZONTAL } from "../roving";
 
 export const chipRow = tv({
   slots: {
@@ -35,10 +35,10 @@ export type ChipRowProps = Omit<React.ComponentProps<"nav">, "aria-label"> & {
 /** A scroll-snap row of chip links; wraps from `md`. Items: `ChipRow.Item`. */
 function ChipRowRoot({ label, hint, className, children, ...props }: Readonly<ChipRowProps>) {
   const id = React.useId();
-  const list = React.useRef<HTMLUListElement>(null);
   const move = (event: React.KeyboardEvent<HTMLUListElement>) => {
-    const to = focusWithin(event, { axis: "horizontal", wrap: false });
-    if (to === null) return;
+    // A control of the row that is not a chip (a field) keeps its keys.
+    if (!(event.target as HTMLElement).matches(FOCUSABLE)) return;
+    if (focusWithin(event, FOCUSABLE, { keys: { ...HORIZONTAL, ...ENDS }, wrap: false }) === null) return;
     (document.activeElement as HTMLElement | null)?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
   };
   return (
@@ -48,7 +48,7 @@ function ChipRowRoot({ label, hint, className, children, ...props }: Readonly<Ch
           {hint}
         </p>
       ) : null}
-      <ul ref={list} className={s.list()} onKeyDown={move}>
+      <ul className={s.list()} onKeyDown={move}>
         {children}
       </ul>
     </nav>

@@ -3,7 +3,9 @@
 // picks, Escape closes. The caller renders the input and the options; this hook gives them their ARIA and keys.
 import * as React from "react";
 
-import { nextIndex } from "./roving";
+import { ENDS, nextIndex, VERTICAL } from "./roving";
+
+const KEYS = { ...VERTICAL, ...ENDS };
 
 export type ListboxOptions = {
   /** How many options are shown. */
@@ -26,33 +28,25 @@ export function useListbox({ count, isDisabled = () => false, onPick, open, setO
   const active = open ? Math.min(chosen, count - 1) : -1;
   const optionId = (index: number) => `${id}-opt-${index}`;
 
-  const move = (key: "ArrowDown" | "ArrowUp" | "Home" | "End", from: number) => nextIndex(key, from, count, { axis: "vertical", isDisabled }) ?? -1;
-  const step = (from: number, delta: 1 | -1) => move(delta > 0 ? "ArrowDown" : "ArrowUp", from);
-  const first = () => move("Home", -1);
-  const last = () => move("End", count);
+  /** Moves to the option the key reaches; from no option, ↓ enters at the first and ↑ at the last. */
+  const move = (key: string) => setActive(nextIndex(key, active, count, { keys: KEYS, isDisabled }) ?? -1);
 
   /** Keys of the text input. Returns `true` when the key was handled (the caller then does nothing else with it). */
   const onKeyDown = (event: React.KeyboardEvent): boolean => {
     switch (event.key) {
       case "ArrowDown":
-        event.preventDefault();
-        if (!open) {
-          setOpen(true);
-          setActive(event.altKey ? -1 : first());
-        } else setActive(active < 0 ? first() : step(active, 1));
-        return true;
       case "ArrowUp":
         event.preventDefault();
-        if (!open) {
-          setOpen(true);
-          setActive(last());
-        } else setActive(active < 0 ? last() : step(active, -1));
+        if (!open) setOpen(true);
+        // Alt+↓ opens the list without choosing an option.
+        if (!open && event.altKey && event.key === "ArrowDown") setActive(-1);
+        else move(event.key);
         return true;
       case "Home":
       case "End":
         if (!open || count === 0) return false;
         event.preventDefault();
-        setActive(event.key === "Home" ? first() : last());
+        move(event.key);
         return true;
       case "Enter":
         if (!open || active < 0) return false;

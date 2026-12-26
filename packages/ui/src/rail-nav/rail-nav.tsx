@@ -12,7 +12,7 @@ import { tv } from "tailwind-variants";
 import { cn } from "../cn";
 import { ChevronGlyph } from "../glyphs";
 import type { BrandId } from "../marks/ProductLogo";
-import { focusWithin } from "../roving";
+import { ENDS, focusWithin, HORIZONTAL, VERTICAL } from "../roving";
 
 export const railNav = tv({
   slots: {
@@ -115,9 +115,6 @@ function useWide() {
   return React.useSyncExternalStore(subscribeWide, isWide, () => false);
 }
 
-/** Moves the focus along the rail's items with the arrows (↑ ↓ on the rail, ← → on the tab bar; both always work), Home and End. */
-const moveFocus = (event: React.KeyboardEvent<HTMLElement>) => focusWithin(event, { axis: "both", items: "[data-rail-item]" });
-
 /** The rail: a vertical column of icons on a desktop, a bottom tab bar on a phone. */
 export function RailNavRoot({
   label, mark, accent, children, footer, shortcuts, shortcutsLabel, expandable, expanded: controlled, defaultExpanded, onExpandedChange, expandLabels, className, onKeyDown, ...props
@@ -139,7 +136,8 @@ export function RailNavRoot({
         className={cn("group/rail", accent && "brand-" + accent, s.root({ className }))}
         onKeyDown={(e) => {
           onKeyDown?.(e);
-          if (!e.defaultPrevented) moveFocus(e);
+          // ↑ ↓ on the rail, ← → on the tab bar: both always work.
+          if (!e.defaultPrevented) focusWithin(e, "[data-rail-item]", { keys: { ...HORIZONTAL, ...VERTICAL, ...ENDS } });
         }}
         {...props}
       >

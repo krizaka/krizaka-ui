@@ -6,7 +6,7 @@ import * as React from "react";
 import { BlockLink, type LinkComponent } from "../block-link";
 import { cn } from "../cn";
 import { useRouteBinding } from "../router";
-import { nextIndex } from "../roving";
+import { ENDS, HORIZONTAL, nextIndex, VERTICAL } from "../roving";
 import { brandClass, type StoryVariant, storyVariantClass } from "../story-variant";
 
 export interface ChoiceItem {
@@ -111,9 +111,8 @@ export function ChoiceGrid({
   const [inner, setInner] = React.useState(defaultValue);
   const current = value ?? inner;
   const refs = React.useRef<(HTMLButtonElement | null)[]>([]);
-  const enabled = items.map((item, i) => (item.disabled ? -1 : i)).filter((i) => i >= 0);
   const chosenIndex = items.findIndex((item) => item.id === current && !item.disabled);
-  const focusIndex = chosenIndex >= 0 ? chosenIndex : (enabled[0] ?? 0);
+  const focusIndex = chosenIndex >= 0 ? chosenIndex : Math.max(0, items.findIndex((item) => !item.disabled));
 
   const choose = (i: number) => {
     const item = items[i];
@@ -122,7 +121,7 @@ export function ChoiceGrid({
     onValueChange?.(item.id);
   };
   const onKeyDown = (e: React.KeyboardEvent, i: number) => {
-    const next = nextIndex(e.key, i, items.length, { axis: "both", isDisabled: (n) => !!items[n]?.disabled });
+    const next = nextIndex(e.key, i, items.length, { keys: { ...HORIZONTAL, ...VERTICAL, ...ENDS }, isDisabled: (n) => !!items[n]?.disabled });
     if (next === null) return;
     e.preventDefault();
     refs.current[next]?.focus();

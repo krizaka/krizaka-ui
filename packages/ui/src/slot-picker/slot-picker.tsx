@@ -6,7 +6,7 @@ import * as React from "react";
 import { tv } from "tailwind-variants";
 
 import { BlockLink, type LinkComponent } from "../block-link";
-import { focusWithin } from "../roving";
+import { FOCUSABLE, focusWithin, HORIZONTAL, VERTICAL } from "../roving";
 
 export const slotPicker = tv({
   slots: {
@@ -177,7 +177,7 @@ export function SlotPicker({
   };
 
   const timeList = (slots: readonly PickerSlot[], name: string) => (
-    <ul className={s.times()} aria-label={name} onKeyDown={(e) => focusWithin(e, { axis: "both", homeEnd: false })}>
+    <ul className={s.times()} aria-label={name} onKeyDown={(e) => focusWithin(e, FOCUSABLE, { keys: { ...HORIZONTAL, ...VERTICAL } })}>
       {slots.map((slot) => (
         <li key={slot.id}>
           {slot.href && !slot.disabled ? (
@@ -218,7 +218,7 @@ export function SlotPicker({
         <p className={s.empty()}>{emptyLabel}</p>
       ) : (
         <>
-          <div className={s.days()} role="group" aria-label={label} onKeyDown={(e) => focusWithin(e, { axis: "horizontal", homeEnd: false })}>
+          <div className={s.days()} role="group" aria-label={label} onKeyDown={(e) => focusWithin(e, FOCUSABLE, { keys: HORIZONTAL })}>
             {days.map((day) => (
               <button key={day.id} type="button" data-day="" aria-pressed={day.id === active.id} onClick={() => setDayId(day.id)} className={s.day()}>
                 <span className={s.dayName()}>{day.label}</span>

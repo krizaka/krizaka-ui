@@ -41,6 +41,18 @@ describe("Combobox", () => {
     expect(input.getAttribute("aria-expanded")).toBe("false");
   });
 
+  it("opens at the last option with ↑, and on no option with Alt+↓", async () => {
+    const user = userEvent.setup();
+    render(<Combobox label="Fruit" options={FRUITS} />);
+    const input = screen.getByRole("combobox");
+    input.focus();
+    await user.keyboard("{Escape}{ArrowUp}");
+    expect(input.getAttribute("aria-activedescendant")).toBe(screen.getAllByRole("option").at(-1)?.id);
+    await user.keyboard("{Escape}{Alt>}{ArrowDown}{/Alt}");
+    expect(input.getAttribute("aria-expanded")).toBe("true");
+    expect(input.getAttribute("aria-activedescendant")).toBeNull();
+  });
+
   it("closes with Escape and restores the chosen label", async () => {
     const user = userEvent.setup();
     render(<Combobox label="Fruit" options={FRUITS} defaultValue={FRUITS[0]} />);

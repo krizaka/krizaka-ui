@@ -1,22 +1,22 @@
 import { describe, expect, it } from "vitest";
 
-import { nextIndex } from "./roving";
+import { ENDS, HORIZONTAL, nextIndex, VERTICAL } from "./roving";
 
-const both = { axis: "both" } as const;
+const both = { keys: { ...HORIZONTAL, ...VERTICAL, ...ENDS } };
 
 describe("nextIndex", () => {
-  it("steps along the arrows of its axis", () => {
-    expect(nextIndex("ArrowDown", 1, 4, { axis: "vertical" })).toBe(2);
-    expect(nextIndex("ArrowUp", 1, 4, { axis: "vertical" })).toBe(0);
-    expect(nextIndex("ArrowRight", 1, 4, { axis: "horizontal" })).toBe(2);
-    expect(nextIndex("ArrowLeft", 1, 4, { axis: "horizontal" })).toBe(0);
+  it("steps along the arrows the list answers", () => {
+    expect(nextIndex("ArrowDown", 1, 4, { keys: VERTICAL })).toBe(2);
+    expect(nextIndex("ArrowUp", 1, 4, { keys: VERTICAL })).toBe(0);
+    expect(nextIndex("ArrowRight", 1, 4, { keys: HORIZONTAL })).toBe(2);
+    expect(nextIndex("ArrowLeft", 1, 4, { keys: HORIZONTAL })).toBe(0);
     expect(nextIndex("ArrowLeft", 1, 4, both)).toBe(0);
     expect(nextIndex("ArrowUp", 1, 4, both)).toBe(0);
   });
 
-  it("ignores the arrows of the other axis and other keys", () => {
-    expect(nextIndex("ArrowRight", 1, 4, { axis: "vertical" })).toBeNull();
-    expect(nextIndex("ArrowDown", 1, 4, { axis: "horizontal" })).toBeNull();
+  it("ignores the other arrows and the other keys", () => {
+    expect(nextIndex("ArrowRight", 1, 4, { keys: VERTICAL })).toBeNull();
+    expect(nextIndex("ArrowDown", 1, 4, { keys: HORIZONTAL })).toBeNull();
     expect(nextIndex("a", 1, 4, both)).toBeNull();
   });
 
@@ -28,11 +28,11 @@ describe("nextIndex", () => {
     expect(nextIndex("ArrowDown", 1, 4, { ...both, wrap: false })).toBe(2);
   });
 
-  it("goes to the first or last item with Home and End, unless homeEnd is off", () => {
+  it("goes to the first or last item with Home and End, unless the list does not answer them", () => {
     expect(nextIndex("Home", 2, 4, both)).toBe(0);
     expect(nextIndex("End", 1, 4, both)).toBe(3);
-    expect(nextIndex("Home", 2, 4, { ...both, homeEnd: false })).toBeNull();
-    expect(nextIndex("End", 2, 4, { ...both, homeEnd: false })).toBeNull();
+    expect(nextIndex("Home", 2, 4, { keys: { ...HORIZONTAL, ...VERTICAL } })).toBeNull();
+    expect(nextIndex("End", 2, 4, { keys: { ...HORIZONTAL, ...VERTICAL } })).toBeNull();
   });
 
   it("skips disabled items", () => {
@@ -43,7 +43,7 @@ describe("nextIndex", () => {
     expect(nextIndex("ArrowUp", 2, 5, { ...both, isDisabled })).toBe(0);
     expect(nextIndex("Home", 4, 5, { ...both, isDisabled: (i) => i === 0 })).toBe(1);
     expect(nextIndex("End", 0, 5, { ...both, isDisabled: (i) => i === 4 })).toBe(3);
-    expect(nextIndex("ArrowDown", 2, 5, { ...both, wrap: false, isDisabled: (i) => i > 2 })).toBe(2);
+    expect(nextIndex("ArrowDown", 2, 5, { ...both, wrap: false, isDisabled: (i) => i > 2 })).toBeNull();
   });
 
   it("starts from the matching end when nothing is active", () => {
