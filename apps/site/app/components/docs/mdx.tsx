@@ -17,7 +17,7 @@ function textOf(node: ReactNode): string {
 }
 
 /** A code block of a written page. It scrolls, so the keyboard stops on it: its first line is its name. */
-const Code = ({ children, ...props }: ComponentProps<typeof CodeBlock>) => (
+const Code = ({ children, ...props }: Readonly<ComponentProps<typeof CodeBlock>>) => (
   <CodeBlock {...props} viewportProps={{ "aria-label": textOf(children).trim().split("\n", 1)[0] }}>
     <Pre>{children}</Pre>
   </CodeBlock>

@@ -18,7 +18,7 @@ type SiteSearchProps = Readonly<{ locale: Locale; words: TranslationDictionary["
 
 /** The search of the documentation: the bar's button, ⌘K or Ctrl K. The 404 holds a bar per language (app/global-not-found.tsx): the
     one of the document's language answers the keys. */
-export function SiteSearch({ locale, words, proposals }: SiteSearchProps) {
+export function SiteSearch({ locale, words, proposals }: Readonly<SiteSearchProps>) {
   const [open, setOpen] = useState(false);
   const [asked, setAsked] = useState(false);
   const show = () => {
