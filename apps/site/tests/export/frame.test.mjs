@@ -107,6 +107,34 @@ test("the phone menu holds the same links", async () => {
   }
 });
 
+test("the menu scrolls on a short window, and a tablet's bar keeps the repository", async () => {
+  for (const locale of LOCALES) {
+    const w = WORDS[locale];
+    await onPage(w.path, { viewport: { width: 640, height: 360 } }, async (page) => {
+      const bar = page.locator(".kz-site-bar");
+      await bar.getByRole("button", { name: w.open }).click();
+      const menu = page.locator(`[id="${await bar.locator("button[aria-expanded=true]").getAttribute("aria-controls")}"]`);
+      const box = await menu.boundingBox();
+      assert.ok(box.y + box.height <= 360, `${locale}: the menu ends at ${box.y + box.height} of 360 px`);
+      const last = menu.getByRole("link").last();
+      await last.scrollIntoViewIfNeeded();
+      const reached = await last.boundingBox();
+      assert.ok(reached.y + reached.height <= 360, `${locale}: its last link is reached`);
+    });
+    for (const width of [768, 1023]) {
+      await onPage(w.path, { viewport: { width, height: 900 } }, async (page) => {
+        const bar = page.locator(".kz-site-bar");
+        assert.ok(await bar.getByRole("link", { name: w.repo }).isVisible(), `${locale} ${width}: the repository`);
+        const outer = await bar.boundingBox();
+        const ends = await bar.locator("a:visible, button:visible").evaluateAll((all) => all.map((el) => [el.getBoundingClientRect().left, el.getBoundingClientRect().right]).sort(([x], [y]) => x - y));
+        assert.ok(ends.at(-1)[1] <= outer.x + outer.width, `${locale} ${width}: nothing leaves the bar`);
+        assert.ok(ends.every(([left], i) => i === 0 || left >= ends[i - 1][1] - 0.5), `${locale} ${width}: nothing overlaps`);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${locale} ${width}: no sideways scroll`);
+      });
+    }
+  }
+});
+
 test("the search finds a synonym and a token", async () => {
   for (const [locale, word, path, group] of [["fr", "bouton", "/components/button/", "Composants"], ["en", "--kz-surface-0", "/foundations/tokens/", "Guides"], ["fr", "--kz-surface-0", "/foundations/tokens/", "Guides"]]) {
     await onPage(WORDS[locale].path, DESKTOP, async (page) => {
@@ -197,38 +225,82 @@ test("the 404 speaks the reader's language", async () => {
   });
 });
 
-/** The focused element: its name, and whether the bar is over it. */
-const focused = () => {
-  const el = document.activeElement;
-  if (!el || el === document.body) {return null;}
-  const bar = document.querySelector(".kz-site-bar");
-  const box = el.getBoundingClientRect();
-  const over = bar.getBoundingClientRect();
-  const behind = !bar.contains(el) && !el.closest("[role=dialog]") && el.getAttribute("href")?.startsWith("#") !== true && box.height > 0 && box.bottom <= over.bottom && box.top >= over.top - 24;
-  return { name: (el.getAttribute("aria-label") ?? el.textContent).trim().slice(0, 60), behind };
+/** Where the rows that stay on top of an element end: the bar, the documentation's row and the contents of the page, as they are drawn. */
+const coveredTo = (el) => {
+  const { left, right } = el.getBoundingClientRect();
+  const over = (row) => row.checkVisibility() && row.getBoundingClientRect().left < right && row.getBoundingClientRect().right > left;
+  return Math.max(0, ...[...document.querySelectorAll(".kz-site-bar, #nd-subnav, [data-toc-popover]")].filter(over).map((row) => row.getBoundingClientRect().bottom));
 };
 
+/** The focused element: its name, and whether the rows are over the whole of it. */
+async function focusOf(page) {
+  const active = await page.evaluateHandle(() => document.activeElement);
+  const limit = await active.evaluate(coveredTo);
+  return active.evaluate((el, end) => {
+    if (el === document.body) {return null;}
+    const box = el.getBoundingClientRect();
+    const onTop = el.closest(".kz-site-bar, #nd-subnav, [data-toc-popover], [role=dialog]");
+    return { name: (el.getAttribute("aria-label") ?? el.textContent).trim().slice(0, 60), behind: !onTop && box.height > 0 && box.bottom <= end };
+  }, limit);
+}
+
 test("no focused stop is behind the bar", async () => {
-  const pages = [["/en/installation/", WORDS.en.skip], ["/fr/installation/", WORDS.fr.skip], [LOST.fr, WORDS.fr.skip], ["/fr/builder/", "Modifier le bloc sélectionné"], ["/en/builder/", "Edit the selected block"]];
+  const pages = [["/en/installation/", WORDS.en.skip], ["/fr/installation/", WORDS.fr.skip], ["/en/components/button/", WORDS.en.skip], [LOST.fr, WORDS.fr.skip], ["/fr/builder/", "Modifier le bloc sélectionné"], ["/en/builder/", "Edit the selected block"]];
   for (const [path, first] of pages) {
-    await onPage(path, { ...DESKTOP, reducedMotion: "reduce" }, async (page) => {
-      await page.keyboard.press("Tab");
-      assert.equal((await page.evaluate(focused))?.name, first, `${path}: the first stop`);
-      if (path.includes("builder")) {return;} // the editor's own stops are scripts/builder-check.mjs's
-      const behind = new Set();
-      const walk = async (key, presses) => {
-        for (let i = 0; i < presses; i++) {
-          await page.keyboard.press(key);
-          const stop = await page.evaluate(focused);
-          if (!stop) {break;}
-          if (stop.behind) {behind.add(stop.name);}
-        }
-      };
-      await walk("Tab", 140);
-      await walk("Shift+Tab", 140);
-      assert.deepEqual([...behind], [], path);
+    const editor = path.includes("builder"); // the editor's own stops are scripts/builder-check.mjs's
+    for (const width of editor ? [1440] : [360, 768, 1280]) {
+      await onPage(path, { viewport: { width, height: 600 }, reducedMotion: "reduce" }, async (page) => {
+        await page.keyboard.press("Tab");
+        assert.equal((await focusOf(page))?.name, first, `${path} ${width}: the first stop`);
+        if (editor) {return;}
+        const behind = new Set();
+        const walk = async (key, presses) => {
+          for (let i = 0; i < presses; i++) {
+            await page.keyboard.press(key);
+            const stop = await focusOf(page);
+            if (!stop) {break;}
+            if (stop.behind && stop.name !== first) {behind.add(stop.name);}
+          }
+        };
+        await walk("Tab", 140);
+        await walk("Shift+Tab", 140);
+        assert.deepEqual([...behind], [], `${path} ${width}`);
+      });
+    }
+  }
+});
+
+test("a title reached by its anchor is under the rows that stay", async () => {
+  for (const width of [360, 768, 1280]) {
+    await onPage("/fr/installation/", { viewport: { width, height: 800 }, reducedMotion: "reduce" }, async (page) => {
+      const id = await page.locator("#nd-page h2[id]").nth(1).getAttribute("id");
+      await page.goto(`${BASE}/fr/installation/#${id}`);
+      await page.waitForFunction(() => scrollY > 200);
+      const title = page.locator(`[id="${id}"]`);
+      const { y: top } = await title.boundingBox();
+      const limit = await title.evaluate(coveredTo);
+      assert.ok(top >= limit, `${width}: the title is at ${top}, the rows end at ${limit}`);
+      if (width === 360) {assert.ok(limit <= 100, `the rows take ${limit} px of a phone: the site's bar scrolls away with the page`);}
     });
   }
+});
+
+test("a mouse click leaves no outline, the keyboard draws one", async () => {
+  const outlineOf = (link) => link.evaluate((a) => {
+    const { outlineStyle, outlineWidth, boxShadow } = getComputedStyle(a);
+    return { visible: a.matches(":focus-visible"), drawn: (outlineStyle !== "none" && Number.parseFloat(outlineWidth) > 0) || /[1-9][\d.]*px/.test(boxShadow) };
+  });
+  await onPage("/fr/installation/", DESKTOP, async (page) => {
+    const brand = page.locator(".kz-site-bar a").first();
+    assert.deepEqual(await outlineOf(brand), { visible: false, drawn: false }, "on load");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    assert.deepEqual(await outlineOf(brand), { visible: true, drawn: true }, "after Tab");
+    await page.reload();
+    await brand.click();
+    await addressOnce(page, "/fr/");
+    assert.deepEqual(await outlineOf(page.locator(".kz-site-bar a").first()), { visible: false, drawn: false }, "after a click");
+  });
 });
 
 test("the frame passes axe", async () => {

@@ -25,10 +25,19 @@
 :root {
   --kz-page-max: 72rem;                           /* the content of a page (1152 px) */
   --kz-page-max-docs: 88rem;                      /* the documentation: sidebar · page · table of contents */
-  --kz-anchor-offset: 6rem;                       /* what the sticky bar covers: anchors and keyboard stops land under it */
+  /* The rows that stay at the top while the page scrolls, each named once; anchors and keyboard stops land under their sum. */
+  --site-bar-end: 5rem;                           /* the site's bar, with the air above it */
+  --docs-row: 0rem;                               /* the documentation's row of a phone */
+  --docs-contents: 0rem;                          /* « on this page », where the contents have no column */
+  --kz-anchor-offset: calc(var(--site-bar-end) + var(--docs-row) + var(--docs-contents) + 1rem);
 }
-/* On a phone the documentation has a second bar, Fumadocs', under the first (until krizaka-internal#8114). */
-@media (max-width: 767.98px) { html:has(#nd-subnav) { --kz-anchor-offset: 9.5rem; } }
+@media (max-width: 1279.98px) { html:has([data-toc-popover]) { --docs-contents: 2.5rem; } }
+/* A docs page on a phone: the site's bar scrolls away with the page, the docs row and the page's contents stay at the top, 96 px of
+   chrome while reading instead of 176 (until krizaka-internal#8114). The home keeps its floating bar. */
+@media (max-width: 767.98px) {
+  html:has(#nd-subnav):not(:has(.kz-home)) { --site-bar-end: 0rem; --docs-row: 3.5rem; }
+  html:has(#nd-subnav):not(:has(.kz-home)) .kz-site-bar-wrap { position: static; }
+}
 
 /* The frame's targets are 44 px high until the library does it (krizaka-internal#8092). */
 .kz-site-foot a, .kz-site-bar :is(a, button) { min-height: 2.75rem; }
@@ -300,7 +309,7 @@ body {
 /* The sticky parts of Fumadocs (its sidebar, its table of contents, its phone bar) start where the site's bar ends. */
 .kz-docs {
   padding-top: 0.75rem;
-  --fd-banner-height: 5rem;
+  --fd-banner-height: var(--site-bar-end);
   font-family: var(--kz-font-sans);
   letter-spacing: normal;
 }
