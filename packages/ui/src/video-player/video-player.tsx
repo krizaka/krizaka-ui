@@ -282,16 +282,12 @@ export function VideoPlayer({
 
   // Plays once the source is there, when it was asked for (a click before a signed source resolved).
   React.useEffect(() => {
-    const element = video.current;
-    if (!element || !url || !wanted) return;
-    playSafely(element);
+    if (url && wanted) playSafely(video.current);
   }, [url, wanted]);
 
   // An autoplay: while in view, never under reduced motion.
   React.useEffect(() => {
-    const element = video.current;
-    if (!element || !url || !autoPlay || reduce || !inView) return;
-    playSafely(element);
+    if (url && autoPlay && !reduce && inView) playSafely(video.current);
   }, [url, autoPlay, reduce, inView]);
 
   React.useEffect(() => {
@@ -309,7 +305,7 @@ export function VideoPlayer({
     root,
     (visible) => {
       setInView(visible);
-      if (!visible && video.current && !video.current.paused) video.current.pause();
+      if (!visible) video.current?.pause();
     },
     pauseWhenHidden,
   );

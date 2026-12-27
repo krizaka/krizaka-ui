@@ -9,7 +9,7 @@ import * as React from "react";
 import { cn } from "../cn";
 import type { MascotBird, MascotLook } from "../mascots";
 import { Mascot } from "../mascots";
-import { useInView } from "../media";
+import { isOnScreen } from "../media";
 import { BEATS, neighbourOf, Prop, receive, type Shown, type Stage } from "./scenes";
 
 export interface FlockBird {
@@ -95,6 +95,19 @@ function useMayMove(): boolean {
   return may;
 }
 
+/** `true` while the element is on screen. */
+function useOnScreen(ref: React.RefObject<Element | null>): boolean {
+  const [on, setOn] = React.useState(false);
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver((entries) => setOn(isOnScreen(entries)), { threshold: 0.1 });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ref]);
+  return on;
+}
+
 /** The updater that drops one shown item (kept out of the component: it would nest the callbacks too deep). */
 const without = (id: number) => (all: Shown[]) => all.filter((x) => x.id !== id);
 
@@ -108,8 +121,7 @@ export function Flock({ birds, ratio = 16 / 9, tone = "brand", glance = true, co
   const stage = React.useRef<HTMLDivElement>(null);
   const bodies = React.useRef<(HTMLDivElement | null)[]>([]);
   const may = useMayMove();
-  const [onScreen, setOnScreen] = React.useState(false);
-  useInView(stage, setOnScreen, true, 0.1);
+  const onScreen = useOnScreen(stage);
   const running = may && onScreen;
   const [looks, setLooks] = React.useState<Record<number, MascotLook>>({});
   const [flying, setFlying] = React.useState<{ index: number; bank: number } | null>(null);
