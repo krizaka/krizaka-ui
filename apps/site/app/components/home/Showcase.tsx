@@ -19,7 +19,7 @@ import type { ShownComponent } from "./examples";
 
 const LIVE: Readonly<Record<ShownComponent, ComponentType>> = { button: ButtonSaveFlow, tabs: TabsUnderline, "code-block": CodeBlockAnnotated, alert: AlertInfo };
 /** An example wider than half the panel is shown in two rows, light over dark. */
-const WIDE: readonly ShownComponent[] = ["code-block", "alert", "tabs"];
+const WIDE: ReadonlySet<ShownComponent> = new Set(["code-block", "alert", "tabs"]);
 
 export interface ShownExample {
   component: ShownComponent;
@@ -37,12 +37,12 @@ type Words = TranslationDictionary["home"]["showcase"];
 /** One theme: the tokens' own scope (`.theme-light`, `.theme-dark`) around the example, whatever the page wears. */
 function Island({ theme, label, children }: Readonly<{ theme: "light" | "dark"; label: string; children: ReactNode }>) {
   return (
-    <div role="group" aria-label={label} className={cn(`theme-${theme}`, "flex min-h-44 min-w-0 flex-col gap-5 bg-surface-0 p-5 text-fg sm:p-6")}>
+    <fieldset aria-label={label} className={cn(`theme-${theme}`, "m-0 flex min-h-44 min-w-0 flex-col gap-5 border-0 bg-surface-0 p-5 text-fg sm:p-6")}>
       <p className="m-0 text-caption text-fg-secondary">{label}</p>
       <div className="flex min-w-0 grow items-center">
         <div className="w-full min-w-0">{children}</div>
       </div>
-    </div>
+    </fieldset>
   );
 }
 
@@ -50,7 +50,7 @@ function Specimen({ shown, words, version }: Readonly<{ shown: ShownExample; wor
   const Live = LIVE[shown.component];
   return (
     <figure className="m-0" aria-label={format(words.live, { title: shown.title, example: shown.exampleTitle })}>
-      <div lang="en" className={cn("grid overflow-hidden rounded-lg border border-border-default", !WIDE.includes(shown.component) && "sm:grid-cols-2")}>
+      <div lang="en" className={cn("grid overflow-hidden rounded-lg border border-border-default", !WIDE.has(shown.component) && "sm:grid-cols-2")}>
         <Island theme="light" label={words.light}>
           <Live />
         </Island>
