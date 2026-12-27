@@ -3,6 +3,8 @@
 import * as React from "react";
 import { tv } from "tailwind-variants";
 
+import { isOnScreen } from "../media";
+
 export const mediaGallery = tv({
   slots: {
     root: "m-0 grid list-none grid-cols-2 gap-2 p-0 sm:gap-3 md:grid-cols-4",
@@ -44,7 +46,7 @@ function Tile({ item, featured }: Readonly<{ item: GalleryMedia; featured: boole
   React.useEffect(() => {
     const node = ref.current;
     if (!item.video || !node || globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const io = new IntersectionObserver(([entry]) => setPlay(Boolean(entry?.isIntersecting)), { rootMargin: "120px" });
+    const io = new IntersectionObserver((entries) => setPlay(isOnScreen(entries)), { rootMargin: "120px" });
     io.observe(node);
     return () => io.disconnect();
   }, [item.video]);

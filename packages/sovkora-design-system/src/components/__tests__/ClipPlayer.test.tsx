@@ -49,6 +49,16 @@ describe("ClipPlayer", () => {
     expect(pause).toHaveBeenCalled();
   });
 
+  // krizaka-internal#8539: one call may hold several entries, oldest first.
+  it("follows the last entry of a call: it stays paused when it left, plays when it came back", () => {
+    const { play } = setup(false);
+    render(<ClipPlayer sources={sources} title="x" labels={labels} />);
+    act(() => observed!([{ isIntersecting: true }, { isIntersecting: false }]));
+    expect(play).not.toHaveBeenCalled();
+    act(() => observed!([{ isIntersecting: false }, { isIntersecting: true }]));
+    expect(play).toHaveBeenCalledTimes(1);
+  });
+
   it("has play/pause and sound buttons, and a pause by hand is not undone by scrolling back", () => {
     const { play } = setup(false);
     const { container } = render(<ClipPlayer sources={sources} title="x" labels={labels} />);

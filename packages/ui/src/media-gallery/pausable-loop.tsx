@@ -57,11 +57,12 @@ export function PausableLoop({ sources, poster, active = true, labels = loopLabe
   const [paused, setPaused] = React.useState(false);
   useInView(holder, setOnScreen, mounted);
   const playing = mounted && onScreen && active && !paused;
+  const clip = sources.webm ?? sources.mp4; // a new clip is a new <video>: it has to be told to play as well
   React.useEffect(() => {
     if (!video.current) return;
     if (playing) playSafely(video.current);
     else video.current.pause?.();
-  }, [playing]);
+  }, [playing, clip]);
   const Glyph = paused ? PlayGlyph : PauseGlyph;
   return (
     <>
