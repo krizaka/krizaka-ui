@@ -64,11 +64,11 @@ export function SiteBar({ locale, words, proposals, wide = false, lost = false }
         <NavBar.Actions>
           <SiteSearch locale={locale} words={words} proposals={proposals} />
           <span className="hidden items-center gap-1 md:inline-flex">
-            <NavBar.Repo href={KRIZAKA_UI_REPO_URL} label={words.repo} className="size-11 max-lg:hidden" />
+            <NavBar.Repo href={KRIZAKA_UI_REPO_URL} label={words.repo} className="size-11" />
             {theme}
             {language}
           </span>
-          <NavBar.Mobile openLabel={words.open} closeLabel={words.close}>
+          <NavBar.Mobile openLabel={words.open} closeLabel={words.close} className="max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain">
             {links.map((link) => (
               <NavBar.MobileLink key={link.id} asChild active={link.active}>
                 <Link href={link.href}>{link.label}</Link>
