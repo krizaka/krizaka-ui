@@ -11,6 +11,7 @@ import type { ReactNode } from "react";
 
 import { fontVariables } from "@/app/fonts";
 import type { Locale } from "@/lib/i18n";
+import { siteBarId } from "@/lib/site";
 
 import { ThemeSync } from "./SiteTheme";
 
@@ -26,6 +27,8 @@ export function SiteDocument({ locale, head, children }: Readonly<{ locale: Loca
       <head>
         <ThemeScript defaultMode="system" />
         <script dangerouslySetInnerHTML={{ __html: DARK_CLASS }} />
+        {/* The first paint waits for the whole bar: the page may arrive in pieces, and what comes late in the bar would move what is drawn. */}
+        <link rel="expect" href={`#${siteBarId(locale)}`} blocking="render" />
         {head}
       </head>
       <body className="min-h-dvh flex flex-col">

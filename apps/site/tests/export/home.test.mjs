@@ -116,6 +116,7 @@ test("nothing moves when the page wakes up", async () => {
       await page.getByRole("tab", { selected: true }).first().waitFor();
       await page.waitForTimeout(500);
       assert.deepEqual(await page.evaluate(() => globalThis.shifts), [], `${locale} ${width}`);
+      assert.ok(await page.evaluate(() => document.querySelector(document.head.querySelector('link[rel="expect"][blocking="render"]').getAttribute("href")).matches(".kz-site-bar-wrap")), "the first paint waits for the bar");
       await page.context().close();
     }
   }

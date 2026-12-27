@@ -11,7 +11,7 @@ import { usePathname } from "next/navigation";
 import type { TranslationDictionary } from "@/lib/i18n";
 import { type Locale, LOCALES } from "@/lib/locales";
 import type { ProposalGroup } from "@/lib/search-results";
-import { KRIZAKA_UI_REPO_URL } from "@/lib/site";
+import { KRIZAKA_UI_REPO_URL, siteBarId } from "@/lib/site";
 import { barePath, localePath } from "@/lib/urls";
 
 import { SiteSearch } from "./SiteSearch";
@@ -46,7 +46,7 @@ export function SiteBar({ locale, words, proposals, wide = false, lost = false }
   const theme = <ThemeToggle variant="ghost" label={words.theme} className="size-11" />;
   const language = <NavBar.Language label={words.language} current={locale} languages={languages} />;
   return (
-    <Page size={wide ? "wide" : undefined} className="kz-site-bar-wrap sticky top-3 z-40 pt-3 [view-transition-name:site-bar]">
+    <Page id={siteBarId(locale)} size={wide ? "wide" : undefined} className="kz-site-bar-wrap sticky top-3 z-40 pt-3 [view-transition-name:site-bar]">
       <NavBar.Root label={words.label} compactAfter={false} className="kz-site-bar max-w-none md:max-lg:gap-1">
         <NavBar.Brand asChild>
           <Link href={localePath(locale, "/")} aria-label={words.home}>
@@ -61,8 +61,7 @@ export function SiteBar({ locale, words, proposals, wide = false, lost = false }
             </NavBar.Link>
           ))}
         </NavBar.Items>
-        {/* On a phone, the room of the search and the menu from the first paint: the page may arrive between the two. */}
-        <NavBar.Actions className="max-md:min-w-24">
+        <NavBar.Actions>
           <SiteSearch locale={locale} words={words} proposals={proposals} />
           <span className="hidden items-center gap-1 md:inline-flex">
             <NavBar.Repo href={KRIZAKA_UI_REPO_URL} label={words.repo} className="size-11" />
