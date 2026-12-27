@@ -33,10 +33,10 @@
 }
 @media (max-width: 1279.98px) { html:has([data-toc-popover]) { --docs-contents: 2.5rem; } }
 /* A docs page on a phone: the site's bar scrolls away with the page, the docs row and the page's contents stay at the top, 96 px of
-   chrome while reading instead of 176 (until krizaka-internal#8114). The home keeps its floating bar. */
+   chrome while reading instead of 176 (until krizaka-internal#8114). The home, which has no such row, keeps its floating bar. */
 @media (max-width: 767.98px) {
-  html:has(#nd-subnav):not(:has(.kz-home)) { --site-bar-end: 0rem; --docs-row: 3.5rem; }
-  html:has(#nd-subnav):not(:has(.kz-home)) .kz-site-bar-wrap { position: static; }
+  html:has(#nd-subnav) { --site-bar-end: 0rem; --docs-row: 3.5rem; }
+  html:has(#nd-subnav) .kz-site-bar-wrap { position: static; }
 }
 
 /* The frame's targets are 44 px high until the library does it (krizaka-internal#8092). */
