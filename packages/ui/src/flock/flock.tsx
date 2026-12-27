@@ -9,6 +9,7 @@ import * as React from "react";
 import { cn } from "../cn";
 import type { MascotBird, MascotLook } from "../mascots";
 import { Mascot } from "../mascots";
+import { isOnScreen } from "../media";
 import { BEATS, neighbourOf, Prop, receive, type Shown, type Stage } from "./scenes";
 
 export interface FlockBird {
@@ -100,7 +101,7 @@ function useOnScreen(ref: React.RefObject<Element | null>): boolean {
   React.useEffect(() => {
     const el = ref.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(([entry]) => setOn(Boolean(entry?.isIntersecting)), { threshold: 0.1 });
+    const observer = new IntersectionObserver((entries) => setOn(isOnScreen(entries)), { threshold: 0.1 });
     observer.observe(el);
     return () => observer.disconnect();
   }, [ref]);

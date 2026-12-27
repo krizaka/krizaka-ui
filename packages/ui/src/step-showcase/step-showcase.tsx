@@ -7,6 +7,7 @@
 import * as React from "react";
 
 import { cn } from "../cn";
+import { isOnScreen } from "../media";
 import { HORIZONTAL, VERTICAL } from "../roving";
 import { DeviceFrame, type DeviceKind } from "./device-frame";
 
@@ -93,8 +94,8 @@ export function StepShowcase({ label, steps, device, deviceTitle, autoplay = tru
   React.useEffect(() => {
     const host = root.current;
     if (!host || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver((e) => {
-      const visible = e.some((x) => x.isIntersecting);
+    const io = new IntersectionObserver((entries) => {
+      const visible = isOnScreen(entries);
       setInView(visible);
       if (visible) setSeen(true);
     }, { threshold: 0.35 });
@@ -112,13 +113,13 @@ export function StepShowcase({ label, steps, device, deviceTitle, autoplay = tru
     [total, onIndexChange],
   );
 
-  // The recording runs only while the sequence does; its time is the bar.
+  // The recording runs only while the sequence does; its time is the bar. New files (`steps`) are a new <video>, told to play as well.
   React.useEffect(() => {
     const v = video.current;
     if (!v) return;
     if (running) v.play()?.catch?.(() => undefined);
     else v.pause();
-  }, [running, index, seen]);
+  }, [running, index, seen, steps]);
 
   const playable = Boolean(current?.video) && seen && !reduced;
   const onTime = (e: React.SyntheticEvent<HTMLVideoElement>) => {

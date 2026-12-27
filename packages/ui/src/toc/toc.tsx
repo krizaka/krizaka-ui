@@ -20,7 +20,9 @@ export function Toc({ label, items, className, ...props }: Readonly<TocProps>) {
     const targets = items.map((i) => document.getElementById(i.id)).filter((el): el is HTMLElement => el !== null);
     const io = new IntersectionObserver(
       (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        // One call may tell a whole fast scroll: only what came on screen last counts, the highest of those that came together.
+        const seen = entries.filter((e) => e.isIntersecting);
+        const visible = seen.filter((e) => e.time === seen.at(-1)?.time).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
         if (visible[0]) setActive(visible[0].target.id);
       },
       { rootMargin: "-15% 0px -70% 0px" },

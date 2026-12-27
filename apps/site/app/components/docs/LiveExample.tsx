@@ -53,8 +53,8 @@ export function LiveExample({ exampleKey }: Readonly<{ exampleKey: string }>) {
       };
     }
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) {return;}
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) {return;}
         observer.disconnect();
         wake();
       },

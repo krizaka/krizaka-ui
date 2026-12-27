@@ -252,14 +252,15 @@ type ClipProps = Readonly<{
 /** The slide's clip: muted until the sound is chosen, looping while its slide stays (never a held last frame), gone if no source plays. */
 function SlideClip({ video, poster, playing, muted, onBroken, onTime }: Readonly<ClipProps>) {
   const ref = React.useRef<HTMLVideoElement>(null);
+  const clip = video.webm ?? video.mp4; // a new clip is a new <video>: it takes the sound and the play again
   React.useEffect(() => {
     if (ref.current) ref.current.muted = muted;
-  }, [muted]);
+  }, [muted, clip]);
   React.useEffect(() => {
     if (!ref.current) return;
     if (playing) playSafely(ref.current);
     else ref.current.pause?.();
-  }, [playing]);
+  }, [playing, clip]);
   const last = video.mp4 ? "mp4" : "webm";
   return (
     <video
