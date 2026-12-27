@@ -7,12 +7,12 @@ import type { TranslationDictionary } from "@/lib/i18n";
    have a mark of their own, in the org's order, then one line of text for the sites that wear the Krizaka mark. Names and addresses
    are `org.family`'s; the site being read is plain ink. No status, no repository, no GitHub entry. */
 const MARKS: readonly MarkId[] = ["krizaka", "sovkora", "verikora", "folioviv", "kridoc", "agents"];
-const WEAR_THE_KRIZAKA_MARK: readonly string[] = ["krizaka", "open-source"];
+const WEAR_THE_KRIZAKA_MARK: ReadonlySet<string> = new Set(["krizaka", "open-source"]);
 
 type Member = (typeof org.family)[number];
 const hasMark = (member: Member): member is Member & { id: MarkId } => (MARKS as readonly string[]).includes(member.id);
 const marked = org.family.filter(hasMark);
-const lettered = org.family.filter((member) => !hasMark(member) && WEAR_THE_KRIZAKA_MARK.includes(member.group));
+const lettered = org.family.filter((member) => !hasMark(member) && WEAR_THE_KRIZAKA_MARK.has(member.group));
 
 const ITEM = "inline-flex min-h-11 min-w-11 items-center gap-2 text-body-sm";
 const LINK = `${ITEM} rounded-sm text-fg-secondary no-underline hover:text-fg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-3 focus-visible:ring-offset-surface-0`;
