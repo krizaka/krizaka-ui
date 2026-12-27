@@ -1,5 +1,6 @@
 import { footerFor } from "@krizaka/org";
 import { Button } from "@krizaka/ui/button";
+import { cn } from "@krizaka/ui/cn";
 import { CodeBlock, CodeTabs } from "@krizaka/ui/code-block";
 import { DescriptionList } from "@krizaka/ui/description-list";
 import { Section } from "@krizaka/ui/page";
@@ -43,7 +44,7 @@ function Install({ locale, words }: Readonly<{ locale: Locale; words: Words }>) 
 /** The state of the library, in the page's own type: its sentences break between them, never inside one. */
 function State({ sentences, className = "" }: Readonly<{ sentences: readonly string[]; className?: string }>) {
   return (
-    <p className={`m-0 text-body-sm text-fg-secondary ${className}`} data-state-of-the-library="">
+    <p className={cn("m-0 text-body-sm text-fg-secondary", className)} data-state-of-the-library="">
       {sentences.map((sentence, index) => (
         <Fragment key={sentence}>
           {index > 0 && " "}

@@ -1,6 +1,7 @@
 "use client";
 
 import { format } from "@krizaka/i18n";
+import { cn } from "@krizaka/ui/cn";
 import { CodeBlock } from "@krizaka/ui/code-block";
 import { Section } from "@krizaka/ui/page";
 /* The examples of the published registry, as the package ships them: the very modules a builder copies. These four, never the module of
@@ -36,7 +37,7 @@ type Words = TranslationDictionary["home"]["showcase"];
 /** One theme: the tokens' own scope (`.theme-light`, `.theme-dark`) around the example, whatever the page wears. */
 function Island({ theme, label, children }: Readonly<{ theme: "light" | "dark"; label: string; children: ReactNode }>) {
   return (
-    <div role="group" aria-label={label} className={`theme-${theme} flex min-h-44 min-w-0 flex-col gap-5 bg-surface-0 p-5 text-fg sm:p-6`}>
+    <div role="group" aria-label={label} className={cn(`theme-${theme}`, "flex min-h-44 min-w-0 flex-col gap-5 bg-surface-0 p-5 text-fg sm:p-6")}>
       <p className="m-0 text-caption text-fg-secondary">{label}</p>
       <div className="flex min-w-0 grow items-center">
         <div className="w-full min-w-0">{children}</div>
@@ -49,7 +50,7 @@ function Specimen({ shown, words, version }: Readonly<{ shown: ShownExample; wor
   const Live = LIVE[shown.component];
   return (
     <figure className="m-0" aria-label={format(words.live, { title: shown.title, example: shown.exampleTitle })}>
-      <div lang="en" className={`grid overflow-hidden rounded-lg border border-border-default ${WIDE.includes(shown.component) ? "" : "sm:grid-cols-2"}`}>
+      <div lang="en" className={cn("grid overflow-hidden rounded-lg border border-border-default", !WIDE.includes(shown.component) && "sm:grid-cols-2")}>
         <Island theme="light" label={words.light}>
           <Live />
         </Island>
