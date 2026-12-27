@@ -107,13 +107,14 @@ export function StepShowcase({ label, steps, device, deviceTitle, autoplay = tru
     [total, onIndexChange],
   );
 
-  // The recording runs only while the sequence does; its time is the bar.
+  // The recording runs only while the sequence does; its time is the bar. A new clip is a new <video>, told to play as well.
+  const clip = current?.video?.webm ?? current?.video?.mp4;
   React.useEffect(() => {
     const v = video.current;
     if (!v) return;
     if (running) v.play()?.catch?.(() => undefined);
     else v.pause();
-  }, [running, index, seen]);
+  }, [running, index, seen, clip]);
 
   const playable = Boolean(current?.video) && seen && !reduced;
   const onTime = (e: React.SyntheticEvent<HTMLVideoElement>) => {

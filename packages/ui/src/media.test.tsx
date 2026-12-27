@@ -7,6 +7,7 @@ import { Flock } from "./flock";
 import { Map, Route } from "./map";
 import { isOnScreen } from "./media";
 import { MediaGallery } from "./media-gallery";
+import { MediaCarousel } from "./media-gallery/carousel-index";
 import { PausableLoop } from "./media-gallery/loop-index";
 import { DepthField } from "./motion-tier";
 import { NumberTicker } from "./number-ticker";
@@ -117,6 +118,32 @@ describe("what is on screen now", () => {
     play.mockClear();
     await batch(OFF, ON);
     expect(play).toHaveBeenCalled();
+  });
+
+  // The theme changes while the film runs: its files change, so the browser gets a new <video>, which nobody had told to play.
+  it("a film whose files change while it runs goes on, in the new take", async () => {
+    const films: readonly { name: string; ui: (file: string) => React.ReactElement }[] = [
+      { name: "the loop", ui: (file) => <PausableLoop sources={{ webm: file }} poster="/a.jpg" /> },
+      { name: "the carousel", ui: (file) => <MediaCarousel label="Work" autoplay slides={[{ id: "a", src: "/a.jpg", alt: "A", video: { webm: file }, duration: 8 }]} /> },
+      { name: "the step showcase", ui: (file) => <StepShowcase label="Tour" device="phone" steps={[{ ...STEPS[0]!, video: { webm: file } }]} /> },
+    ];
+    for (const { name, ui } of films) {
+      observers = [];
+      const played: HTMLMediaElement[] = [];
+      vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(function (this: HTMLMediaElement) {
+        played.push(this);
+        return Promise.resolve();
+      });
+      const { container, rerender, unmount } = render(ui("/dark.webm"));
+      await batch(ON);
+      const dark = container.querySelector("video");
+      expect(played.at(-1), `${name}, dark`).toBe(dark);
+      rerender(ui("/light.webm"));
+      const light = container.querySelector("video");
+      expect(light, name).not.toBe(dark);
+      expect(played.at(-1) === light, `${name}: the light take plays`).toBe(true);
+      unmount();
+    }
   });
 
   it("every component reads the last entry", async () => {
