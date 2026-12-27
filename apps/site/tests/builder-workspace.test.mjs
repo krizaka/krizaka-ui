@@ -16,7 +16,7 @@ test("the limits of the issue: 320 px at 1440, 780 px at 360, a 720 px preview, 
 });
 
 test("the builder lives in the workspace group, every other page in the docs group, in both languages", () => {
-  for (const root of ["app/(en)", "app/(fr)/fr"]) {
+  for (const root of ["app/(en)/en", "app/(fr)/fr"]) {
     assert.ok(exists(`${root}/(workspace)/builder/page.tsx`), `${root}: builder`);
     assert.ok(!exists(`${root}/builder`), `${root}: no builder left outside the group`);
     assert.ok(exists(`${root}/(docs)/layout.tsx`) && exists(`${root}/(docs)/[...slug]/page.tsx`) && exists(`${root}/(docs)/page.tsx`), `${root}: docs`);

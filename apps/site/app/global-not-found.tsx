@@ -6,6 +6,7 @@ import Link from "next/link";
 
 import { fontVariables } from "@/app/fonts";
 import { getDictionary } from "@/lib/i18n";
+import { localePath } from "@/lib/urls";
 
 /* The 404 of both languages (two root layouts, so one global page): English words, a way back to the catalogue — an old
    krizaka.com/docs/ui link is redirected by krizaka.com itself before it gets here. */
@@ -24,7 +25,7 @@ export default function GlobalNotFound() {
           <p className="kz-not-found-code">404</p>
           <h1>{t.title}</h1>
           <p>{t.lead}</p>
-          <Link href="/">{t.home} →</Link>
+          <Link href={localePath("en", "/")}>{t.home} →</Link>
         </main>
       </body>
     </html>

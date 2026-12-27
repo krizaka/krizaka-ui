@@ -12,22 +12,26 @@
      language, is reached by Tab with a visible ring, and axe finds no serious or critical issue (with --axe);
    - the search opens the site's search dialog;
    - nothing scrolls sideways.
+   Then the tests of the export (tests/export/*.test.mjs, node:test), on the same served folder, Playwright and axe.
 
    Usage: node scripts/home-geometry.mjs --base http://localhost:4600 [--playwright <path>] [--out <dir>] */
 
-import { mkdirSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { mkdirSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
 
 const args = process.argv.slice(2);
 const flag = (name, fallback) => (args.includes(name) ? args[args.indexOf(name) + 1] : fallback);
 const base = flag("--base", "http://localhost:4600").replace(/\/$/, "");
 const out = flag("--out", null);
 const require = createRequire(import.meta.url);
-const { chromium } = require(flag("--playwright", "playwright"));
+const playwright = flag("--playwright", "playwright");
+const { chromium } = require(playwright);
 const axePath = flag("--axe", null);
 
 const WIDTHS = [1440, 1366, 768, 390, 360];
-const PATHS = ["/", "/fr"];
+const PATHS = ["/en", "/fr"];
 if (out) mkdirSync(out, { recursive: true });
 
 /** Runs in the page: what the first screen holds. */
@@ -101,11 +105,11 @@ for (const path of PATHS) {
       const f = await page.evaluate(firstScreen);
       if (!f.title) problems.push(`${where}: the title is not on the first screen`);
       if (!f.builder) problems.push(`${where}: the UI Builder line is not on the first screen`);
-      if (f.builderHref?.replace(/\/$/, "") !== (path === "/" ? "/builder" : "/fr/builder")) problems.push(`${where}: the UI Builder line leads to ${f.builderHref}`);
+      if (f.builderHref?.replace(/\/$/, "") !== `${path}/builder`) problems.push(`${where}: the UI Builder line leads to ${f.builderHref}`);
       if (!f.install) problems.push(`${where}: the install line is not on the first screen`);
       if (f.ways) problems.push(`${where}: the entry cards are back in the hero`);
       if (f.filled !== 1) problems.push(`${where}: the hero has ${f.filled} filled buttons, it should have exactly one`);
-      if (f.primaryHref?.replace(/\/$/, "") !== (path === "/" ? "/installation" : "/fr/installation")) problems.push(`${where}: Get started leads to ${f.primaryHref}`);
+      if (f.primaryHref?.replace(/\/$/, "") !== `${path}/installation`) problems.push(`${where}: Get started leads to ${f.primaryHref}`);
       if (!f.primary) problems.push(`${where}: Get started is not on the first screen`);
       if (width >= 1440 && f.edge && Math.abs(f.edge.bar - f.edge.content) > 16) problems.push(`${where}: the content's right edge is ${f.edge.content}px, the bar's ${f.edge.bar}px`);
       if (!phone && !f.search) problems.push(`${where}: the search is not on the first screen`);
@@ -121,7 +125,7 @@ for (const path of PATHS) {
       }
       if (f.extra.length) problems.push(`${where}: the first screen also shows ${f.extra.join(", ")}`);
       if (f.sideways) problems.push(`${where}: the page scrolls sideways`);
-      if (out) await page.screenshot({ path: `${out}/home${path === "/" ? "-en" : "-fr"}-${width}-${theme}.png` });
+      if (out) await page.screenshot({ path: `${out}/home-${path.slice(1)}-${width}-${theme}.png` });
       // The brand link of the bar. A mouse load and a mouse click leave it without an outline; Tab gives it a clear one.
       const brand = () => page.evaluate(() => {
         const a = document.querySelector(".kz-site-bar a");
@@ -174,9 +178,9 @@ for (const path of PATHS) {
           if (serious.length) problems.push(`${where}: axe serious/critical: ${serious.join(", ")}`);
         }
         await page.locator(".kz-home-builder a").click();
-        await page.waitForURL(`**${path === "/" ? "" : "/fr"}/builder{,/}`, { timeout: 10000 }).catch(() => {});
+        await page.waitForURL(`**${path}/builder{,/}`, { timeout: 10000 }).catch(() => {});
         const landed = new URL(page.url()).pathname.replace(/\/$/, "");
-        if (landed !== (path === "/" ? "/builder" : "/fr/builder")) problems.push(`${where}: the click lands on ${landed}`);
+        if (landed !== `${path}/builder`) problems.push(`${where}: the click lands on ${landed}`);
       }
       await context.close();
     }
@@ -185,4 +189,13 @@ for (const path of PATHS) {
 await browser.close();
 for (const p of [...new Set(problems)]) console.log(`✗ ${p}`);
 console.log(problems.length ? `home geometry: ${problems.length} problem(s) on ${base}` : `home geometry: ${PATHS.length} languages × ${WIDTHS.length} widths × 2 themes on ${base} — calm, all good`);
-process.exit(problems.length ? 1 : 0);
+
+/** The tests of the export, each file in its own process: true when all pass. */
+function exportTestsPass() {
+  const folder = fileURLToPath(new URL("../tests/export/", import.meta.url));
+  const files = readdirSync(folder).filter((file) => file.endsWith(".test.mjs")).map((file) => `${folder}${file}`);
+  const env = { ...process.env, SITE_EXPORT_BASE: base, SITE_EXPORT_PLAYWRIGHT: playwright, SITE_EXPORT_AXE: axePath ?? "" };
+  return spawnSync(process.execPath, ["--test", "--test-concurrency=2", "--test-reporter=spec", ...files], { stdio: "inherit", env }).status === 0;
+}
+const exportTests = exportTestsPass();
+process.exit(problems.length || !exportTests ? 1 : 0);

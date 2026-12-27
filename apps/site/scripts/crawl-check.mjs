@@ -16,7 +16,7 @@ const out = flag("--out", null);
 const require = createRequire(import.meta.url);
 const { chromium } = require(flag("--playwright", "playwright"));
 
-export const PAGES = ["/", "/components/", "/components/button/", "/components/map/", "/components/vertical-video/", "/components/line-chart/", "/components/profile-card/", "/fr/", "/builder/", "/fr/builder/"];
+export const PAGES = ["/en/", "/en/components/", "/en/components/button/", "/en/components/map/", "/en/components/vertical-video/", "/en/components/line-chart/", "/en/components/profile-card/", "/fr/", "/en/builder/", "/fr/builder/"];
 const VIEWS = [
   { name: "desktop", width: 1440, height: 900 },
   { name: "phone", width: 390, height: 844 },
@@ -45,7 +45,7 @@ for (const theme of ["dark", "light"]) {
         await page.waitForTimeout(150);
       }
       await page.waitForTimeout(1200);
-      const home = path === "/" || path === "/fr/";
+      const home = path === "/en/" || path === "/fr/";
       const found = await page.evaluate((home) => {
         const issues = [];
         const vw = document.documentElement.clientWidth;

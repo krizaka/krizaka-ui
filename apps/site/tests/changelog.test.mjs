@@ -9,7 +9,7 @@ const read = (f) => readFileSync(new URL(f, root), "utf8");
 const messages = (l) => JSON.parse(read(`messages/${l}.json`));
 
 test("the changelog route and its feed exist in English and French, on the Changelog template", () => {
-  for (const dir of ["app/(en)/(docs)/changelog", "app/(fr)/fr/(docs)/changelog"]) {
+  for (const dir of ["app/(en)/en/(docs)/changelog", "app/(fr)/fr/(docs)/changelog"]) {
     assert.ok(existsSync(new URL(`${dir}/page.tsx`, root)), `${dir}/page.tsx`);
     assert.ok(existsSync(new URL(`${dir}/feed.xml/route.ts`, root)), `${dir}/feed.xml`);
   }
@@ -23,7 +23,7 @@ test("the sitemap lists /changelog", () => {
 
 test("the footer shows the installed @krizaka/ui version and links /changelog#<version> when that entry exists, else /changelog", async () => {
   const { changelogHref } = await import("../lib/changelog-link.ts");
-  assert.equal(changelogHref("/changelog", "3.38.0", ["3.37.0", "3.38.0"]), "/changelog#3.38.0");
+  assert.equal(changelogHref("/en/changelog", "3.38.0", ["3.37.0", "3.38.0"]), "/en/changelog#3.38.0");
   assert.equal(changelogHref("/fr/changelog", "3.38.0", ["3.37.0"]), "/fr/changelog", "a release npm does not know yet has no entry: no dead anchor");
   const footer = read("app/components/SiteRoot.tsx");
   assert.match(footer, /changelogHref\(localePath\(locale, "\/changelog"\), packageVersion\("ui"\)/);

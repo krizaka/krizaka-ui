@@ -9,7 +9,7 @@
    - generated    typography, icons, brand marks, templates (by intent) and the mobile parity, laid out from the
                   packages' data (lib/ui-foundations.ts).
 
-   English has no prefix (/components/button), French lives under /fr (lib/urls.ts). */
+   Each language lives under its prefix, /en and /fr (lib/urls.ts). */
 
 import type * as PageTree from "fumadocs-core/page-tree";
 import { loader, update, type VirtualFile } from "fumadocs-core/source";
@@ -20,7 +20,7 @@ import { DOMAINS, inDomain } from "@/lib/ui-domains";
 import { type Foundation, foundationSlugs, foundationStructuredData, purposeOf } from "@/lib/ui-foundations";
 import { GROUP_PAGES, templatePurposeSlug } from "@/lib/ui-ia";
 import { type Domain, getRegistryItems, type RegistryItem } from "@/lib/ui-registry";
-import { localePath } from "@/lib/urls";
+import { barePath, localePath } from "@/lib/urls";
 
 /** What a generated page carries: the registry item it renders (title and description are its own), or the
     foundation it lays out from the packages' data (Typography, Icons: title and description from messages). */
@@ -198,5 +198,5 @@ export function getPageTree(locale: Locale): PageTree.Root {
 export function allDocsPaths(): string[] {
   return getSource("en")
     .getPages()
-    .map((page) => page.url);
+    .map((page) => barePath(page.url));
 }

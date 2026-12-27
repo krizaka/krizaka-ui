@@ -10,7 +10,7 @@ import { DocsBody, DocsPage } from "../docs/fumadocs/server";
 import { JsonLd } from "../JsonLd";
 import { Landing } from "./Landing";
 
-/* The home, on its own route (app/(en)/page.tsx, app/(fr)/fr/page.tsx): a route ships the client code of everything its
+/* The home, on its own route (app/(en)/en/(docs)/page.tsx, app/(fr)/fr/(docs)/page.tsx): a route ships the client code of everything its
    pages may render, so the home imports the landing only — not the component pages, the catalogue or the docs. Its
    title, description and search words still come from content/docs/index.mdx. */
 
