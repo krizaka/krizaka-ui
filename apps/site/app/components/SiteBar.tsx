@@ -61,7 +61,8 @@ export function SiteBar({ locale, words, proposals, wide = false, lost = false }
             </NavBar.Link>
           ))}
         </NavBar.Items>
-        <NavBar.Actions>
+        {/* On a phone, the room of the search and the menu from the first paint: the page may arrive between the two. */}
+        <NavBar.Actions className="max-md:min-w-24">
           <SiteSearch locale={locale} words={words} proposals={proposals} />
           <span className="hidden items-center gap-1 md:inline-flex">
             <NavBar.Repo href={KRIZAKA_UI_REPO_URL} label={words.repo} className="size-11" />
