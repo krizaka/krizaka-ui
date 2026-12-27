@@ -37,7 +37,7 @@ export type SiteBarProps = Readonly<{
 
 /** The floating bar of the boards: the Krizaka mark and the site's name, the four links to this site's own sections, then the search,
     the source of the library, the theme and the language; on a phone, the search and one menu. */
-export function SiteBar({ locale, words, proposals, wide = false, lost = false }: SiteBarProps) {
+export function SiteBar({ locale, words, proposals, wide = false, lost = false }: Readonly<SiteBarProps>) {
   const pathname = barePath(usePathname() ?? "/");
   const page = lost ? "/" : pathname;
   const links = LINKS.map(({ id, path, match }) => ({ id, href: localePath(locale, path), label: words[id], active: match.some((start) => page.startsWith(start)) }));

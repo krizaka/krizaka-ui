@@ -21,7 +21,7 @@ type SiteSearchDialogProps = Readonly<{
 
 /** The library's palette over the index this site builds (lib/search-index.ts), in the reader's language. Empty, it proposes the guides
     and the components; when the index cannot be read, the proposals are still searched by name. */
-export default function SiteSearchDialog({ locale, words, proposals, open, onOpenChange }: SiteSearchDialogProps) {
+export default function SiteSearchDialog({ locale, words, proposals, open, onOpenChange }: Readonly<SiteSearchDialogProps>) {
   const router = useRouter();
   const from = localePath(locale, "/search.json");
   // The index is asked for as the dialog opens, so the first word does not wait for it; the client keeps one copy per address.
