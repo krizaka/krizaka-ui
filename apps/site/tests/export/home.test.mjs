@@ -8,11 +8,10 @@ import { axeFindings, BASE, visit } from "./export.mjs";
 const json = (file) => JSON.parse(readFileSync(new URL(`../../${file}`, import.meta.url), "utf8"));
 const LOCALES = ["en", "fr"];
 const words = Object.fromEntries(LOCALES.map((locale) => [locale, json(`messages/${locale}.json`).home]));
-const EXAMPLES = [["button", "save-flow"], ["tabs", "underline"], ["code-block", "annotated"], ["alert", "info"]];
-const registry = EXAMPLES.map(([component, name]) => {
-  const item = json(`node_modules/@krizaka/ui/registry/${component}.json`);
-  return { title: item.title, code: item.web.examples.find((example) => example.name === name).code.trimEnd() };
-});
+/** The four examples: the component's name and its source in the library, tracked in the repository (the registry's JSON is built from it, and the
+    browser job of CI builds nothing). */
+const source = (file) => readFileSync(new URL(`../../node_modules/@krizaka/ui/registry/examples/${file}.tsx`, import.meta.url), "utf8").trimEnd();
+const registry = [["Button", "button/save-flow"], ["Tabs", "tabs/underline"], ["Code block", "code-block/annotated"], ["Alert", "alert/info"]].map(([title, file]) => ({ title, code: source(file) }));
 const DESKTOP = { viewport: { width: 1440, height: 900 } };
 
 /** Runs `check` on the home of a language, opened by a fresh visitor. */
