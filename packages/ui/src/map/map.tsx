@@ -10,7 +10,7 @@
 import * as React from "react";
 import { createPortal } from "react-dom";
 
-import { usePrefersReducedMotion } from "../media";
+import { isOnScreen, usePrefersReducedMotion } from "../media";
 import { tv } from "../tv";
 import { MAP_ATTRIBUTION, setMapAssetsBase } from "./assets";
 import { circlePolygon, type LngLat, pointAlong, sliceLine } from "./geo";
@@ -529,7 +529,7 @@ export function Route({ path, label, draw = true, duration = 1400, courier, trip
   React.useEffect(() => {
     const el = m?.getContainer?.();
     if (!el || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(([entry]) => setSeen(!!entry?.isIntersecting), { threshold: 0.25 });
+    const io = new IntersectionObserver((entries) => setSeen(isOnScreen(entries)), { threshold: 0.25 });
     io.observe(el);
     return () => io.disconnect();
   }, [m]);

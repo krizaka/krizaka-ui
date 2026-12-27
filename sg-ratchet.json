@@ -6,6 +6,7 @@
     "no-enum-string-compare": 73,
     "no-env-in-domain": 1,
     "no-fail-open-secret": 0,
+    "no-first-observer-entry": 0,
     "no-get-time-arithmetic": 4,
     "no-get-time-difference": 4,
     "no-hand-intl-format": 36,

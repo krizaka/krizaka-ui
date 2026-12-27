@@ -92,7 +92,7 @@ export function ClipPlayer({
     };
     const observer = new IntersectionObserver(
       (entries) => {
-        visible = entries.some((entry) => entry.isIntersecting);
+        visible = entries.at(-1)?.isIntersecting ?? false; // several entries in one call: the last is the present
         sync();
       },
       { threshold: 0.35 },

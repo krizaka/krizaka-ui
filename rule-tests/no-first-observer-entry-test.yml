@@ -1,0 +1,13 @@
+id: no-first-observer-entry
+valid:
+  - |
+    const io = new IntersectionObserver((entries) => setOn(isOnScreen(entries)), { threshold: 0.3 });
+  - |
+    const io = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && start());
+  - |
+    const size = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
+invalid:
+  - |
+    const io = new IntersectionObserver(([entry]) => setOn(entry.isIntersecting));
+  - |
+    const io = new IntersectionObserver(([entry]) => { setOn(entry.isIntersecting); }, { threshold: 0.3 });

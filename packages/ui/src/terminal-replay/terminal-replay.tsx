@@ -10,6 +10,7 @@ import { cn } from "../cn";
 import { PauseGlyph } from "../glyph/pause";
 import { PlayGlyph } from "../glyph/play";
 import { CheckGlyph, RetryGlyph } from "../glyphs";
+import { isOnScreen } from "../media";
 
 /** The colour of an output line — the tokens' text roles, all AA on the screen: secondary, accent, success, warning, danger. */
 export type TerminalTone = "muted" | "accent" | "success" | "warning" | "danger";
@@ -151,8 +152,8 @@ export function TerminalReplay({
     setPhase("idle");
     // Starts the first time it is seen; off screen, it waits where it is.
     const io = new IntersectionObserver(
-      ([entry]) => {
-        const seen = Boolean(entry?.isIntersecting);
+      (entries) => {
+        const seen = isOnScreen(entries);
         setVisible(seen);
         if (seen) setPhase((current) => (current === "idle" ? "playing" : current));
       },

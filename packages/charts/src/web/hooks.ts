@@ -38,8 +38,9 @@ export function useInView(ref: RefObject<HTMLElement | null>, { once = false, ma
     const el = ref.current;
     if (!el || typeof IntersectionObserver === "undefined") return undefined;
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        const visible = Boolean(entry?.isIntersecting);
+      (entries) => {
+        // Several entries in one call are told in order: the last is the present; an entrance only asks if it was ever seen.
+        const visible = once ? entries.some((entry) => entry.isIntersecting) : (entries.at(-1)?.isIntersecting ?? false);
         setInView(visible);
         if (visible && once) observer.disconnect();
       },

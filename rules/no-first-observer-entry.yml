@@ -1,0 +1,24 @@
+id: no-first-observer-entry
+language: Tsx
+severity: error
+message: "An IntersectionObserver may give several entries of one element in one call, oldest first: the first one is the past. Read what is on screen now from the last one (`isOnScreen(entries)` or `useInView` of packages/ui/src/media.ts), or ask `entries.some(…)` for what starts once."
+rule:
+  kind: new_expression
+  all:
+    - has:
+        field: constructor
+        regex: ^IntersectionObserver$
+    - has:
+        field: arguments
+        has:
+          kind: arrow_function
+          has:
+            field: parameters
+            has:
+              kind: required_parameter
+              has:
+                kind: array_pattern
+ignores:
+  - "**/node_modules/**"
+  - "**/.next/**"
+  - "**/dist/**"

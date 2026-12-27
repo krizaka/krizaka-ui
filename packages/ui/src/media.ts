@@ -39,13 +39,19 @@ export function useLatest<T>(value: T) {
   return ref;
 }
 
+/**
+ * Whether the element is on screen now. An observer may give several entries of one element in one call, in the order they
+ * happened: the last one is the present, the others are the past.
+ */
+export const isOnScreen = (entries: readonly IntersectionObserverEntry[]): boolean => !!entries.at(-1)?.isIntersecting;
+
 /** Calls `onChange(visible)` when at least `threshold` of the element enters or leaves the viewport. */
 export function useInView(ref: React.RefObject<Element | null>, onChange: (visible: boolean) => void, enabled = true, threshold = 0.25) {
   const latest = useLatest(onChange);
   React.useEffect(() => {
     const element = ref.current;
     if (!enabled || !element || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(([entry]) => entry && latest.current(entry.isIntersecting), { threshold });
+    const observer = new IntersectionObserver((entries) => latest.current(isOnScreen(entries)), { threshold });
     observer.observe(element);
     return () => observer.disconnect();
   }, [ref, enabled, threshold, latest]);
