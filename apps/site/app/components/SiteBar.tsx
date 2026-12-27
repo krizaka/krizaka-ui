@@ -47,7 +47,7 @@ export function SiteBar({ locale, words, proposals, wide = false, lost = false }
   const language = <NavBar.Language label={words.language} current={locale} languages={languages} />;
   return (
     <Page size={wide ? "wide" : undefined} className="kz-site-bar-wrap sticky top-3 z-40 pt-3 [view-transition-name:site-bar]">
-      <NavBar.Root label={words.label} compactAfter={false} className="kz-site-bar max-w-none">
+      <NavBar.Root label={words.label} compactAfter={false} className="kz-site-bar max-w-none md:max-lg:gap-1">
         <NavBar.Brand asChild>
           <Link href={localePath(locale, "/")} aria-label={words.home}>
             <ProductLogo id="krizaka" size={24} animated={false} />
@@ -56,7 +56,7 @@ export function SiteBar({ locale, words, proposals, wide = false, lost = false }
         </NavBar.Brand>
         <NavBar.Items>
           {links.map((link) => (
-            <NavBar.Link key={link.id} asChild active={link.active} className="h-11 whitespace-nowrap max-lg:px-2">
+            <NavBar.Link key={link.id} asChild active={link.active} className="h-11 whitespace-nowrap max-lg:px-1.5">
               <Link href={link.href}>{link.label}</Link>
             </NavBar.Link>
           ))}
