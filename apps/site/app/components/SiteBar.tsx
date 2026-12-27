@@ -56,7 +56,7 @@ export function SiteBar({ locale, words, proposals, wide = false, lost = false }
         </NavBar.Brand>
         <NavBar.Items>
           {links.map((link) => (
-            <NavBar.Link key={link.id} asChild active={link.active} className="h-11">
+            <NavBar.Link key={link.id} asChild active={link.active} className="h-11 whitespace-nowrap max-lg:px-2">
               <Link href={link.href}>{link.label}</Link>
             </NavBar.Link>
           ))}

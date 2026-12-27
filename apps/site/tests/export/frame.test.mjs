@@ -100,6 +100,7 @@ test("the phone menu holds the same links", async () => {
       const menu = page.locator(`[id="${await bar.locator("button[aria-expanded=true]").getAttribute("aria-controls")}"]`);
       assert.deepEqual(await linksOf(menu), [...w.links.map((name, i) => [name, `/${locale}${LINK_PATHS[i]}`]), [w.repo, "https://github.com/krizaka/krizaka-ui"], ["Français", "/fr/installation/"], ["English", "/en/installation/"]], locale);
       assert.ok(await menu.getByRole("button", { name: w.theme }).isVisible(), `${locale}: the theme`);
+      for (const link of await menu.getByRole("link").all()) {await link.click({ trial: true, timeout: 3000 }).catch(() => assert.fail(`${locale}: something is over a link of the menu`));}
       await page.keyboard.press("Escape");
       await menu.waitFor({ state: "detached", timeout: 5000 });
       assert.ok(await toggle.evaluate((button) => button === document.activeElement), "the focus is back on the menu's button");
