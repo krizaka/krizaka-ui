@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import { act, fireEvent, render, screen } from "@testing-library/react";
 
 import { axeViolations } from "../test/axe";
@@ -102,5 +105,29 @@ describe("CodeBlock", () => {
   it("does not colour when `highlight` is off", () => {
     const { container } = render(<CodeBlock code="const a = 1" language="ts" copyLabel="Copy" copiedLabel="Copied" highlight={false} />);
     expect(container.querySelector(".th-token")).toBeNull();
+  });
+});
+
+// krizaka-internal#8511: on a computer that always shows scroll bars, a sample a few pixels too wide stood on a grey strip.
+describe("the scroll bar of a code sample", () => {
+  const css = readFileSync(join(import.meta.dirname, "../blocks.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const sample = /\.kz-code pre \{([^}]*)\}/.exec(css)?.[1] ?? "";
+  const code = /\.kz-code pre > code \{([^}]*)\}/.exec(css)?.[1] ?? "";
+
+  it("adds no strip of another colour: the bar stands on the sample's own surface, which nothing else paints", () => {
+    expect(sample).not.toMatch(/background|scrollbar/);
+    expect(css).toMatch(/\.kz-code \{[^}]*background: var\(--kz-surface-1\)/);
+  });
+
+  it("covers no text: the room under the last line is the code's, and stays 5 px where the bar takes the rest", () => {
+    expect(sample).toContain("margin: 0 0 3px; padding: 16px 18px 0;");
+    expect(sample).toContain("container-type: scroll-state;");
+    expect(code).toContain("padding-bottom: 13px;");
+    expect(css).toMatch(/@media \(hover: hover\) and \(pointer: fine\) \{ @container scroll-state\(scrollable: x\) \{ \.kz-code pre > code \{ padding-bottom: 5px; \}/);
+  });
+
+  it("keeps the room at the end of the longest line, and lets a page wrap its code: as wide as its text needs, never narrower than the frame", () => {
+    expect(code).toContain("width: fit-content;");
+    expect(code).toContain("min-width: 100%;");
   });
 });

@@ -89,6 +89,17 @@
       "$description": "Contour d'une carte interactive au survol (le registre produit le passe à l'accent, 22 %)"
     }
   },
+  "scrollbar": {
+    "$type": "color",
+    "$value": "hsl(140 5% 45%)",
+    "$description": "Curseur d'une barre de défilement, ≥ 3:1. Un ton moyen : Chromium le renforce sous le pointeur, il affaiblirait une encre",
+    "$extensions": {
+      "com.krizaka": {
+        "light": "hsl(212 10% 51%)",
+        "web": true
+      }
+    }
+  },
   "text": {
     "$type": "color",
     "$description": "Texte",

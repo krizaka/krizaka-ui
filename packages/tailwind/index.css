@@ -211,4 +211,17 @@
   /* Lining figures (ADR-004) */
   .tabular-nums { --tw-numeric-figure: lining-nums; }
   ::placeholder { color: var(--kz-text-muted); }
+  /* The one scroll bar (krizaka-internal#8511). On every element: a dark island in a light page has its own colour. In this
+     layer: `[scrollbar-width:none]` still hides one on purpose. */
+  @media not (forced-colors: active) {
+    @supports (scrollbar-color: auto) {
+      * { scrollbar-width: thin; scrollbar-color: var(--kz-scrollbar) transparent; }
+    }
+    /* Safari 18.2 to 26.1: no standard colour, and `scrollbar-width` would switch these off. */
+    @supports (scrollbar-width: none) and (not (scrollbar-color: auto)) {
+      ::-webkit-scrollbar { width: 11px; height: 11px; }
+      ::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: var(--kz-radius-full); background: var(--kz-scrollbar) content-box; }
+      ::-webkit-scrollbar-thumb:hover { background-color: var(--kz-text-secondary); }
+    }
+  }
 }

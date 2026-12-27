@@ -194,4 +194,52 @@ describe("@krizaka/tailwind", () => {
       expect(bodies.join(";")).toMatch(/-webkit-tap-highlight-color:\s*transparent/);
     });
   });
+
+  // krizaka-internal#8511: on a computer that always shows scroll bars, every region drew the browser's thick grey one.
+  describe("the scroll bar: one, thin, on a transparent track", () => {
+    /** Every rule that touches a scroll bar, with the at-rules around it, outermost first. */
+    const bars: { selector: string; within: string[]; body: string }[] = [];
+    postcss.parse(css).walkRules((r) => {
+      if (!r.selector.includes("::-webkit-scrollbar") && !r.nodes.some((n) => n.type === "decl" && n.prop.startsWith("scrollbar-"))) {
+        return;
+      }
+      const within: string[] = [];
+      for (let p = r.parent; p?.type === "atrule"; p = p.parent as typeof p) {
+        within.unshift(`@${(p as postcss.AtRule).name} ${(p as postcss.AtRule).params}`);
+      }
+      bars.push({ selector: r.selector, within, body: r.nodes.map(String).join("; ") });
+    });
+    const find = (test: (r: (typeof bars)[number]) => boolean) => bars.filter(test);
+
+    it("is thin, in the scrollbar token, on every element: a dark island in a light page has its own colour", () => {
+      const [rule, ...others] = find((r) => r.selector === "*");
+      expect(others).toEqual([]);
+      expect(rule?.body).toBe("scrollbar-width: thin; scrollbar-color: var(--kz-scrollbar) transparent");
+    });
+
+    it("leaves the system's own bar alone in forced colours", () => {
+      const drawn = find((r) => !/scrollbar-width: none/.test(r.body));
+      expect(drawn.length).toBeGreaterThan(0);
+      for (const r of drawn) {
+        expect(r.within, r.selector).toContain("@media not (forced-colors: active)");
+      }
+    });
+
+    it("keeps a bar hidden on purpose hidden: the rule is in the base layer, under every utility and component", () => {
+      const [hidden] = find((r) => r.selector === ".\\[scrollbar-width\\:none\\]");
+      expect(hidden?.within[0]).toBe("@layer utilities");
+      for (const r of find((x) => x !== hidden)) {
+        expect(r.within[0], r.selector).toBe("@layer base");
+      }
+    });
+
+    it("draws ::-webkit-scrollbar only where the standard colour is missing and `scrollbar-width: none` still hides", () => {
+      const legacy = find((r) => r.selector.includes("::-webkit-scrollbar"));
+      expect(legacy.map((r) => r.selector)).toEqual(["::-webkit-scrollbar", "::-webkit-scrollbar-thumb", "::-webkit-scrollbar-thumb:hover"]);
+      for (const r of legacy) {
+        expect(r.within).toContain("@supports (scrollbar-width: none) and (not (scrollbar-color: auto))");
+      }
+      expect(find((r) => r.selector === "*")[0]?.within).toContain("@supports (scrollbar-color: auto)");
+    });
+  });
 });

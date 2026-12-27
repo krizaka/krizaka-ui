@@ -39,7 +39,7 @@ const TYPES = new Set(["color", "dimension", "shadow", "cubicBezier", "fontFamil
  * @typedef {string | number[] | string[] | ShadowLayer[]} RawValue
  * @typedef {{
  *   path: string[], name: string, key: string, type: string, description?: string, group?: string,
- *   dark: RawValue, light?: RawValue, compact?: string
+ *   dark: RawValue, light?: RawValue, compact?: string, web?: boolean
  * }} Token
  */
 
@@ -87,7 +87,7 @@ export function flatten(sources) {
       const ext = isObject(node.$extensions) ? node.$extensions[EXT] : undefined;
       const compact = ext?.compact;
       if (compact !== undefined && (ownType !== "dimension" || typeof compact !== "string")) throw new Error(`${file}: ${path.join(".")}: a compact value is a dimension`);
-      out.push({ path, name, key: camel(name), type: ownType, description: node.$description, group, dark: node.$value, light: ext?.light, compact });
+      out.push({ path, name, key: camel(name), type: ownType, description: node.$description, group, dark: node.$value, light: ext?.light, compact, web: ext?.web === true });
       return;
     }
     const heading = path.length > 0 && typeof node.$description === "string" ? node.$description : group;
@@ -348,7 +348,8 @@ export declare const typeScale: readonly TypeStep[];
 `;
 
   // native — resolved colours (hex, rgba when translucent), radii in dp, the first font family, the easing curve.
-  const colors = tokens.filter((t) => t.type === "color");
+  // A role only the web can paint (`$extensions["com.krizaka"].web`) stays out of it.
+  const colors = tokens.filter((t) => t.type === "color" && !t.web);
   /** @param {"dark" | "light"} mode */
   const theme = (mode) =>
     Object.fromEntries(colors.map((t) => [t.key, toNative(parseHsl(/** @type {string} */ (resolve(t, mode))))]));
