@@ -113,6 +113,13 @@ describe("NumberTicker", () => {
       expect(rate.every((text) => /\.\d{2}$/.test(text))).toBe(true);
       expect(rate.at(-1)).toBe("7.25");
     });
+
+    it("a climb to a negative target never shows a negative zero", () => {
+      const frames = climbFrames(<NumberTicker value={-12480} locale="en" />);
+      expect(frames.filter((text) => /^-0(\.0+)?$/.test(text))).toEqual([]);
+      expect(frames[0]).toBe("0");
+      expect(frames.at(-1)).toBe("-12,480");
+    });
   });
 
   it("the stylesheet reads them for the roll", async () => {

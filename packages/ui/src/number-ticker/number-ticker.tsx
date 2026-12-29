@@ -41,27 +41,31 @@ export interface NumberTickerProps extends Omit<React.ComponentProps<"span">, "c
   align?: "start" | "end";
 }
 
-const easeOut = (t: number) => 1 - (1 - t) ** 4;
-const curves: Record<string, (t: number) => number> = { linear: (t) => t, "ease-in-out": (t) => (t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) ** 2) };
+const easeOut = (t: number) => 1 - Math.pow(1 - t, 4);
+const curves: Record<string, (t: number) => number> = { linear: (t) => t, "ease-in-out": (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2) };
 
 /** A figure that climbs into view, or rolls digit by digit to each new value. */
 export function NumberTicker({ value, locale, format, trigger = "view", duration, announce, align = "end", easing, className, style, ...props }: Readonly<NumberTickerProps>) {
-  const curve = curves[easing ?? ""] ?? easeOut;
+  const climb = duration ?? 1100;
+  const curve = (easing && curves[easing]) || easeOut;
   const formatter = React.useMemo(() => new Intl.NumberFormat(locale, format), [locale, format]);
   const text = formatter.format(value);
   const live = React.useRef<HTMLSpanElement>(null);
   // The previous value, kept in state (React's pattern for “adjusting state when a prop changes”): the trend of the last change.
-  const [last, setLast] = React.useState<{ value: number; trend?: "up" | "down" }>({ value });
-  if (value !== last.value) {
-    setLast({ value, trend: value > last.value ? "up" : "down" });
+  const [previous, setPrevious] = React.useState(value);
+  const [trend, setTrend] = React.useState<"up" | "down" | undefined>(undefined);
+  if (value !== previous) {
+    setPrevious(value);
+    setTrend(value > previous ? "up" : "down");
   }
 
   React.useEffect(() => {
     const el = live.current;
-    if (trigger !== "view" || !el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (trigger !== "view" || !el || globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // Every frame takes the decimals of the target as written, so none shows a value its reader could not read as true.
     const digits = formatter.formatToParts(value).find((part) => part.type === "fraction")?.value.length ?? 0;
     const framer = getNumberFormat(formatter.resolvedOptions().locale, { ...format, maximumFractionDigits: digits, minimumFractionDigits: digits });
+    const scale = 10 ** digits;
     let first = true;
     let frame = 0;
     const io = new IntersectionObserver(
@@ -73,8 +77,8 @@ export function NumberTicker({ value, locale, format, trigger = "view", duration
         if (wasFirst) return; // already on screen at load: it stays, nothing drops to 0 in front of the reader
         const start = performance.now();
         const tick = (now: number) => {
-          const p = Math.min(1, (now - start) / (duration ?? 1100));
-          el.textContent = framer.format(value * curve(p));
+          const p = Math.min(1, (now - start) / climb);
+          el.textContent = framer.format(Math.round(value * curve(p) * scale) / scale || 0); // `|| 0`: never "-0"
           if (p < 1) frame = requestAnimationFrame(tick);
         };
         tick(start);
@@ -87,14 +91,14 @@ export function NumberTicker({ value, locale, format, trigger = "view", duration
       cancelAnimationFrame(frame);
       el.textContent = formatter.format(value);
     };
-  }, [trigger, value, duration, curve, formatter, format, locale]);
+  }, [trigger, value, climb, curve, formatter, format]);
 
   return (
     <span
       data-align={align}
-      data-trend={trigger === "change" ? last.trend : undefined}
+      data-trend={trigger === "change" ? trend : undefined}
       className={cx("kz-count", className)}
-      style={{ "--kz-count-duration": duration !== undefined && `${duration}ms`, "--kz-count-ease": easing, ...style } as React.CSSProperties}
+      style={{ ...(duration !== undefined ? { "--kz-count-duration": `${duration}ms` } : null), ...(easing ? { "--kz-count-ease": easing } : null), ...style } as React.CSSProperties}
       {...props}
     >
       <span aria-hidden className="kz-count-ghost">
@@ -107,7 +111,7 @@ export function NumberTicker({ value, locale, format, trigger = "view", duration
             /\d/.test(char) ? (
               <span key={all.length - i} className="kz-count-digit" style={{ "--kz-digit": char } as React.CSSProperties}>
                 <span>
-                  {[...Array(10).keys()].map((d) => (
+                  {"0123456789".split("").map((d) => (
                     <span key={d}>{d}</span>
                   ))}
                 </span>
