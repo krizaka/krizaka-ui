@@ -4,6 +4,7 @@
 // front of the reader, the count is a bounded loop (~1 s) that stops for good, and assistive technology reads only the
 // final value. On `trigger="change"` each digit rolls to its new value (a live total: tips, bids) and the change can be
 // announced.
+import { getNumberFormat } from "@krizaka/intl";
 import * as React from "react";
 
 import { cx } from "../cx";
@@ -44,10 +45,12 @@ const easeOut = (t: number) => 1 - Math.pow(1 - t, 4);
 const curves: Record<string, (t: number) => number> = { linear: (t) => t, "ease-in-out": (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2) };
 
 /** The writer of the frames of a climb: the decimals of the target as it is written, so no frame shows a value its reader could not read as true. */
-function frameFormatter(locale: string | undefined, format: Intl.NumberFormatOptions | undefined, target: number): Intl.NumberFormat {
-  if (format?.minimumSignificantDigits !== undefined || format?.maximumSignificantDigits !== undefined) return new Intl.NumberFormat(locale, format);
-  const decimals = new Intl.NumberFormat(locale, format).formatToParts(target).find((part) => part.type === "fraction")?.value.length ?? 0;
-  return new Intl.NumberFormat(locale, { ...format, minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+function frameFormatter(formatter: Intl.NumberFormat, format: Intl.NumberFormatOptions | undefined, target: number): Intl.NumberFormat {
+  if (format?.minimumSignificantDigits !== undefined || format?.maximumSignificantDigits !== undefined) {
+    return formatter;
+  }
+  const decimals = formatter.formatToParts(target).find((part) => part.type === "fraction")?.value.length ?? 0;
+  return getNumberFormat(formatter.resolvedOptions().locale, { ...format, minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 }
 
 /** A figure that climbs into view, or rolls digit by digit to each new value. */
@@ -68,7 +71,7 @@ export function NumberTicker({ value, locale, format, trigger = "view", duration
   React.useEffect(() => {
     const el = live.current;
     if (trigger !== "view" || !el || globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const framer = frameFormatter(locale, format, value);
+    const framer = frameFormatter(formatter, format, value);
     let first = true;
     let frame = 0;
     const io = new IntersectionObserver(
@@ -95,7 +98,7 @@ export function NumberTicker({ value, locale, format, trigger = "view", duration
       cancelAnimationFrame(frame);
       el.textContent = formatter.format(value);
     };
-  }, [trigger, value, climb, curve, formatter, locale, format]);
+  }, [trigger, value, climb, curve, formatter, format]);
 
   return (
     <span
