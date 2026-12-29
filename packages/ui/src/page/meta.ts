@@ -25,7 +25,7 @@ export const meta = {
     "Give every titled section an `id`: it is its anchor and, through `aria-labelledby`, its name.",
     "`paper`: `ruled`, `lines`, `dot-grid` or `kraft` (absent is plain). Put the paper on a page or a section, never under a dense app screen; every word stays on the paper, never on a texture.",
     "`kraft` needs `PaperGrain` mounted once in the root layout (a hidden inline SVG filter with a fixed seed, no image file). Without it the paper is flat, never broken.",
-    "`reveal` on headings below the first screen only: what the visitor sees on arrival is painted at once.",
+    "`reveal=\"section\"` on the sections below the first screen of a public page, `reveal` for the heading alone: what the visitor sees on arrival is painted at once.",
   ],
   accessibility: {
     keyboard: [],

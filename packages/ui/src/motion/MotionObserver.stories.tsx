@@ -1,10 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { CSSProperties } from "react";
 
+import { Section } from "../page/page";
 import { MotionObserver } from "./MotionObserver";
 
 /**
- * Mounted once at the root of an app: `[data-reveal]` blocks rise into place as they enter the viewport
+ * Mounted once at the root of an app: `[data-reveal]` blocks below the screen appear once, in place, as they enter it
  * (`--kz-delay` staggers them). Nothing follows the pointer.
  */
 const meta = {
@@ -38,3 +39,18 @@ type Story = StoryObj<typeof meta>;
 
 /** Three cards revealed in sequence, a primary action with the sheen. */
 export const RevealBlocks: Story = {};
+
+/** Sections below the first screen: scroll, each one appears once, whole. */
+export const RevealSections: Story = {
+  render: () => (
+    <>
+      <MotionObserver />
+      <p className="flex h-screen items-center text-fg">The first screen is there at once. Scroll.</p>
+      {["What it does", "What it costs", "Where to start"].map((title) => (
+        <Section key={title} title={title} id={title.toLowerCase().replaceAll(" ", "-")} reveal="section">
+          <p className="text-fg-secondary">The heading and its content appear together, by opacity.</p>
+        </Section>
+      ))}
+    </>
+  ),
+};

@@ -128,8 +128,11 @@ export type SectionProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> & {
    * @default "stacked"
    */
   layout?: "stacked" | "split";
-  /** The heading rises into place once (never on the first screen). */
-  reveal?: boolean;
+  /**
+   * What appears once, softly, as the reader reaches it (MotionObserver): `section` the heading and the content together,
+   * `true` the heading alone. Never on the first screen. Without the script everything is there.
+   */
+  reveal?: boolean | "section";
   /** A hairline above the section, inside the gutters: the transition between two sections of the same surface. */
   divider?: boolean;
   /**
@@ -171,9 +174,9 @@ export function Section({
   children,
   ...props
 }: Readonly<SectionProps>) {
-  const heading = title && <SectionHeading id={id} eyebrow={eyebrow} number={number} title={title} lead={lead} actions={actions} size={headingSize} align={headingAlign} reveal={reveal} />;
+  const heading = title && <SectionHeading id={id} eyebrow={eyebrow} number={number} title={title} lead={lead} actions={actions} size={headingSize} align={headingAlign} reveal={reveal === true} />;
   const body = (
-    <Page size={size} data-margin={margin ? "" : undefined}>
+    <Page size={size} data-margin={margin ? "" : undefined} data-reveal={reveal === "section" ? "" : undefined}>
       {heading && layout === "split" ? (
         <div className="kz-section-split">
           {heading}

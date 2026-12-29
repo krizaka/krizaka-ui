@@ -7,6 +7,7 @@ const REVEAL = "[data-reveal]:not(.kz-in, [data-revealed])";
 const show = (el: Element) => {
   (el as HTMLElement).dataset.revealed = "";
   el.classList.add("kz-in");
+  delete (el as HTMLElement).dataset.unseen;
 };
 /** How long after `load` the first screen's loops wait before they start (LCP first). */
 const SETTLE_MS = 1200;
@@ -29,8 +30,9 @@ export interface MotionObserverProps {
 
 /**
  * The Krizaka motion conductor. Mount it once at the root of the app; it renders nothing and keeps no animation frame
- * running. It reveals every `[data-reveal]` element once as it enters the viewport (including elements added later:
- * client navigation needs nothing more), pauses what is off screen, lets the first screen settle before its loops
+ * running. It hides every `[data-reveal]` element that is below the screen (`data-unseen`) and reveals it once as it enters
+ * (including elements added later: client navigation needs nothing more); what is on the screen already is never hidden, and a
+ * page whose script never runs shows everything. It pauses what is off screen, lets the first screen settle before its loops
  * start. Nothing follows the pointer (krizaka-ui#393: the spotlight and the magnetic buttons are retired). Under
  * prefers-reduced-motion everything is revealed at once.
  */
@@ -50,18 +52,15 @@ export function MotionObserver({ settle = true, pauseOffscreen = true }: Readonl
       else window.addEventListener("load", ready, { once: true });
     } else root.dataset.motion = "ready";
 
-    const revealIo = reduce
-      ? null
-      : new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (!entry.isIntersecting) continue;
-              show(entry.target);
-              revealIo!.unobserve(entry.target);
-            }
-          },
-          { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
-        );
+    // Its first pixel is enough: a block taller than the screen, or the last of the page, never waits for more.
+    const revealIo = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          show(entry.target);
+          revealIo.unobserve(entry.target);
+        }
+      }
+    });
     const scopeIo = pauseOffscreen
       ? new IntersectionObserver(
           (entries) => {
@@ -71,19 +70,31 @@ export function MotionObserver({ settle = true, pauseOffscreen = true }: Readonl
         )
       : null;
 
-    const reveal = (el: Element) => (revealIo ? revealIo.observe(el) : show(el));
-    const watch = (scope: ParentNode) => {
-      scope.querySelectorAll(REVEAL).forEach(reveal);
-      if (scopeIo) scope.querySelectorAll(SCOPES).forEach((el) => scopeIo.observe(el));
+    const reveal = (el: Element) => {
+      if (reduce || el.getBoundingClientRect().top < globalThis.innerHeight) {
+        show(el);
+        return;
+      }
+      (el as HTMLElement).dataset.unseen = "";
+      revealIo.observe(el);
     };
+    const take = (el: Element) => {
+      if (el.matches(REVEAL)) {
+        reveal(el);
+      }
+      if (el.matches(SCOPES)) {
+        scopeIo?.observe(el);
+      }
+    };
+    const watch = (scope: ParentNode) => scope.querySelectorAll(`${REVEAL}, ${SCOPES}`).forEach(take);
     watch(document);
     const mo = new MutationObserver((records) => {
       for (const record of records)
         record.addedNodes.forEach((node) => {
-          if (!(node instanceof Element)) return;
-          if (node.matches(REVEAL)) reveal(node);
-          if (scopeIo && node.matches(SCOPES)) scopeIo.observe(node);
-          watch(node);
+          if (node instanceof Element) {
+            take(node);
+            watch(node);
+          }
         });
     });
     mo.observe(document.body, { childList: true, subtree: true });
@@ -91,7 +102,7 @@ export function MotionObserver({ settle = true, pauseOffscreen = true }: Readonl
     return () => {
       clearTimeout(settleTimer);
       window.removeEventListener("load", ready);
-      revealIo?.disconnect();
+      revealIo.disconnect();
       scopeIo?.disconnect();
       mo.disconnect();
     };

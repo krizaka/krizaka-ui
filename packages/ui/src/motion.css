@@ -20,17 +20,24 @@
 
 /* Reveal on scroll (Cahier, ADR-004): nothing rises, nothing blurs. A block settles like ink on paper — it appears
    in place; `[data-reveal="ink"]` is written left to right, as a pen draws a line (MotionObserver sets
-   .kz-in, and `data-revealed`, which stays when React writes the classes again; a page may set .kz-in itself). */
+   .kz-in, and `data-revealed`, which stays when React writes the classes again; a page may set .kz-in itself).
+   Only what MotionObserver has marked `data-unseen` (below the screen) is hidden: without the script, everything shows. */
 [data-reveal] {
-  opacity: 0;
   transition: opacity 0.6s var(--kz-ease);
   transition-delay: var(--kz-delay, 0ms);
 }
 [data-reveal="ink"] {
-  opacity: 1;
-  clip-path: inset(0 100% 0 0);
   transition: clip-path 0.7s var(--kz-ease);
   transition-delay: var(--kz-delay, 0ms);
+}
+/* What holds the focus or the target of an anchor is never hidden: the reader was just brought there. */
+[data-reveal][data-unseen]:not(:target, :has(:target, :focus)) {
+  opacity: 0;
+  transition: none; /* it is hidden where nobody looks, at once */
+}
+[data-reveal="ink"][data-unseen]:not(:target, :has(:target, :focus)) {
+  opacity: 1;
+  clip-path: inset(0 100% 0 0);
 }
 [data-reveal]:is(.kz-in, [data-revealed]) {
   opacity: 1;
@@ -38,6 +45,10 @@
 /* Only the ink reveal clips, while it writes; once written its clip reaches far beyond its sides (nothing in the margin is cut). */
 [data-reveal="ink"]:is(.kz-in, [data-revealed]) {
   clip-path: inset(0 -100vw 0 -100vw);
+}
+
+@media print {
+  [data-reveal][data-unseen]:not(:target, :has(:target, :focus)) { opacity: 1; clip-path: none; }
 }
 
 /* A word that rolls in (RotatingWord). */
@@ -607,7 +618,7 @@ svg[data-kz-icon="ExternalIcon"] {
   .kz-flow-node-mark, .kz-flow-node, .kz-flow-link { transition: none; }
   /* At rest, the trace stands still where a reader expects it: a third of the hexagon from the top. */
   .kz-loader-trace:not([stroke-dasharray]) { stroke-dashoffset: -8; }
-  [data-reveal] { opacity: 1; transform: none; filter: none; clip-path: none; transition: none; }
+  [data-reveal], [data-reveal][data-unseen]:not(:target, :has(:target, :focus)) { opacity: 1; transform: none; filter: none; clip-path: none; transition: none; }
   /* The band stands still and scrolls by hand; its copy goes. */
   .kz-band > .kz-band-viewport { overflow-x: auto; }
   .kz-band-copy { display: none !important; }
