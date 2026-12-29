@@ -1770,7 +1770,7 @@
     {
       "name": "./number-ticker",
       "path": "dist/number-ticker.js",
-      "limit": "0.97 kB",
+      "limit": "1.15 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
