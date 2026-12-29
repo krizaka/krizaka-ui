@@ -108,6 +108,7 @@ describe("Page", () => {
     expect(revealed()[0]!.contains(screen.getByText("How it works"))).toBe(true);
     expect(revealed()[0]!.contains(screen.getByText("Three steps"))).toBe(true);
     expect(revealed()[0]!.tagName).not.toBe("SECTION"); // its surface and its rule stay drawn: only what it holds appears
+    expect((revealed()[0] as HTMLElement).dataset.reveal).toBe("section");
     rerender(
       <Section id="how" title="How it works" reveal>
         <p>Three steps</p>

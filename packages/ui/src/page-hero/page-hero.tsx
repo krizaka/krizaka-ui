@@ -1,4 +1,4 @@
-// Server-safe. The first screen of a page (blocks.css): painted at once — never revealed, it is the LCP.
+// Server-safe. The first screen of a page (blocks.css): never hidden until a script runs — it is the LCP; `data-arrive` plays once, in CSS alone.
 import type * as React from "react";
 
 import { BlockLink, type LinkComponent } from "../block-link";
@@ -52,7 +52,10 @@ export type PageHeroProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> & {
   stack?: boolean;
 };
 
-/** The first screen of a page: back link, eyebrow, `h1`, lead, the state, what follows them (facts, actions) and an aside. */
+/**
+ * The first screen of a page: back link, eyebrow, `h1`, lead, the state, what follows them (facts, actions) and an aside.
+ * On a public home, `data-arrive` writes the title (one `span` per sentence) and raises the rest, once (motion.css).
+ */
 export function PageHero({ title, eyebrow, lead, back, linkAs, aside, asideOn, status, stack, backdrop = "grid", align = "start", size, className, children, ...props }: Readonly<PageHeroProps>) {
   const body = (
     <Page size={size}>

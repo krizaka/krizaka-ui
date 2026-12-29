@@ -20,7 +20,7 @@ export const meta = {
   bestPractices: [
     "One sentence of lead: what the page gives the reader, not what it is.",
     "The eyebrow says where the reader is (`Open source · building block`); the title says the subject.",
-    "Never reveal it: it is the page's largest paint. Put the bird in `aside`, facts or actions in the children.",
+    "Never put `data-reveal` on it: it is the page's largest paint. For the arrival of a public home, `data-arrive` (CSS alone, once), each sentence of the title in its own `span`. Put the bird in `aside`, facts or actions in the children.",
     "An aside that illustrates the words (an answer, a screen) goes `asideOn=\"after\"`: on a phone the reader meets the title, the lead and the action first. A bird keeps the default.",
     "`status` is one plain sentence (« Access is by invitation. »), never a badge.",
     "Set `--kz-hero-top` once to clear a fixed navigation bar.",

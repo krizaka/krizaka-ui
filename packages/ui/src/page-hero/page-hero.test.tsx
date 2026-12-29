@@ -87,4 +87,12 @@ describe("PageHero", () => {
     rerender(<PageHero title="Hub"><p>a</p><p>b</p></PageHero>);
     expect(extra().hasAttribute("data-stack")).toBe(false);
   });
+
+  it("arrives only when asked", () => {
+    const { container, rerender } = render(<PageHero title="Home" backdrop="none" />);
+    const hero = () => container.querySelector<HTMLElement>(".kz-hero")!;
+    expect(hero().dataset.arrive).toBeUndefined();
+    rerender(<PageHero title="Home" backdrop="none" data-arrive="" />);
+    expect(hero().dataset.arrive).toBe("");
+  });
 });

@@ -184,3 +184,39 @@ it("a block added later is hidden only when it is below the screen", async () =>
   await act(async () => rerender(observed));
   expect(opacities()).toEqual(["1", "0", "0"]);
 });
+
+/** The arrival's own rules, all under `no-preference`: from its media query to its first keyframes. */
+const arrival = css.slice(css.indexOf("@media (prefers-reduced-motion: no-preference) {\n  [data-reveal=\"write\"]"), css.indexOf("@keyframes kz-write"));
+
+it("a public section waits part by part, its frame never fades", () => {
+  preferReducedMotion(false);
+  render(
+    <>
+      <div data-reveal="section" data-testid="frame">
+        <div className="kz-heading">Title</div>
+        <div>Content</div>
+      </div>
+      <MotionObserver pauseOffscreen={false} />
+    </>,
+  );
+  const frame = screen.getByTestId("frame");
+  const parts = () => [frame, screen.getByText("Title"), screen.getByText("Content")].map(opacityOf);
+  expect(parts()).toEqual(["1", "0", "0"]);
+  scrollTo(frame);
+  expect(parts()).toEqual(["1", "1", "1"]);
+});
+
+it("an arrival plays once, only for who accepts motion, and is never held half-way", () => {
+  expect(arrival).not.toBe("");
+  const animations = [...arrival.matchAll(/animation: (kz-\w+) [^;]*;/g)];
+  expect(new Set(animations.map(([, name]) => name))).toEqual(new Set(["kz-write", "kz-rise", "kz-land"]));
+  for (const [rule] of animations) {
+    expect(rule).toMatch(/ backwards;$/); // at rest, the plain page
+    expect(rule).not.toMatch(/infinite|both|forwards/);
+  }
+  expect(arrival.match(/animation-play-state: running !important/g)).toHaveLength(animations.length);
+  // The off-screen pause has the same weight: the arrival wins by coming after it.
+  expect(css.indexOf(arrival)).toBeGreaterThan(css.indexOf("[data-offscreen] :is("));
+  // Nowhere else: outside the media query nothing plays them.
+  expect(css.replace(arrival, "")).not.toMatch(/animation: kz-(write|rise|land)/);
+});
