@@ -4,6 +4,7 @@
 // front of the reader, the count is a bounded loop (~1 s) that stops for good, and assistive technology reads only the
 // final value. On `trigger="change"` each digit rolls to its new value (a live total: tips, bids) and the change can be
 // announced.
+import { getNumberFormat } from "@krizaka/intl";
 import * as React from "react";
 
 import { cx } from "../cx";
@@ -51,14 +52,16 @@ export function NumberTicker({ value, locale, format, trigger = "view", duration
   const live = React.useRef<HTMLSpanElement>(null);
   // The previous value, kept in state (React's pattern for “adjusting state when a prop changes”): the trend of the last change.
   const [last, setLast] = React.useState<{ value: number; trend?: "up" | "down" }>({ value });
-  if (value !== last.value) setLast({ value, trend: value > last.value ? "up" : "down" });
+  if (value !== last.value) {
+    setLast({ value, trend: value > last.value ? "up" : "down" });
+  }
 
   React.useEffect(() => {
     const el = live.current;
     if (trigger !== "view" || !el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // Every frame takes the decimals of the target as written, so none shows a value its reader could not read as true.
     const digits = formatter.formatToParts(value).find((part) => part.type === "fraction")?.value.length ?? 0;
-    const framer = new Intl.NumberFormat(locale, { ...format, maximumFractionDigits: digits, minimumFractionDigits: digits });
+    const framer = getNumberFormat(formatter.resolvedOptions().locale, { ...format, maximumFractionDigits: digits, minimumFractionDigits: digits });
     let first = true;
     let frame = 0;
     const io = new IntersectionObserver(
