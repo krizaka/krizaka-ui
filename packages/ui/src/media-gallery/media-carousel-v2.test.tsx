@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { renderToString } from "react-dom/server";
 
 import { axeViolations } from "../test/axe";
 import { carouselDwell, type CarouselSlide,chapterAt, MediaCarousel } from "./media-carousel";
@@ -83,6 +84,56 @@ describe("MediaCarousel v2", () => {
     expect(await axeViolations(container)).toEqual([]);
   });
 
+  /** The page as a reader gets it: drawn on the server, where no IntersectionObserver exists, then woken up with the carousel below the screen. */
+  const drawnOnTheServer = () => {
+    const carousel = <MediaCarousel label="Work" slides={slides} autoplay />;
+    vi.stubGlobal("IntersectionObserver", undefined);
+    const container = document.createElement("div");
+    container.innerHTML = renderToString(carousel);
+    document.body.append(container);
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class extends Observer {
+        observe() {
+          notifySeen(false);
+        }
+      },
+    );
+    render(carousel, { container, hydrate: true });
+    vi.stubGlobal("IntersectionObserver", Observer);
+  };
+
+  it("a carousel drawn on the server waits off screen", () => {
+    drawnOnTheServer();
+    expect(fill().style.animationPlayState).toBe("paused");
+  });
+
+  it("a carousel seen late turns", () => {
+    drawnOnTheServer();
+    expect(fill().style.animationPlayState).toBe("paused");
+    act(() => notifySeen(true));
+    expect(fill().style.animationPlayState).toBe("running");
+    fireEvent.animationEnd(fill());
+    expect(count()).toBe("2 / 3");
+  });
+
+  it("an end that comes while held is kept", () => {
+    render(<MediaCarousel label="Work" slides={slides} autoplay />);
+    act(() => notifySeen(false));
+    fireEvent.animationEnd(fill());
+    expect(count()).toBe("1 / 3");
+    act(() => notifySeen(true));
+    expect(count()).toBe("2 / 3");
+    expect(fill().style.animationPlayState).toBe("running");
+  });
+
+  it("without an IntersectionObserver the clock runs", () => {
+    vi.stubGlobal("IntersectionObserver", undefined);
+    render(<MediaCarousel label="Work" slides={slides} autoplay />);
+    vi.stubGlobal("IntersectionObserver", Observer);
+    expect(fill().style.animationPlayState).toBe("running");
+  });
+
   /** An autoplaying carousel with the mouse over it: the start of every « no hold » case. */
   const underPointer = () => {
     const user = userEvent.setup();
@@ -134,7 +185,7 @@ describe("MediaCarousel v2", () => {
     expect(screen.getByText(/1 \/ 3/).closest("p")!.getAttribute("aria-live")).toBe("polite");
     fireEvent.pointerLeave(root);
     expect(fill().style.animationPlayState).toBe("running");
-    expect(screen.getByText(/1 \/ 3/).closest("p")!.getAttribute("aria-live")).toBe("off");
+    expect(screen.getByText(/2 \/ 3/).closest("p")!.getAttribute("aria-live")).toBe("off"); // the end that came while held turned it on resume
   });
 
   it("does not hold for a touch, which is a swipe or a press", () => {

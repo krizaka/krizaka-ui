@@ -13,7 +13,7 @@ import { IconButton } from "../button/button";
 import { PauseGlyph } from "../glyph/pause";
 import { PlayGlyph } from "../glyph/play";
 import { ChevronGlyph, VolumeGlyph } from "../glyphs";
-import { clamp, playSafely, useCalm, useInView, usePageHidden, usePageLoaded } from "../media";
+import { clamp, playSafely, useCalm, useInView, useLatest, usePageHidden, usePageLoaded } from "../media";
 import { MediaPlayer, type MediaPlayerProps } from "./media-player";
 
 export const mediaCarousel = tv({
@@ -358,6 +358,25 @@ function useHolds() {
   return { hovered, focusIn, keyboardIn, handlers };
 }
 
+const subscribeNothing = () => () => undefined;
+/** Whether the carousel is on screen: never on the server nor before the observer has spoken, so the clock drawn there waits; always where nothing can observe. */
+function useOnScreen(root: React.RefObject<Element | null>): boolean {
+  const [visible, setVisible] = React.useState(false);
+  useInView(root, setVisible);
+  const observed = React.useSyncExternalStore(subscribeNothing, () => typeof IntersectionObserver !== "undefined", () => true);
+  return visible || !observed;
+}
+
+/** The clock of the slide in view. A finished CSS animation never ends twice: an end that comes while it is held is kept, and turns the slide on resume. */
+function Clock({ dwell, advancing, onEnd, className }: Readonly<{ dwell: number; advancing: boolean; onEnd: () => void; className: string }>) {
+  const [ended, setEnded] = React.useState(false);
+  const turn = useLatest(onEnd);
+  React.useEffect(() => {
+    if (ended && advancing) turn.current();
+  }, [ended, advancing, turn]);
+  return <span className={className} style={{ animationDuration: `${dwell}ms`, animationPlayState: advancing ? "running" : "paused" }} onAnimationEnd={() => setEnded(true)} />;
+}
+
 type TicksProps = Readonly<{ slides: readonly CarouselSlide[]; active: number; calm: boolean; dwell: number; advancing: boolean; onEnd: () => void; s: ReturnType<typeof mediaCarousel> }>;
 
 /** One hairline per slide; the current one fills over its dwell — the clock — and holds with the carousel. */
@@ -366,14 +385,7 @@ function CarouselTicks({ slides, active, calm, dwell, advancing, onEnd, s }: Rea
     <div className={s.ticks()} aria-hidden>
       {slides.map((slide, i) => (
         <span key={slide.id} className={s.tick()} data-state={tickState(i, active, !calm)}>
-          {i === active && !calm && (
-            <span
-              key={`${active}`}
-              className={s.fill()}
-              style={{ animationDuration: `${dwell}ms`, animationPlayState: advancing ? "running" : "paused" }}
-              onAnimationEnd={() => advancing && onEnd()}
-            />
-          )}
+          {i === active && !calm && <Clock key={`${active}`} className={s.fill()} dwell={dwell} advancing={advancing} onEnd={onEnd} />}
           {i === active && <ChapterMarks slide={slide} className={s.mark()} />}
         </span>
       ))}
@@ -489,8 +501,7 @@ export function MediaCarousel({
   const [broken, setBroken] = React.useState<ReadonlySet<string>>(() => new Set());
   const [paused, setPaused] = React.useState(false);
   const { hovered, focusIn, keyboardIn, handlers } = useHolds();
-  const [onScreen, setOnScreen] = React.useState(() => typeof IntersectionObserver === "undefined");
-  useInView(root, setOnScreen);
+  const onScreen = useOnScreen(root);
 
   const current = slides[active];
   const { chapter, onTime } = useChapter(current);
