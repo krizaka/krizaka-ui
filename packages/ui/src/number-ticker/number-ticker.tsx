@@ -43,6 +43,13 @@ export interface NumberTickerProps extends Omit<React.ComponentProps<"span">, "c
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 4);
 const curves: Record<string, (t: number) => number> = { linear: (t) => t, "ease-in-out": (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2) };
 
+/** The writer of the frames of a climb: the decimals of the target as it is written, so no frame shows a value its reader could not read as true. */
+function frameFormatter(locale: string | undefined, format: Intl.NumberFormatOptions | undefined, target: number): Intl.NumberFormat {
+  if (format?.minimumSignificantDigits !== undefined || format?.maximumSignificantDigits !== undefined) return new Intl.NumberFormat(locale, format);
+  const decimals = new Intl.NumberFormat(locale, format).formatToParts(target).find((part) => part.type === "fraction")?.value.length ?? 0;
+  return new Intl.NumberFormat(locale, { ...format, minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+}
+
 /** A figure that climbs into view, or rolls digit by digit to each new value. */
 export function NumberTicker({ value, locale, format, trigger = "view", duration, announce, align = "end", easing, className, style, ...props }: Readonly<NumberTickerProps>) {
   const climb = duration ?? 1100;
@@ -61,6 +68,7 @@ export function NumberTicker({ value, locale, format, trigger = "view", duration
   React.useEffect(() => {
     const el = live.current;
     if (trigger !== "view" || !el || globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const framer = frameFormatter(locale, format, value);
     let first = true;
     let frame = 0;
     const io = new IntersectionObserver(
@@ -73,10 +81,10 @@ export function NumberTicker({ value, locale, format, trigger = "view", duration
         const start = performance.now();
         const tick = (now: number) => {
           const p = Math.min(1, (now - start) / climb);
-          el.textContent = formatter.format(value * curve(p));
+          el.textContent = framer.format(value * curve(p));
           if (p < 1) frame = requestAnimationFrame(tick);
         };
-        el.textContent = formatter.format(0);
+        el.textContent = framer.format(0);
         frame = requestAnimationFrame(tick);
       },
       { threshold: 0.6 },
@@ -87,7 +95,7 @@ export function NumberTicker({ value, locale, format, trigger = "view", duration
       cancelAnimationFrame(frame);
       el.textContent = formatter.format(value);
     };
-  }, [trigger, value, climb, curve, formatter]);
+  }, [trigger, value, climb, curve, formatter, locale, format]);
 
   return (
     <span
