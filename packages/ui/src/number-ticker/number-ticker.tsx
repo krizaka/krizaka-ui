@@ -57,8 +57,8 @@ export function NumberTicker({ value, locale, format, trigger = "view", duration
     const el = live.current;
     if (trigger !== "view" || !el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // Every frame takes the decimals of the target as written, so none shows a value its reader could not read as true.
-    const decimals = formatter.formatToParts(value).reduce((n, part) => (part.type === "fraction" ? part.value.length : n), 0);
-    const framer = new Intl.NumberFormat(locale, { ...format, minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    const digits = formatter.formatToParts(value).find((part) => part.type === "fraction")?.value.length ?? 0;
+    const framer = new Intl.NumberFormat(locale, { ...format, maximumFractionDigits: digits, minimumFractionDigits: digits });
     let first = true;
     let frame = 0;
     const io = new IntersectionObserver(
