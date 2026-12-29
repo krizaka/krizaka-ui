@@ -270,27 +270,6 @@ body {
   50%      { opacity: 0.08; }
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   SCROLLBAR
-   ═══════════════════════════════════════════════════════════════════ */
-
-::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: var(--kz-text-muted);
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--kz-text-secondary);
-}
-
-
-
 /* ─── Links of the organisation pages (sections, frame and headings come from @krizaka/ui/page) ─── */
 .kz-link-strong, .kz-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; text-decoration: none; }
 .kz-link-strong { color: var(--kz-accent-text); font-weight: 700; }

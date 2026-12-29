@@ -72,7 +72,7 @@
     {
       "name": ".",
       "path": "index.css",
-      "limit": "4.2 kB",
+      "limit": "4.4 kB",
       "gzip": true
     }
   ]

@@ -233,10 +233,14 @@ describe("generated modules", async () => {
     expect(Object.keys(index.values.light)).toEqual(Object.keys(index.tokens));
   });
 
-  it("native: the same colour roles as tokens.css, in both themes", () => {
-    const colorRoles = tokens.filter((t) => t.type === "color").map((t) => camel(t.name));
+  // React Native draws its own scroll indicator and takes no colour for it (krizaka-internal#8511).
+  const webOnly = ["scrollbar"];
+
+  it("native: the same colour roles as tokens.css but the web-only ones, in both themes", () => {
+    const colorRoles = tokens.filter((t) => t.type === "color").map((t) => camel(t.name)).filter((role) => !webOnly.includes(role));
     const nonColor = new Set(tokens.filter((t) => t.type !== "color").map((t) => `--kz-${t.name}`));
-    const cssColorRoles = allNames.filter((n) => !nonColor.has(n)).map((n) => camel(n.slice("--kz-".length)));
+    const cssColorRoles = allNames.filter((n) => !nonColor.has(n)).map((n) => camel(n.slice("--kz-".length))).filter((role) => !webOnly.includes(role));
+    expect(tokens.filter((t) => t.web).map((t) => camel(t.name))).toEqual(webOnly);
     expect(Object.keys(native.themes.dark).sort((a, b) => a.localeCompare(b))).toEqual(cssColorRoles.sort((a, b) => a.localeCompare(b)));
     expect(Object.keys(native.themes.dark).sort((a, b) => a.localeCompare(b))).toEqual(colorRoles.sort((a, b) => a.localeCompare(b)));
     expect(Object.keys(native.themes.light)).toEqual(Object.keys(native.themes.dark));

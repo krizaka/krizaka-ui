@@ -140,6 +140,14 @@ describe("the product register: contrast (WCAG 2.x)", () => {
     }
   });
 
+  // Chromium shifts a scroll bar's thumb by 1.8 under the pointer, towards white or its dark grey, whichever is the farther.
+  it.each(MODES)("%s: the thumb of a scroll bar is the control border, and the pointer makes it stronger", (mode) => {
+    expect(decl("--kz-scrollbar")).toBe("var(--kz-border-control)");
+    const thumb = color("--kz-border-control", mode);
+    const [away, toPage] = mode === "light" ? [parse("#202124"), parse("#ffffff")] : [parse("#ffffff"), parse("#202124")];
+    expect(ratio(thumb, away)).toBeGreaterThan(ratio(thumb, toPage));
+  });
+
   describe.each(products)("%s", (id) => {
     type Themed = { $value: string; $extensions?: { "com.krizaka"?: { light?: string } } };
     const brand = JSON.parse(readFileSync(join(brandsDir, `${id}.brand.json`), "utf8")) as { accent: { $root: Themed; text: Themed }; ring: Themed };
