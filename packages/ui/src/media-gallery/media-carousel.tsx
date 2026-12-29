@@ -372,7 +372,9 @@ function Clock({ dwell, advancing, onEnd, className }: Readonly<{ dwell: number;
   const [ended, setEnded] = React.useState(false);
   const turn = useLatest(onEnd);
   React.useEffect(() => {
-    if (ended && advancing) turn.current();
+    if (ended && advancing) {
+      turn.current();
+    }
   }, [ended, advancing, turn]);
   return <span className={className} style={{ animationDuration: `${dwell}ms`, animationPlayState: advancing ? "running" : "paused" }} onAnimationEnd={() => setEnded(true)} />;
 }
