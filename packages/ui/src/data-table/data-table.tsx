@@ -35,7 +35,7 @@ export const dataTable = tv({
   slots: {
     root: "@container w-full overflow-clip rounded-xl border border-border-default bg-surface-1",
     toolbar: "border-b border-border-default p-3",
-    scroller: "w-full overflow-x-auto",
+    scroller: "w-full overflow-x-auto focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
     table: "w-full border-collapse text-left text-sm text-fg",
     caption: "px-4 pt-4 pb-2 text-left text-sm font-semibold text-fg",
     thead: "bg-surface-2/60",
@@ -549,7 +549,6 @@ const MAX = { auto: "@xl:max-w-(--dt-max)!", table: "max-w-(--dt-max)!", cards: 
 // A sideways scroll asked for (`scroll`): the edges fade where there is more to see.
 const SHADOWS =
   "[background:linear-gradient(to_right,var(--kz-surface-1),transparent)_left/24px_100%_no-repeat_local,linear-gradient(to_left,var(--kz-surface-1),transparent)_right/24px_100%_no-repeat_local,linear-gradient(to_right,rgb(0_0_0/0.18),transparent)_left/10px_100%_no-repeat_scroll,linear-gradient(to_left,rgb(0_0_0/0.18),transparent)_right/10px_100%_no-repeat_scroll]";
-const FOCUS = "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring";
 const ALIGN = { start: "text-left", center: "text-center", end: "text-right" } as const;
 const NONE: readonly never[] = [];
 const NO_RECORD: Readonly<Record<string, never>> = {};
@@ -1307,7 +1306,6 @@ export function DataTable<T extends RowData>(props: Readonly<DataTableProps<T>>)
   const pageRows = table.getRowModel().rows;
   const pick = useChoice(pageRows, c.selected, c.setSelected);
   const scroller = React.useRef<HTMLDivElement>(null);
-  const frameRef = React.useRef<HTMLDivElement>(null);
   const win = useWindow(virtualized, loading, pageRows, scroller);
 
   const context: Context = React.useMemo(
@@ -1336,36 +1334,22 @@ export function DataTable<T extends RowData>(props: Readonly<DataTableProps<T>>)
 
   const tableElement = tableOf(v, table, caption, showCaption, win.before, win.after);
   const sidewaysClass = scroll ? SHADOWS : CARD_CLIP[shape.L];
-  const frame = useOverflow(frameRef, shape.L !== "cards" && !virtualized);
-  const frameProps = frame ? { tabIndex: 0, role: "region", "aria-label": caption } : {};
-  const frameFocus = frame ? FOCUS : undefined;
+  // A region the keyboard can reach: Tab lands on it, the arrows scroll it (always when windowed, when wider than its frame otherwise).
+  const frame = (useOverflow(scroller) && shape.L !== "cards") || Boolean(virtualized);
   const pagination = c.paginated ? pager(props, c, changes, pageCount, context.labels) : null;
 
   return (
     <DataTableContext.Provider value={context}>
       <div className={s.root({ className })}>
         {toolbar ? <div className={s.toolbar()}>{toolbar}</div> : null}
-        {virtualized ? (
-          // A scrolling region the keyboard can reach: Tab lands on it, the arrows scroll it.
-          <div
-            ref={scroller}
-            tabIndex={0}
-            role="region"
-            aria-label={caption}
-            className={s.scroller({ className: "overflow-y-auto " + FOCUS })}
-            style={{ height: virtualized.height }}
-          >
-            {tableElement}
-          </div>
-        ) : (
-          <div
-            ref={frameRef}
-            {...frameProps}
-            className={s.scroller({ className: [sidewaysClass, frameFocus] })}
-          >
-            {tableElement}
-          </div>
-        )}
+        <div
+          ref={scroller}
+          {...(frame ? { tabIndex: 0, role: "region", "aria-label": caption } : {})}
+          className={s.scroller({ className: [virtualized && "overflow-y-auto", sidewaysClass] })}
+          style={virtualized && { height: virtualized.height }}
+        >
+          {tableElement}
+        </div>
         {selectable && bulkActions ? (
           <SelectionBar count={c.selected.length} max={bulkMax} result={bulkResult} labels={context.labels.selection} onClear={() => c.setSelected([])}>
             {bulkActions({ selected: [...c.selected], clear: () => c.setSelected([]) })}
@@ -1383,19 +1367,19 @@ export function DataTable<T extends RowData>(props: Readonly<DataTableProps<T>>)
 }
 
 /** Whether the frame holds more than it shows: then it scrolls sideways and the keyboard can reach it. */
-function useOverflow(ref: React.RefObject<HTMLElement | null>, enabled: boolean) {
+function useOverflow(ref: React.RefObject<HTMLElement | null>) {
   const [over, setOver] = React.useState(false);
   React.useLayoutEffect(() => {
     const el = ref.current;
-    const measure = () => setOver((el?.scrollWidth ?? 0) > (el?.clientWidth ?? 0));
+    if (!el) return undefined;
+    const measure = () => setOver(el.scrollWidth > el.clientWidth);
     measure();
+    // The table follows its frame (`w-full`): it is the one whose width says when the sideways scroll starts or stops.
     const observer = globalThis.ResizeObserver ? new ResizeObserver(measure) : undefined;
-    for (const node of [el, el?.firstElementChild]) {
-      if (node) observer?.observe(node);
-    }
+    observer?.observe(el.firstElementChild ?? el);
     return () => observer?.disconnect();
-  }, [ref, enabled]);
-  return enabled && over;
+  }, [ref]);
+  return over;
 }
 
 /** Windowing: the rows in view, between two spacer rows that keep the scroll height. */
