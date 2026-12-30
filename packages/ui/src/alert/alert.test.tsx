@@ -42,6 +42,16 @@ describe("Alert", () => {
     expect(text.className).toMatch(/(^| )col-start-2( |$)/);
   });
 
+  it("renders the long-button example of the story with no fixed width and no axe finding", async () => {
+    const { default: LongButton } = await import("../../registry/examples/alert/long-button");
+    const { container } = render(<LongButton />);
+    const alert = screen.getByRole("alert");
+    expect(alert.className).toContain("@container");
+    expect(alert.className).not.toMatch(/(^| )w-\[|(^| )min-w-/);
+    expect(screen.getByRole("button").parentElement?.className).not.toMatch(/(^| )w-\[|(^| )shrink-0/);
+    expect(await axeViolations(container)).toEqual([]);
+  });
+
   it("keeps the action beside the text when the alert is wide", () => {
     render(<Alert title="Heads up" action={<button type="button">Fix</button>} />);
     const action = screen.getByRole("button").parentElement as HTMLElement;
