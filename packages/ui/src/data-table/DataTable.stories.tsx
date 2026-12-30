@@ -106,3 +106,15 @@ export { ErrorStory as Error };
 
 export const ListTemplate: Story = { render: () => <ListTemplateExample />, parameters: { layout: "fullscreen" } };
 export const ListTemplatePhone: Story = { render: () => <ListTemplateExample />, parameters: { layout: "fullscreen", phone: true } };
+
+/** A table wider than its frame scrolls inside it: the last column is reached, and the frame is a named stop for the keyboard. */
+export const WideTableScrolls: Story = {
+  render: () => <DataTable caption="People" rows={people} columns={peopleColumns} getRowId={(r) => r.id} layout="table" />,
+  parameters: { width: "20rem" },
+  play: async ({ canvasElement }) => {
+    const frame = canvasElement.querySelector<HTMLElement>('[role="region"]')!;
+    await expect(frame.scrollWidth).toBeGreaterThan(frame.clientWidth);
+    await expect(frame.getAttribute("aria-label")).toBe("People");
+    await expect(frame.tabIndex).toBe(0);
+  },
+};
