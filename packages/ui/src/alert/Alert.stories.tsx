@@ -1,9 +1,9 @@
-import { expect } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 
 import DangerExample from "../../registry/examples/alert/danger";
-import LongButtonExample from "../../registry/examples/alert/long-button";
 import InfoExample from "../../registry/examples/alert/info";
+import LongButtonExample from "../../registry/examples/alert/long-button";
 import SuccessExample from "../../registry/examples/alert/success";
 import TitleOnlyExample from "../../registry/examples/alert/title-only";
 import WarningExample from "../../registry/examples/alert/warning";
