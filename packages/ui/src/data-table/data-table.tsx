@@ -1336,6 +1336,8 @@ export function DataTable<T extends RowData>(props: Readonly<DataTableProps<T>>)
   const tableElement = tableOf(v, table, caption, showCaption, win.before, win.after);
   const sidewaysClass = scroll ? SHADOWS : CARD_CLIP[shape.L];
   const frame = useOverflow(frameRef, shape.L !== "cards" && !virtualized);
+  const frameProps = frame ? { tabIndex: 0, role: "region", "aria-label": caption } : {};
+  const frameFocus = frame ? "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring" : undefined;
   const pagination = c.paginated ? pager(props, c, changes, pageCount, context.labels) : null;
 
   return (
@@ -1357,8 +1359,8 @@ export function DataTable<T extends RowData>(props: Readonly<DataTableProps<T>>)
         ) : (
           <div
             ref={frameRef}
-            {...(frame ? { tabIndex: 0, role: "region", "aria-label": caption } : {})}
-            className={s.scroller({ className: [sidewaysClass, frame ? "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring" : undefined] })}
+            {...frameProps}
+            className={s.scroller({ className: [sidewaysClass, frameFocus] })}
           >
             {tableElement}
           </div>
@@ -1384,13 +1386,20 @@ function useOverflow(ref: React.RefObject<HTMLElement | null>, enabled: boolean)
   const [over, setOver] = React.useState(false);
   React.useLayoutEffect(() => {
     const el = ref.current;
-    if (!enabled || !el) return setOver(false);
+    if (!enabled || !el) {
+      setOver(false);
+      return undefined;
+    }
     const measure = () => setOver(el.scrollWidth > el.clientWidth);
     measure();
-    if (typeof ResizeObserver === "undefined") return;
+    if (typeof ResizeObserver === "undefined") {
+      return undefined;
+    }
     const observer = new ResizeObserver(measure);
     observer.observe(el);
-    if (el.firstElementChild) observer.observe(el.firstElementChild);
+    if (el.firstElementChild) {
+      observer.observe(el.firstElementChild);
+    }
     return () => observer.disconnect();
   }, [ref, enabled]);
   return over;
