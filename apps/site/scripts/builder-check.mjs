@@ -7,8 +7,8 @@
    - the keyboard: « Skip the editor » is a link, the shortcut to the fields is within 10 tab stops and lands on a field,
      and the site's bar never covers the editor's header;
    - the canvas is set in the site's font;
-   - the page is a workspace (krizaka-ui#3549): no docs menu, a « ← Documentation » link, the title in the Cahier's Young Serif
-     and never bold, the editor's top at 320 px or less from the top at 1440 and 780 px or less at 360, the editor as wide as
+   - the page is a workspace (krizaka-ui#3549): no docs menu, a « ← Documentation » link, the title in the register's title face
+     (Plus Jakarta Sans) and the bar in its text face, the editor's top at 320 px or less from the top at 1440 and 780 px or less at 360, the editor as wide as
      the window (less the gutters) and as tall as the rest of the screen, the preview 720 px wide or more at 1440, the first
      field one tab stop from the top of the page (a shortcut; at most 10), nothing scrolls sideways, in both themes with
      reduced motion.
@@ -78,6 +78,7 @@ const problems = [];
 
 /** Runs in the page: where things are. */
 function workspaceFacts() {
+  const firstFace = (el) => getComputedStyle(el).fontFamily.split(",")[0].replaceAll('"', "");
   const rect = (el) => (el ? el.getBoundingClientRect() : null);
   const editor = document.querySelector(".kz-builder-editor");
   const h1 = document.querySelector("main h1");
@@ -87,7 +88,8 @@ function workspaceFacts() {
   return {
     docsMenu: !!document.querySelector("#nd-sidebar, .kz-docs"),
     back: back ? { text: back.textContent.trim(), href: new URL(back.href).pathname } : null,
-    title: h1 ? { family: getComputedStyle(h1).fontFamily, weight: Number(getComputedStyle(h1).fontWeight) } : null,
+    title: h1 ? firstFace(h1) : null,
+    bar: firstFace(document.querySelector(".kz-site-bar nav a, .kz-site-bar a")),
     editorTop: Math.round(rect(editor).top + scrollY),
     editorWidth: Math.round(rect(editor).width),
     editorBottom: Math.round(rect(editor).bottom + scrollY),
@@ -132,7 +134,8 @@ for (const [locale, w] of Object.entries(WORDS)) {
         if (f.docsMenu) problems.push(`${tag}: the docs menu is on the page`);
         if (f.back?.text !== "← Documentation" && f.back?.text !== "Documentation") problems.push(`${tag}: no « Documentation » link (${JSON.stringify(f.back)})`);
         if (f.back && f.back.href.replace(/\/$/, "") !== `/${locale}`) problems.push(`${tag}: the Documentation link leads to ${f.back.href}`);
-        if (!/Young Serif/.test(f.title?.family ?? "") || f.title.weight > 400) problems.push(`${tag}: the title is ${JSON.stringify(f.title)}, not Young Serif at one weight`);
+        if (!/product ?display|plus jakarta sans/i.test(f.title ?? "")) problems.push(`${tag}: the title is in ${f.title}, not in Plus Jakarta Sans`);
+        if (/young ?serif|^displayFace/i.test(f.bar)) problems.push(`${tag}: the bar is in ${f.bar}, the notebook's face`);
         if (f.editorTop > limit.editorTop) problems.push(`${tag}: the editor starts ${f.editorTop} px from the top (limit ${limit.editorTop})`);
         if (Math.abs(f.editorWidth - (f.innerWidth - 2 * f.gutter)) > 1) problems.push(`${tag}: the editor is ${f.editorWidth} px wide in a ${f.innerWidth} px window with ${f.gutter} px gutters`);
         if (f.editorBottom < f.innerHeight - 20 || f.editorBottom > f.innerHeight + 560) problems.push(`${tag}: the editor ends at ${f.editorBottom} in a ${f.innerHeight} px window`);

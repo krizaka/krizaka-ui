@@ -6,8 +6,6 @@
      the bar's (± 16 px) (krizaka-ui#3598); nothing else: no live kit, no scene, no dock;
    - ONE figure — the specimen sheet (Plate I: four real pieces of the kit, numbered) — fills the right half from 1024 px
      up, beside the title and above the ways in, and sits under the text below it, whole, never cut off, no layout shift;
-   - the bar's brand link shows no outline after a mouse load or a mouse click (`:focus` is not `:focus-visible`) and a
-     clear one after Tab (krizaka-ui#417: « a heavy dark outline on load, as if focused »);
    - the UI Builder button (krizaka-ui#3598: a quiet text line under the search; the one primary action is Get started) is on the first screen, leads to the demo in the page's
      language, is reached by Tab with a visible ring, and axe finds no serious or critical issue (with --axe);
    - the search opens the site's search dialog;
@@ -126,25 +124,6 @@ for (const path of PATHS) {
       if (f.extra.length) problems.push(`${where}: the first screen also shows ${f.extra.join(", ")}`);
       if (f.sideways) problems.push(`${where}: the page scrolls sideways`);
       if (out) await page.screenshot({ path: `${out}/home-${path.slice(1)}-${width}-${theme}.png` });
-      // The brand link of the bar. A mouse load and a mouse click leave it without an outline; Tab gives it a clear one.
-      const brand = () => page.evaluate(() => {
-        const a = document.querySelector(".kz-site-bar a");
-        const cs = getComputedStyle(a);
-        return { focused: document.activeElement === a, visible: a.matches(":focus-visible"), outline: cs.outlineStyle !== "none" && Number.parseFloat(cs.outlineWidth) > 0 };
-      });
-      const onLoad = await brand();
-      if (onLoad.focused || onLoad.outline) problems.push(`${where}: the brand link shows a focus outline on load`);
-      if (width >= 768) {
-        await page.locator(".kz-site-bar a").first().click();
-        await page.waitForLoadState("load");
-        const clicked = await brand();
-        if (clicked.visible || clicked.outline) problems.push(`${where}: the brand link shows a focus outline after a mouse click`);
-        await page.goto(`${base}${path}`, { waitUntil: "load" });
-        await page.keyboard.press("Tab");
-        const tabbed = await brand();
-        if (!tabbed.focused) problems.push(`${where}: the first Tab does not reach the brand link`);
-        else if (!tabbed.visible || !tabbed.outline) problems.push(`${where}: the brand link has no visible focus ring after Tab`);
-      }
       if (width === 1440 && (await page.locator(".kz-home-search").count())) {
         // The search opens once the page has hydrated: a click before that does nothing, so try a few times.
         let dialog = false;

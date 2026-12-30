@@ -1,38 +1,46 @@
 {
   "site": {
     "meta": {
-      "title": "Krizaka UI — le design system open source de Krizaka",
+      "title": "Krizaka UI : composants React, tokens, polices et icônes",
       "titleTemplate": "%s · Krizaka UI",
       "description": "Krizaka UI : composants React et React Native, jetons, icônes, polices, graphiques et modèles de page — documentés depuis leur code, accessibles, en sombre et en clair. Un projet open source de Krizaka, Montréal.",
       "ogAlt": "Krizaka UI — composants, jetons, icônes et modèles, web et React Native"
     },
     "bar": {
-      "label": "Krizaka UI",
-      "mainAria": "Navigation principale",
-      "getStarted": "Démarrer",
-      "components": "Composants",
+      "label": "Navigation principale",
+      "home": "Krizaka UI, accueil",
+      "start": "Démarrer",
       "foundations": "Fondations",
-      "templates": "Modèles",
+      "components": "Composants",
+      "tooling": "Outillage",
       "search": "Rechercher",
-      "searchAria": "Rechercher dans la documentation",
-      "githubAria": "Krizaka UI sur GitHub",
-      "lightMode": "Passer en mode clair",
-      "darkMode": "Passer en mode sombre",
+      "searchLabel": "Rechercher dans la documentation",
+      "searchPlaceholder": "Chercher un composant, un token, un guide…",
+      "searchResults": "Résultats",
+      "searchEmpty": "Aucun résultat",
+      "searchGuides": "Guides",
+      "repo": "Krizaka UI sur GitHub",
+      "theme": "Changer le thème",
       "language": "Langue",
-      "versionTitle": "La version de @krizaka/ui que ce site documente",
-      "openMenu": "Ouvrir le menu",
-      "closeMenu": "Fermer le menu",
-      "builder": "Builder"
+      "open": "Ouvrir le menu",
+      "close": "Fermer le menu",
+      "preferences": "Préférences",
+      "skip": "Aller au contenu"
     },
     "footer": {
-      "docs": "Documentation",
+      "label": "Pied de page",
+      "family": "Famille Krizaka",
+      "sites": "Les autres sites de Krizaka",
+      "blog": "Blogue",
+      "library": "Krizaka UI",
       "source": "Code source",
-      "changelog": "v{version}"
+      "licence": "Licence {licence}",
+      "notes": "Notes de version"
     },
     "notFound": {
-      "title": "Cette page n’existe pas",
+      "title": "Cette page n’existe pas.",
       "lead": "Elle a peut-être changé d’adresse quand la documentation a quitté krizaka.com. Repartez du catalogue.",
-      "home": "Retour à Krizaka UI"
+      "components": "Voir les composants"
     },
     "structuredData": {
       "organization": "Krizaka est un studio logiciel open source à Montréal, au Québec : Krizaka UI, Krizaka Java et les produits construits dessus."
@@ -234,8 +242,7 @@
       }
     },
     "chrome": {
-      "search": "Rechercher dans la doc",
-      "searchNoResults": "Aucun résultat",
+      "nav": "Documentation",
       "onThisPage": "Sur cette page",
       "noHeadings": "Aucun titre",
       "nextPage": "Suivant",
@@ -245,8 +252,6 @@
       "openSidebar": "Ouvrir le menu latéral",
       "closeSidebar": "Fermer le menu latéral",
       "collapseSidebar": "Replier le menu latéral",
-      "openSearch": "Ouvrir la recherche",
-      "closeSearch": "Fermer la recherche",
       "lastUpdated": "Mis à jour le"
     },
     "screens": {

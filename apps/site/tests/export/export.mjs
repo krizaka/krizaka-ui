@@ -51,3 +51,12 @@ export async function addressOnce(page, pathname) {
   await page.waitForURL((url) => url.pathname === pathname, { timeout: 10000 });
   return page.evaluate(() => location.pathname + location.search + location.hash);
 }
+
+/** What axe finds on a page (WCAG 2.x A and AA, and its best practices): the rule and the elements, one line each. */
+export async function axeFindings(page) {
+  await page.addScriptTag({ path: need("SITE_EXPORT_AXE") });
+  return page.evaluate(async () => {
+    const { violations } = await globalThis.axe.run(document, { resultTypes: ["violations"] });
+    return violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" ; ")}`);
+  });
+}

@@ -51,7 +51,7 @@ test("French to English is another document: the two cross-fade, only when motio
 });
 
 test("nothing in the bar runs for ever: its mark is drawn at rest, like the menu's", () => {
-  const marks = ["SiteBar", "docs/DocsShell"].flatMap((name) => read(`app/components/${name}.tsx`).match(/<KrizakaLogo[^>]*>/g) ?? []);
+  const marks = ["SiteBar", "docs/DocsShell"].flatMap((name) => read(`app/components/${name}.tsx`).match(/<(?:KrizakaLogo|ProductLogo)\b[^>]*>/g) ?? []);
   assert.equal(marks.length, 2);
   for (const mark of marks) assert.match(mark, /animated=\{false\}/);
 });

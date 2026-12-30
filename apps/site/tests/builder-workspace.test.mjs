@@ -20,7 +20,7 @@ test("the builder lives in the workspace group, every other page in the docs gro
     assert.ok(exists(`${root}/(workspace)/builder/page.tsx`), `${root}: builder`);
     assert.ok(!exists(`${root}/builder`), `${root}: no builder left outside the group`);
     assert.ok(exists(`${root}/(docs)/layout.tsx`) && exists(`${root}/(docs)/[...slug]/page.tsx`) && exists(`${root}/(docs)/page.tsx`), `${root}: docs`);
-    assert.match(source(`${root}/(workspace)/layout.tsx`), /<WorkspaceShell>/);
+    assert.match(source(`${root}/(workspace)/layout.tsx`), /<WorkspaceShell locale="(en|fr)">/);
     assert.match(source(`${root}/(docs)/layout.tsx`), /<DocsShell locale="(en|fr)">/);
   }
 });
@@ -45,17 +45,24 @@ test("the page is the whole width: no max-w-6xl, no docs page, a link back to th
   for (const locale of ["en", "fr"]) assert.equal(typeof JSON.parse(source(`messages/${locale}.json`)).site.builder.backToDocs, "string", locale);
 });
 
-test("the title is the Cahier's: Young Serif (the display face), one weight, never bold", () => {
+test("the title wears the register's title face", () => {
+  // The document is in the product register, whose title face `--kz-font-display` gives, with its weight.
+  assert.match(source("app/components/SiteDocument.tsx"), /<html [^>]*data-surface="product"/);
   const rule = source("app/globals.css").match(/\.kz-workspace-title\s*\{([^}]*)\}/)?.[1] ?? "";
   assert.match(rule, /font-family:\s*var\(--kz-font-display\)/);
-  assert.match(rule, /font-weight:\s*400/);
-  assert.doesNotMatch(rule, /font-weight:\s*(5|6|7|8|9)\d\d|bold/);
+  assert.match(rule, /font-weight:\s*var\(--kz-type-display-md-weight\)/);
+  const face = source("app/fonts.ts").match(/export const productDisplayFace[\s\S]*?\}\);/)?.[0] ?? "";
+  assert.match(face, /plus-jakarta-sans/);
+  assert.doesNotMatch(face, /preload: false/, "the title face comes with the page");
+  // Measured in a browser by scripts/builder-check.mjs: the title and the bar.
+  assert.match(source("scripts/builder-check.mjs"), /Plus Jakarta Sans/i);
+  assert.doesNotMatch(source("scripts/builder-check.mjs"), /Young Serif/);
 });
 
 test("the editor slot grows into the screen and nothing moves (no transition, no animation) in the workspace's rules", () => {
   const css = source("app/globals.css");
   const block = css.slice(css.indexOf(".kz-workspace-gutter"));
-  assert.match(block, /\.kz-builder-screen\s*\{[^}]*min-height:\s*100dvh/);
+  assert.match(block, /\.kz-builder-screen\s*\{[^}]*min-height:\s*calc\(100dvh - 4\.25rem\)/);
   assert.match(block, /\.kz-builder-slot\s*\{[^}]*flex:\s*1 1 auto[^}]*min-height:\s*560px/);
   assert.doesNotMatch(block, /transition|animation|@keyframes/);
 });

@@ -231,8 +231,8 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      # Only what the browser checks need: Playwright (storybook's pinned copy) and the scripts' own dependencies.
-      - run: pnpm install --frozen-lockfile --prefer-offline --filter @krizaka/storybook
+      # Only what the browser checks need: Playwright (storybook's pinned copy), and the site's own packages, whose data its tests expect.
+      - run: pnpm install --frozen-lockfile --prefer-offline --filter @krizaka/storybook --filter @krizaka/site
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: site-out

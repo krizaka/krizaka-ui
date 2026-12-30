@@ -88,7 +88,7 @@ test("a missing address shows the site's 404", async () => {
   assert.equal(response.status(), 404);
   assert.match(await page.locator("body").innerText(), /404/);
   assert.equal(await response.text(), readExport("404.html"));
-  assert.equal(await page.locator(".kz-not-found a").first().getAttribute("href"), "/en/", "and a way back");
+  assert.equal(await page.locator("main:visible a").getAttribute("href"), "/en/components/", "and a way back");
   await page.context().close();
 });
 
