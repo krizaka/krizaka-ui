@@ -128,8 +128,13 @@ export type SectionProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> & {
    * @default "stacked"
    */
   layout?: "stacked" | "split";
-  /** The heading rises into place once (never on the first screen). */
-  reveal?: boolean;
+  /**
+   * What arrives once, as the reader reaches it (MotionObserver): `section` for a public page, the title is written, the
+   * lead and the content rise into place; `true` the heading alone, by a short fade. In a content whose rows arrive one by
+   * one (`data-reveal="rise"`), only the rows move. Without a `title`, mark the content yourself: `[data-rise]`.
+   * Without the script everything is there.
+   */
+  reveal?: boolean | "section";
   /** A hairline above the section, inside the gutters: the transition between two sections of the same surface. */
   divider?: boolean;
   /**
@@ -171,9 +176,9 @@ export function Section({
   children,
   ...props
 }: Readonly<SectionProps>) {
-  const heading = title && <SectionHeading id={id} eyebrow={eyebrow} number={number} title={title} lead={lead} actions={actions} size={headingSize} align={headingAlign} reveal={reveal} />;
+  const heading = title && <SectionHeading id={id} eyebrow={eyebrow} number={number} title={title} lead={lead} actions={actions} size={headingSize} align={headingAlign} reveal={reveal === true} />;
   const body = (
-    <Page size={size} data-margin={margin ? "" : undefined}>
+    <Page size={size} data-margin={margin ? "" : undefined} data-reveal={reveal === "section" ? reveal : undefined}>
       {heading && layout === "split" ? (
         <div className="kz-section-split">
           {heading}
@@ -196,9 +201,8 @@ export function Section({
     ...props,
   };
   if (backdrop) {
-    const backdropProps = backdrop === true ? {} : backdrop;
     return (
-      <SectionBackdrop {...backdropProps} {...shared} className={cn("kz-section", className)}>
+      <SectionBackdrop {...(backdrop === true ? undefined : backdrop)} {...shared} className={cn("kz-section", className)}>
         {body}
       </SectionBackdrop>
     );

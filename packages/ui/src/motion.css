@@ -7,6 +7,7 @@
 
 :root {
   --kz-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --kz-ease-arrive: cubic-bezier(0.25, 0.6, 0.3, 1); /* the arrival of a public page: slower to start, so it is seen */
 }
 
 /* Page entrance (app/template.tsx re-mounts on every navigation). */
@@ -18,19 +19,29 @@
   from { opacity: 0; }
 }
 
-/* Reveal on scroll (Cahier, ADR-004): nothing rises, nothing blurs. A block settles like ink on paper — it appears
+/* Reveal on scroll (Cahier, ADR-004): nothing blurs. The short form, for a working screen: a block appears
    in place; `[data-reveal="ink"]` is written left to right, as a pen draws a line (MotionObserver sets
-   .kz-in, and `data-revealed`, which stays when React writes the classes again; a page may set .kz-in itself). */
+   .kz-in, and `data-revealed`, which stays when React writes the classes again; a page may set .kz-in itself).
+   Only what MotionObserver has marked `data-unseen` (below the screen) is hidden: without the script, everything shows. */
 [data-reveal] {
-  opacity: 0;
   transition: opacity 0.6s var(--kz-ease);
   transition-delay: var(--kz-delay, 0ms);
 }
 [data-reveal="ink"] {
-  opacity: 1;
-  clip-path: inset(0 100% 0 0);
   transition: clip-path 0.7s var(--kz-ease);
   transition-delay: var(--kz-delay, 0ms);
+}
+/* What holds the focus or the target of an anchor is never hidden: the reader was just brought there. */
+[data-reveal][data-unseen]:not([data-reveal="section"], :target, :has(:target, :focus)),
+[data-reveal="section"][data-unseen]:not(:has(:target, :focus)) .kz-heading,
+[data-reveal="section"][data-unseen]:not(:has(:target, :focus)) .kz-heading ~ *,
+[data-reveal="section"][data-unseen]:not(:has(:target, :focus)) [data-rise] {
+  opacity: 0;
+  transition: none; /* it is hidden where nobody looks, at once */
+}
+[data-reveal="ink"][data-unseen]:not(:target, :has(:target, :focus)) {
+  opacity: 1;
+  clip-path: inset(0 100% 0 0);
 }
 [data-reveal]:is(.kz-in, [data-revealed]) {
   opacity: 1;
@@ -38,6 +49,10 @@
 /* Only the ink reveal clips, while it writes; once written its clip reaches far beyond its sides (nothing in the margin is cut). */
 [data-reveal="ink"]:is(.kz-in, [data-revealed]) {
   clip-path: inset(0 -100vw 0 -100vw);
+}
+
+@media print {
+  [data-reveal][data-unseen][data-unseen]:not(:target, :has(:target, :focus)), [data-reveal][data-unseen][data-unseen] :is(.kz-heading, .kz-heading ~ *, [data-rise]) { opacity: 1; clip-path: none; }
 }
 
 /* A word that rolls in (RotatingWord). */
@@ -218,6 +233,58 @@
 }
 html[data-motion="settling"] :is(.kz-loop, .kz-backdrop-drift, .kz-loop::before, .kz-loop::after) {
   animation-play-state: paused !important;
+}
+
+/* The arrival of a public page (ADR UI-013): long enough to be seen, once, then still. A title is written, a block rises
+   into its place, a mark lands. On the page's first screen it plays as the page is painted, below it when MotionObserver
+   says the block is reached. It asks for:
+     <PageHero data-arrive>           the title is written sentence by sentence (one `span` each), the rest rises;
+     <Section reveal="section">       the title is written, the lead and what follows the heading rise
+                                     (`[data-rise]` marks a part laid out otherwise);
+     data-reveal="write" | "rise"     one block, `--kz-delay` staggers a list; `[data-reveal-mark]` in it is its mark.
+   After the pause above, which it must win over: a block passed quickly still ends its arrival. At rest every rule is the plain page: nothing is hidden without the script. A working screen keeps the short form above. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="write"], [data-reveal="rise"] {
+    transition: none;
+  }
+  [data-reveal="write"]:not([data-unseen]),
+  [data-reveal="section"]:not([data-unseen]) .kz-heading-title,
+  .kz-hero[data-arrive] :is(.kz-hero-title > span, .kz-hero-title:not(:has(> span))) {
+    animation: kz-write 1s var(--kz-ease-arrive) var(--kz-delay, 0ms) backwards;
+    animation-play-state: running !important; /* once: no loop to hold while the page settles or off the screen */
+  }
+  .kz-hero[data-arrive] .kz-hero-title > span + span {
+    animation-delay: 0.35s;
+  }
+  [data-reveal="rise"]:not([data-unseen]),
+  [data-reveal="section"]:not([data-unseen]) :is(.kz-heading-lead, .kz-heading-actions, [data-rise]:not(:has([data-reveal="rise"]))),
+  :is([data-reveal="section"]:not([data-unseen]), [data-reveal="section"]:not([data-unseen]) > .kz-section-split) > .kz-heading ~ :not(:has([data-reveal="rise"])),
+  .kz-hero[data-arrive] :is(.kz-hero-lead, .kz-hero-status, .kz-hero-extra, .kz-hero-aside) {
+    animation: kz-rise 0.8s var(--kz-ease-arrive) var(--kz-delay, 0ms) backwards;
+    animation-play-state: running !important;
+  }
+  [data-reveal="section"]:not([data-unseen]) :is(.kz-heading-lead, .kz-heading-actions, [data-rise]:not(:has([data-reveal="rise"]))),
+  :is([data-reveal="section"]:not([data-unseen]), [data-reveal="section"]:not([data-unseen]) > .kz-section-split) > .kz-heading ~ :not(:has([data-reveal="rise"])) {
+    animation-delay: 0.2s;
+  }
+  .kz-hero[data-arrive] :is(.kz-hero-lead, .kz-hero-status, .kz-hero-extra, .kz-hero-aside) {
+    animation-delay: 0.3s;
+  }
+  [data-reveal="rise"]:not([data-unseen]) [data-reveal-mark] {
+    animation: kz-land 0.9s var(--kz-ease-arrive) calc(var(--kz-delay, 0ms) + 150ms) backwards;
+    animation-play-state: running !important;
+  }
+}
+@keyframes kz-write {
+  from { clip-path: inset(-10% 100% -20% 0); }
+  to { clip-path: inset(-10% -5% -20% 0); }
+}
+@keyframes kz-rise {
+  from { opacity: 0; translate: 0 32px; }
+}
+@keyframes kz-land {
+  from { opacity: 0; scale: 0.4; rotate: -20deg; }
+  60% { opacity: 1; scale: 1.12; rotate: 3deg; }
 }
 
 /* The node of a signature icon (@krizaka/icons, `[data-node]`) lights up when the control that holds it is hovered or
@@ -607,7 +674,7 @@ svg[data-kz-icon="ExternalIcon"] {
   .kz-flow-node-mark, .kz-flow-node, .kz-flow-link { transition: none; }
   /* At rest, the trace stands still where a reader expects it: a third of the hexagon from the top. */
   .kz-loader-trace:not([stroke-dasharray]) { stroke-dashoffset: -8; }
-  [data-reveal] { opacity: 1; transform: none; filter: none; clip-path: none; transition: none; }
+  [data-reveal], [data-reveal][data-unseen]:not(:target, :has(:target, :focus)) { opacity: 1; transform: none; filter: none; clip-path: none; transition: none; }
   /* The band stands still and scrolls by hand; its copy goes. */
   .kz-band > .kz-band-viewport { overflow-x: auto; }
   .kz-band-copy { display: none !important; }

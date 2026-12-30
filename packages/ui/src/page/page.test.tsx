@@ -97,6 +97,27 @@ describe("Page", () => {
     expect(el.dataset.direction).toBe("up");
   });
 
+  it("reveals a section whole, heading and content together, and only its heading with `reveal` alone", () => {
+    const { rerender, container } = render(
+      <Section id="how" title="How it works" reveal="section">
+        <p>Three steps</p>
+      </Section>,
+    );
+    const revealed = () => [...container.querySelectorAll("[data-reveal]")];
+    expect(revealed()).toHaveLength(1);
+    expect(revealed()[0]!.contains(screen.getByText("How it works"))).toBe(true);
+    expect(revealed()[0]!.contains(screen.getByText("Three steps"))).toBe(true);
+    expect(revealed()[0]!.tagName).not.toBe("SECTION"); // its surface and its rule stay drawn: only what it holds appears
+    expect((revealed()[0] as HTMLElement).dataset.reveal).toBe("section");
+    rerender(
+      <Section id="how" title="How it works" reveal>
+        <p>Three steps</p>
+      </Section>,
+    );
+    expect(revealed()).toHaveLength(1);
+    expect(revealed()[0]!.contains(screen.getByText("Three steps"))).toBe(false);
+  });
+
   it("renders a heading with its actions, as an h3 and revealed", () => {
     render(<SectionHeading title="Later" level={3} reveal actions={<a href="#all">All</a>} />);
     const heading = screen.getByRole("heading", { level: 3, name: "Later" });

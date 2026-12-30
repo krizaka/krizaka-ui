@@ -3,7 +3,7 @@ import { Facts } from "@krizaka/ui/page";
 import { PageHero } from "@krizaka/ui/page-hero";
 
 // The first screen of a sub-page: the way back, where the reader is, the title, what the page gives — the facts under
-// it and the page's bird beside it. Painted at once: never revealed.
+// it and the page's bird beside it. Painted at once: no `data-arrive`.
 export default function PageHeroBuildingBlock() {
   return (
     <PageHero
