@@ -1306,6 +1306,7 @@ export function DataTable<T extends RowData>(props: Readonly<DataTableProps<T>>)
   const pageRows = table.getRowModel().rows;
   const pick = useChoice(pageRows, c.selected, c.setSelected);
   const scroller = React.useRef<HTMLDivElement>(null);
+  const frameRef = React.useRef<HTMLDivElement>(null);
   const win = useWindow(virtualized, loading, pageRows, scroller);
 
   const context: Context = React.useMemo(
@@ -1333,8 +1334,8 @@ export function DataTable<T extends RowData>(props: Readonly<DataTableProps<T>>)
   };
 
   const tableElement = tableOf(v, table, caption, showCaption, win.before, win.after);
-  const sideways = scroll ?? (!shape.typed && !stickyHeader);
   const sidewaysClass = scroll ? SHADOWS : CARD_CLIP[shape.L];
+  const frame = useOverflow(frameRef, shape.L !== "cards" && !virtualized);
   const pagination = c.paginated ? pager(props, c, changes, pageCount, context.labels) : null;
 
   return (
@@ -1354,7 +1355,13 @@ export function DataTable<T extends RowData>(props: Readonly<DataTableProps<T>>)
             {tableElement}
           </div>
         ) : (
-          <div className={s.scroller({ className: sideways ? sidewaysClass : "overflow-x-clip" })}>{tableElement}</div>
+          <div
+            ref={frameRef}
+            {...(frame ? { tabIndex: 0, role: "region", "aria-label": caption } : {})}
+            className={s.scroller({ className: [sidewaysClass, frame ? "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring" : undefined] })}
+          >
+            {tableElement}
+          </div>
         )}
         {selectable && bulkActions ? (
           <SelectionBar count={c.selected.length} max={bulkMax} result={bulkResult} labels={context.labels.selection} onClear={() => c.setSelected([])}>
@@ -1370,6 +1377,23 @@ export function DataTable<T extends RowData>(props: Readonly<DataTableProps<T>>)
       </div>
     </DataTableContext.Provider>
   );
+}
+
+/** Whether the frame holds more than it shows: then it scrolls sideways and the keyboard can reach it. */
+function useOverflow(ref: React.RefObject<HTMLElement | null>, enabled: boolean) {
+  const [over, setOver] = React.useState(false);
+  React.useLayoutEffect(() => {
+    const el = ref.current;
+    if (!enabled || !el) return setOver(false);
+    const measure = () => setOver(el.scrollWidth > el.clientWidth);
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    if (el.firstElementChild) observer.observe(el.firstElementChild);
+    return () => observer.disconnect();
+  }, [ref, enabled]);
+  return over;
 }
 
 /** Windowing: the rows in view, between two spacer rows that keep the scroll height. */

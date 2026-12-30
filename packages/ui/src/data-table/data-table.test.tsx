@@ -354,9 +354,9 @@ describe("DataTable — typed columns and priorities (#222)", () => {
     }
   });
 
-  it("never scrolls sideways by default once columns are typed, and scrolls with fades only when asked", () => {
+  it("scrolls with fades only when asked, typed columns or not", () => {
     const { container, unmount } = view();
-    expect(container.querySelector("table")?.parentElement?.className).toContain("overflow-x-clip");
+    expect(container.querySelector("table")?.parentElement?.className).not.toContain("no-repeat");
     unmount();
     const scrolling = view({ scroll: true });
     expect(scrolling.container.querySelector("table")?.parentElement?.className).toContain("overflow-x-auto");
@@ -467,5 +467,46 @@ describe("DataTable — list rows on a phone (#636)", () => {
     expect(row.querySelector("[data-facts]")).toBeNull();
     expect(row.querySelector('[data-card="title"]')).toBeTruthy();
     expect(row.className).toContain("rounded-xl");
+  });
+});
+
+describe("DataTable — a table wider than its frame (#8505)", () => {
+  const wide = (props: Partial<React.ComponentProps<typeof DataTable<Row>>> = {}) =>
+    render(<DataTable caption="Videos" rows={rows} columns={columns} getRowId={(r) => r.id} {...props} />);
+  const frameOf = (container: HTMLElement) => container.querySelector("table")?.parentElement as HTMLElement;
+  const measure = (scrollWidth: number, clientWidth: number) => {
+    Object.defineProperty(HTMLElement.prototype, "scrollWidth", { configurable: true, get: () => scrollWidth });
+    Object.defineProperty(HTMLElement.prototype, "clientWidth", { configurable: true, get: () => clientWidth });
+  };
+  afterEach(() => {
+    Reflect.deleteProperty(HTMLElement.prototype, "scrollWidth");
+    Reflect.deleteProperty(HTMLElement.prototype, "clientWidth");
+  });
+
+  it("a table wider than its frame scrolls and is named", () => {
+    measure(900, 400);
+    const { container } = wide({ layout: "table" });
+    const frame = frameOf(container);
+    expect(frame.className).toContain("overflow-x-auto");
+    expect(frame.className).not.toContain("clip");
+    expect(frame.tabIndex).toBe(0);
+    expect(screen.getByRole("region", { name: "Videos" })).toBe(frame);
+  });
+
+  it("a table that fits adds no tab stop", () => {
+    measure(400, 400);
+    const { container } = wide({ layout: "table" });
+    const frame = frameOf(container);
+    expect(frame.getAttribute("tabindex")).toBeNull();
+    expect(screen.queryByRole("region")).toBeNull();
+  });
+
+  it("cards never scroll sideways", () => {
+    measure(900, 400);
+    const { container } = wide({ layout: "cards" });
+    const frame = frameOf(container);
+    expect(frame.className).toContain("overflow-x-clip!");
+    expect(frame.getAttribute("tabindex")).toBeNull();
+    expect(screen.queryByRole("region")).toBeNull();
   });
 });
