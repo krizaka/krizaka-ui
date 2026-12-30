@@ -4,7 +4,13 @@ export const meta = {
   title: "Argument card",
   summary:
     "A compact card that argues — about a third of a full card: who (icon, name, the bird in the corner), the trap in one line, facts and one short action; the long version lives on a detail page or unfolds in place.",
-  status: "beta",
+  status: "deprecated",
+  deprecated: {
+    since: "5.17.0",
+    removedIn: "7.0.0",
+    use: "link-card",
+    reason: "Notebook look: the sites say an argument in a plain sentence or a card. No live repository imports it (read on 2026-12-30).",
+  },
   category: "blocks",
   domain: "page-blocks",
   platforms: "web",

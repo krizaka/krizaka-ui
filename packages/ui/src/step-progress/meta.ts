@@ -3,7 +3,13 @@ import type { ComponentMeta } from "../meta";
 export const meta = {
   title: "Step progress",
   summary: "The head of a multi-step flow — a sign-up, a profile to fill: back, segments that fill, the position in words.",
-  status: "beta",
+  status: "deprecated",
+  deprecated: {
+    since: "5.17.0",
+    removedIn: "7.0.0",
+    use: "stepper",
+    reason: "No form uses it; the native twin has no user either. No live repository imports it (read on 2026-12-30).",
+  },
   category: "navigation",
   domain: "navigation-shell",
   platforms: "both",

@@ -37,7 +37,7 @@ export const meta = {
       "The stamp's ink reads ≥ 4.5:1 on the tag and on every surface, in both themes (the status text roles).",
     ],
   },
-  related: ["link-card", "badge", "bird-plate"],
+  related: ["link-card", "badge"],
   web: {
     imports: ["SpecimenTag", "Stamp"],
     examples: [

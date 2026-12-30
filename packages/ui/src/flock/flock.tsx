@@ -7,6 +7,7 @@
 import * as React from "react";
 
 import { cn } from "../cn";
+import { warnDeprecated } from "../deprecated";
 import type { MascotBird, MascotLook } from "../mascots";
 import { Mascot } from "../mascots";
 import { isOnScreen } from "../media";
@@ -116,8 +117,10 @@ const without = (id: number) => (all: Shown[]) => all.filter((x) => x.id !== id)
  * few seconds two neighbours glance at each other; every half minute the pigeon carries its parcel to another bird and
  * returns; a bird looks up when you come near. All of it pauses off screen and in a hidden tab, and the flock is still
  * under `prefers-reduced-motion`.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `media-gallery`.
  */
 export function Flock({ birds, ratio = 16 / 9, tone = "brand", glance = true, courier = true, react = true, scenes = false, random = Math.random, tempo = 1, active = null, greet = false, className, style, ...props }: Readonly<FlockProps>) {
+  warnDeprecated("flock", "5.17.0");
   const stage = React.useRef<HTMLDivElement>(null);
   const bodies = React.useRef<(HTMLDivElement | null)[]>([]);
   const may = useMayMove();

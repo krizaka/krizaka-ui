@@ -3,7 +3,12 @@ import type { ComponentMeta } from "../meta";
 export const meta = {
   title: "Slot",
   summary: "`Slot` merges its props and classes into its only child — the engine of `asChild` — and `VisuallyHidden` names things for screen readers only.",
-  status: "stable",
+  status: "deprecated",
+  deprecated: {
+    since: "5.17.0",
+    removedIn: "7.0.0",
+    reason: "An `asChild` prop comes from `radix-ui`, a hidden name from the `sr-only` class. No live repository imports it (read on 2026-12-30).",
+  },
   category: "foundations",
   domain: "foundations",
   platforms: "web",

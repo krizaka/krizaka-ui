@@ -5,6 +5,7 @@
 import * as React from "react";
 
 import { cn } from "../cn";
+import { warnDeprecated } from "../deprecated";
 
 export interface ComparisonColumn {
   /** A stable id: the key of the rows' `answers`. */
@@ -61,8 +62,12 @@ function Answer({ answer }: Readonly<{ answer?: ComparisonAnswer }>) {
 /** The rows' stagger: 70 ms apart, through the motion system's `--kz-delay` (reduced motion: no movement at all). */
 const stagger = (i: number): React.CSSProperties => ({ "--kz-delay": `${i * 70}ms` }) as React.CSSProperties;
 
-/** A comparison where your column is a highlighted band of the same grid — aligned rows, fair neutral answers, cards on a phone. */
+/**
+ * A comparison where your column is a highlighted band of the same grid — aligned rows, fair neutral answers, cards on a phone.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `data-table`.
+ */
 export function ComparisonTable({ label, topicLabel, columns, highlight, rows, reveal = true, className, ...props }: Readonly<ComparisonTableProps>) {
+  warnDeprecated("comparison-table", "5.17.0");
   const at = Math.max(columns.findIndex((c) => c.id === highlight), 0);
   const grid = { gridTemplateColumns: `minmax(10rem, 0.9fr) repeat(${columns.length}, minmax(0, 1fr))` };
   const band = (i: number) => i === at;

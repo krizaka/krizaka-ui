@@ -3,8 +3,13 @@ import type { ComponentMeta } from "../meta";
 export const meta = {
   title: "Promo code field",
   summary: "Enter a code, apply it, and see the state: checking, applied with its effect, or refused (invalid, expired). The caller validates.",
-  status: "experimental",
-  adoption: "sovkora#417",
+  status: "deprecated",
+  deprecated: {
+    since: "5.17.0",
+    removedIn: "7.0.0",
+    use: "field",
+    reason: "No product takes a promo code. No live repository imports it (read on 2026-12-30).",
+  },
   category: "forms",
   domain: "commerce",
   platforms: "web",

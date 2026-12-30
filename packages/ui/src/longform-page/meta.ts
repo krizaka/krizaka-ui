@@ -3,7 +3,13 @@ import type { ComponentMeta } from "../meta";
 export const meta = {
   title: "Longform page",
   summary: "A long read — a story, an essay, a case: numbered chapters in a reading column, pull quotes in the margin, figures that break out.",
-  status: "beta",
+  status: "deprecated",
+  deprecated: {
+    since: "5.17.0",
+    removedIn: "7.0.0",
+    use: "docs-article-page",
+    reason: "No long read was built with it. No live repository imports it (read on 2026-12-30).",
+  },
   category: "templates",
   domain: "page-blocks",
   platforms: "web",

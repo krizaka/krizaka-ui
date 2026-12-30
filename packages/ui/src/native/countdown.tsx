@@ -30,6 +30,7 @@ const FONT = { sm: 14, md: 20, lg: 32 } as const;
  * clock as the web `Countdown` (one interval for every countdown on screen). Under `urgentBelowMs` it turns to the
  * danger text role (≥ 4.5:1 in both themes) and its last segment breathes (still when the system reduces motion).
  * `showLabel` writes `label` before the segments; it is the accessible name either way.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it.
  */
 export function Countdown({ target, skewMs = 0, units, urgentBelowMs = 60_000, size = "md", label, showLabel = false, style }: Readonly<CountdownProps>) {
   const { theme, fonts } = useTheme();

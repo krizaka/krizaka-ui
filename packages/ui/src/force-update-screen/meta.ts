@@ -6,7 +6,7 @@ export const meta = {
   status: "deprecated",
   deprecated: {
     since: "3.55.0",
-    removedIn: "4.0.0",
+    removedIn: "7.0.0",
     reason: "The web entry has no user (ADR-006 audit, 2026-10-25). The native `ForceUpdateScreen`, used by mobile apps, stays.",
   },
   category: "feedback",

@@ -162,7 +162,7 @@ export type MediaCarouselProps = Omit<React.ComponentProps<"section">, "children
   onSlideChange?: (index: number) => void;
   /**
    * Draws a slide's `video` in place of the carousel's own clip.
-   * @deprecated Since carousel v2 (ADR-010) the carousel draws its clips itself, with its pause in the toolbar. Removed in 4.0.
+   * @deprecated Since carousel v2 (ADR-010) the carousel draws its clips itself, with its pause in the toolbar. Removed in 7.0.
    */
   renderLoop?: (video: NonNullable<CarouselSlide["video"]>, context: { poster: string; inView: boolean }) => React.ReactNode;
 };

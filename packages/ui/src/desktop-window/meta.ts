@@ -3,8 +3,13 @@ import type { ComponentMeta } from "../meta";
 export const meta = {
   title: "Desktop window",
   summary: "The window of a Mac app (Tauri 2 on the system WebView): a sidebar, the content and an inspector in a three-pane split — resizable by pointer and keyboard, collapsible — under a toolbar that moves the window and clears the traffic lights, at the desktop's density with a native-feeling focus ring. Its commands are written once for the menu bar, the page's shortcuts and the palette.",
-  status: "experimental",
-  adoption: "sovkora#87",
+  status: "deprecated",
+  deprecated: {
+    since: "5.17.0",
+    removedIn: "7.0.0",
+    use: "app-shell",
+    reason: "No desktop app draws its window with it. No live repository imports it (read on 2026-12-30).",
+  },
   category: "layouts",
   domain: "navigation-shell",
   platforms: "web",

@@ -8,6 +8,7 @@ import type * as React from "react";
 
 import { seedUnit } from "../cahier-seed";
 import { cn } from "../cn";
+import { warnDeprecated } from "../deprecated";
 
 export type DoodleKind = "arrow" | "circle" | "star" | "wave" | "bird";
 /** The birds with a sketch of their own (the ear tufts, the beak, the legs tell them apart); the rest of the flock is not drawn here. */
@@ -74,8 +75,12 @@ function BirdSketch({ bird }: Readonly<{ bird: DoodleBird }>) {
   );
 }
 
-/** A doodle: an arrow, a circled word, a star, a wavy underline or a bird's sketch, in the margin ink. Decoration unless it has a `label`. */
+/**
+ * A doodle: an arrow, a circled word, a star, a wavy underline or a bird's sketch, in the margin ink. Decoration unless it has a `label`.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it.
+ */
 export function Doodle({ kind, children, word, side = "left", place = "margin", top, seed = "", bird = "duck", flip = false, label, className, style, ...props }: Readonly<DoodleProps>) {
+  warnDeprecated("doodle", "5.17.0");
   const wraps = children != null && (kind === "circle" || kind === "wave");
   const said = !wraps && Boolean(label);
   let graphic: React.ReactNode;

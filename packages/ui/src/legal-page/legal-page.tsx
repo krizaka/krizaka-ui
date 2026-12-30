@@ -6,6 +6,8 @@ import { PageHero } from "@krizaka/ui/page-hero";
 import { Toc, TocLayout } from "@krizaka/ui/toc";
 import type * as React from "react";
 
+import { warnDeprecated } from "../deprecated";
+
 export interface LegalSection {
   /** The section's anchor. */
   id: string;
@@ -32,8 +34,12 @@ export type LegalPageProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> & 
   linkAs?: LinkComponent;
 };
 
-/** A legal page: hero with the date, a plain-words summary, the sections with their contents. */
+/**
+ * A legal page: hero with the date, a plain-words summary, the sections with their contents.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `docs-article-page`.
+ */
 export function LegalPage({ back, title, updated, summary, tocLabel, sections, linkAs, ...props }: Readonly<LegalPageProps>) {
+  warnDeprecated("legal-page", "5.17.0");
   return (
     <div {...props}>
       <PageHero back={back} linkAs={linkAs} title={title} lead={updated} backdrop="plain" />

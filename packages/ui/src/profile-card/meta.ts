@@ -36,7 +36,7 @@ export const meta = {
       "In a stage, the card arrives and its gauges fill once; under `prefers-reduced-motion` they are drawn full at once.",
     ],
   },
-  related: ["avatar", "meter", "stat", "goal-gauge"],
+  related: ["avatar", "meter", "stat"],
   web: {
     imports: ["ProfileCard", "ProfileBanner", "StatGauge"],
     examples: [

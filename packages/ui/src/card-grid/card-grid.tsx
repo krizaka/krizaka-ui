@@ -35,7 +35,7 @@ export type CardGridProps = Omit<React.HTMLAttributes<HTMLElement>, "children"> 
    * @default 3
    */
   columns?: number;
-  /** @deprecated Since 3.31 (krizaka-ui#393): does nothing — no light follows the pointer. Removed in 4.0. */
+  /** @deprecated Since 3.31 (krizaka-ui#393): does nothing — no light follows the pointer. Removed in 7.0. */
   light?: boolean;
   /** `ul` when the cards are a list (each cell an `li`). */
   as?: "div" | "ul" | "ol";
@@ -52,7 +52,7 @@ export type CardGridProps = Omit<React.HTMLAttributes<HTMLElement>, "children"> 
   foundationPosition?: "start" | "end";
   /** A short mono label on the frame's edge, naming the relation (`Powered by Sovkora`). Only with `foundation`. */
   foundationLabel?: React.ReactNode;
-  /** @deprecated Since 3.31 (krizaka-ui#393): does nothing — every card has the one quiet hover. Removed in 4.0. */
+  /** @deprecated Since 3.31 (krizaka-ui#393): does nothing — every card has the one quiet hover. Removed in 7.0. */
   hover?: "light" | "quiet";
 };
 

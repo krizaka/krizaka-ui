@@ -16,7 +16,7 @@ export const meta = {
   whenNotToUse: [
     { when: "For a gallery of results that should move on its own." },
     { when: "For a single video with its controls.", use: "video-player" },
-    { when: "For the steps of a form the person is filling.", use: "step-progress" },
+    { when: "For the steps of a form the person is filling.", use: "stepper" },
   ],
   bestPractices: [
     "Record the real app (a demo persona, never a mock-up); 4–8 s per step, muted, no captions burnt in.",

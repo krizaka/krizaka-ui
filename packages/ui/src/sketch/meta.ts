@@ -4,8 +4,13 @@ export const meta = {
   title: "Sketch",
   summary:
     "A screen drawn as with a pen in a school notebook — boxes, buttons, scribbled lines, icons, hatched areas — with numbered callouts in the margin red and a legend in real text that says what each item is for.",
-  status: "experimental",
-  adoption: "krizaka-internal#4006",
+  status: "deprecated",
+  deprecated: {
+    since: "5.17.0",
+    removedIn: "7.0.0",
+    use: "architecture-diagram",
+    reason: "Notebook look: no page draws a hand sketch any more. No live repository imports it (read on 2026-12-30).",
+  },
   category: "blocks",
   domain: "cahier",
   platforms: "web",

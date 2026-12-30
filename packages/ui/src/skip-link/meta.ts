@@ -31,7 +31,7 @@ export const meta = {
       "Focus really moves, even when a router intercepts hash links.",
     ],
   },
-  related: ["app-shell", "marketing-layout", "toc"],
+  related: ["app-shell", "toc"],
   web: {
     imports: ["SkipLink"],
     examples: [{ name: "default", title: "Default", description: "Press Tab: the link appears; Enter lands on the content." }],

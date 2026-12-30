@@ -19,26 +19,47 @@ const EXAMPLES = join(SRC, "..", "registry", "examples");
 const WEB_ENTRIES = ["update-prompt", "force-update-screen", "maintenance-screen", "swipe-deck", "match-dialog", "tree-view"] as const;
 /** Deprecated in the batch, then brought back by a filed need: they work without a warning. */
 const RETURNED = ["retro-tv"] as const; // krizaka/folioviv#312 (the shop's reel), krizaka-ui#605
-/** Native entries no app imports, kept because a kept example leans on them (`chat`, `screen`): the web entry of `vertical-video` and `markdown` stays (products use it). */
-const NATIVE_ONLY_DEPRECATIONS = ["vertical-video", "markdown"] as const;
+/** Native entries no app imports, kept because a kept example leans on them (`chat`, `screen`): the web entry of `markdown` stays (products use it). */
+const NATIVE_ONLY_DEPRECATIONS = ["markdown"] as const;
+/** The native entries that warn: `vertical-video` was deprecated on native first; its web entry has now joined it. */
+const NATIVE_WARNINGS = [...NATIVE_ONLY_DEPRECATIONS, "vertical-video"] as const;
 /** On watch (kept now, deprecated in the next pass if still unused): never deprecated here. */
-const ON_WATCH = ["pricing-page", "contact-page", "docs-layout"] as const;
-/** Deprecated in an earlier minor: their own release, not this one's. */
-const EARLIER = { "tree-view": "3.6.0" } as Record<string, string>;
+const ON_WATCH = ["pricing-page", "docs-layout"] as const;
+/**
+ * What no live site, product or tool imports (krizaka-internal#8660): read on every repository's main on 2026-12-30, marked in one
+ * minor, removed in 7.0.0. Six of the notebook look are not here: something still imports `speed-lines`, `engine-flow`,
+ * `site-cahier`, `verified-badge`, `versus-card`, and `wall` is built on `taped-photo`.
+ */
+const UNUSED = [
+  "achievement", "argument-card", "bird-plate", "catalogue-page", "chapter", "comparison-table", "contact-page", "countdown",
+  "decision-list", "desktop-window", "docs-source", "doodle", "flock", "goal-gauge", "grade-stamp", "legal-page", "longform-page",
+  "margin-layout", "marketing-layout", "notification-preferences", "page-index", "promo-code-field", "quota-meter", "sketch", "slot",
+  "stage-banner", "step-progress", "terminal-replay", "vertical-video", "waveform",
+] as const;
+const UNUSED_SINCE = "5.17.0";
+const DEPRECATED = [...WEB_ENTRIES, ...UNUSED] as const;
+/** Two constants of Radix under their own names: nothing runs, so nothing can warn; an editor strikes them. */
+const SILENT = ["slot"];
+/** Deprecated in another minor than the first batch: their own release. */
+const SINCE: Record<string, string> = { "tree-view": "3.6.0", ...Object.fromEntries(UNUSED.map((entry) => [entry, UNUSED_SINCE])) };
+/** Still imported by the cockpit: it does not leave with the others. */
+const REMOVED: Record<string, string> = { "tree-view": "8.0.0" };
 
 const metaText = (entry: string) => readFileSync(join(SRC, entry, "meta.ts"), "utf8");
 
 describe("what is left of the first reduction batch (#674)", () => {
-  it("lists what is kept: six entries, one returned, two native entries", () => {
-    expect(WEB_ENTRIES.length + RETURNED.length + NATIVE_ONLY_DEPRECATIONS.length).toBe(9);
+  it("lists what is kept: six entries, one returned, one native entry", () => {
+    expect(WEB_ENTRIES.length + RETURNED.length + NATIVE_ONLY_DEPRECATIONS.length).toBe(8);
   });
 
-  it.each(WEB_ENTRIES)("%s: meta says status deprecated, since its release, removed in 4.0.0, with a reason", (entry) => {
-    const text = metaText(entry);
-    expect(text).toMatch(/status: "deprecated"/);
-    expect(text).toContain(`since: "${EARLIER[entry] ?? DEPRECATED_SINCE}"`);
-    expect(text).toContain(`removedIn: "${REMOVED_IN}"`);
-    expect(text).toMatch(/reason: "[^"]{20,}"/);
+  it("meta says status deprecated, since its release, the major that removes it, with a reason", () => {
+    for (const entry of DEPRECATED) {
+      const text = metaText(entry);
+      expect(text, entry).toMatch(/status: "deprecated"/);
+      expect(text, entry).toContain(`since: "${SINCE[entry] ?? DEPRECATED_SINCE}"`);
+      expect(text, entry).toContain(`removedIn: "${REMOVED[entry] ?? REMOVED_IN}"`);
+      expect(text, entry).toMatch(/reason: "[^"]{20,}"/);
+    }
   });
 
   it.each(NATIVE_ONLY_DEPRECATIONS)("%s: only its React Native entry is deprecated (the web entry stays stable or beta)", (entry) => {
@@ -47,18 +68,27 @@ describe("what is left of the first reduction batch (#674)", () => {
     expect(text).toMatch(new RegExp(`native: \\{\\n\\s+entry: "@krizaka/ui/native/${entry}",\\n\\s+deprecated: \\{ since: "${DEPRECATED_SINCE}", removedIn: "${REMOVED_IN}"`));
   });
 
+  // Sovkora draws the native `ForceUpdateScreen` and `MaintenanceScreen`.
+  it("the screens of the phone app stay", () => {
+    for (const entry of ["force-update-screen", "maintenance-screen"]) {
+      expect(readFileSync(join(SRC, "native", `${entry}.tsx`), "utf8"), entry).not.toContain("@deprecated");
+    }
+  });
+
   it("does not deprecate what is on watch", () => {
     for (const entry of ON_WATCH) expect(metaText(entry), entry).not.toMatch(/status: "deprecated"/);
   });
 
-  it.each([...WEB_ENTRIES])("%s: its components carry @deprecated JSDoc and the development warning", (entry) => {
-    const sources = readdirSync(join(SRC, entry)).filter((f) => /\.tsx?$/.test(f) && !/\.(test|stories)\.|^index\.ts$|^meta\.ts$/.test(f) && !/^Pointer/.test(f));
+  it.each(DEPRECATED)("%s: its components carry @deprecated JSDoc and the development warning", (entry) => {
+    const sources = readdirSync(join(SRC, entry)).filter((f) => /\.tsx?$/.test(f) && !/\.(test|stories)\.|^meta\.ts$/.test(f) && (f !== "index.ts" || SILENT.includes(entry)) && !/^Pointer/.test(f));
     const text = sources.map((f) => readFileSync(join(SRC, entry, f), "utf8")).join("\n");
     expect(text, entry).toContain("@deprecated");
-    expect(text, entry).toContain(`warnDeprecated("${entry}"`);
+    if (!SILENT.includes(entry)) {
+      expect(text, entry).toContain(`warnDeprecated("${entry}"`);
+    }
   });
 
-  it.each(NATIVE_ONLY_DEPRECATIONS)("native/%s: its components carry @deprecated JSDoc and the development warning", (entry) => {
+  it.each(NATIVE_WARNINGS)("native/%s: its components carry @deprecated JSDoc and the development warning", (entry) => {
     const text = readFileSync(join(SRC, "native", `${entry}.tsx`), "utf8");
     expect(text).toContain("@deprecated");
     expect(text).toContain(`warnDeprecated("native/${entry}"`);
@@ -100,7 +130,7 @@ function files(dir: string, test: RegExp): string[] {
 }
 
 describe("nothing kept leans on a deprecated entry", () => {
-  const dep = WEB_ENTRIES.join("|");
+  const dep = DEPRECATED.join("|");
   const byPackage = new RegExp(`@krizaka/ui/(${dep})["'/]`);
 
   it("the documentation site and its examples do not import one", () => {
@@ -110,11 +140,13 @@ describe("nothing kept leans on a deprecated entry", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("the registry examples of another component do not import one", () => {
+  it("the registry examples of a component that stays do not import one", () => {
+    // They leave with them, or right after (krizaka-internal#8098): the last two are still held by the documentation and by `wall`.
+    const leaving: readonly string[] = [...DEPRECATED, "site-cahier", "taped-photo"];
     const offenders = files(EXAMPLES, /\.tsx$/).flatMap((f) => {
       const owner = relative(EXAMPLES, f).split("/")[0]!;
       const m = byPackage.exec(readFileSync(f, "utf8"));
-      return m && m[1] !== owner ? [`${relative(EXAMPLES, f)} -> ${m[1]}`] : [];
+      return m && m[1] !== owner && !leaving.includes(owner) ? [`${relative(EXAMPLES, f)} -> ${m[1]}`] : [];
     });
     expect(offenders).toEqual([]);
   });
@@ -123,7 +155,7 @@ describe("nothing kept leans on a deprecated entry", () => {
     const relative_ = new RegExp(`from "\\.\\.?/(${dep})(/|")`);
     const offenders = files(SRC, /\.tsx?$/)
       .filter((f) => !/\.(test|stories)\./.test(f))
-      .filter((f) => !f.startsWith(join(SRC, "native") + "/") && !WEB_ENTRIES.some((e) => f.startsWith(join(SRC, e) + "/")))
+      .filter((f) => !f.startsWith(join(SRC, "native") + "/") && !DEPRECATED.some((e) => f.startsWith(join(SRC, e) + "/")))
       .filter((f) => relative_.test(readFileSync(f, "utf8")))
       .map((f) => relative(SRC, f));
     expect(offenders).toEqual([]);
@@ -132,10 +164,10 @@ describe("nothing kept leans on a deprecated entry", () => {
   it("no kept component's meta sends the reader to a deprecated one", () => {
     const offenders: string[] = [];
     for (const dir of readdirSync(SRC)) {
-      if (WEB_ENTRIES.includes(dir as never)) continue;
+      if (DEPRECATED.includes(dir as never)) continue;
       let text: string;
       try { text = metaText(dir); } catch { continue; }
-      for (const e of WEB_ENTRIES) if (new RegExp(`use: "${e}"|related: \\[[^\\]]*"${e}"`).test(text)) offenders.push(`${dir} -> ${e}`);
+      for (const e of DEPRECATED) if (new RegExp(`use: "${e}"|related: \\[[^\\]]*"${e}"`).test(text)) offenders.push(`${dir} -> ${e}`);
     }
     expect(offenders).toEqual([]);
   });
@@ -170,6 +202,13 @@ describe("warnDeprecated", () => {
     warnDeprecated("native/markdown");
     expect(String(warn.mock.calls[0]![0])).toContain("since 3.6.0");
     expect(String(warn.mock.calls[1]![0])).toContain("https://ui.krizaka.com/components/markdown");
+  });
+
+  it("names the major of its own batch", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.stubEnv("NODE_ENV", "development");
+    warnDeprecated("tree-view", "3.6.0", "8.0.0");
+    expect(String(warn.mock.calls[0]![0])).toContain("removed in 8.0.0");
   });
 
   it("is silent in production", () => {

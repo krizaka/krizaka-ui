@@ -5,6 +5,8 @@ import type { LinkComponent } from "@krizaka/ui/page-hero";
 import { PageHero } from "@krizaka/ui/page-hero";
 import type * as React from "react";
 
+import { warnDeprecated } from "../deprecated";
+
 export type ContactPageProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> & {
   /** A mono line above the title. */
   eyebrow?: React.ReactNode;
@@ -24,8 +26,12 @@ export type ContactPageProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> 
   linkAs?: LinkComponent;
 };
 
-/** A contact page: hero, the channels beside the form, then what happens next. */
+/**
+ * A contact page: hero, the channels beside the form, then what happens next.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `field`.
+ */
 export function ContactPage({ eyebrow, title, lead, aside, channels, form, next, linkAs, ...props }: Readonly<ContactPageProps>) {
+  warnDeprecated("contact-page", "5.17.0");
   return (
     <div {...props}>
       <PageHero eyebrow={eyebrow} title={title} lead={lead} aside={aside} linkAs={linkAs} />

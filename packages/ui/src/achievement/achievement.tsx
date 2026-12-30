@@ -3,6 +3,7 @@
 import * as React from "react";
 
 import { cn } from "../cn";
+import { warnDeprecated } from "../deprecated";
 import { brandClass, type StoryVariant, storyVariantClass } from "../story-variant";
 
 export type AchievementProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> & {
@@ -27,8 +28,12 @@ export type AchievementProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title
   brand?: string;
 };
 
-/** Something done: an eyebrow, a badge, what it replaced (struck through) and the outcome. */
+/**
+ * Something done: an eyebrow, a badge, what it replaced (struck through) and the outcome.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it.
+ */
 export function Achievement({ title, eyebrow, icon, badge, replaced, locked, variant, brand, className, ...props }: Readonly<AchievementProps>) {
+  warnDeprecated("achievement", "5.17.0");
   return (
     <div data-locked={locked ? "" : undefined} className={cn("kzs-achievement", storyVariantClass(variant), brandClass(brand), className)} {...props}>
       {(eyebrow || badge || icon) && (
@@ -64,8 +69,12 @@ export type AchievementListProps = React.OlHTMLAttributes<HTMLOListElement> & {
   brand?: string;
 };
 
-/** An ordered list of `Achievement`s on one grid of hairlines. */
+/**
+ * An ordered list of `Achievement`s on one grid of hairlines.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it.
+ */
 export function AchievementList({ children, minWidth, variant, brand, className, style, ...props }: Readonly<AchievementListProps>) {
+  warnDeprecated("achievement", "5.17.0");
   const items = React.Children.toArray(children);
   return (
     <ol
@@ -92,8 +101,12 @@ export type EmblemProps = Omit<React.SVGProps<SVGSVGElement>, "children"> & {
   size?: number;
 };
 
-/** Three line emblems for achievements and choices (`currentColor`, decorative). */
+/**
+ * Three line emblems for achievements and choices (`currentColor`, decorative).
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it.
+ */
 export function Emblem({ kind, size = 20, ...props }: Readonly<EmblemProps>) {
+  warnDeprecated("achievement", "5.17.0");
   return (
     <svg
       viewBox="0 0 48 48"

@@ -5,6 +5,7 @@
 import * as glyphs from "@krizaka/icons/glyphs";
 import type * as React from "react";
 
+import { warnDeprecated } from "../deprecated";
 import { bend, box, circle, hatch, head, type Rng, rngFor, scribble, stroke, wash } from "./ink";
 import type { SketchCallout, SketchLegendItem, SketchShape, SketchSpec } from "./sketch.types";
 
@@ -214,8 +215,10 @@ function SketchDrawing({ spec, title }: Readonly<{ spec: SketchSpec; title: stri
  * A screen drawn as with a pen in a notebook: boxes, buttons, scribbled lines, a few words, icons, hatched areas and
  * numbered callouts, then the legend that says what each number is for. Server-rendered, no client JavaScript.
  * @throws {SketchIconError} when an `icon` shape names a glyph `@krizaka/icons` does not have.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `architecture-diagram`.
  */
 export function Sketch({ title, spec, legend = [], caption, className, ...props }: Readonly<SketchProps>) {
+  warnDeprecated("sketch", "5.17.0");
   warnProblems(title, sketchProblems(spec, legend));
   return (
     <figure className={classes("kz-sketch", className)} data-frame={spec.frame ?? "desktop"} {...props}>
@@ -239,8 +242,12 @@ export function Sketch({ title, spec, legend = [], caption, className, ...props 
   );
 }
 
-/** Two sketches, before and after a change: side by side from 48rem of room, one above the other below. */
+/**
+ * Two sketches, before and after a change: side by side from 48rem of room, one above the other below.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `architecture-diagram`.
+ */
 export function SketchPair({ before, after, beforeLabel, afterLabel, className, ...props }: Readonly<SketchPairProps>) {
+  warnDeprecated("sketch", "5.17.0");
   return (
     <div className={classes("kz-sketch-pair", className)} {...props}>
       <div className="kz-sketch-pair-grid">

@@ -17,7 +17,7 @@ export const meta = {
   ],
   whenNotToUse: [
     { when: "For video without a decorative television frame: use the accessible video player.", use: "video-player" },
-    { when: "For a feed of creator clips with an action rail and caption: use vertical video.", use: "vertical-video" },
+    { when: "For a feed of clips: use the video player.", use: "video-player" },
   ],
   bestPractices: [
     "Give the player a title, poster and translated `labels`; pass WebVTT captions as `tracks`.",
@@ -41,7 +41,7 @@ export const meta = {
       "Under reduced motion the power-on and static effects stop, and autoplay waits for a gesture.",
     ],
   },
-  related: ["video-player", "vertical-video", "embed-facade"],
+  related: ["video-player", "embed-facade"],
   web: {
     imports: ["RetroTv"],
     examples: [

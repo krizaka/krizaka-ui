@@ -4,7 +4,12 @@ export const meta = {
   title: "Waveform",
   summary:
     "The bars of a sound, drawn on their own: decorative by default, in the brand's accent or a quiet tone, breathing gently while it plays and still under reduced motion.",
-  status: "beta",
+  status: "deprecated",
+  deprecated: {
+    since: "5.17.0",
+    removedIn: "7.0.0",
+    reason: "No product draws a sound; the native twin has no user either. No live repository imports it (read on 2026-12-30).",
+  },
   category: "data-display",
   domain: "media",
   platforms: "both",

@@ -32,7 +32,7 @@ export const meta = {
       "The ink is a quiet text colour at low opacity, so it never competes with the content for contrast.",
     ],
   },
-  related: ["section-backdrop", "doodle", "versus-card"],
+  related: ["section-backdrop", "versus-card"],
   web: {
     imports: ["SpeedLines"],
     examples: [
