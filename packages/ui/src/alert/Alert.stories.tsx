@@ -50,7 +50,9 @@ export const LongButtonPhone: Story = {
     const alert = canvasElement.querySelector<HTMLElement>("[data-tone]");
     const button = alert?.querySelector("button");
     const text = alert?.querySelector("p");
-    if (!alert || !button || !text) throw new Error("The alert, its text and its button must render.");
+    if (!alert || !button || !text) {
+      throw new Error("The alert, its text and its button must render.");
+    }
     expect(alert.scrollWidth).toBeLessThanOrEqual(alert.clientWidth);
     expect(button.getBoundingClientRect().right).toBeLessThanOrEqual(alert.getBoundingClientRect().right);
     expect(button.getBoundingClientRect().top).toBeGreaterThanOrEqual(text.getBoundingClientRect().bottom);
