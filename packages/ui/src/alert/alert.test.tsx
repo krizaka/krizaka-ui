@@ -27,4 +27,25 @@ describe("Alert", () => {
     expect(alert.className).toContain("text-fg");
     expect(alert.className).toContain("border-danger/50");
   });
+
+  it("puts the action under the text, aligned with it, when the alert is narrow", () => {
+    render(
+      <Alert title="Heads up" icon={<svg />} action={<button type="button">Review the whole schedule</button>}>
+        Something to know.
+      </Alert>,
+    );
+    const action = screen.getByRole("button").parentElement as HTMLElement;
+    const text = screen.getByText("Something to know.").parentElement as HTMLElement;
+    expect(screen.getByRole("status").className).toContain("@container");
+    expect(action.className).toMatch(/(^| )col-start-2( |$)/);
+    expect(action.className).toMatch(/(^| )row-start-2( |$)/);
+    expect(text.className).toMatch(/(^| )col-start-2( |$)/);
+  });
+
+  it("keeps the action beside the text when the alert is wide", () => {
+    render(<Alert title="Heads up" action={<button type="button">Fix</button>} />);
+    const action = screen.getByRole("button").parentElement as HTMLElement;
+    expect(action.className).toContain("@md:col-start-3");
+    expect(action.className).toContain("@md:row-start-1");
+  });
 });

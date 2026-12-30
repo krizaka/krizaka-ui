@@ -3,16 +3,18 @@
 import type * as React from "react";
 import { tv, type VariantProps } from "tailwind-variants";
 
+// The alert is its own container: under 28rem of its own width the action drops under the text, aligned with it; wider,
+// it stays beside it. Its width decides, not the page's (an alert can sit in a narrow side column).
 // Soft tones (a tint, a tinted border, a coloured icon): the text stays a text role — the invariant status tokens are
 // too light for small text on a light surface (WCAG AA).
 export const alertVariants = tv({
   slots: {
-    root: "relative flex w-full items-start gap-3 rounded-xl border p-4 text-sm text-fg",
-    icon: "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center [&>svg]:h-5 [&>svg]:w-5",
-    content: "flex min-w-0 flex-1 flex-col gap-1",
+    root: "@container relative grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-start rounded-xl border p-4 text-sm text-fg",
+    icon: "col-start-1 mr-3 mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center [&>svg]:h-5 [&>svg]:w-5",
+    content: "col-start-2 flex min-w-0 flex-col gap-1",
     title: "font-semibold text-fg",
     description: "text-fg-secondary",
-    action: "flex shrink-0 items-center gap-2 self-center",
+    action: "col-start-2 row-start-2 mt-3 flex items-center gap-2 justify-self-start @md:col-start-3 @md:row-start-1 @md:ml-3 @md:mt-0 @md:self-center",
   },
   variants: {
     tone: {
