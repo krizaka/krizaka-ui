@@ -549,6 +549,7 @@ const MAX = { auto: "@xl:max-w-(--dt-max)!", table: "max-w-(--dt-max)!", cards: 
 // A sideways scroll asked for (`scroll`): the edges fade where there is more to see.
 const SHADOWS =
   "[background:linear-gradient(to_right,var(--kz-surface-1),transparent)_left/24px_100%_no-repeat_local,linear-gradient(to_left,var(--kz-surface-1),transparent)_right/24px_100%_no-repeat_local,linear-gradient(to_right,rgb(0_0_0/0.18),transparent)_left/10px_100%_no-repeat_scroll,linear-gradient(to_left,rgb(0_0_0/0.18),transparent)_right/10px_100%_no-repeat_scroll]";
+const FOCUS = "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring";
 const ALIGN = { start: "text-left", center: "text-center", end: "text-right" } as const;
 const NONE: readonly never[] = [];
 const NO_RECORD: Readonly<Record<string, never>> = {};
@@ -1337,7 +1338,7 @@ export function DataTable<T extends RowData>(props: Readonly<DataTableProps<T>>)
   const sidewaysClass = scroll ? SHADOWS : CARD_CLIP[shape.L];
   const frame = useOverflow(frameRef, shape.L !== "cards" && !virtualized);
   const frameProps = frame ? { tabIndex: 0, role: "region", "aria-label": caption } : {};
-  const frameFocus = frame ? "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring" : undefined;
+  const frameFocus = frame ? FOCUS : undefined;
   const pagination = c.paginated ? pager(props, c, changes, pageCount, context.labels) : null;
 
   return (
@@ -1351,7 +1352,7 @@ export function DataTable<T extends RowData>(props: Readonly<DataTableProps<T>>)
             tabIndex={0}
             role="region"
             aria-label={caption}
-            className={s.scroller({ className: "overflow-y-auto focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring" })}
+            className={s.scroller({ className: "overflow-y-auto " + FOCUS })}
             style={{ height: virtualized.height }}
           >
             {tableElement}
@@ -1386,23 +1387,15 @@ function useOverflow(ref: React.RefObject<HTMLElement | null>, enabled: boolean)
   const [over, setOver] = React.useState(false);
   React.useLayoutEffect(() => {
     const el = ref.current;
-    if (!enabled || !el) {
-      setOver(false);
-      return undefined;
-    }
-    const measure = () => setOver(el.scrollWidth > el.clientWidth);
+    const measure = () => setOver((el?.scrollWidth ?? 0) > (el?.clientWidth ?? 0));
     measure();
-    if (typeof ResizeObserver === "undefined") {
-      return undefined;
+    const observer = globalThis.ResizeObserver ? new ResizeObserver(measure) : undefined;
+    for (const node of [el, el?.firstElementChild]) {
+      if (node) observer?.observe(node);
     }
-    const observer = new ResizeObserver(measure);
-    observer.observe(el);
-    if (el.firstElementChild) {
-      observer.observe(el.firstElementChild);
-    }
-    return () => observer.disconnect();
+    return () => observer?.disconnect();
   }, [ref, enabled]);
-  return over;
+  return enabled && over;
 }
 
 /** Windowing: the rows in view, between two spacer rows that keep the scroll height. */
