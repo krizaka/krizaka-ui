@@ -14,12 +14,9 @@ const walk = (dir) =>
     return statSync(new URL(rel, root)).isDirectory() ? walk(rel) : [rel];
   });
 
-/* Server code that may fetch while pages are generated, with why: the home alone (two pages), 8 s at most, once per worker. */
-const MAY_FETCH = new Set(["lib/npm-downloads.ts"]);
-
 test("no page reads the network while it is generated (the generators of scripts/ do, once, before the build)", () => {
   const offenders = [...walk("lib"), ...walk("app")]
-    .filter((f) => /\.(ts|tsx)$/.test(f) && !MAY_FETCH.has(f))
+    .filter((f) => /\.(ts|tsx)$/.test(f))
     .filter((f) => !/"use client"/.test(read(f).slice(0, 200)))
     .filter((f) => /\bfetch\(/.test(read(f)));
   assert.deepEqual(offenders, []);

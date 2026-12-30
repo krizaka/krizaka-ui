@@ -39,17 +39,29 @@ function graph(entry) {
   return seen;
 }
 
-for (const route of ["app/(en)/en/(docs)/page.tsx", "app/(fr)/fr/(docs)/page.tsx", "app/(en)/en/(docs)/[...slug]/page.tsx", "app/(fr)/fr/(docs)/[...slug]/page.tsx"]) {
+for (const route of ["app/(en)/en/(home)/page.tsx", "app/(fr)/fr/(home)/page.tsx", "app/(en)/en/(docs)/[...slug]/page.tsx", "app/(fr)/fr/(docs)/[...slug]/page.tsx"]) {
   test(`${route}: the route's server graph never imports the registry's examples map`, () => {
     const entry = path.join(root, route);
     assert.ok(existsSync(entry), `${route} exists (the home is not a page of the docs catch-all)`);
     const reach = graph(entry);
     const chain = reach.get(FORBIDDEN);
     assert.equal(chain, undefined, `reached through ${chain?.map((f) => path.relative(root, f)).join(" → ")}`);
-    const landmark = route.includes("[...slug]") ? "app/components/docs/ExamplePreview.tsx" : "app/components/landing/Landing.tsx";
+    const landmark = route.includes("[...slug]") ? "app/components/docs/ExamplePreview.tsx" : "app/components/home/Home.tsx";
     assert.ok(reach.has(path.join(root, landmark)), `the walker follows the route's imports (reaches ${landmark})`);
   });
 }
+
+test("the home ships four examples, not all of them", () => {
+  // The client half too: what the showcase imports is in the home's own chunk.
+  const showcase = readFileSync(path.join(root, "app/components/home/Showcase.tsx"), "utf8");
+  assert.match(showcase, /^"use client"/);
+  assert.deepEqual([...showcase.matchAll(/from "@krizaka\/ui\/registry\/examples\/([^"]+)"/g)].map((m) => m[1]).sort(), ["alert/info", "button/save-flow", "code-block/annotated", "tabs/underline"]);
+  assert.ok(graph(path.join(root, "app/(fr)/fr/(home)/page.tsx")).has(path.join(root, "app/components/home/Showcase.tsx")), "the home's route reaches it");
+  for (const file of ["Home.tsx", "HomePageView.tsx", "Showcase.tsx", "examples.ts"]) {
+    assert.doesNotMatch(readFileSync(path.join(root, "app/components/home", file), "utf8"), /ui-examples|ui-example-keys|ui-example-props|LiveExample|LazyExample|from "@\/lib\/i18n";\n.*format/, file);
+  }
+  assert.doesNotMatch(showcase, /import \{[^}]*\} from "@\/lib\/i18n"/, "no catalogue in the browser: the words come as props");
+});
 
 test("the docs catch-all leaves the home to its route", () => {
   assert.ok(!existsSync(path.join(root, "app/(en)/en/(docs)/[[...slug]]")), "an optional catch-all would also match / and take the home back");
