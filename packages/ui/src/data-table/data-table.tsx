@@ -1371,7 +1371,9 @@ function useOverflow(ref: React.RefObject<HTMLElement | null>) {
   const [over, setOver] = React.useState(false);
   React.useLayoutEffect(() => {
     const el = ref.current;
-    if (!el) return undefined;
+    if (!el) {
+      return undefined;
+    }
     const measure = () => setOver(el.scrollWidth > el.clientWidth);
     measure();
     // The table follows its frame (`w-full`): it is the one whose width says when the sideways scroll starts or stops.
