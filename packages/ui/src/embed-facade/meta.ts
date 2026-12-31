@@ -30,7 +30,7 @@ export const meta = {
       "The poster is decorative (empty alt). No motion, so nothing changes under reduced motion.",
     ],
   },
-  related: ["retro-tv", "video-player", "vertical-video"],
+  related: ["retro-tv", "video-player"],
   web: {
     imports: ["EmbedFacade", "embedUrl", "isOwnPoster", "EMBED_PLATFORMS"],
     examples: [

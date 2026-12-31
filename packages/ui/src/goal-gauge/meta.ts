@@ -4,7 +4,13 @@ export const meta = {
   title: "Goal gauge",
   summary:
     "A goal counted in steps — 6 of 10 backers, 3 dares done, 3 seats left: a meter whose reached steps light one by one (or whose spent ones drain) when its chapter plays.",
-  status: "beta",
+  status: "deprecated",
+  deprecated: {
+    since: "5.17.0",
+    removedIn: "7.0.0",
+    use: "meter",
+    reason: "No product shows a goal; the native twin has no user either. No live repository imports it (read on 2026-12-30).",
+  },
   category: "data-display",
   domain: "data-display",
   platforms: "both",

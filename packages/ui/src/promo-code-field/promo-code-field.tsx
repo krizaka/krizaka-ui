@@ -6,6 +6,7 @@ import * as React from "react";
 
 import { Button } from "../button/button";
 import { cn } from "../cn";
+import { warnDeprecated } from "../deprecated";
 import { Field, Input } from "../field/field";
 
 export type PromoCodeResult = { ok: true; effect: string } | { ok: false; message: string; expired?: boolean };
@@ -33,8 +34,12 @@ export type PromoCodeFieldProps = {
 
 type State = { step: "idle" } | { step: "checking" } | { step: "applied"; code: string; effect: string } | { step: "invalid" | "expired"; message: string };
 
-/** A promo code field. State: `data-state` = idle | checking | applied | invalid | expired. */
+/**
+ * A promo code field. State: `data-state` = idle | checking | applied | invalid | expired.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `field`.
+ */
 export function PromoCodeField({ label, applyLabel, removeLabel, onApply, onRemove, applied, placeholder, disabled, className }: Readonly<PromoCodeFieldProps>) {
+  warnDeprecated("promo-code-field", "5.17.0");
   const id = React.useId();
   const [code, setCode] = React.useState("");
   const [state, setState] = React.useState<State>(applied ? { step: "applied", ...applied } : { step: "idle" });

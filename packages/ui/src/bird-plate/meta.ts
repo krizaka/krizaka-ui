@@ -4,7 +4,13 @@ export const meta = {
   title: "Bird plate",
   summary:
     "The flock as a naturalist's plate: each bird a numbered figure, a hairline from the drawing to its caption, and the caption is its promise as the film says it.",
-  status: "beta",
+  status: "deprecated",
+  deprecated: {
+    since: "5.17.0",
+    removedIn: "7.0.0",
+    use: "card-grid",
+    reason: "The numbered figures of the birds left with the notebook look. No live repository imports it (read on 2026-12-30).",
+  },
   category: "blocks",
   domain: "cahier",
   platforms: "web",

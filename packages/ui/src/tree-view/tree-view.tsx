@@ -79,7 +79,7 @@ function flatten(nodes: readonly TreeNode[], open: Set<string>, level = 1, paren
  * A hierarchy to browse — documentation sections, a studio's datasets, folders: one tab stop, the arrows walk it (→
  * opens, ← closes or goes up), Home/End, a letter jumps to the next name; branches can load their children on demand.
  *
- * @deprecated Since 3.6.0, removed in 4.0.0: no product uses it. Drill down with `List` instead.
+ * @deprecated Since 3.6.0, removed in 8.0.0: no product uses it. Drill down with `List` instead.
  */
 export function TreeView({
   nodes,
@@ -94,7 +94,7 @@ export function TreeView({
   loadingLabel = "Loading",
   className,
 }: Readonly<TreeViewProps>) {
-  warnDeprecated("tree-view", "3.6.0");
+  warnDeprecated("tree-view", "3.6.0", "8.0.0");
   const s = treeView();
   const uid = React.useId();
   const [expanded, setExpanded] = useControllable<readonly string[]>(expandedProp, defaultExpanded, onExpandedChange as (next: readonly string[]) => void);

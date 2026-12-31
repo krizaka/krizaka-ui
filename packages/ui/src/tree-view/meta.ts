@@ -6,7 +6,7 @@ export const meta = {
   status: "deprecated",
   deprecated: {
     since: "3.6.0",
-    removedIn: "4.0.0",
+    removedIn: "8.0.0",
     use: "list",
     reason: "No product uses it and no planned work needs it: the documentation tree is Fumadocs' and the datasets screens drill down with a list.",
   },

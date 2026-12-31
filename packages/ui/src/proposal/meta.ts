@@ -32,7 +32,7 @@ export const meta = {
       "At 360 px the buttons wrap and the diff lines wrap; nothing scrolls sideways.",
     ],
   },
-  related: ["confirm-button", "decision-list", "button"],
+  related: ["confirm-button", "button"],
   web: {
     imports: ["ProposalReview", "DiffView"],
     examples: [{ name: "default", title: "Approve a change", description: "A planner agent proposes a reminder change; the diff shows the lines; Approve, Reject and Edit." }],

@@ -3,7 +3,13 @@ import type { ComponentMeta } from "../meta";
 export const meta = {
   title: "Catalogue page",
   summary: "A catalogue or an index: the search in the hero, the filters in a sticky column beside the results (folded above them on a phone), the count, the results.",
-  status: "beta",
+  status: "deprecated",
+  deprecated: {
+    since: "5.17.0",
+    removedIn: "7.0.0",
+    use: "data-table",
+    reason: "No catalogue page was built with it. No live repository imports it (read on 2026-12-30).",
+  },
   category: "templates",
   domain: "page-blocks",
   platforms: "web",

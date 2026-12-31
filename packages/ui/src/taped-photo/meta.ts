@@ -18,7 +18,7 @@ export const meta = {
   ],
   whenNotToUse: [
     { when: "A set of pictures to browse.", use: "media-gallery" },
-    { when: "The birds as numbered figures with their promises.", use: "bird-plate" },
+    { when: "The birds as numbered figures with their promises." },
   ],
   bestPractices: [
     "One taped photo per screen: two prints side by side read as a collage, not as the page's picture.",
@@ -34,7 +34,7 @@ export const meta = {
       "The tilt is a transform: nothing moves under `prefers-reduced-motion` because nothing animates.",
     ],
   },
-  related: ["bird-plate", "flock", "media-gallery", "specimen-tag"],
+  related: ["media-gallery", "specimen-tag"],
   web: {
     imports: ["TapedPhoto"],
     examples: [

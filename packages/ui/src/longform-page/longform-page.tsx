@@ -7,6 +7,7 @@ import { PageHero } from "@krizaka/ui/page-hero";
 import type * as React from "react";
 
 import { cn } from "../cn";
+import { warnDeprecated } from "../deprecated";
 
 export interface LongformChapter {
   /** The chapter's anchor. */
@@ -42,8 +43,12 @@ export type LongformPageProps = Omit<React.HTMLAttributes<HTMLElement>, "title">
   linkAs?: LinkComponent;
 };
 
-/** A long read: hero, then numbered chapters with pull quotes in the margin and figures that break out. */
+/**
+ * A long read: hero, then numbered chapters with pull quotes in the margin and figures that break out.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `docs-article-page`.
+ */
 export function LongformPage({ brand, back, eyebrow, title, lead, aside, chapters, linkAs, className, children, ...props }: Readonly<LongformPageProps>) {
+  warnDeprecated("longform-page", "5.17.0");
   return (
     <div className={cn(brand && "brand-" + brand, className)} {...props}>
       <PageHero back={back} linkAs={linkAs} eyebrow={eyebrow} title={title} lead={lead} aside={aside} />

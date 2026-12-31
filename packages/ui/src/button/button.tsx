@@ -54,9 +54,9 @@ export type ButtonProps = React.ComponentProps<"button"> &
      * @default true
      */
     indicator?: boolean;
-    /** @deprecated Since 3.31 (krizaka-ui#393): does nothing — the hover is quiet. Removed in 4.0. */
+    /** @deprecated Since 3.31 (krizaka-ui#393): does nothing — the hover is quiet. Removed in 7.0. */
     shimmer?: boolean;
-    /** @deprecated Since 3.31 (krizaka-ui#393): does nothing — a button never moves under the pointer. Removed in 4.0. */
+    /** @deprecated Since 3.31 (krizaka-ui#393): does nothing — a button never moves under the pointer. Removed in 7.0. */
     magnetic?: boolean;
   };
 

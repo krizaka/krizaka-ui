@@ -15,7 +15,7 @@ export const meta = {
   whenNotToUse: [
     { when: "Plans compared side by side with a feature table.", use: "pricing-page" },
     { when: "A card that only leads somewhere (no price).", use: "link-card" },
-    { when: "An argument with a bird and a long version.", use: "argument-card" },
+    { when: "An argument with a long version.", use: "card" },
     { when: "A menu: every service of a shop, one compact row each, with its price and a button.", use: "shop" },
   ],
   bestPractices: [
@@ -34,7 +34,7 @@ export const meta = {
       "With `onSelect` the button carries `aria-pressed` (the chosen service).",
     ],
   },
-  related: ["card-grid", "slot-picker", "opening-hours", "link-card", "argument-card"],
+  related: ["card-grid", "slot-picker", "opening-hours", "link-card"],
   web: {
     imports: ["ServiceCard"],
     examples: [

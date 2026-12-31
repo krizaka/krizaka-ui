@@ -38,7 +38,7 @@ export const meta = {
       "The evidence is a native `details`: it works without script and keeps the focus on its summary.",
     ],
   },
-  related: ["badge", "decision-list", "mascot-quote", "alert"],
+  related: ["badge", "mascot-quote", "alert"],
   web: {
     imports: ["AnalysisReport", "groupFindings", "countByStatus", "reportToMarkdown", "reportToJson"],
     examples: [

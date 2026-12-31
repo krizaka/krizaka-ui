@@ -4,7 +4,13 @@ export const meta = {
   title: "Margin layout",
   summary:
     "Numbered items with margin notes for product reading pages: the number in the left margin in tabular display figures, the note (the article cited, « See in the document ») in the right margin from 64 rem and under the item below it.",
-  status: "beta",
+  status: "deprecated",
+  deprecated: {
+    since: "5.17.0",
+    removedIn: "7.0.0",
+    use: "page",
+    reason: "Notebook look: the sites have no margin any more. No live repository imports it (read on 2026-12-30).",
+  },
   category: "blocks",
   domain: "cahier",
   platforms: "web",

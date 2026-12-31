@@ -14,7 +14,7 @@ export const meta = {
     "Whenever the app must tell a visitor that what they see is not the real offer, with the stage read once from configuration.",
   ],
   whenNotToUse: [
-    { when: "The announcement of a chapter on a told page (« Step 02 · Payments »).", use: "stage-banner" },
+    { when: "The announcement of a chapter on a told page (« Step 02 · Payments »).", use: "page" },
     { when: "A message about the visitor's own situation (a quota, a failure, a maintenance window).", use: "alert" },
     { when: "A transient confirmation.", use: "toast" },
   ],
@@ -33,7 +33,7 @@ export const meta = {
       "It cannot be dismissed: the line is part of the page for as long as the stage is not production.",
     ],
   },
-  related: ["alert", "stage-banner", "app-header", "nav-bar"],
+  related: ["alert", "app-header", "nav-bar"],
   web: {
     imports: ["EnvironmentNotice", "environmentNotice"],
     examples: [

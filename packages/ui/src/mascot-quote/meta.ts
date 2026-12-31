@@ -29,7 +29,7 @@ export const meta = {
       "The bird is decorative (`aria-hidden`); its idle loop pauses off screen and stops under `prefers-reduced-motion`.",
     ],
   },
-  related: ["mascots", "argument-card", "alert"],
+  related: ["mascots", "alert"],
   web: {
     imports: ["MascotQuote"],
     examples: [

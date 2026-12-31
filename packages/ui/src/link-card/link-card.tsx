@@ -42,7 +42,7 @@ export type LinkCardProps = Omit<React.ComponentProps<"a">, "title" | "href"> & 
   footerAlign?: "bottom" | "top";
   /** The app's link component for internal addresses (Next's `Link`); an `<a>` otherwise. */
   linkAs?: LinkComponent;
-  /** @deprecated Since 3.31 (krizaka-ui#393): does nothing — every card has the one quiet hover. Removed in 4.0. */
+  /** @deprecated Since 3.31 (krizaka-ui#393): does nothing — every card has the one quiet hover. Removed in 7.0. */
   hover?: "light" | "quiet";
 };
 

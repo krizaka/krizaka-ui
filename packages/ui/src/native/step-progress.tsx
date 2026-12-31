@@ -1,6 +1,7 @@
 import { Pressable, type StyleProp, StyleSheet, View, type ViewStyle } from "react-native";
 import Svg, { Path } from "react-native-svg";
 
+import { warnDeprecated } from "../deprecated";
 import { useTheme } from "./theme";
 import { Txt } from "./txt";
 
@@ -21,8 +22,12 @@ export type StepProgressProps = {
   style?: StyleProp<ViewStyle>;
 };
 
-/** The head of a multi-step flow (a sign-up, a profile to fill): back, segments that fill, the position in words. */
+/**
+ * The head of a multi-step flow (a sign-up, a profile to fill): back, segments that fill, the position in words.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `stepper`.
+ */
 export function StepProgress({ step, total, label, backLabel, onBack, trailing, style }: Readonly<StepProgressProps>) {
+  warnDeprecated("native/step-progress", "5.17.0");
   const { theme, insets } = useTheme();
   const words = label(step, total);
   return (

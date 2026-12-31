@@ -3,7 +3,13 @@ import type { ComponentMeta } from "../meta";
 export const meta = {
   title: "Page index",
   summary: "A book's index for a documentation or a catalogue: groups, entries, a dotted leader and the page number at the end of the line; the current entry marked in the margin.",
-  status: "beta",
+  status: "deprecated",
+  deprecated: {
+    since: "5.17.0",
+    removedIn: "7.0.0",
+    use: "toc",
+    reason: "The dotted index of a book left with the notebook look. Only Krizaka Lab (lab.krizaka.com) still imports it: the lab moves off it before 7.0.0.",
+  },
   category: "navigation",
   domain: "page-blocks",
   platforms: "web",

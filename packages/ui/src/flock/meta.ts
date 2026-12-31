@@ -4,7 +4,13 @@ export const meta = {
   title: "Flock",
   summary:
     "The Krizaka birds standing on a stage, alive: each at ease in character, two neighbours glancing at each other, the pigeon carrying its parcel across, a bird looking up when you come near or tap it — and, with `scenes`, a short scene for each bird.",
-  status: "beta",
+  status: "deprecated",
+  deprecated: {
+    since: "5.17.0",
+    removedIn: "7.0.0",
+    use: "media-gallery",
+    reason: "Notebook look: no page draws the flock any more. No live repository imports it (read on 2026-12-30).",
+  },
   category: "blocks",
   domain: "cahier",
   platforms: "web",

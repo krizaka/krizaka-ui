@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Animated, AppState, Easing, StyleSheet, View, type ViewProps } from "react-native";
 
+import { warnDeprecated } from "../deprecated";
 import { resamplePeaks } from "../waveform/bars";
 import { keyed } from "./keyed";
 import { useReducedMotion, useTheme } from "./theme";
@@ -24,8 +25,12 @@ export type WaveformProps = Omit<ViewProps, "children"> & {
 
 const HEIGHT = { sm: 24, md: 40, lg: 64 } as const;
 
-/** A decorative waveform: the bars of a sound, breathing gently while it plays, still otherwise. */
+/**
+ * A decorative waveform: the bars of a sound, breathing gently while it plays, still otherwise.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it.
+ */
 export function Waveform({ peaks, bars = 32, size = "md", tone = "accent", playing = false, label, style, ...props }: Readonly<WaveformProps>) {
+  warnDeprecated("native/waveform", "5.17.0");
   const { theme } = useTheme();
   const reduce = useReducedMotion();
   const [active, setActive] = React.useState(() => AppState.currentState === "active");

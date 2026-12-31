@@ -2,8 +2,8 @@
   "generated": "2026-12-25",
   "package": {
     "name": "@krizaka/ui",
-    "version": "5.15.0",
-    "distMeasured": "packages/ui/dist (@krizaka/ui@5.15.0)"
+    "version": "5.16.0",
+    "distMeasured": "packages/ui/dist (@krizaka/ui@5.16.0)"
   },
   "consumers": [
     {
@@ -92,7 +92,7 @@
       "absent": false,
       "head": null,
       "sha": null,
-      "files": 206
+      "files": 223
     },
     {
       "name": "java-site",
@@ -147,27 +147,27 @@
         "agents-site": 1,
         "krizaka-com": 11,
         "blog": 5,
-        "ui-site": 4,
+        "ui-site": 5,
         "java-site": 1,
         "ts-site": 1,
         "motion-lab": 4,
         "cockpit": 3
       },
       "nativeUse": {},
-      "live": 55,
+      "live": 56,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 7555,
+      "sizeGzip": 7586,
       "budget": 5400,
       "tests": null,
       "stories": null,
       "lastChange": null,
       "created": null,
       "verdict": "keep",
-      "why": "51 live importer file(s)"
+      "why": "52 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -185,13 +185,13 @@
         "agents-site": 1,
         "krizaka-com": 4,
         "blog": 2,
-        "ui-site": 3,
+        "ui-site": 5,
         "java-site": 3,
         "ts-site": 2,
         "cockpit": 2
       },
       "nativeUse": {},
-      "live": 57,
+      "live": 59,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -291,7 +291,7 @@
       "lastChange": "2026-12-25",
       "created": "2026-10-09",
       "verdict": "keep",
-      "why": "57 live importer file(s)"
+      "why": "59 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -299,7 +299,7 @@
       "kind": "entry",
       "title": "Slot",
       "category": "foundations",
-      "status": "stable",
+      "status": "deprecated",
       "domain": "foundations",
       "adoption": null,
       "importers": {},
@@ -314,10 +314,10 @@
       "budget": 2000,
       "tests": 1,
       "stories": 0,
-      "lastChange": "2026-10-29",
+      "lastChange": "2026-12-30",
       "created": "2026-10-09",
       "verdict": "retire",
-      "why": "no live importer, no paused importer, no filed need, no kept entry built on it"
+      "why": "already deprecated (#674), removed in 4.0"
     },
     {
       "pkg": "ui",
@@ -394,11 +394,11 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 3726,
+      "sizeGzip": 3728,
       "budget": 3300,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-16",
+      "lastChange": "2026-12-30",
       "created": "2026-10-09",
       "verdict": "keep",
       "why": "304 live importer file(s)"
@@ -421,7 +421,7 @@
         "agents-console": 8,
         "krizaka-com": 1,
         "blog": 1,
-        "ui-site": 2,
+        "ui-site": 1,
         "motion-lab": 4,
         "cockpit": 10
       },
@@ -430,7 +430,7 @@
         "folioviv": 5,
         "sovkora-mobile": 9
       },
-      "live": 164,
+      "live": 163,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -456,7 +456,7 @@
       "lastChange": "2026-11-15",
       "created": "2026-10-09",
       "verdict": "keep",
-      "why": "160 live importer file(s)"
+      "why": "159 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -473,7 +473,7 @@
         "sovkora-web": 23,
         "sovkora-desktop": 3,
         "blog": 1,
-        "ui-site": 2,
+        "ui-site": 1,
         "cockpit": 1
       },
       "nativeUse": {
@@ -481,7 +481,7 @@
         "folioviv": 2,
         "sovkora-mobile": 7
       },
-      "live": 64,
+      "live": 63,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -506,7 +506,7 @@
       "lastChange": "2026-11-15",
       "created": "2026-10-09",
       "verdict": "keep",
-      "why": "64 live importer file(s)"
+      "why": "63 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -728,7 +728,7 @@
       "budget": null,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-16",
+      "lastChange": "2026-12-30",
       "created": "2026-10-09",
       "verdict": "keep",
       "why": "an approved mockup draws it (ui)"
@@ -884,7 +884,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 5863,
+      "sizeGzip": 5862,
       "budget": 2400,
       "tests": 1,
       "stories": 1,
@@ -912,7 +912,7 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 5874,
+      "sizeGzip": 5872,
       "budget": 5000,
       "tests": 1,
       "stories": 1,
@@ -927,7 +927,7 @@
       "kind": "entry",
       "title": "Countdown",
       "category": "data-display",
-      "status": "stable",
+      "status": "deprecated",
       "domain": "data-display",
       "adoption": null,
       "importers": {},
@@ -938,14 +938,14 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 1234,
+      "sizeGzip": 1750,
       "budget": 2000,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-30",
       "created": "2026-10-09",
       "verdict": "retire",
-      "why": "no live importer, no paused importer, no filed need, no kept entry built on it"
+      "why": "already deprecated (#674), removed in 4.0"
     },
     {
       "pkg": "ui",
@@ -964,7 +964,7 @@
         "agents-console": 1,
         "krizaka-com": 1,
         "blog": 1,
-        "ui-site": 3,
+        "ui-site": 2,
         "motion-lab": 4,
         "cockpit": 2
       },
@@ -973,7 +973,7 @@
         "folioviv": 8,
         "sovkora-mobile": 6
       },
-      "live": 111,
+      "live": 110,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -990,7 +990,7 @@
       "lastChange": "2026-11-15",
       "created": "2026-10-09",
       "verdict": "keep",
-      "why": "107 live importer file(s)"
+      "why": "106 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -1300,7 +1300,7 @@
       "kind": "entry",
       "title": "Notification preferences",
       "category": "forms",
-      "status": "beta",
+      "status": "deprecated",
       "domain": "identity",
       "adoption": null,
       "importers": {},
@@ -1310,15 +1310,15 @@
       "pausedBy": [],
       "builtOnBy": [],
       "issue": null,
-      "mergeInto": null,
-      "sizeGzip": 4438,
+      "mergeInto": "settings-layout",
+      "sizeGzip": 4940,
       "budget": 3250,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-16",
+      "lastChange": "2026-12-30",
       "created": "2026-10-25",
       "verdict": "retire",
-      "why": "no live importer, no paused importer, no filed need, no kept entry built on it"
+      "why": "no live importer left to move: `settings-layout` replaces it"
     },
     {
       "pkg": "ui",
@@ -1408,7 +1408,7 @@
       "kind": "entry",
       "title": "Quota meter",
       "category": "data-display",
-      "status": "beta",
+      "status": "deprecated",
       "domain": "commerce",
       "adoption": null,
       "importers": {},
@@ -1419,11 +1419,11 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": "meter",
-      "sizeGzip": 3311,
+      "sizeGzip": 3887,
       "budget": 2250,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-30",
       "created": "2026-10-25",
       "verdict": "retire",
       "why": "no live importer left to move: `meter` replaces it"
@@ -1456,7 +1456,7 @@
       "budget": 740,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-19",
+      "lastChange": "2026-12-30",
       "created": "2026-10-26",
       "verdict": "keep",
       "why": "7 live importer file(s)"
@@ -1493,7 +1493,7 @@
       "kind": "entry",
       "title": "Margin layout",
       "category": "blocks",
-      "status": "beta",
+      "status": "deprecated",
       "domain": "cahier",
       "adoption": null,
       "importers": {},
@@ -1503,15 +1503,15 @@
       "pausedBy": [],
       "builtOnBy": [],
       "issue": null,
-      "mergeInto": null,
-      "sizeGzip": 621,
+      "mergeInto": "page",
+      "sizeGzip": 1214,
       "budget": 600,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-30",
       "created": "2026-10-26",
-      "verdict": "keep",
-      "why": "the notebook look, sorted as one batch by krizaka-internal#8032"
+      "verdict": "retire",
+      "why": "no live importer left to move: `page` replaces it"
     },
     {
       "pkg": "ui",
@@ -1534,7 +1534,7 @@
       "budget": 4649,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-30",
       "created": "2026-10-26",
       "verdict": "keep",
       "why": "filed need krizaka-internal#853"
@@ -1558,11 +1558,11 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 7522,
+      "sizeGzip": 7525,
       "budget": 4500,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-19",
+      "lastChange": "2026-12-30",
       "created": "2026-10-26",
       "verdict": "keep",
       "why": "2 live importer file(s)"
@@ -1647,12 +1647,12 @@
         "folioviv": 2,
         "agents-site": 1,
         "blog": 1,
-        "ui-site": 2,
+        "ui-site": 5,
         "java-site": 1,
         "ts-site": 1
       },
       "nativeUse": {},
-      "live": 8,
+      "live": 11,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -1665,10 +1665,10 @@
       "budget": 600,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-30",
       "created": "2026-10-13",
       "verdict": "keep",
-      "why": "8 live importer file(s)"
+      "why": "11 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -1681,12 +1681,12 @@
       "adoption": null,
       "importers": {
         "krizaka-com": 2,
-        "ui-site": 4,
+        "ui-site": 2,
         "java-site": 1,
         "ts-site": 1
       },
       "nativeUse": {},
-      "live": 8,
+      "live": 6,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -1704,7 +1704,7 @@
       "lastChange": "2026-11-15",
       "created": "2026-10-09",
       "verdict": "keep",
-      "why": "8 live importer file(s)"
+      "why": "6 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -1721,12 +1721,12 @@
         "sovkora-web": 8,
         "sovkora-desktop": 1,
         "blog": 1,
-        "ui-site": 3,
+        "ui-site": 4,
         "motion-lab": 2,
         "cockpit": 3
       },
       "nativeUse": {},
-      "live": 26,
+      "live": 27,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -1741,7 +1741,7 @@
       "lastChange": "2026-12-25",
       "created": "2026-10-09",
       "verdict": "keep",
-      "why": "24 live importer file(s)"
+      "why": "25 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -1846,7 +1846,7 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 17057,
+      "sizeGzip": 17056,
       "budget": 21119,
       "tests": 2,
       "stories": 2,
@@ -2138,10 +2138,11 @@
       "importers": {
         "verikora": 1,
         "folioviv": 1,
-        "krizaka-com": 1
+        "krizaka-com": 1,
+        "ui-site": 1
       },
       "nativeUse": {},
-      "live": 3,
+      "live": 4,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -2156,7 +2157,7 @@
       "lastChange": "2026-11-15",
       "created": "2026-10-09",
       "verdict": "keep",
-      "why": "3 live importer file(s)"
+      "why": "4 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -2183,7 +2184,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 4615,
+      "sizeGzip": 4613,
       "budget": 4000,
       "tests": 1,
       "stories": 1,
@@ -2223,7 +2224,7 @@
       "budget": 1800,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-16",
+      "lastChange": "2026-12-30",
       "created": "2026-10-09",
       "verdict": "keep",
       "why": "10 live importer file(s)"
@@ -2234,7 +2235,7 @@
       "kind": "entry",
       "title": "Waveform",
       "category": "data-display",
-      "status": "beta",
+      "status": "deprecated",
       "domain": "media",
       "adoption": null,
       "importers": {
@@ -2247,14 +2248,14 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 1458,
+      "sizeGzip": 2044,
       "budget": 1100,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-30",
       "created": "2026-10-17",
       "verdict": "retire",
-      "why": "used only by Krizaka Lab, which keeps nothing"
+      "why": "already deprecated (#674), removed in 4.0"
     },
     {
       "pkg": "ui",
@@ -2273,11 +2274,11 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 6715,
+      "sizeGzip": 6714,
       "budget": 5020,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-06",
+      "lastChange": "2026-12-30",
       "created": "2026-10-28",
       "verdict": "keep",
       "why": "filed need krizaka-internal#853"
@@ -2304,7 +2305,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 9175,
+      "sizeGzip": 9177,
       "budget": 9000,
       "tests": 3,
       "stories": 2,
@@ -2330,7 +2331,7 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 9282,
+      "sizeGzip": 9283,
       "budget": 6500,
       "tests": 1,
       "stories": 1,
@@ -2530,11 +2531,11 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 2197,
+      "sizeGzip": 2227,
       "budget": 1500,
       "tests": 4,
       "stories": 2,
-      "lastChange": "2026-12-27",
+      "lastChange": "2026-12-30",
       "created": "2026-10-09",
       "verdict": "keep",
       "why": "13 live importer file(s)"
@@ -2600,7 +2601,7 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 20341,
+      "sizeGzip": 20296,
       "budget": 27500,
       "tests": 3,
       "stories": 1,
@@ -2826,11 +2827,11 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 12507,
+      "sizeGzip": 12463,
       "budget": 11700,
       "tests": 4,
       "stories": 1,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-30",
       "created": "2026-10-14",
       "verdict": "keep",
       "why": "21 live importer file(s)"
@@ -2852,13 +2853,12 @@
         "agents-site": 1,
         "krizaka-com": 2,
         "blog": 1,
-        "ui-site": 4,
         "java-site": 2,
         "ts-site": 2,
         "motion-lab": 1
       },
       "nativeUse": {},
-      "live": 18,
+      "live": 14,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -2868,14 +2868,14 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 2418,
+      "sizeGzip": 2372,
       "budget": 2300,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-22",
+      "lastChange": "2026-12-30",
       "created": "2026-10-14",
       "verdict": "keep",
-      "why": "17 live importer file(s)"
+      "why": "13 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -2906,7 +2906,7 @@
       "budget": 1150,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-12-29",
+      "lastChange": "2026-12-30",
       "created": "2026-10-11",
       "verdict": "keep",
       "why": "7 live importer file(s)"
@@ -2917,7 +2917,7 @@
       "kind": "entry",
       "title": "Terminal replay",
       "category": "media",
-      "status": "stable",
+      "status": "deprecated",
       "domain": "media",
       "adoption": null,
       "importers": {
@@ -2929,15 +2929,16 @@
       "pausedBy": [],
       "builtOnBy": [],
       "issue": null,
-      "mergeInto": null,
-      "sizeGzip": 4541,
+      "mergeInto": "code-block",
+      "sizeGzip": 5044,
       "budget": 2600,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-12-27",
+      "lastChange": "2026-12-30",
       "created": "2026-10-11",
-      "verdict": "keep",
-      "why": "1 live importer file(s)"
+      "verdict": "merge",
+      "into": "code-block",
+      "why": "ADR-006 merge (#675), or deprecated in favour of another entry"
     },
     {
       "pkg": "ui",
@@ -3005,7 +3006,7 @@
       "kind": "entry",
       "title": "Comparison table",
       "category": "blocks",
-      "status": "beta",
+      "status": "deprecated",
       "domain": "page-blocks",
       "adoption": null,
       "importers": {
@@ -3018,15 +3019,16 @@
       "pausedBy": [],
       "builtOnBy": [],
       "issue": null,
-      "mergeInto": null,
-      "sizeGzip": 1869,
+      "mergeInto": "data-table",
+      "sizeGzip": 2368,
       "budget": 1390,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-30",
       "created": "2026-10-17",
-      "verdict": "keep",
-      "why": "2 live importer file(s)"
+      "verdict": "merge",
+      "into": "data-table",
+      "why": "ADR-006 merge (#675), or deprecated in favour of another entry"
     },
     {
       "pkg": "ui",
@@ -3055,7 +3057,7 @@
       "budget": 3350,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-12-27",
+      "lastChange": "2026-12-30",
       "created": "2026-10-17",
       "verdict": "keep",
       "why": "3 live importer file(s)"
@@ -3190,7 +3192,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 39225,
+      "sizeGzip": 39228,
       "budget": null,
       "tests": 3,
       "stories": 1,
@@ -3220,7 +3222,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 47020,
+      "sizeGzip": 47024,
       "budget": null,
       "tests": 1,
       "stories": 1,
@@ -3315,7 +3317,7 @@
       "budget": 16450,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-12-26",
+      "lastChange": "2026-12-30",
       "created": "2026-10-14",
       "verdict": "keep",
       "why": "6 live importer file(s)"
@@ -3742,7 +3744,7 @@
       "kind": "entry",
       "title": "Vertical video",
       "category": "media",
-      "status": "beta",
+      "status": "deprecated",
       "domain": "media",
       "adoption": null,
       "importers": {},
@@ -3754,15 +3756,15 @@
         "native/vertical-video"
       ],
       "issue": null,
-      "mergeInto": null,
-      "sizeGzip": 10760,
+      "mergeInto": "video-player",
+      "sizeGzip": 11261,
       "budget": 7100,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-27",
+      "lastChange": "2026-12-30",
       "created": "2026-10-14",
       "verdict": "retire",
-      "why": "no live importer, no paused importer, no filed need, no kept entry built on it"
+      "why": "no live importer left to move: `video-player` replaces it"
     },
     {
       "pkg": "ui",
@@ -3849,7 +3851,7 @@
       "budget": 22000,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-12-26",
+      "lastChange": "2026-12-30",
       "created": "2026-10-25",
       "verdict": "keep",
       "why": "3 live importer file(s)"
@@ -3879,7 +3881,7 @@
       "budget": 2634,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-12-26",
+      "lastChange": "2026-12-30",
       "created": "2026-10-26",
       "verdict": "keep",
       "why": "1 live importer file(s)"
@@ -3909,7 +3911,7 @@
       "budget": 2000,
       "tests": 2,
       "stories": 1,
-      "lastChange": "2026-11-14",
+      "lastChange": "2026-12-30",
       "created": "2026-10-26",
       "verdict": "keep",
       "why": "2 live importer file(s)"
@@ -3988,10 +3990,11 @@
         "verikora": 10,
         "folioviv": 1,
         "sovkora-web": 3,
-        "agents-console": 7
+        "agents-console": 7,
+        "ui-site": 1
       },
       "nativeUse": {},
-      "live": 21,
+      "live": 22,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
@@ -4004,7 +4007,7 @@
       "lastChange": "2026-12-25",
       "created": "2026-10-13",
       "verdict": "keep",
-      "why": "21 live importer file(s)"
+      "why": "22 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -4020,6 +4023,7 @@
         "folioviv": 6,
         "sovkora-web": 3,
         "agents-console": 4,
+        "ui-site": 1,
         "cockpit": 2
       },
       "nativeUse": {
@@ -4027,7 +4031,7 @@
         "folioviv": 1,
         "sovkora-mobile": 1
       },
-      "live": 25,
+      "live": 26,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -4042,7 +4046,7 @@
       "lastChange": "2026-12-25",
       "created": "2026-10-13",
       "verdict": "keep",
-      "why": "25 live importer file(s)"
+      "why": "26 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -4079,9 +4083,9 @@
       "kind": "entry",
       "title": "Sketch",
       "category": "blocks",
-      "status": "experimental",
+      "status": "deprecated",
       "domain": "cahier",
-      "adoption": "krizaka-internal#4006",
+      "adoption": null,
       "importers": {
         "blog": 15
       },
@@ -4091,15 +4095,16 @@
       "pausedBy": [],
       "builtOnBy": [],
       "issue": null,
-      "mergeInto": null,
-      "sizeGzip": 3958,
+      "mergeInto": "architecture-diagram",
+      "sizeGzip": 4262,
       "budget": 3000,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-16",
+      "lastChange": "2026-12-30",
       "created": "2026-11-16",
-      "verdict": "keep",
-      "why": "15 live importer file(s)"
+      "verdict": "merge",
+      "into": "architecture-diagram",
+      "why": "ADR-006 merge (#675), or deprecated in favour of another entry"
     },
     {
       "pkg": "ui",
@@ -4208,11 +4213,11 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 8106,
+      "sizeGzip": 8108,
       "budget": 2951,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-30",
       "created": "2026-10-17",
       "verdict": "keep",
       "why": "built on by shop"
@@ -4294,7 +4299,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 4056,
+      "sizeGzip": 4055,
       "budget": 1900,
       "tests": 1,
       "stories": 1,
@@ -4326,7 +4331,7 @@
       "budget": 1100,
       "tests": 7,
       "stories": 1,
-      "lastChange": "2026-12-27",
+      "lastChange": "2026-12-30",
       "created": "2026-10-17",
       "verdict": "keep",
       "why": "built on by shop"
@@ -4350,7 +4355,7 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 11354,
+      "sizeGzip": 11351,
       "budget": 29900,
       "tests": null,
       "stories": null,
@@ -4376,7 +4381,7 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 19486,
+      "sizeGzip": 19600,
       "budget": 34000,
       "tests": null,
       "stories": null,
@@ -4666,11 +4671,11 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": "list",
-      "sizeGzip": 4884,
+      "sizeGzip": 4896,
       "budget": 2500,
       "tests": 0,
       "stories": 1,
-      "lastChange": "2026-11-16",
+      "lastChange": "2026-12-30",
       "created": "2026-10-13",
       "verdict": "merge",
       "into": "list",
@@ -4691,13 +4696,14 @@
         "sovkora-web": 4,
         "krizaka-com": 14,
         "blog": 9,
+        "ui-site": 3,
         "java-site": 1,
         "ts-site": 1,
         "motion-lab": 5,
         "cockpit": 10
       },
       "nativeUse": {},
-      "live": 63,
+      "live": 66,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -4718,14 +4724,14 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 3107,
+      "sizeGzip": 3110,
       "budget": 1930,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-12-25",
+      "lastChange": "2026-12-30",
       "created": "2026-10-11",
       "verdict": "keep",
-      "why": "58 live importer file(s)"
+      "why": "61 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -4743,12 +4749,13 @@
         "sovkora-web": 1,
         "krizaka-com": 6,
         "blog": 5,
+        "ui-site": 1,
         "ts-site": 1,
         "motion-lab": 3,
         "cockpit": 6
       },
       "nativeUse": {},
-      "live": 36,
+      "live": 37,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -4765,14 +4772,14 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 4383,
+      "sizeGzip": 4385,
       "budget": 1280,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-12-25",
+      "lastChange": "2026-12-30",
       "created": "2026-10-11",
       "verdict": "keep",
-      "why": "33 live importer file(s)"
+      "why": "34 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -4788,27 +4795,26 @@
         "agents-console": 1,
         "krizaka-com": 2,
         "blog": 2,
-        "ui-site": 1,
         "java-site": 1,
         "ts-site": 1,
         "motion-lab": 1,
         "cockpit": 2
       },
       "nativeUse": {},
-      "live": 12,
+      "live": 11,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 1314,
+      "sizeGzip": 1796,
       "budget": 820,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-30",
       "created": "2026-10-11",
       "verdict": "keep",
-      "why": "11 live importer file(s)"
+      "why": "10 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -4823,26 +4829,25 @@
         "sovkora-web": 2,
         "krizaka-com": 1,
         "blog": 1,
-        "ui-site": 1,
         "java-site": 1,
         "ts-site": 1,
         "motion-lab": 1
       },
       "nativeUse": {},
-      "live": 8,
+      "live": 7,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 2778,
+      "sizeGzip": 2787,
       "budget": 1100,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-30",
       "created": "2026-10-11",
       "verdict": "keep",
-      "why": "7 live importer file(s)"
+      "why": "6 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -4850,7 +4855,7 @@
       "kind": "entry",
       "title": "Argument card",
       "category": "blocks",
-      "status": "beta",
+      "status": "deprecated",
       "domain": "page-blocks",
       "adoption": null,
       "importers": {
@@ -4864,15 +4869,16 @@
       "pausedBy": [],
       "builtOnBy": [],
       "issue": null,
-      "mergeInto": null,
-      "sizeGzip": 5176,
+      "mergeInto": "link-card",
+      "sizeGzip": 5215,
       "budget": 1730,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-30",
       "created": "2026-10-11",
-      "verdict": "keep",
-      "why": "3 live importer file(s)"
+      "verdict": "merge",
+      "into": "link-card",
+      "why": "ADR-006 merge (#675), or deprecated in favour of another entry"
     },
     {
       "pkg": "ui",
@@ -4899,7 +4905,7 @@
       "budget": 6100,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-30",
       "created": "2026-10-11",
       "verdict": "keep",
       "why": "1 live importer file(s)"
@@ -4910,7 +4916,7 @@
       "kind": "entry",
       "title": "Decision list",
       "category": "blocks",
-      "status": "beta",
+      "status": "deprecated",
       "domain": "page-blocks",
       "adoption": null,
       "importers": {
@@ -4922,15 +4928,16 @@
       "pausedBy": [],
       "builtOnBy": [],
       "issue": null,
-      "mergeInto": null,
-      "sizeGzip": 1891,
+      "mergeInto": "list",
+      "sizeGzip": 2468,
       "budget": 1000,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-30",
       "created": "2026-10-11",
-      "verdict": "keep",
-      "why": "1 live importer file(s)"
+      "verdict": "merge",
+      "into": "list",
+      "why": "ADR-006 merge (#675), or deprecated in favour of another entry"
     },
     {
       "pkg": "ui",
@@ -4964,7 +4971,7 @@
       "budget": 800,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-30",
       "created": "2026-10-20",
       "verdict": "keep",
       "why": "9 live importer file(s)"
@@ -4975,7 +4982,7 @@
       "kind": "entry",
       "title": "Bird plate",
       "category": "blocks",
-      "status": "beta",
+      "status": "deprecated",
       "domain": "cahier",
       "adoption": null,
       "importers": {},
@@ -4985,15 +4992,15 @@
       "pausedBy": [],
       "builtOnBy": [],
       "issue": null,
-      "mergeInto": null,
-      "sizeGzip": 9030,
+      "mergeInto": "card-grid",
+      "sizeGzip": 9613,
       "budget": 6300,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-30",
       "created": "2026-10-20",
       "verdict": "retire",
-      "why": "nothing stands on it"
+      "why": "no live importer left to move: `card-grid` replaces it"
     },
     {
       "pkg": "ui",
@@ -5020,10 +5027,10 @@
       "budget": 600,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-30",
       "created": "2026-10-23",
       "verdict": "keep",
-      "why": "built on by chapter, site-cahier, wall"
+      "why": "built on by site-cahier, wall"
     },
     {
       "pkg": "ui",
@@ -5046,7 +5053,7 @@
       "budget": 1020,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-30",
       "created": "2026-10-25",
       "verdict": "keep",
       "why": "the notebook look, sorted as one batch by krizaka-internal#8032"
@@ -5057,7 +5064,7 @@
       "kind": "entry",
       "title": "Grade stamp",
       "category": "blocks",
-      "status": "beta",
+      "status": "deprecated",
       "domain": "cahier",
       "adoption": null,
       "importers": {},
@@ -5067,15 +5074,15 @@
       "pausedBy": [],
       "builtOnBy": [],
       "issue": null,
-      "mergeInto": null,
-      "sizeGzip": 1642,
+      "mergeInto": "stat",
+      "sizeGzip": 2228,
       "budget": 19400,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-30",
       "created": "2026-10-25",
-      "verdict": "keep",
-      "why": "the notebook look, sorted as one batch by krizaka-internal#8032"
+      "verdict": "retire",
+      "why": "no live importer left to move: `stat` replaces it"
     },
     {
       "pkg": "ui",
@@ -5100,7 +5107,7 @@
       "budget": 6500,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-30",
       "created": "2026-10-25",
       "verdict": "keep",
       "why": "1 live importer file(s)"
@@ -5115,23 +5122,23 @@
       "domain": "cahier",
       "adoption": null,
       "importers": {
-        "ui-site": 2
+        "ui-site": 1
       },
       "nativeUse": {},
-      "live": 2,
+      "live": 1,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 22282,
+      "sizeGzip": 22240,
       "budget": 17330,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-12-22",
+      "lastChange": "2026-12-30",
       "created": "2026-10-25",
       "verdict": "keep",
-      "why": "2 live importer file(s)"
+      "why": "1 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -5139,7 +5146,7 @@
       "kind": "entry",
       "title": "Flock",
       "category": "blocks",
-      "status": "beta",
+      "status": "deprecated",
       "domain": "cahier",
       "adoption": null,
       "importers": {},
@@ -5149,15 +5156,15 @@
       "pausedBy": [],
       "builtOnBy": [],
       "issue": null,
-      "mergeInto": null,
-      "sizeGzip": 15779,
+      "mergeInto": "media-gallery",
+      "sizeGzip": 16364,
       "budget": 10500,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-12-27",
+      "lastChange": "2026-12-30",
       "created": "2026-10-21",
-      "verdict": "keep",
-      "why": "the notebook look, sorted as one batch by krizaka-internal#8032"
+      "verdict": "retire",
+      "why": "no live importer left to move: `media-gallery` replaces it"
     },
     {
       "pkg": "ui",
@@ -5165,7 +5172,7 @@
       "kind": "entry",
       "title": "Page index",
       "category": "navigation",
-      "status": "beta",
+      "status": "deprecated",
       "domain": "page-blocks",
       "adoption": null,
       "importers": {
@@ -5177,15 +5184,15 @@
       "pausedBy": [],
       "builtOnBy": [],
       "issue": null,
-      "mergeInto": null,
-      "sizeGzip": 1253,
+      "mergeInto": "toc",
+      "sizeGzip": 1830,
       "budget": 700,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-30",
       "created": "2026-10-20",
       "verdict": "retire",
-      "why": "used only by Krizaka Lab, which keeps nothing"
+      "why": "no live importer left to move: `toc` replaces it"
     },
     {
       "pkg": "ui",
@@ -5193,7 +5200,7 @@
       "kind": "entry",
       "title": "Chapter",
       "category": "blocks",
-      "status": "beta",
+      "status": "deprecated",
       "domain": "cahier",
       "adoption": null,
       "importers": {
@@ -5206,15 +5213,16 @@
       "pausedBy": [],
       "builtOnBy": [],
       "issue": null,
-      "mergeInto": null,
-      "sizeGzip": 2620,
+      "mergeInto": "list",
+      "sizeGzip": 3202,
       "budget": 1800,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-30",
       "created": "2026-10-24",
-      "verdict": "keep",
-      "why": "4 live importer file(s)"
+      "verdict": "merge",
+      "into": "list",
+      "why": "ADR-006 merge (#675), or deprecated in favour of another entry"
     },
     {
       "pkg": "ui",
@@ -5241,7 +5249,7 @@
       "budget": 700,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-30",
       "created": "2026-10-20",
       "verdict": "keep",
       "why": "4 live importer file(s)"
@@ -5271,7 +5279,7 @@
       "budget": 700,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-30",
       "created": "2026-10-25",
       "verdict": "keep",
       "why": "1 live importer file(s)"
@@ -5282,7 +5290,7 @@
       "kind": "entry",
       "title": "Doodle",
       "category": "blocks",
-      "status": "beta",
+      "status": "deprecated",
       "domain": "cahier",
       "adoption": null,
       "importers": {},
@@ -5293,14 +5301,14 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 2198,
+      "sizeGzip": 2772,
       "budget": 1550,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-27",
+      "lastChange": "2026-12-30",
       "created": "2026-10-25",
-      "verdict": "keep",
-      "why": "the notebook look, sorted as one batch by krizaka-internal#8032"
+      "verdict": "retire",
+      "why": "already deprecated (#674), removed in 4.0"
     },
     {
       "pkg": "ui",
@@ -5316,14 +5324,14 @@
         "sovkora-web": 3,
         "krizaka-com": 4,
         "blog": 1,
-        "ui-site": 3,
+        "ui-site": 4,
         "java-site": 1,
         "ts-site": 1,
         "motion-lab": 6,
         "cockpit": 2
       },
       "nativeUse": {},
-      "live": 22,
+      "live": 23,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -5340,7 +5348,7 @@
       "lastChange": "2026-12-27",
       "created": "2026-10-11",
       "verdict": "keep",
-      "why": "16 live importer file(s)"
+      "why": "17 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -5362,11 +5370,11 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 5283,
+      "sizeGzip": 5285,
       "budget": 1400,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-12-25",
+      "lastChange": "2026-12-30",
       "created": "2026-10-11",
       "verdict": "keep",
       "why": "3 live importer file(s)"
@@ -5520,7 +5528,7 @@
       "budget": 18000,
       "tests": 3,
       "stories": 1,
-      "lastChange": "2026-12-11",
+      "lastChange": "2026-12-30",
       "created": "2026-10-11",
       "verdict": "keep",
       "why": "5 live importer file(s)"
@@ -5603,7 +5611,7 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 10771,
+      "sizeGzip": 10770,
       "budget": 10500,
       "tests": 1,
       "stories": 1,
@@ -5637,7 +5645,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 6240,
+      "sizeGzip": 6239,
       "budget": 5800,
       "tests": 1,
       "stories": 2,
@@ -5740,7 +5748,7 @@
       "kind": "entry",
       "title": "Marketing layout",
       "category": "layouts",
-      "status": "beta",
+      "status": "deprecated",
       "domain": "page-blocks",
       "adoption": null,
       "importers": {},
@@ -5751,11 +5759,11 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": "landing-page",
-      "sizeGzip": 889,
+      "sizeGzip": 1227,
       "budget": 800,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-23",
+      "lastChange": "2026-12-30",
       "created": "2026-10-11",
       "verdict": "retire",
       "why": "no live importer left to move: `landing-page` replaces it"
@@ -5783,7 +5791,7 @@
       "budget": 980,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-30",
       "created": "2026-10-11",
       "verdict": "keep",
       "why": "built on by docs-article-page"
@@ -5823,7 +5831,7 @@
       "kind": "entry",
       "title": "Docs source",
       "category": "templates",
-      "status": "beta",
+      "status": "deprecated",
       "domain": "page-blocks",
       "adoption": null,
       "importers": {},
@@ -5833,15 +5841,15 @@
       "pausedBy": [],
       "builtOnBy": [],
       "issue": null,
-      "mergeInto": null,
-      "sizeGzip": 2770,
+      "mergeInto": "docs-nav",
+      "sizeGzip": 3104,
       "budget": 6950,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-18",
+      "lastChange": "2026-12-30",
       "created": "2026-11-18",
       "verdict": "retire",
-      "why": "no live importer, no paused importer, no filed need, no kept entry built on it"
+      "why": "no live importer left to move: `docs-nav` replaces it"
     },
     {
       "pkg": "ui",
@@ -5864,7 +5872,7 @@
       "budget": 500,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-18",
+      "lastChange": "2026-12-30",
       "created": "2026-11-18",
       "verdict": "retire",
       "why": "no live importer, no paused importer, no filed need, no kept entry built on it"
@@ -5921,7 +5929,7 @@
       "budget": 1700,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-30",
       "created": "2026-10-11",
       "verdict": "keep",
       "why": "built on by detail-layout"
@@ -5932,7 +5940,7 @@
       "kind": "entry",
       "title": "Stage banner",
       "category": "blocks",
-      "status": "beta",
+      "status": "deprecated",
       "domain": "page-blocks",
       "adoption": null,
       "importers": {
@@ -5944,15 +5952,16 @@
       "pausedBy": [],
       "builtOnBy": [],
       "issue": null,
-      "mergeInto": null,
-      "sizeGzip": 967,
+      "mergeInto": "page",
+      "sizeGzip": 1460,
       "budget": 580,
       "tests": 0,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-30",
       "created": "2026-10-11",
-      "verdict": "keep",
-      "why": "1 live importer file(s)"
+      "verdict": "merge",
+      "into": "page",
+      "why": "ADR-006 merge (#675), or deprecated in favour of another entry"
     },
     {
       "pkg": "ui",
@@ -5960,7 +5969,7 @@
       "kind": "entry",
       "title": "Goal gauge",
       "category": "data-display",
-      "status": "beta",
+      "status": "deprecated",
       "domain": "data-display",
       "adoption": null,
       "importers": {},
@@ -5971,11 +5980,11 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": "meter",
-      "sizeGzip": 1232,
+      "sizeGzip": 1726,
       "budget": 1000,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-19",
+      "lastChange": "2026-12-30",
       "created": "2026-10-11",
       "verdict": "retire",
       "why": "no live importer left to move: `meter` replaces it"
@@ -5986,7 +5995,7 @@
       "kind": "entry",
       "title": "Achievement",
       "category": "data-display",
-      "status": "beta",
+      "status": "deprecated",
       "domain": "identity",
       "adoption": null,
       "importers": {
@@ -5999,14 +6008,14 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 1547,
+      "sizeGzip": 2038,
       "budget": 1200,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-19",
+      "lastChange": "2026-12-30",
       "created": "2026-10-11",
       "verdict": "retire",
-      "why": "used only by Krizaka Lab, which keeps nothing"
+      "why": "already deprecated (#674), removed in 4.0"
     },
     {
       "pkg": "ui",
@@ -6102,7 +6111,7 @@
       "kind": "entry",
       "title": "Catalogue page",
       "category": "templates",
-      "status": "beta",
+      "status": "deprecated",
       "domain": "page-blocks",
       "adoption": null,
       "importers": {},
@@ -6112,15 +6121,15 @@
       "pausedBy": [],
       "builtOnBy": [],
       "issue": null,
-      "mergeInto": null,
-      "sizeGzip": 2743,
+      "mergeInto": "data-table",
+      "sizeGzip": 3245,
       "budget": 2250,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-30",
       "created": "2026-10-12",
       "verdict": "retire",
-      "why": "no live importer, no paused importer, no filed need, no kept entry built on it"
+      "why": "no live importer left to move: `data-table` replaces it"
     },
     {
       "pkg": "ui",
@@ -6128,7 +6137,7 @@
       "kind": "entry",
       "title": "Longform page",
       "category": "templates",
-      "status": "beta",
+      "status": "deprecated",
       "domain": "page-blocks",
       "adoption": null,
       "importers": {},
@@ -6139,11 +6148,11 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": "docs-article-page",
-      "sizeGzip": 986,
+      "sizeGzip": 1480,
       "budget": 700,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-30",
       "created": "2026-10-12",
       "verdict": "retire",
       "why": "no live importer left to move: `docs-article-page` replaces it"
@@ -6173,7 +6182,7 @@
       "budget": 2700,
       "tests": 2,
       "stories": 1,
-      "lastChange": "2026-12-26",
+      "lastChange": "2026-12-30",
       "created": "2026-10-12",
       "verdict": "keep",
       "why": "8 live importer file(s)"
@@ -6184,7 +6193,7 @@
       "kind": "entry",
       "title": "Contact page",
       "category": "templates",
-      "status": "beta",
+      "status": "deprecated",
       "domain": "page-blocks",
       "adoption": null,
       "importers": {},
@@ -6194,15 +6203,15 @@
       "pausedBy": [],
       "builtOnBy": [],
       "issue": null,
-      "mergeInto": null,
-      "sizeGzip": 465,
+      "mergeInto": "field",
+      "sizeGzip": 972,
       "budget": 400,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-30",
       "created": "2026-10-12",
       "verdict": "retire",
-      "why": "no live importer, no paused importer, no filed need, no kept entry built on it"
+      "why": "no live importer left to move: `field` replaces it"
     },
     {
       "pkg": "ui",
@@ -6210,7 +6219,7 @@
       "kind": "entry",
       "title": "Legal page",
       "category": "templates",
-      "status": "beta",
+      "status": "deprecated",
       "domain": "page-blocks",
       "adoption": null,
       "importers": {
@@ -6222,15 +6231,16 @@
       "pausedBy": [],
       "builtOnBy": [],
       "issue": null,
-      "mergeInto": null,
-      "sizeGzip": 529,
+      "mergeInto": "docs-article-page",
+      "sizeGzip": 1035,
       "budget": 440,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-12-22",
+      "lastChange": "2026-12-30",
       "created": "2026-10-12",
-      "verdict": "keep",
-      "why": "1 live importer file(s)"
+      "verdict": "merge",
+      "into": "docs-article-page",
+      "why": "ADR-006 merge (#675), or deprecated in favour of another entry"
     },
     {
       "pkg": "ui",
@@ -6246,10 +6256,11 @@
         "folioviv": 1,
         "sovkora-web": 2,
         "krizaka-com": 1,
-        "blog": 1
+        "blog": 1,
+        "ui-site": 1
       },
       "nativeUse": {},
-      "live": 6,
+      "live": 7,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
@@ -6262,7 +6273,7 @@
       "lastChange": "2026-12-24",
       "created": "2026-10-12",
       "verdict": "keep",
-      "why": "6 live importer file(s)"
+      "why": "7 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -6343,11 +6354,11 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 4176,
+      "sizeGzip": 4183,
       "budget": 3000,
       "tests": 0,
       "stories": 2,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-30",
       "created": "2026-10-13",
       "verdict": "retire",
       "why": "already deprecated (#674), removed in 4.0"
@@ -6369,11 +6380,11 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 10087,
+      "sizeGzip": 10095,
       "budget": 20000,
       "tests": 0,
       "stories": 2,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-30",
       "created": "2026-10-13",
       "verdict": "retire",
       "why": "already deprecated (#674), removed in 4.0"
@@ -6413,7 +6424,7 @@
       "kind": "entry",
       "title": "Step progress",
       "category": "navigation",
-      "status": "beta",
+      "status": "deprecated",
       "domain": "navigation-shell",
       "adoption": null,
       "importers": {
@@ -6428,11 +6439,11 @@
       ],
       "issue": null,
       "mergeInto": "stepper",
-      "sizeGzip": 562,
+      "sizeGzip": 1150,
       "budget": 1000,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-30",
       "created": "2026-10-13",
       "verdict": "retire",
       "why": "no live importer left to move: `stepper` replaces it"
@@ -6494,7 +6505,7 @@
       "budget": null,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-12-27",
+      "lastChange": "2026-12-30",
       "created": "2026-10-09",
       "verdict": "keep",
       "why": "built on by @krizaka/tailwind"
@@ -6623,14 +6634,14 @@
         "agents-site": 1,
         "krizaka-com": 4,
         "blog": 3,
-        "ui-site": 4,
+        "ui-site": 5,
         "java-site": 1,
         "ts-site": 1,
         "motion-lab": 1,
         "cockpit": 1
       },
       "nativeUse": {},
-      "live": 22,
+      "live": 23,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -6645,7 +6656,7 @@
       "lastChange": null,
       "created": null,
       "verdict": "keep",
-      "why": "21 live importer file(s)"
+      "why": "22 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -6674,7 +6685,7 @@
       "budget": 74410,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-12-24",
+      "lastChange": "2026-12-30",
       "created": "2026-10-09",
       "verdict": "keep",
       "why": "92 live importer file(s)"
@@ -6696,11 +6707,11 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 2999,
+      "sizeGzip": 3000,
       "budget": 6000,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-12-24",
+      "lastChange": "2026-12-30",
       "created": "2026-10-09",
       "verdict": "retire",
       "why": "no live importer, no paused importer, no filed need, no kept entry built on it"
@@ -6728,7 +6739,7 @@
       "budget": 900,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-12-24",
+      "lastChange": "2026-12-30",
       "created": "2026-10-09",
       "verdict": "keep",
       "why": "the native twin of `video-player`, which is kept (parity)"
@@ -6756,7 +6767,7 @@
       "budget": 2500,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-12-24",
+      "lastChange": "2026-12-30",
       "created": "2026-10-09",
       "verdict": "keep",
       "why": "2 live importer file(s)"
@@ -6785,7 +6796,7 @@
       "budget": 2000,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-12-24",
+      "lastChange": "2026-12-30",
       "created": "2026-10-09",
       "verdict": "keep",
       "why": "4 live importer file(s)"
@@ -6811,7 +6822,7 @@
       "budget": 23000,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-12-24",
+      "lastChange": "2026-12-30",
       "created": "2026-10-09",
       "verdict": "keep",
       "why": "the native twin of `form`, which is kept (parity)"
@@ -6837,7 +6848,7 @@
       "budget": 13100,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-12-24",
+      "lastChange": "2026-12-30",
       "created": "2026-10-09",
       "verdict": "keep",
       "why": "filed need folioviv#235"
@@ -6863,7 +6874,7 @@
       "budget": null,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-12-24",
+      "lastChange": "2026-12-30",
       "created": "2026-10-09",
       "verdict": "retire",
       "why": "deprecated since 3.55.0 and imported by no app: the parity rule alone would keep it"
@@ -6885,11 +6896,11 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 4944,
+      "sizeGzip": 4957,
       "budget": 3500,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-30",
       "created": "2026-10-16",
       "verdict": "retire",
       "why": "already deprecated (#674), removed in 4.0"
@@ -6913,11 +6924,11 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 4903,
+      "sizeGzip": 4912,
       "budget": 3500,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-30",
       "created": "2026-10-16",
       "verdict": "retire",
       "why": "already deprecated (#674), removed in 4.0"
@@ -6941,11 +6952,11 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 4832,
+      "sizeGzip": 4844,
       "budget": 3500,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-30",
       "created": "2026-10-16",
       "verdict": "retire",
       "why": "already deprecated (#674), removed in 4.0"
@@ -6972,7 +6983,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 7188,
+      "sizeGzip": 7189,
       "budget": 4297,
       "tests": 10,
       "stories": 4,
@@ -7065,7 +7076,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 2779,
+      "sizeGzip": 2777,
       "budget": 3503,
       "tests": 10,
       "stories": 4,
@@ -7155,7 +7166,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 831,
+      "sizeGzip": 834,
       "budget": 1348,
       "tests": 10,
       "stories": 4,
@@ -7186,7 +7197,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 1466,
+      "sizeGzip": 1465,
       "budget": 1994,
       "tests": 10,
       "stories": 4,
@@ -7216,7 +7227,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 734,
+      "sizeGzip": 733,
       "budget": 1274,
       "tests": 10,
       "stories": 4,
@@ -7247,7 +7258,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 684,
+      "sizeGzip": 685,
       "budget": 1216,
       "tests": 10,
       "stories": 4,
@@ -7278,7 +7289,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 1059,
+      "sizeGzip": 1060,
       "budget": 1493,
       "tests": 10,
       "stories": 4,
@@ -7309,7 +7320,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 894,
+      "sizeGzip": 897,
       "budget": 1394,
       "tests": 10,
       "stories": 4,
@@ -7339,7 +7350,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 770,
+      "sizeGzip": 772,
       "budget": 1306,
       "tests": 10,
       "stories": 4,
@@ -7369,7 +7380,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 881,
+      "sizeGzip": 882,
       "budget": 1388,
       "tests": 10,
       "stories": 4,
@@ -7400,7 +7411,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 1030,
+      "sizeGzip": 1029,
       "budget": 1564,
       "tests": 10,
       "stories": 4,
@@ -7556,9 +7567,9 @@
       "kind": "entry",
       "title": "Desktop window",
       "category": "layouts",
-      "status": "experimental",
+      "status": "deprecated",
       "domain": "navigation-shell",
-      "adoption": "sovkora#87",
+      "adoption": null,
       "importers": {},
       "nativeUse": {},
       "live": 0,
@@ -7566,15 +7577,15 @@
       "pausedBy": [],
       "builtOnBy": [],
       "issue": null,
-      "mergeInto": null,
-      "sizeGzip": 4198,
+      "mergeInto": "app-shell",
+      "sizeGzip": 4513,
       "budget": 3500,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-30",
       "created": "2026-10-27",
       "verdict": "retire",
-      "why": "no live importer, no paused importer, no filed need, no kept entry built on it"
+      "why": "no live importer left to move: `app-shell` replaces it"
     },
     {
       "pkg": "ui",
@@ -7624,7 +7635,7 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 5362,
+      "sizeGzip": 5360,
       "budget": 3950,
       "tests": 1,
       "stories": 1,
@@ -7682,7 +7693,7 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 9840,
+      "sizeGzip": 9839,
       "budget": 6582,
       "tests": 1,
       "stories": 1,
@@ -7697,9 +7708,9 @@
       "kind": "entry",
       "title": "Promo code field",
       "category": "forms",
-      "status": "experimental",
+      "status": "deprecated",
       "domain": "commerce",
-      "adoption": "sovkora#417",
+      "adoption": null,
       "importers": {},
       "nativeUse": {},
       "live": 0,
@@ -7707,15 +7718,15 @@
       "pausedBy": [],
       "builtOnBy": [],
       "issue": null,
-      "mergeInto": null,
-      "sizeGzip": 6022,
+      "mergeInto": "field",
+      "sizeGzip": 6522,
       "budget": 4250,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-14",
+      "lastChange": "2026-12-30",
       "created": "2026-10-27",
       "verdict": "retire",
-      "why": "no live importer, no paused importer, no filed need, no kept entry built on it"
+      "why": "no live importer left to move: `field` replaces it"
     },
     {
       "pkg": "ui",
@@ -8079,7 +8090,7 @@
       "budget": null,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-12-20",
+      "lastChange": "2026-12-30",
       "created": "2026-10-13",
       "verdict": "keep",
       "why": "27 live importer file(s)"

@@ -3,6 +3,8 @@
 import type * as React from "react";
 import { tv } from "tailwind-variants";
 
+import { warnDeprecated } from "../deprecated";
+
 export const marginLayoutStyles = tv({
   slots: {
     root: "m-0 flex list-none flex-col gap-8 p-0",
@@ -18,8 +20,12 @@ export type MarginLayoutProps = Omit<React.ComponentProps<"ol">, "children"> & {
   children: React.ReactNode;
 };
 
-/** The list of numbered items. */
+/**
+ * The list of numbered items.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `page`.
+ */
 export function MarginLayout({ className, children, ...props }: Readonly<MarginLayoutProps>) {
+  warnDeprecated("margin-layout", "5.17.0");
   return (
     <ol className={marginLayoutStyles().root({ className })} {...props}>
       {children}
@@ -36,8 +42,12 @@ export type MarginItemProps = Omit<React.ComponentProps<"li">, "children"> & {
   children: React.ReactNode;
 };
 
-/** One item: its number, its content and, optionally, its margin note. */
+/**
+ * One item: its number, its content and, optionally, its margin note.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `page`.
+ */
 export function MarginItem({ number, note, className, children, ...props }: Readonly<MarginItemProps>) {
+  warnDeprecated("margin-layout", "5.17.0");
   const s = marginLayoutStyles();
   return (
     <li className={s.item({ className })} {...props}>

@@ -5,6 +5,7 @@ import * as React from "react";
 import { tv } from "tailwind-variants";
 
 import { Chip } from "../chip/chip";
+import { warnDeprecated } from "../deprecated";
 import { Switch } from "../switch";
 
 export const notificationPreferences = tv({
@@ -110,7 +111,9 @@ export function normalizeMatrix(next: NotificationMatrix, current: NotificationM
   );
 }
 
+/** @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `settings-layout`. */
 export function NotificationPreferences({ label, channels, categories, value, onValueChange, presets, presetsLabel, customHint, className }: Readonly<NotificationPreferencesProps>) {
+  warnDeprecated("notification-preferences", "5.17.0");
   const s = notificationPreferences();
   const inForce = presets ? presetInForce(value, presets, categories, channels) : null;
   const emit = (next: NotificationMatrix) => onValueChange(normalizeMatrix(next, value, categories, channels));

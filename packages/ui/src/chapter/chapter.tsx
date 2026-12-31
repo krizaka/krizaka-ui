@@ -11,6 +11,7 @@ import type * as React from "react";
 
 import { BlockLink, type LinkComponent } from "../block-link";
 import { cn } from "../cn";
+import { warnDeprecated } from "../deprecated";
 import { TapedPhoto } from "../taped-photo";
 
 /** The notebook under the rows: `lines` (the ruling of `Page`, aligned on the rows) or `false` (the page's own paper). */
@@ -131,8 +132,12 @@ export type ChapterIndexProps = Omit<React.OlHTMLAttributes<HTMLOListElement>, "
   variant?: "lines" | "album";
 };
 
-/** The chapters of a story as a sober timeline: one ruled line each (or a taped print each), the number in the margin, the title the link. */
+/**
+ * The chapters of a story as a sober timeline: one ruled line each (or a taped print each), the number in the margin, the title the link.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `list`.
+ */
 export function ChapterIndex({ chapters, newLabel = "New", label, paper = "lines", linkAs, variant = "lines", className, ...props }: Readonly<ChapterIndexProps>) {
+  warnDeprecated("chapter", "5.17.0");
   const album = variant === "album";
   return (
     // `role="list"`: a list without bullets is still a list to VoiceOver.
@@ -174,8 +179,12 @@ export type ChapterHeadProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> 
   level?: 1 | 2;
 };
 
-/** The head of a chapter: the number in the margin, the title, the period and the reading time, the standfirst once. */
+/**
+ * The head of a chapter: the number in the margin, the title, the period and the reading time, the standfirst once.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `list`.
+ */
 export function ChapterHead({ number, title, period, readingTime, faced, built, versusLabels, level = 1, className, children, ...props }: Readonly<ChapterHeadProps>) {
+  warnDeprecated("chapter", "5.17.0");
   const H = level === 1 ? "h1" : "h2";
   const meta = [
     { key: "period", value: period },
@@ -237,7 +246,10 @@ export type ChapterFootProps = Omit<React.HTMLAttributes<HTMLElement>, "children
   linkAs?: LinkComponent;
 };
 
-/** The foot of a chapter: the previous and the next on the ruled lines, then one line back to the story. */
+/**
+ * The foot of a chapter: the previous and the next on the ruled lines, then one line back to the story.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `list`.
+ */
 export function ChapterFoot({
   previous,
   next,
@@ -249,6 +261,7 @@ export function ChapterFoot({
   className,
   ...props
 }: Readonly<ChapterFootProps>) {
+  warnDeprecated("chapter", "5.17.0");
   return (
     <nav aria-label={label} data-paper={paper || undefined} data-margin="" className={cn("kz-chapters kz-chapter-foot", className)} {...props}>
       <ul role="list">

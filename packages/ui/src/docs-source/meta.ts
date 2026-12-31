@@ -3,7 +3,13 @@ import type { ComponentMeta } from "../meta";
 export const meta = {
   title: "Docs source",
   summary: "A folder of `<page>.<locale>.md` files becomes the page list, the nav groups, the headings and the previous / next of a documentation, in one pure function.",
-  status: "beta",
+  status: "deprecated",
+  deprecated: {
+    since: "5.17.0",
+    removedIn: "7.0.0",
+    use: "docs-nav",
+    reason: "The documentation sites read their pages with Fumadocs. No live repository imports it (read on 2026-12-30).",
+  },
   category: "templates",
   domain: "page-blocks",
   platforms: "web",

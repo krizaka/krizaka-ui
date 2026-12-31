@@ -7,6 +7,7 @@ import { PageHero } from "@krizaka/ui/page-hero";
 import type * as React from "react";
 import { tv } from "tailwind-variants";
 
+import { warnDeprecated } from "../deprecated";
 import { Meter, type MeterProps } from "../meter";
 
 const plan = tv({
@@ -31,8 +32,12 @@ export type PlanStripProps = Omit<React.ComponentProps<"section">, "children"> &
   meter?: MeterProps;
 };
 
-/** The plan strip of a catalogue: two or three figures and a `Meter` — where the account stands, at a glance. */
+/**
+ * The plan strip of a catalogue: two or three figures and a `Meter` — where the account stands, at a glance.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `data-table`.
+ */
 export function PlanStrip({ label, figures, meter, className, ...props }: Readonly<PlanStripProps>) {
+  warnDeprecated("catalogue-page", "5.17.0");
   const p = plan();
   return (
     <section aria-label={label} className={p.root({ className })} {...props}>
@@ -85,8 +90,12 @@ export type CataloguePageProps = Omit<React.HTMLAttributes<HTMLElement>, "title"
   railFrom?: "default" | "wide";
 };
 
-/** A catalogue: hero, sticky filters beside the results (folded on a phone), the count, the results. */
+/**
+ * A catalogue: hero, sticky filters beside the results (folded on a phone), the count, the results.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `data-table`.
+ */
 export function CataloguePage({ back, eyebrow, title, lead, search, filters, filtersLabel, plan, dividers, selection, count, toolbar, linkAs, railFrom = "default", children, ...props }: Readonly<CataloguePageProps>) {
+  warnDeprecated("catalogue-page", "5.17.0");
   return (
     <div {...props}>
       <PageHero back={back} linkAs={linkAs} eyebrow={eyebrow} title={title} lead={lead} backdrop="plain">

@@ -7,6 +7,7 @@ import type * as React from "react";
 import { BlockLink, type LinkComponent } from "../block-link";
 import { cn } from "../cn";
 import { withoutIgnoredProps } from "../deprecated";
+import { warnDeprecated } from "../deprecated";
 import { ArrowGlyph, ChevronGlyph } from "../glyphs";
 import { type Fact, Facts } from "../page/page";
 
@@ -50,7 +51,7 @@ export type ArgumentCardProps = Omit<React.HTMLAttributes<HTMLElement>, "title">
   level?: 2 | 3 | 4;
   /** The app's link component for internal addresses (Next's `Link`); an `<a>` otherwise. */
   linkAs?: LinkComponent;
-  /** @deprecated Since 3.31 (krizaka-ui#393): does nothing — every card has the one quiet hover. Removed in 4.0. */
+  /** @deprecated Since 3.31 (krizaka-ui#393): does nothing — every card has the one quiet hover. Removed in 7.0. */
   hover?: "light" | "quiet";
 };
 
@@ -58,8 +59,10 @@ export type ArgumentCardProps = Omit<React.HTMLAttributes<HTMLElement>, "title">
  * A card that argues, compact (about a third of a full card): who (icon, name, meta; the bird small in the corner) →
  * the problem in one line → compact facts → one short action. What it does, the bird's rule and the long version are
  * never on the face: they live on the detail page (`more`) or in the card unfolded in place (`panelLabel`).
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `link-card`.
  */
 export function ArgumentCard({ id, title, icon, meta, mark, facts, hook, points, rule, details, panelLabel, more, actions, level = 3, linkAs, className, ...rest }: Readonly<ArgumentCardProps>) {
+  warnDeprecated("argument-card", "5.17.0");
   const props = withoutIgnoredProps(rest, ["hover"]);
   const H = `h${level}` as "h2" | "h3" | "h4";
   const fold = !more && panelLabel && (points || rule || (details && details.length > 0));

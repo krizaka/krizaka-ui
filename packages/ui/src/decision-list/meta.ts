@@ -4,7 +4,13 @@ export const meta = {
   title: "Decision list",
   summary:
     "The decisions behind a product, numbered: what was chosen, large, then side by side what was refused, why, and what it costs the reader — each with its mark and its colour.",
-  status: "beta",
+  status: "deprecated",
+  deprecated: {
+    since: "5.17.0",
+    removedIn: "7.0.0",
+    use: "list",
+    reason: "Notebook look: no page lists decisions this way any more. No live repository imports it (read on 2026-12-30).",
+  },
   category: "blocks",
   domain: "page-blocks",
   platforms: "web",

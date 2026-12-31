@@ -4,7 +4,13 @@ export const meta = {
   title: "Terminal replay",
   summary:
     "A terminal session played back: each command typed at the prompt, its output line by line, the screen following the last line — or the whole session at rest, as the server renders it.",
-  status: "stable",
+  status: "deprecated",
+  deprecated: {
+    since: "5.17.0",
+    removedIn: "7.0.0",
+    use: "code-block",
+    reason: "No page replays a session any more. No live repository imports it (read on 2026-12-30).",
+  },
   category: "media",
   domain: "media",
   platforms: "web",

@@ -26,24 +26,24 @@
       "why": "filed need krizaka-internal#7399 (it rewrites the row)"
     },
     "doodle": {
-      "verdict": "keep",
-      "why": "the notebook look, sorted as one batch by krizaka-internal#8032"
+      "verdict": "retire",
+      "why": "no site or product uses it: deprecated in 5.17.0, removed in 7.0.0 (krizaka-internal#8032)"
     },
     "flock": {
-      "verdict": "keep",
-      "why": "the notebook look, sorted as one batch by krizaka-internal#8032"
+      "verdict": "retire",
+      "why": "no site or product uses it: deprecated in 5.17.0, removed in 7.0.0 (krizaka-internal#8032)"
     },
     "grade-stamp": {
-      "verdict": "keep",
-      "why": "the notebook look, sorted as one batch by krizaka-internal#8032"
+      "verdict": "retire",
+      "why": "no site or product uses it: deprecated in 5.17.0, removed in 7.0.0 (krizaka-internal#8032)"
     },
     "speed-lines": {
       "verdict": "keep",
       "why": "the notebook look, sorted as one batch by krizaka-internal#8032"
     },
     "margin-layout": {
-      "verdict": "keep",
-      "why": "the notebook look, sorted as one batch by krizaka-internal#8032"
+      "verdict": "retire",
+      "why": "no site or product uses it: deprecated in 5.17.0, removed in 7.0.0 (krizaka-internal#8032)"
     },
     "bird-plate": {
       "verdict": "retire",

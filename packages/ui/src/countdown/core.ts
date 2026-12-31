@@ -19,7 +19,10 @@ function subscribe(listener: () => void) {
 
 const nowSecond = () => Math.floor(Date.now() / 1000) * 1000;
 
-/** Milliseconds left until `target` (never negative), ticking every second. `skewMs` = server clock − this clock. */
+/**
+ * Milliseconds left until `target` (never negative), ticking every second. `skewMs` = server clock − this clock.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it.
+ */
 export function useCountdown(target: Date | string | number, skewMs = 0): number {
   const now = useSyncExternalStore(subscribe, nowSecond, nowSecond);
   return Math.max(0, new Date(target).getTime() - (now + skewMs));

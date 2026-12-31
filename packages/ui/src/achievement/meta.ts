@@ -4,7 +4,12 @@ export const meta = {
   title: "Achievement",
   summary:
     "Something done, and what it replaced: a milestone reached, a dare completed, a problem out of the way — on one grid of hairlines in a list, their badges arriving one by one; with three line emblems.",
-  status: "beta",
+  status: "deprecated",
+  deprecated: {
+    since: "5.17.0",
+    removedIn: "7.0.0",
+    reason: "No site or product draws a badge. Only Krizaka Lab (lab.krizaka.com) still imports it: the lab moves off it before 7.0.0.",
+  },
   category: "data-display",
   domain: "identity",
   platforms: "web",
