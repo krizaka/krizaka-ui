@@ -33,6 +33,7 @@ export default function JourneySceneHome() {
           />
         </Section>
       }
+      featuresHeading={{ title: "What the scale sees" }}
       features={[{ id: "weigh", title: "Weighed", text: "A missing piece shows on the scale." }]}
     />
   );

@@ -25,6 +25,7 @@ export interface StruckClaim {
   reason: string;
 }
 export interface StruckClaimsProps extends Omit<React.ComponentProps<"ul">, "children"> {
+  /** The sentences left out, each with its reason. */
   claims: readonly StruckClaim[];
   /** Said before each claim by a screen reader, which does not read the stroke (“We do not say:”). */
   struckLabel: string;

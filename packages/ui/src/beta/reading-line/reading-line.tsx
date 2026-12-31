@@ -31,6 +31,7 @@ export interface LineRole {
   refuses?: boolean;
 }
 export interface RoleLineProps extends Omit<React.ComponentProps<"ol">, "children"> {
+  /** Who does what, in the order the work meets them. */
   roles: readonly LineRole[];
 }
 /** Who does what, in order: a page goes down the line with the reading, from one to the next. */
@@ -65,6 +66,7 @@ export interface LineEntry {
   text: string;
 }
 export interface DatedLineProps extends Omit<React.ComponentProps<"ol">, "children"> {
+  /** The dated links, in the order they are read. */
   entries: readonly LineEntry[];
 }
 /** Links with their dates, on a line that fills to the one being read. */

@@ -1,4 +1,5 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { renderToStaticMarkup } from "react-dom/server";
 
 import QuestionsExample from "../../../registry/examples/beta/answer-board/questions";
 import { axeViolations } from "../../test/axe";
@@ -62,6 +63,18 @@ describe("AnswerBoard", () => {
     wait(20_000);
     expect(pressed()).toEqual(["Several teams?"]);
     expect(screen.queryByRole("button", { name: "Pause the questions" })).toBeNull();
+  });
+
+  it("without a script every answer is written out, with how sure it is", () => {
+    const [, written] = /<noscript>(.*)<\/noscript>/s.exec(renderToStaticMarkup(<QuestionsExample />))!;
+    const list = document.createElement("div");
+    list.innerHTML = written!;
+    const shown = [...list.querySelectorAll("li")].map((one) => one.textContent);
+    render(<QuestionsExample />);
+    expect(shown).toHaveLength(screen.getAllByRole("button").length - 1);
+    for (const one of shown) {
+      expect(one).toMatch(/\? .+ \(.+\)$/);
+    }
   });
 
   it("has no accessibility violation", async () => {

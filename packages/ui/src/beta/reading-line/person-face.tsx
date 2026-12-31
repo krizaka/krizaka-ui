@@ -2,7 +2,10 @@
 const LINE = { stroke: "#26304a", strokeWidth: 1.4, strokeLinejoin: "round" } as const;
 
 /** A person, drawn with the same line as the mascots. Decoration. */
-export function PersonFace({ size = 96 }: Readonly<{ size?: number }>) {
+export function PersonFace({ size = 96 }: Readonly<{
+  /** Its side, in px. */
+  size?: number;
+}>) {
   return (
     <svg width={size} height={size} viewBox="0 0 120 120" fill="none" aria-hidden="true" focusable="false">
       <ellipse cx="60" cy="110" rx="34" ry="3.5" fill="#000" opacity=".14" />

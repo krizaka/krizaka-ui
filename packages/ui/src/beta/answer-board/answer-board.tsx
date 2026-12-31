@@ -37,6 +37,7 @@ export const answerBoardLabels: AnswerBoardLabels = { play: "Go through the ques
 export interface AnswerBoardProps extends Omit<React.ComponentProps<"section">, "children"> {
   /** The board's accessible name. */
   label: string;
+  /** The questions, in the order the board turns. */
   questions: readonly BoardQuestion[];
   /** The words on the stamps. */
   stamps: Readonly<Record<AnswerStamp, string>>;
@@ -115,6 +116,16 @@ export function AnswerBoard({ label, questions, stamps, autoplay = true, labels 
         ))}
         {!calm && <PlayButton playing={playing} labels={labels} onToggle={() => setPlaying((on) => !on)} />}
       </div>
+      {/* Without a script no question can be pressed: every answer is written out. */}
+      <noscript>
+        <ul className="kz-answer-all">
+          {questions.map((one) => (
+            <li key={one.id}>
+              {one.question} <strong>{one.answer}</strong> {one.text} ({stamps[one.stamp]})
+            </li>
+          ))}
+        </ul>
+      </noscript>
     </section>
   );
 }

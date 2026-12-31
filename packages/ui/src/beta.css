@@ -474,7 +474,7 @@
   top: 20px;
   left: 28px;
   color: #b3261e;
-  font-size: 52px;
+  font-size: 44px;
   line-height: 1.02;
   text-shadow: 0 0 14px rgb(255 255 255 / 0.7);
   transform-origin: left center;
@@ -557,7 +557,7 @@
   .kz-reading-verdict {
     top: 12px;
     left: 16px;
-    font-size: 31px;
+    font-size: 26px;
   }
   .kz-reading-talk {
     gap: 3px;
@@ -986,6 +986,15 @@
   max-width: calc(100% - 290px);
   margin-top: auto;
   padding-top: 36px;
+}
+/* Every answer, for a page without its script. */
+.kz-answer-all {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
 }
 .kz-answer-choice button:not(.kz-beta-play) {
   min-height: 46px;
@@ -1515,7 +1524,9 @@
 
 /* Less motion: every text is there, nothing moves, no step waits for another. */
 @media (prefers-reduced-motion: reduce) {
-  :is(.kz-journey, .kz-reading, .kz-answer, .kz-lane, .kz-line, .kz-struck, .kz-decision, .kz-notices, .kz-place-map) :is(*, *::before, *::after),
+  :is(.kz-journey, .kz-reading, .kz-answer, .kz-lane, .kz-line, .kz-struck, .kz-decision, .kz-notices, .kz-place-map) *,
+  :is(.kz-journey, .kz-reading, .kz-answer, .kz-lane, .kz-line, .kz-struck, .kz-decision, .kz-notices, .kz-place-map) *::before,
+  :is(.kz-journey, .kz-reading, .kz-answer, .kz-lane, .kz-line, .kz-struck, .kz-decision, .kz-notices, .kz-place-map) *::after,
   .kz-decision,
   .kz-line {
     animation: none !important;

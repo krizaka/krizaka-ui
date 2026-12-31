@@ -2,7 +2,10 @@
 const RINGS = [[9, 40, 4], [38, 40, 4], [59, 38.6, 5.4], [73, 38.6, 5.4], [85, 40.4, 3.6]] as const;
 
 /** The engine and its wagon with a page on it. Decoration. */
-export function SmallTrain({ className }: Readonly<{ className?: string }>) {
+export function SmallTrain({ className }: Readonly<{
+  /** Its size and its place. */
+  className?: string;
+}>) {
   return (
     <svg className={className} viewBox="0 0 92 46" aria-hidden="true" focusable="false">
       <g stroke="#26304a" strokeWidth="1.1" strokeLinejoin="round">

@@ -54,9 +54,9 @@ export interface GateLaneProps extends Omit<React.ComponentProps<"div">, "childr
   autoplay?: boolean;
   /** What travels on the lane. Default: a plain square. */
   marker?: React.ReactNode;
-  /** What goes in, at the start of the lane: the file's card. Decoration, as the whole lane is. */
+  /** What goes in, at the start of the lane: the file's card. Decoration, as the whole lane is: never a control. */
   start?: React.ReactNode;
-  /** Where it goes, at the end of the lane. Decoration. */
+  /** Where it goes, at the end of the lane. Decoration, never a control. */
   destination?: React.ReactNode;
   /** On a phone: `line` keeps the lane and names the reached gate only, `column` stands the gates one under the other with their names. @default "line" */
   phone?: "line" | "column";

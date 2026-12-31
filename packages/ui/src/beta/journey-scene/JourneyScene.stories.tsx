@@ -6,7 +6,7 @@ import JourneyExample from "../../../registry/examples/beta/journey-scene/journe
 import ReadingExample from "../../../registry/examples/beta/journey-scene/reading";
 
 /** JourneyScene, a trial (`@krizaka/ui/beta/journey-scene`). Each story renders a named example. */
-const meta = { title: "Beta/JourneyScene", parameters: { layout: "padded" } } satisfies Meta;
+const meta = { title: "Beta/JourneyScene", tags: ["beta"], parameters: { layout: "padded" } } satisfies Meta;
 export default meta;
 
 type Story = StoryObj<typeof meta>;

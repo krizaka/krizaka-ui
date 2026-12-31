@@ -12,6 +12,7 @@ export interface Notice {
   kept?: string;
 }
 export interface FadingNoticesProps extends Omit<React.ComponentProps<"ul">, "children"> {
+  /** The messages, in the order they came; the kept one is the alert. */
   notices: readonly Notice[];
 }
 /** Notices that fade once seen, and the one that stays until someone takes it. */

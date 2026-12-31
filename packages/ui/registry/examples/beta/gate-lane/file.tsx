@@ -1,5 +1,5 @@
+import { Badge } from "@krizaka/ui/badge";
 import { GateLane, type LaneCase } from "@krizaka/ui/beta/gate-lane";
-import { Chip } from "@krizaka/ui/chip";
 import { Mascot } from "@krizaka/ui/mascots";
 
 const gates = [
@@ -14,5 +14,5 @@ const cases: LaneCase[] = [
 
 // What goes in, its checks, where it goes. On a phone the checks stand one under the other.
 export default function GateLaneFile() {
-  return <GateLane label="Pick a file" gates={gates} cases={cases} phone="column" start={<Chip>lease.pdf</Chip>} destination={<Chip>Your folder</Chip>} />;
+  return <GateLane label="Pick a file" gates={gates} cases={cases} phone="column" start={<Badge>lease.pdf</Badge>} destination={<Badge>Your folder</Badge>} />;
 }

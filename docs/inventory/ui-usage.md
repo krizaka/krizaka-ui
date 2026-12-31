@@ -26,7 +26,7 @@ an entry with itself over time, not with its budget).
 | Identity & people | 7 | 35.0 | 13.6 |
 | Abuse protection | 1 | 5.9 | 5.0 |
 | Conversation & AI | 7 | 74.4 | 36.7 |
-| Page blocks & templates | 43 | 89.6 | 1470.9 |
+| Page blocks & templates | 43 | 89.7 | 156.5 |
 | Cahier (sites register) | 14 | 72.7 | 70.6 |
 
 | Entry | Domain | Status | Live importers (files) | Paused | Built on by | gzip kB / budget | Tests | Stories | Last change | Verdict | Why |
@@ -229,13 +229,13 @@ an entry with itself over time, not with its budget).
 | `action-bar` | Page blocks & templates | beta | Oz 1 www 2 | — | — | 5.3 / 1.4 | 1 | 1 | 2026-12-25 | **keep** | 3 live importer file(s) |
 | `argument-card` | Page blocks & templates | beta | www 1 java 1 ts 1 | — | — | 5.2 / 1.7 | 1 | 1 | 2026-11-29 | **keep** | 3 live importer file(s) |
 | `beta.css` | Page blocks & templates | — | ui 1 | — | — | — / — | — | — | 2026-12-30 | **keep** | 1 live importer file(s) |
-| `beta/answer-board` | Page blocks & templates | beta | — | — | — | 1.4 / 7.7 | 1 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
+| `beta/answer-board` | Page blocks & templates | beta | — | — | — | 1.5 / 7.7 | 1 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
 | `beta/decision-card` | Page blocks & templates | beta | — | — | — | 3.1 / 3.6 | 1 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
 | `beta/gate-lane` | Page blocks & templates | beta | — | — | — | 3.0 / 3.6 | 1 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
 | `beta/journey-scene` | Page blocks & templates | beta | — | — | — | 5.6 / 20.9 | 2 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
-| `beta/plain-figures` | Page blocks & templates | beta | — | — | — | 0.5 / 603.8 | 1 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
+| `beta/plain-figures` | Page blocks & templates | beta | — | — | — | 0.5 / 0.6 | 2 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
 | `beta/reading-line` | Page blocks & templates | beta | — | — | — | 1.2 / 1.6 | 1 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
-| `beta/word-marks` | Page blocks & templates | beta | — | — | — | 0.6 / 711.9 | 1 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
+| `beta/word-marks` | Page blocks & templates | beta | — | — | — | 0.6 / 0.7 | 1 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
 | `blocks.css` | Page blocks & templates | — | Yo 3 Ak 3 Kd 1 Oz 2 console 1 agents 1 www 1 blog 2 ui 1 java 1 ts 1 motion 1 cockpit 1 | — | — | — / — | — | — | 2026-12-27 | **keep** | 18 live importer file(s) |
 | `card-grid` | Page blocks & templates | beta | Oz 1 console 1 www 2 blog 2 java 1 ts 1 motion 1 cockpit 2 | — | — | 1.3 / 0.8 | 1 | 1 | 2026-11-29 | **keep** | 10 live importer file(s) |
 | `catalogue-page` | Page blocks & templates | beta | — | — | — | 2.7 / 2.3 | 1 | 1 | 2026-11-15 | **retire** | no live importer, no paused importer, no filed need, no kept entry built on it |
