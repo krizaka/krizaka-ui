@@ -113,6 +113,7 @@ export function GivenReceived({ label, examples, labels, value, defaultValue, on
       {single ? (
         <Pair example={examples[0]!} labels={labels} />
       ) : (
+        // @ephemeral: which example is open on a public home; the host can hold it (`value`), nobody shares its address
         <TabsRoot value={shown} onValueChange={open}>
           <TabsList aria-label={label} className="kz-pair-tabs">
             {examples.map((example) => (

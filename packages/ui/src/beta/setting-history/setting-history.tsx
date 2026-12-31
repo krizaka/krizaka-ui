@@ -97,8 +97,13 @@ function useHistory({ settings, past, onChange }: Readonly<Pick<SettingHistoryPr
   return { held, lines, said, commit };
 }
 
-type ControlProps = Readonly<{ setting: HistorySetting; held: Value; onTouch: () => void; onCommit: (value: Value) => void }>;
-function Control({ setting, held, onTouch, onCommit }: ControlProps) {
+interface ControlProps {
+  setting: HistorySetting;
+  held: Value;
+  onTouch: () => void;
+  onCommit: (value: Value) => void;
+}
+function Control({ setting, held, onTouch, onCommit }: Readonly<ControlProps>) {
   // Where the thumb is while it is dragged; the history only knows where it was let go.
   const [dragged, setDragged] = React.useState<number | null>(null);
   if (isOnOff(setting)) {
