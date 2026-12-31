@@ -381,6 +381,7 @@ export default defineConfig([
       "beta/zoom-pane": "src/beta/zoom-pane/index.ts",
       "beta/booking-pair": "src/beta/booking-pair/index.ts",
       "beta/given-received": "src/beta/given-received/index.ts",
+      "beta/place-map": "src/beta/place-map/index.ts",
       "beta/setting-history": "src/beta/setting-history/index.ts",
       "beta/step-transition": "src/beta/step-transition/index.ts",
     },
