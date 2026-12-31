@@ -192,6 +192,10 @@
       "types": "./dist/beta/booking-pair.d.ts",
       "import": "./dist/beta/booking-pair.js"
     },
+    "./beta/place-map": {
+      "types": "./dist/beta/place-map.d.ts",
+      "import": "./dist/beta/place-map.js"
+    },
     "./beta/setting-history": {
       "types": "./dist/beta/setting-history.d.ts",
       "import": "./dist/beta/setting-history.js"
@@ -1511,6 +1515,16 @@
       "name": "./beta/booking-pair",
       "path": "dist/beta/booking-pair.js",
       "limit": "5 kB",
+      "gzip": true,
+      "ignore": [
+        "tailwind-variants",
+        "clsx"
+      ]
+    },
+    {
+      "name": "./beta/place-map",
+      "path": "dist/beta/place-map.js",
+      "limit": "6 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",

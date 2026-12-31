@@ -1,6 +1,6 @@
 /* @krizaka/ui/beta.css — the sheet of the trials that need one (docs/agents.md § 3.0): import it once, beside blocks.css, in
    an app that draws `beta/journey-scene`, `beta/gate-lane`, `beta/answer-board`, `beta/reading-line`, `beta/word-marks`,
-   `beta/decision-card`, `beta/plain-figures`, `beta/given-received`, `beta/setting-history` or `beta/booking-pair`: `import "@krizaka/ui/beta.css"`. Opt-in, so no other site carries it, and it
+   `beta/decision-card`, `beta/plain-figures`, `beta/given-received`, `beta/setting-history`, `beta/booking-pair` or `beta/place-map`: `import "@krizaka/ui/beta.css"`. Opt-in, so no other site carries it, and it
    leaves with its trials.
    The page follows the theme. The drawn frames do not: they are daylight pictures, as a photo is, and carry their own ink
    on their own paper (`.kz-journey-frame, .kz-reading-panel, .kz-answer`, a lane with a backdrop). */
@@ -31,7 +31,7 @@
   --kz-pink: #ef5d8f;
   --kz-fine: color-mix(in srgb, var(--kz-text-primary) 20%, transparent);
 }
-:is(.kz-journey, .kz-reading, .kz-answer, .kz-lane, .kz-trail, .kz-struck, .kz-decide, .kz-notices, .kz-place-map, .kz-pair, .kz-settings, .kz-booking) :is(p, ol, ul, h3) {
+:is(.kz-journey, .kz-reading, .kz-answer, .kz-lane, .kz-trail, .kz-struck, .kz-decide, .kz-notices, .kz-place-map, .kz-pair, .kz-settings, .kz-booking, .kz-where) :is(p, ol, ul, h3) {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1726,7 +1726,120 @@
   white-space: nowrap;
 }
 
+/* place-map: the drawn land with its pins, and the list of the same places. A pin keeps its size on a phone. */
+.kz-where {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+}
+.kz-where-map {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--kz-border-default);
+  border-radius: var(--kz-radius-lg);
+  background: var(--kz-surface-1);
+}
+.kz-where-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.kz-where-map path {
+  fill: color-mix(in srgb, var(--kz-text-primary) 10%, var(--kz-surface-1));
+  stroke: color-mix(in srgb, var(--kz-text-primary) 20%, var(--kz-surface-1));
+  fill-rule: evenodd;
+}
+/* The pin is a point at the place itself; its name stands beside it. */
+.kz-where-pin {
+  position: absolute;
+  color: var(--kz-text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+.kz-where-pin[data-side="right"] {
+  padding-left: 15px;
+}
+.kz-where-pin[data-side="left"] {
+  padding-right: 15px;
+  transform: translate(-100%, -50%);
+}
+.kz-where [data-stage]::before {
+  content: "";
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--kz-accent);
+}
+.kz-where [data-stage="later"]::before {
+  border: 2px dashed var(--kz-text-secondary);
+  background: var(--kz-surface-1);
+}
+.kz-where-pin::before,
+.kz-where-pin::after {
+  position: absolute;
+  top: calc(50% - 7px);
+  left: -7px;
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.kz-where-pin[data-side="left"]::before,
+.kz-where-pin[data-side="left"]::after {
+  right: -7px;
+  left: auto;
+}
+.kz-where-pin[data-marked]::before {
+  transform: scale(1.35);
+}
+/* The ring goes out twice from the marked pin, then rests. */
+.kz-where[data-seen] .kz-where-pin[data-marked]::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--kz-accent);
+  border-radius: 50%;
+  opacity: 0;
+  animation: kz-where-ring 1.6s ease-out 2;
+}
+@keyframes kz-where-ring { from { opacity: 0.8; } to { opacity: 0; transform: scale(3.4); } }
+.kz-where ul {
+  border-top: 1px solid var(--kz-border-default);
+}
+.kz-where li {
+  position: relative;
+  padding: 14px 12px 14px 40px;
+  border-bottom: 1px solid var(--kz-border-default);
+  transition: background-color 0.25s;
+}
+.kz-where li::before {
+  position: absolute;
+  top: 21px;
+  left: 12px;
+}
+.kz-where li[data-marked] {
+  background: var(--kz-surface-2);
+}
+.kz-where li strong {
+  margin-right: 6px;
+  font-size: 18px;
+}
+.kz-where-status {
+  color: var(--kz-text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+}
+.kz-where li p {
+  margin-top: 2px;
+  color: var(--kz-text-secondary);
+}
+
 @media (min-width: 48rem) {
+  .kz-where {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr);
+    gap: 32px;
+  }
   .kz-booking {
     grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
     align-items: start;
@@ -1743,9 +1856,9 @@
 
 /* Less motion: every text is there, nothing moves, no step waits for another. */
 @media (prefers-reduced-motion: reduce) {
-  :is(.kz-journey, .kz-reading, .kz-answer, .kz-lane, .kz-trail, .kz-struck, .kz-decide, .kz-notices, .kz-place-map, .kz-pair, .kz-settings, .kz-booking) *,
-  :is(.kz-journey, .kz-reading, .kz-answer, .kz-lane, .kz-trail, .kz-struck, .kz-decide, .kz-notices, .kz-place-map, .kz-pair, .kz-settings, .kz-booking) *::before,
-  :is(.kz-journey, .kz-reading, .kz-answer, .kz-lane, .kz-trail, .kz-struck, .kz-decide, .kz-notices, .kz-place-map, .kz-pair, .kz-settings, .kz-booking) *::after,
+  :is(.kz-journey, .kz-reading, .kz-answer, .kz-lane, .kz-trail, .kz-struck, .kz-decide, .kz-notices, .kz-place-map, .kz-pair, .kz-settings, .kz-booking, .kz-where) *,
+  :is(.kz-journey, .kz-reading, .kz-answer, .kz-lane, .kz-trail, .kz-struck, .kz-decide, .kz-notices, .kz-place-map, .kz-pair, .kz-settings, .kz-booking, .kz-where) *::before,
+  :is(.kz-journey, .kz-reading, .kz-answer, .kz-lane, .kz-trail, .kz-struck, .kz-decide, .kz-notices, .kz-place-map, .kz-pair, .kz-settings, .kz-booking, .kz-where) *::after,
   .kz-decide,
   .kz-trail {
     animation: none !important;
