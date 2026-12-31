@@ -1476,7 +1476,7 @@
       "mergeInto": null,
       "sizeGzip": 5586,
       "budget": 20900,
-      "tests": 2,
+      "tests": 3,
       "stories": 1,
       "lastChange": "2026-12-30",
       "created": "2026-12-30",

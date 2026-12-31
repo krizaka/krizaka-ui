@@ -232,7 +232,7 @@ an entry with itself over time, not with its budget).
 | `beta/answer-board` | Page blocks & templates | beta | — | — | — | 1.5 / 7.7 | 1 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
 | `beta/decision-card` | Page blocks & templates | beta | — | — | — | 3.1 / 3.6 | 1 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
 | `beta/gate-lane` | Page blocks & templates | beta | — | — | — | 3.0 / 3.6 | 1 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
-| `beta/journey-scene` | Page blocks & templates | beta | — | — | — | 5.6 / 20.9 | 2 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
+| `beta/journey-scene` | Page blocks & templates | beta | — | — | — | 5.6 / 20.9 | 3 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
 | `beta/plain-figures` | Page blocks & templates | beta | — | — | — | 0.5 / 0.6 | 2 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
 | `beta/reading-line` | Page blocks & templates | beta | — | — | — | 1.2 / 1.6 | 1 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
 | `beta/word-marks` | Page blocks & templates | beta | — | — | — | 0.6 / 0.7 | 1 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
