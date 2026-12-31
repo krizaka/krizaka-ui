@@ -37,7 +37,7 @@ const rounded = (ring) => ring.map((point) => point.map(Math.round)).filter(([x,
 
 const land = merge(topology, topology.objects.countries.geometries)
   .coordinates.flat()
-  .map((ring) => rounded(edges.reduce(cut, ring.slice(0, -1).map(place))))
+  .map((ring) => rounded(edges.reduce((kept, edge) => cut(kept, edge), ring.slice(0, -1).map(place))))
   .filter((ring) => ring.length > 2)
   .map((ring) => `M${ring.map((point) => point.join(" ")).join("L")}Z`)
   .join("");
