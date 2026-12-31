@@ -160,6 +160,34 @@
       "types": "./dist/beta/list-shift.d.ts",
       "import": "./dist/beta/list-shift.js"
     },
+    "./beta/answer-board": {
+      "types": "./dist/beta/answer-board.d.ts",
+      "import": "./dist/beta/answer-board.js"
+    },
+    "./beta/decision-card": {
+      "types": "./dist/beta/decision-card.d.ts",
+      "import": "./dist/beta/decision-card.js"
+    },
+    "./beta/gate-lane": {
+      "types": "./dist/beta/gate-lane.d.ts",
+      "import": "./dist/beta/gate-lane.js"
+    },
+    "./beta/journey-scene": {
+      "types": "./dist/beta/journey-scene.d.ts",
+      "import": "./dist/beta/journey-scene.js"
+    },
+    "./beta/plain-figures": {
+      "types": "./dist/beta/plain-figures.d.ts",
+      "import": "./dist/beta/plain-figures.js"
+    },
+    "./beta/reading-line": {
+      "types": "./dist/beta/reading-line.d.ts",
+      "import": "./dist/beta/reading-line.js"
+    },
+    "./beta/word-marks": {
+      "types": "./dist/beta/word-marks.d.ts",
+      "import": "./dist/beta/word-marks.js"
+    },
     "./beta/step-transition": {
       "types": "./dist/beta/step-transition.d.ts",
       "import": "./dist/beta/step-transition.js"
@@ -823,6 +851,7 @@
     "./motion.css": "./dist/motion.css",
     "./blocks.css": "./dist/blocks.css",
     "./story.css": "./dist/story.css",
+    "./beta.css": "./dist/beta.css",
     "./product-page.css": "./dist/product-page.css",
     "./tailwind.css": "./tailwind.css",
     "./native": {
@@ -998,12 +1027,12 @@
     "*.css"
   ],
   "scripts": {
-    "build": "node -e \"const fs=require('node:fs');fs.rmSync('dist',{recursive:true,force:true});for(const f of fs.readdirSync('registry/examples',{recursive:true}))if(/\\.(js|d\\.ts)$/.test(f))fs.rmSync('registry/examples/'+f)\" && node scripts/build-js.mjs && node -e \"require('node:fs').copyFileSync('src/motion.css','dist/motion.css');require('node:fs').copyFileSync('src/blocks.css','dist/blocks.css');require('node:fs').copyFileSync('src/story.css','dist/story.css');require('node:fs').copyFileSync('src/product-page.css','dist/product-page.css')\" && node scripts/build-registry.mjs && node scripts/build-catalog.mjs",
+    "build": "node -e \"const fs=require('node:fs');fs.rmSync('dist',{recursive:true,force:true});for(const f of fs.readdirSync('registry/examples',{recursive:true}))if(/\\.(js|d\\.ts)$/.test(f))fs.rmSync('registry/examples/'+f)\" && node scripts/build-js.mjs && node -e \"require('node:fs').copyFileSync('src/motion.css','dist/motion.css');require('node:fs').copyFileSync('src/blocks.css','dist/blocks.css');require('node:fs').copyFileSync('src/story.css','dist/story.css');require('node:fs').copyFileSync('src/beta.css','dist/beta.css');require('node:fs').copyFileSync('src/product-page.css','dist/product-page.css')\" && node scripts/build-registry.mjs && node scripts/build-catalog.mjs",
     "lint": "eslint . --max-warnings 0 && tsc --noEmit --noUnusedParameters --noFallthroughCasesInSwitch --noImplicitReturns",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --coverage && jest --coverage ${VITEST_MAX_WORKERS:+--maxWorkers=$VITEST_MAX_WORKERS}",
     "size": "size-limit && node ../../tools/usage-inventory.mjs --budgets",
-    "publint": "publint && attw --pack . --profile esm-only --exclude-entrypoints ./motion.css ./blocks.css ./story.css ./product-page.css ./tailwind.css ./catalog.json && node scripts/consumer.mjs && node scripts/native-dist.mjs && node scripts/shell-chunks.mjs",
+    "publint": "publint && attw --pack . --profile esm-only --exclude-entrypoints ./motion.css ./blocks.css ./story.css ./beta.css ./product-page.css ./tailwind.css ./catalog.json && node scripts/consumer.mjs && node scripts/native-dist.mjs && node scripts/shell-chunks.mjs",
     "prepublishOnly": "pnpm run build"
   },
   "peerDependencies": {
@@ -1379,6 +1408,87 @@
       "name": "./beta/list-shift",
       "path": "dist/beta/list-shift.js",
       "limit": "2.5 kB",
+      "gzip": true,
+      "ignore": [
+        "tailwind-variants",
+        "clsx"
+      ]
+    },
+    {
+      "name": "./beta/answer-board",
+      "path": "dist/beta/answer-board.js",
+      "limit": "99 kB",
+      "gzip": true,
+      "ignore": [
+        "tailwind-variants",
+        "clsx"
+      ]
+    },
+    {
+      "name": "./beta/decision-card",
+      "path": "dist/beta/decision-card.js",
+      "limit": "99 kB",
+      "gzip": true,
+      "ignore": [
+        "tailwind-variants",
+        "clsx"
+      ]
+    },
+    {
+      "name": "./beta/gate-lane",
+      "path": "dist/beta/gate-lane.js",
+      "limit": "99 kB",
+      "gzip": true,
+      "ignore": [
+        "tailwind-variants",
+        "clsx"
+      ]
+    },
+    {
+      "name": "./beta/journey-scene",
+      "path": "dist/beta/journey-scene.js",
+      "limit": "99 kB",
+      "gzip": true,
+      "ignore": [
+        "tailwind-variants",
+        "clsx",
+        "./journey-world.js"
+      ]
+    },
+    {
+      "name": "./beta/plain-figures",
+      "path": "dist/beta/plain-figures.js",
+      "limit": "99 kB",
+      "gzip": true,
+      "ignore": [
+        "tailwind-variants",
+        "clsx"
+      ]
+    },
+    {
+      "name": "./beta/reading-line",
+      "path": "dist/beta/reading-line.js",
+      "limit": "99 kB",
+      "gzip": true,
+      "ignore": [
+        "tailwind-variants",
+        "clsx"
+      ]
+    },
+    {
+      "name": "./beta/word-marks",
+      "path": "dist/beta/word-marks.js",
+      "limit": "99 kB",
+      "gzip": true,
+      "ignore": [
+        "tailwind-variants",
+        "clsx"
+      ]
+    },
+    {
+      "name": "./beta/journey-scene (landscape, on demand)",
+      "path": "dist/beta/journey-world.js",
+      "limit": "99 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",

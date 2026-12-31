@@ -22,6 +22,7 @@ export const meta = {
   ],
   bestPractices: [
     "One mascot per screen, and only at a moment that matters: a welcome, a wait, a success, an empty list, an error.",
+    "The one exception is a scene that tells a story (`beta/journey-scene`, `beta/reading-line`): several birds, one role each, in `tone=\"own\"`, on a public page.",
     "Keep the bird's role: the owl reads (documents), the falcon watches (security), the duck builds (code), the flamingo answers (support), the pigeon delivers (notifications, packages), the lovebird introduces (matches, two people who meet), the crane listens (a quiet moment, someone who takes their time), the magpie keeps the score (points, standings, trophies), the beaver builds the shop (a small business at work: bookings, invoices, the till).",
     "The phoenix (`Phoenix`) does no job: keep it for a comeback — a relaunch, a recovered account, a second chance — never as one more helper.",
     "Leave `tone=\"brand\"` in a product: the bird wears the product's accent; `own` is for the Krizaka story.",

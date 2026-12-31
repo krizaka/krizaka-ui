@@ -635,9 +635,13 @@
   border-radius: var(--kz-radius-lg);
   background: var(--kz-surface-1);
 }
+.kz-lane[data-single] {
+  grid-template-columns: minmax(0, 1fr);
+}
 .kz-lane-track {
   --kz-rail: 145px;
   position: relative;
+  display: flex;
   height: 196px;
   color: var(--kz-text-secondary);
 }
@@ -662,8 +666,29 @@
   background: repeating-linear-gradient(90deg, #d2a27e 0 5px, transparent 5px 13px) 0 3px / 100% 4px no-repeat, linear-gradient(#26304a, #26304a) 0 0 / 100% 1.4px no-repeat;
 }
 .kz-lane-line {
-  position: absolute;
-  inset: 0 24px 0 20px;
+  position: relative;
+  flex: 1;
+  margin: 0 24px 0 20px;
+}
+/* The file and the destination stand on the rail, over it. */
+.kz-lane-end {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  align-self: flex-start;
+  max-width: 34%;
+  margin-top: var(--kz-rail);
+  translate: 0 -50%;
+}
+.kz-lane-end:first-of-type {
+  margin-inline-start: 20px;
+}
+.kz-lane-end:last-child {
+  margin-inline-end: 20px;
+}
+.kz-lane-journal {
+  margin-top: 20px;
+  animation: kz-headline 0.45s 1.35s var(--kz-ease) backwards;
 }
 .kz-lane-gate {
   --kz-lamp: var(--kz-surface-3, #c9cede);
@@ -788,7 +813,7 @@
     gap: 20px;
   }
   .kz-lane-line {
-    inset-inline: 10px 12px;
+    margin-inline: 10px 12px;
   }
   .kz-lane-gate > span {
     display: none;
@@ -802,6 +827,54 @@
     height: 24px;
     margin-left: -52px;
   }
+  /* The gates one under the other, each with its name: the lane goes down. */
+  .kz-lane-track[data-phone="column"] {
+    flex-direction: column;
+    height: auto;
+    padding: 20px;
+  }
+  .kz-lane-track[data-phone="column"]::after {
+    display: none;
+  }
+  [data-phone="column"] > .kz-lane-end {
+    max-width: none;
+    margin: 0;
+    translate: none;
+  }
+  [data-phone="column"] > .kz-lane-line {
+    flex: none;
+    height: calc(var(--count) * 52px + 24px);
+    margin: 0 0 0 16px;
+    background: linear-gradient(currentColor, currentColor) 0 0 / 1.4px 100% no-repeat;
+  }
+  [data-phone="column"] .kz-lane-gate {
+    top: var(--at);
+    left: 0;
+    width: 0;
+    height: 0;
+    margin: 0;
+    border: 0;
+  }
+  [data-phone="column"] .kz-lane-gate::before {
+    top: -9.5px;
+    left: -9px;
+  }
+  [data-phone="column"] .kz-lane-gate > span {
+    display: block;
+    top: -0.7em;
+    right: auto;
+    left: 48px;
+    font-size: 16px;
+    transform: none;
+  }
+  [data-phone="column"] .kz-lane-load,
+  [data-phone="column"] .kz-lane-load[data-marker] {
+    top: var(--at);
+    left: 0;
+    margin: -11px 0 0 13px;
+    animation-name: kz-lane-down;
+  }
+  @keyframes kz-lane-down { from { top: 0; } }
   .kz-lane-verdict {
     padding: 28px 20px;
     gap: 10px;
