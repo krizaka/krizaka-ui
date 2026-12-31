@@ -377,6 +377,8 @@ export default defineConfig([
       "beta/plain-figures": "src/beta/plain-figures/index.ts",
       "beta/reading-line": "src/beta/reading-line/index.ts",
       "beta/word-marks": "src/beta/word-marks/index.ts",
+      "beta/given-received": "src/beta/given-received/index.ts",
+      "beta/setting-history": "src/beta/setting-history/index.ts",
       "beta/step-transition": "src/beta/step-transition/index.ts",
     },
     esbuildPlugins: [oneRouter, journeyWorldApart],

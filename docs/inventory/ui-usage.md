@@ -6,7 +6,7 @@ Package: @krizaka/ui@5.16.0; sizes measured from packages/ui/dist (@krizaka/ui@5
 Consumers: verikora 54bf555b · folioviv f97a75c6 · kridoc c7731f78 · sovkora-web b6f79af8 · sovkora-mobile b6f79af8 · sovkora-desktop b6f79af8 · agents-console 0848a326 · agents-site 0db9af8c · krizaka-com 60dc8c9e · blog 3b0af50f · ui-site · java-site d27db31e · ts-site bf6fd0ea · motion-lab 0212e534 · cockpit.
 Paused (counted apart): .
 
-Verdicts: keep 214 · retire 40 · merge 8.
+Verdicts: keep 216 · retire 40 · merge 8.
 
 Sizes: the gzip of an entry's own file and every chunk it pulls in (shared chunks are counted in each entry, so a sum
 over-counts); the budget is the entry's size-limit row in packages/ui/package.json (size-limit measures differently: compare
@@ -26,7 +26,7 @@ an entry with itself over time, not with its budget).
 | Identity & people | 7 | 35.0 | 13.6 |
 | Abuse protection | 1 | 5.9 | 5.0 |
 | Conversation & AI | 7 | 74.4 | 36.7 |
-| Page blocks & templates | 43 | 89.7 | 156.5 |
+| Page blocks & templates | 45 | 97.8 | 184.1 |
 | Cahier (sites register) | 14 | 72.7 | 70.6 |
 
 | Entry | Domain | Status | Live importers (files) | Paused | Built on by | gzip kB / budget | Tests | Stories | Last change | Verdict | Why |
@@ -230,11 +230,13 @@ an entry with itself over time, not with its budget).
 | `argument-card` | Page blocks & templates | beta | www 1 java 1 ts 1 | — | — | 5.2 / 1.7 | 1 | 1 | 2026-11-29 | **keep** | 3 live importer file(s) |
 | `beta.css` | Page blocks & templates | — | ui 1 | — | — | — / — | — | — | 2026-12-30 | **keep** | 1 live importer file(s) |
 | `beta/answer-board` | Page blocks & templates | beta | — | — | — | 1.5 / 7.7 | 1 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
-| `beta/decision-card` | Page blocks & templates | beta | — | — | — | 3.1 / 3.6 | 1 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
+| `beta/decision-card` | Page blocks & templates | beta | — | — | — | 0.7 / 3.6 | 1 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
 | `beta/gate-lane` | Page blocks & templates | beta | — | — | — | 3.0 / 3.6 | 1 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
-| `beta/journey-scene` | Page blocks & templates | beta | — | — | — | 5.6 / 20.9 | 2 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
+| `beta/given-received` | Page blocks & templates | beta | — | — | — | 6.2 / 13.8 | 1 | 1 | — | **keep** | a trial until 2027-03-20 |
+| `beta/journey-scene` | Page blocks & templates | beta | — | — | — | 5.6 / 20.9 | 3 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
 | `beta/plain-figures` | Page blocks & templates | beta | — | — | — | 0.5 / 0.6 | 2 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
 | `beta/reading-line` | Page blocks & templates | beta | — | — | — | 1.2 / 1.6 | 1 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
+| `beta/setting-history` | Page blocks & templates | beta | — | — | — | 4.3 / 13.8 | 1 | 1 | — | **keep** | a trial until 2027-03-20 |
 | `beta/word-marks` | Page blocks & templates | beta | — | — | — | 0.6 / 0.7 | 1 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
 | `blocks.css` | Page blocks & templates | — | Yo 3 Ak 3 Kd 1 Oz 2 console 1 agents 1 www 1 blog 2 ui 1 java 1 ts 1 motion 1 cockpit 1 | — | — | — / — | — | — | 2026-12-27 | **keep** | 18 live importer file(s) |
 | `card-grid` | Page blocks & templates | beta | Oz 1 console 1 www 2 blog 2 java 1 ts 1 motion 1 cockpit 2 | — | — | 1.3 / 0.8 | 1 | 1 | 2026-11-29 | **keep** | 10 live importer file(s) |
