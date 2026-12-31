@@ -8,6 +8,9 @@ const meta = { title: "Beta/GateLane", parameters: { layout: "padded" } } satisf
 export default meta;
 
 type Story = StoryObj<typeof meta>;
+const phone = { phone: true, noOverflow: true };
 
 export const Mistakes: Story = { render: () => <MistakesExample /> };
+export const MistakesPhone: Story = { ...Mistakes, parameters: phone };
 export const File: Story = { render: () => <FileExample /> };
+export const FilePhone: Story = { ...File, parameters: phone };

@@ -8,6 +8,9 @@ const meta = { title: "Beta/PlainFigures", parameters: { layout: "padded" } } sa
 export default meta;
 
 type Story = StoryObj<typeof meta>;
+const phone = { phone: true, noOverflow: true };
 
 export const Notices: Story = { render: () => <NoticesExample /> };
+export const NoticesPhone: Story = { ...Notices, parameters: phone };
 export const Places: Story = { render: () => <PlacesExample /> };
+export const PlacesPhone: Story = { ...Places, parameters: phone };

@@ -81,7 +81,6 @@ function drawMoment(scene: HTMLElement, world: World, now: Moment, dt: number, s
   card.style.opacity = drop > 0.9 ? "0" : "1";
   placeBirds(scene, spots, birdMoods(now));
   scene.style.setProperty("--kz-veil", now.veil.toFixed(2));
-  scene.dataset.drawn = "";
 }
 
 function Pointer({ name, by }: Readonly<{ name: string; by: "writer" | "fixer" | "reviewer" }>) {

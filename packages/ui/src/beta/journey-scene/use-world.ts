@@ -30,6 +30,7 @@ export function useWorld(canvas: React.RefObject<HTMLCanvasElement | null>, plan
       world.current = createWorld(element, plan);
       sizes.observe(element);
       latest.current(world.current);
+      element.dataset.drawn = "";
     };
     const near = new IntersectionObserver(
       (entries) => {

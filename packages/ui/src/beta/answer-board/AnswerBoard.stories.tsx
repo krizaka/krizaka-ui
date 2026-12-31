@@ -7,5 +7,7 @@ const meta = { title: "Beta/AnswerBoard", parameters: { layout: "padded" } } sat
 export default meta;
 
 type Story = StoryObj<typeof meta>;
+const phone = { phone: true, noOverflow: true };
 
 export const Questions: Story = { render: () => <QuestionsExample /> };
+export const QuestionsPhone: Story = { ...Questions, parameters: phone };

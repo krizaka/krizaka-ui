@@ -1417,7 +1417,7 @@
     {
       "name": "./beta/answer-board",
       "path": "dist/beta/answer-board.js",
-      "limit": "99 kB",
+      "limit": "7.7 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1427,7 +1427,7 @@
     {
       "name": "./beta/decision-card",
       "path": "dist/beta/decision-card.js",
-      "limit": "99 kB",
+      "limit": "3.6 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1437,7 +1437,7 @@
     {
       "name": "./beta/gate-lane",
       "path": "dist/beta/gate-lane.js",
-      "limit": "99 kB",
+      "limit": "3.6 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1447,7 +1447,7 @@
     {
       "name": "./beta/journey-scene",
       "path": "dist/beta/journey-scene.js",
-      "limit": "99 kB",
+      "limit": "11.5 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1458,7 +1458,7 @@
     {
       "name": "./beta/plain-figures",
       "path": "dist/beta/plain-figures.js",
-      "limit": "99 kB",
+      "limit": "610 B",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1468,7 +1468,7 @@
     {
       "name": "./beta/reading-line",
       "path": "dist/beta/reading-line.js",
-      "limit": "99 kB",
+      "limit": "1.6 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1478,7 +1478,7 @@
     {
       "name": "./beta/word-marks",
       "path": "dist/beta/word-marks.js",
-      "limit": "99 kB",
+      "limit": "710 B",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1488,7 +1488,7 @@
     {
       "name": "./beta/journey-scene (landscape, on demand)",
       "path": "dist/beta/journey-world.js",
-      "limit": "99 kB",
+      "limit": "9.4 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",

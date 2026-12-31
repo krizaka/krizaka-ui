@@ -165,7 +165,7 @@
   transform-origin: 50% 100%;
 }
 /* Before the picture is there, the card stands in the middle of its sky. */
-.kz-journey-frame:not([data-drawn]) .kz-journey-card {
+.kz-journey-frame:not(:has(canvas[data-drawn])) .kz-journey-card {
   top: 40%;
   left: calc(50% - 170px);
 }
@@ -379,7 +379,7 @@
     padding: 11px 12px;
     font-size: 15px;
   }
-  .kz-journey-frame:not([data-drawn]) .kz-journey-card {
+  .kz-journey-frame:not(:has(canvas[data-drawn])) .kz-journey-card {
     left: calc(50% - 111px);
   }
   .kz-journey-card strong {

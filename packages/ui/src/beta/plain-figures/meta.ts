@@ -29,7 +29,7 @@ export const meta = {
       "A faded notice loses its frame, not its contrast.",
     ],
   },
-  related: ["alert", "motion"],
+  related: ["alert"],
   web: {
     imports: ["FadingNotices", "PlaceMap"],
     examples: [

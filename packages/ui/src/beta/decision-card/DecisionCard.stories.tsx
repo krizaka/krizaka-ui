@@ -7,5 +7,7 @@ const meta = { title: "Beta/DecisionCard", parameters: { layout: "padded" } } sa
 export default meta;
 
 type Story = StoryObj<typeof meta>;
+const phone = { phone: true, noOverflow: true };
 
 export const OnHold: Story = { render: () => <OnHoldExample /> };
+export const OnHoldPhone: Story = { ...OnHold, parameters: phone };

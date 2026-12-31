@@ -2,8 +2,8 @@
   "generated": "2026-12-25",
   "package": {
     "name": "@krizaka/ui",
-    "version": "5.15.0",
-    "distMeasured": "packages/ui/dist (@krizaka/ui@5.15.0)"
+    "version": "5.16.0",
+    "distMeasured": "packages/ui/dist (@krizaka/ui@5.16.0)"
   },
   "consumers": [
     {
@@ -92,7 +92,7 @@
       "absent": false,
       "head": null,
       "sha": null,
-      "files": 206
+      "files": 220
     },
     {
       "name": "java-site",
@@ -147,27 +147,27 @@
         "agents-site": 1,
         "krizaka-com": 11,
         "blog": 5,
-        "ui-site": 4,
+        "ui-site": 5,
         "java-site": 1,
         "ts-site": 1,
         "motion-lab": 4,
         "cockpit": 3
       },
       "nativeUse": {},
-      "live": 55,
+      "live": 56,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 7555,
+      "sizeGzip": 7586,
       "budget": 5400,
       "tests": null,
       "stories": null,
       "lastChange": null,
       "created": null,
       "verdict": "keep",
-      "why": "51 live importer file(s)"
+      "why": "52 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -185,13 +185,13 @@
         "agents-site": 1,
         "krizaka-com": 4,
         "blog": 2,
-        "ui-site": 3,
+        "ui-site": 5,
         "java-site": 3,
         "ts-site": 2,
         "cockpit": 2
       },
       "nativeUse": {},
-      "live": 57,
+      "live": 59,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -291,7 +291,7 @@
       "lastChange": "2026-12-25",
       "created": "2026-10-09",
       "verdict": "keep",
-      "why": "57 live importer file(s)"
+      "why": "59 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -421,7 +421,7 @@
         "agents-console": 8,
         "krizaka-com": 1,
         "blog": 1,
-        "ui-site": 2,
+        "ui-site": 1,
         "motion-lab": 4,
         "cockpit": 10
       },
@@ -430,7 +430,7 @@
         "folioviv": 5,
         "sovkora-mobile": 9
       },
-      "live": 164,
+      "live": 163,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -456,7 +456,7 @@
       "lastChange": "2026-11-15",
       "created": "2026-10-09",
       "verdict": "keep",
-      "why": "160 live importer file(s)"
+      "why": "159 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -473,7 +473,7 @@
         "sovkora-web": 23,
         "sovkora-desktop": 3,
         "blog": 1,
-        "ui-site": 2,
+        "ui-site": 1,
         "cockpit": 1
       },
       "nativeUse": {
@@ -481,7 +481,7 @@
         "folioviv": 2,
         "sovkora-mobile": 7
       },
-      "live": 64,
+      "live": 63,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -506,7 +506,7 @@
       "lastChange": "2026-11-15",
       "created": "2026-10-09",
       "verdict": "keep",
-      "why": "64 live importer file(s)"
+      "why": "63 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -964,7 +964,7 @@
         "agents-console": 1,
         "krizaka-com": 1,
         "blog": 1,
-        "ui-site": 3,
+        "ui-site": 2,
         "motion-lab": 4,
         "cockpit": 2
       },
@@ -973,7 +973,7 @@
         "folioviv": 8,
         "sovkora-mobile": 6
       },
-      "live": 111,
+      "live": 110,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -990,7 +990,7 @@
       "lastChange": "2026-11-15",
       "created": "2026-10-09",
       "verdict": "keep",
-      "why": "107 live importer file(s)"
+      "why": "106 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -1366,12 +1366,201 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 3066,
+      "sizeGzip": 2817,
       "budget": 2500,
       "tests": 1,
       "stories": 1,
       "lastChange": "2026-12-26",
       "created": "2026-12-26",
+      "verdict": "keep",
+      "why": "a trial until 2027-03-20"
+    },
+    {
+      "pkg": "ui",
+      "name": "beta/answer-board",
+      "kind": "entry",
+      "title": "Answer board",
+      "category": "blocks",
+      "status": "beta",
+      "domain": "page-blocks",
+      "adoption": null,
+      "reviewBy": "2027-03-20",
+      "importers": {},
+      "nativeUse": {},
+      "live": 0,
+      "paused": 0,
+      "pausedBy": [],
+      "builtOnBy": [],
+      "issue": null,
+      "mergeInto": null,
+      "sizeGzip": 1423,
+      "budget": 7700,
+      "tests": 1,
+      "stories": 1,
+      "lastChange": "2026-12-30",
+      "created": "2026-12-30",
+      "verdict": "keep",
+      "why": "a trial until 2027-03-20"
+    },
+    {
+      "pkg": "ui",
+      "name": "beta/decision-card",
+      "kind": "entry",
+      "title": "Decision card",
+      "category": "blocks",
+      "status": "beta",
+      "domain": "page-blocks",
+      "adoption": null,
+      "reviewBy": "2027-03-20",
+      "importers": {},
+      "nativeUse": {},
+      "live": 0,
+      "paused": 0,
+      "pausedBy": [],
+      "builtOnBy": [],
+      "issue": null,
+      "mergeInto": null,
+      "sizeGzip": 3054,
+      "budget": 3600,
+      "tests": 1,
+      "stories": 1,
+      "lastChange": "2026-12-30",
+      "created": "2026-12-30",
+      "verdict": "keep",
+      "why": "a trial until 2027-03-20"
+    },
+    {
+      "pkg": "ui",
+      "name": "beta/gate-lane",
+      "kind": "entry",
+      "title": "Gate lane",
+      "category": "blocks",
+      "status": "beta",
+      "domain": "page-blocks",
+      "adoption": null,
+      "reviewBy": "2027-03-20",
+      "importers": {},
+      "nativeUse": {},
+      "live": 0,
+      "paused": 0,
+      "pausedBy": [],
+      "builtOnBy": [],
+      "issue": null,
+      "mergeInto": null,
+      "sizeGzip": 3035,
+      "budget": 3600,
+      "tests": 1,
+      "stories": 1,
+      "lastChange": "2026-12-30",
+      "created": "2026-12-30",
+      "verdict": "keep",
+      "why": "a trial until 2027-03-20"
+    },
+    {
+      "pkg": "ui",
+      "name": "beta/journey-scene",
+      "kind": "entry",
+      "title": "Journey scene",
+      "category": "blocks",
+      "status": "beta",
+      "domain": "page-blocks",
+      "adoption": null,
+      "reviewBy": "2027-03-20",
+      "importers": {},
+      "nativeUse": {},
+      "live": 0,
+      "paused": 0,
+      "pausedBy": [],
+      "builtOnBy": [],
+      "issue": null,
+      "mergeInto": null,
+      "sizeGzip": 5583,
+      "budget": 20900,
+      "tests": 2,
+      "stories": 1,
+      "lastChange": "2026-12-30",
+      "created": "2026-12-30",
+      "verdict": "keep",
+      "why": "a trial until 2027-03-20"
+    },
+    {
+      "pkg": "ui",
+      "name": "beta/plain-figures",
+      "kind": "entry",
+      "title": "Plain figures",
+      "category": "blocks",
+      "status": "beta",
+      "domain": "page-blocks",
+      "adoption": null,
+      "reviewBy": "2027-03-20",
+      "importers": {},
+      "nativeUse": {},
+      "live": 0,
+      "paused": 0,
+      "pausedBy": [],
+      "builtOnBy": [],
+      "issue": null,
+      "mergeInto": null,
+      "sizeGzip": 524,
+      "budget": 603800,
+      "tests": 1,
+      "stories": 1,
+      "lastChange": "2026-12-30",
+      "created": "2026-12-30",
+      "verdict": "keep",
+      "why": "a trial until 2027-03-20"
+    },
+    {
+      "pkg": "ui",
+      "name": "beta/reading-line",
+      "kind": "entry",
+      "title": "Reading line",
+      "category": "blocks",
+      "status": "beta",
+      "domain": "page-blocks",
+      "adoption": null,
+      "reviewBy": "2027-03-20",
+      "importers": {},
+      "nativeUse": {},
+      "live": 0,
+      "paused": 0,
+      "pausedBy": [],
+      "builtOnBy": [],
+      "issue": null,
+      "mergeInto": null,
+      "sizeGzip": 1206,
+      "budget": 1600,
+      "tests": 1,
+      "stories": 1,
+      "lastChange": "2026-12-30",
+      "created": "2026-12-30",
+      "verdict": "keep",
+      "why": "a trial until 2027-03-20"
+    },
+    {
+      "pkg": "ui",
+      "name": "beta/word-marks",
+      "kind": "entry",
+      "title": "Word marks",
+      "category": "blocks",
+      "status": "beta",
+      "domain": "page-blocks",
+      "adoption": null,
+      "reviewBy": "2027-03-20",
+      "importers": {},
+      "nativeUse": {},
+      "live": 0,
+      "paused": 0,
+      "pausedBy": [],
+      "builtOnBy": [],
+      "issue": null,
+      "mergeInto": null,
+      "sizeGzip": 614,
+      "budget": 711900,
+      "tests": 1,
+      "stories": 1,
+      "lastChange": "2026-12-30",
+      "created": "2026-12-30",
       "verdict": "keep",
       "why": "a trial until 2027-03-20"
     },
@@ -1647,12 +1836,12 @@
         "folioviv": 2,
         "agents-site": 1,
         "blog": 1,
-        "ui-site": 2,
+        "ui-site": 5,
         "java-site": 1,
         "ts-site": 1
       },
       "nativeUse": {},
-      "live": 8,
+      "live": 11,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -1668,7 +1857,7 @@
       "lastChange": "2026-11-15",
       "created": "2026-10-13",
       "verdict": "keep",
-      "why": "8 live importer file(s)"
+      "why": "11 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -1681,12 +1870,12 @@
       "adoption": null,
       "importers": {
         "krizaka-com": 2,
-        "ui-site": 4,
+        "ui-site": 2,
         "java-site": 1,
         "ts-site": 1
       },
       "nativeUse": {},
-      "live": 8,
+      "live": 6,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -1704,7 +1893,7 @@
       "lastChange": "2026-11-15",
       "created": "2026-10-09",
       "verdict": "keep",
-      "why": "8 live importer file(s)"
+      "why": "6 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -1721,12 +1910,12 @@
         "sovkora-web": 8,
         "sovkora-desktop": 1,
         "blog": 1,
-        "ui-site": 3,
+        "ui-site": 4,
         "motion-lab": 2,
         "cockpit": 3
       },
       "nativeUse": {},
-      "live": 26,
+      "live": 27,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -1741,7 +1930,7 @@
       "lastChange": "2026-12-25",
       "created": "2026-10-09",
       "verdict": "keep",
-      "why": "24 live importer file(s)"
+      "why": "25 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -2138,10 +2327,11 @@
       "importers": {
         "verikora": 1,
         "folioviv": 1,
-        "krizaka-com": 1
+        "krizaka-com": 1,
+        "ui-site": 1
       },
       "nativeUse": {},
-      "live": 3,
+      "live": 4,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -2156,7 +2346,7 @@
       "lastChange": "2026-11-15",
       "created": "2026-10-09",
       "verdict": "keep",
-      "why": "3 live importer file(s)"
+      "why": "4 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -2468,7 +2658,7 @@
       "budget": 6600,
       "tests": 2,
       "stories": 1,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-30",
       "created": "2026-10-11",
       "verdict": "keep",
       "why": "46 live importer file(s)"
@@ -2530,11 +2720,11 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 2197,
+      "sizeGzip": 2227,
       "budget": 1500,
       "tests": 4,
       "stories": 2,
-      "lastChange": "2026-12-27",
+      "lastChange": "2026-12-30",
       "created": "2026-10-09",
       "verdict": "keep",
       "why": "13 live importer file(s)"
@@ -2852,13 +3042,12 @@
         "agents-site": 1,
         "krizaka-com": 2,
         "blog": 1,
-        "ui-site": 4,
         "java-site": 2,
         "ts-site": 2,
         "motion-lab": 1
       },
       "nativeUse": {},
-      "live": 18,
+      "live": 14,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -2875,7 +3064,7 @@
       "lastChange": "2026-11-22",
       "created": "2026-10-14",
       "verdict": "keep",
-      "why": "17 live importer file(s)"
+      "why": "13 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -2906,7 +3095,7 @@
       "budget": 1150,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-12-29",
+      "lastChange": "2026-12-30",
       "created": "2026-10-11",
       "verdict": "keep",
       "why": "7 live importer file(s)"
@@ -3988,10 +4177,11 @@
         "verikora": 10,
         "folioviv": 1,
         "sovkora-web": 3,
-        "agents-console": 7
+        "agents-console": 7,
+        "ui-site": 1
       },
       "nativeUse": {},
-      "live": 21,
+      "live": 22,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
@@ -4004,7 +4194,7 @@
       "lastChange": "2026-12-25",
       "created": "2026-10-13",
       "verdict": "keep",
-      "why": "21 live importer file(s)"
+      "why": "22 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -4020,6 +4210,7 @@
         "folioviv": 6,
         "sovkora-web": 3,
         "agents-console": 4,
+        "ui-site": 1,
         "cockpit": 2
       },
       "nativeUse": {
@@ -4027,7 +4218,7 @@
         "folioviv": 1,
         "sovkora-mobile": 1
       },
-      "live": 25,
+      "live": 26,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -4042,7 +4233,7 @@
       "lastChange": "2026-12-25",
       "created": "2026-10-13",
       "verdict": "keep",
-      "why": "25 live importer file(s)"
+      "why": "26 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -4294,7 +4485,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 4056,
+      "sizeGzip": 4055,
       "budget": 1900,
       "tests": 1,
       "stories": 1,
@@ -4326,7 +4517,7 @@
       "budget": 1100,
       "tests": 7,
       "stories": 1,
-      "lastChange": "2026-12-27",
+      "lastChange": "2026-12-30",
       "created": "2026-10-17",
       "verdict": "keep",
       "why": "built on by shop"
@@ -4376,7 +4567,7 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 19486,
+      "sizeGzip": 19604,
       "budget": 34000,
       "tests": null,
       "stories": null,
@@ -4691,13 +4882,14 @@
         "sovkora-web": 4,
         "krizaka-com": 14,
         "blog": 9,
+        "ui-site": 3,
         "java-site": 1,
         "ts-site": 1,
         "motion-lab": 5,
         "cockpit": 10
       },
       "nativeUse": {},
-      "live": 63,
+      "live": 66,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -4718,14 +4910,14 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 3107,
+      "sizeGzip": 3110,
       "budget": 1930,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-12-25",
+      "lastChange": "2026-12-30",
       "created": "2026-10-11",
       "verdict": "keep",
-      "why": "58 live importer file(s)"
+      "why": "61 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -4743,12 +4935,13 @@
         "sovkora-web": 1,
         "krizaka-com": 6,
         "blog": 5,
+        "ui-site": 1,
         "ts-site": 1,
         "motion-lab": 3,
         "cockpit": 6
       },
       "nativeUse": {},
-      "live": 36,
+      "live": 37,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -4765,14 +4958,14 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 4383,
+      "sizeGzip": 4385,
       "budget": 1280,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-12-25",
+      "lastChange": "2026-12-30",
       "created": "2026-10-11",
       "verdict": "keep",
-      "why": "33 live importer file(s)"
+      "why": "34 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -4788,14 +4981,13 @@
         "agents-console": 1,
         "krizaka-com": 2,
         "blog": 2,
-        "ui-site": 1,
         "java-site": 1,
         "ts-site": 1,
         "motion-lab": 1,
         "cockpit": 2
       },
       "nativeUse": {},
-      "live": 12,
+      "live": 11,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
@@ -4808,7 +5000,7 @@
       "lastChange": "2026-11-29",
       "created": "2026-10-11",
       "verdict": "keep",
-      "why": "11 live importer file(s)"
+      "why": "10 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -4823,13 +5015,12 @@
         "sovkora-web": 2,
         "krizaka-com": 1,
         "blog": 1,
-        "ui-site": 1,
         "java-site": 1,
         "ts-site": 1,
         "motion-lab": 1
       },
       "nativeUse": {},
-      "live": 8,
+      "live": 7,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
@@ -4842,7 +5033,7 @@
       "lastChange": "2026-11-29",
       "created": "2026-10-11",
       "verdict": "keep",
-      "why": "7 live importer file(s)"
+      "why": "6 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -4865,7 +5056,7 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 5176,
+      "sizeGzip": 5179,
       "budget": 1730,
       "tests": 1,
       "stories": 1,
@@ -5115,23 +5306,23 @@
       "domain": "cahier",
       "adoption": null,
       "importers": {
-        "ui-site": 2
+        "ui-site": 1
       },
       "nativeUse": {},
-      "live": 2,
+      "live": 1,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 22282,
+      "sizeGzip": 22283,
       "budget": 17330,
       "tests": 1,
       "stories": 1,
       "lastChange": "2026-12-22",
       "created": "2026-10-25",
       "verdict": "keep",
-      "why": "2 live importer file(s)"
+      "why": "1 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -5316,14 +5507,14 @@
         "sovkora-web": 3,
         "krizaka-com": 4,
         "blog": 1,
-        "ui-site": 3,
+        "ui-site": 4,
         "java-site": 1,
         "ts-site": 1,
         "motion-lab": 6,
         "cockpit": 2
       },
       "nativeUse": {},
-      "live": 22,
+      "live": 23,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -5340,7 +5531,7 @@
       "lastChange": "2026-12-27",
       "created": "2026-10-11",
       "verdict": "keep",
-      "why": "16 live importer file(s)"
+      "why": "17 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -6246,10 +6437,11 @@
         "folioviv": 1,
         "sovkora-web": 2,
         "krizaka-com": 1,
-        "blog": 1
+        "blog": 1,
+        "ui-site": 1
       },
       "nativeUse": {},
-      "live": 6,
+      "live": 7,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
@@ -6262,7 +6454,7 @@
       "lastChange": "2026-12-24",
       "created": "2026-10-12",
       "verdict": "keep",
-      "why": "6 live importer file(s)"
+      "why": "7 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -6494,7 +6686,7 @@
       "budget": null,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-12-27",
+      "lastChange": "2026-12-30",
       "created": "2026-10-09",
       "verdict": "keep",
       "why": "built on by @krizaka/tailwind"
@@ -6574,6 +6766,34 @@
     },
     {
       "pkg": "ui",
+      "name": "beta.css",
+      "kind": "css",
+      "title": null,
+      "category": null,
+      "status": null,
+      "domain": "page-blocks",
+      "adoption": null,
+      "importers": {
+        "ui-site": 1
+      },
+      "nativeUse": {},
+      "live": 1,
+      "paused": 0,
+      "pausedBy": [],
+      "builtOnBy": [],
+      "issue": null,
+      "mergeInto": null,
+      "sizeGzip": null,
+      "budget": null,
+      "tests": null,
+      "stories": null,
+      "lastChange": "2026-12-30",
+      "created": "2026-12-30",
+      "verdict": "keep",
+      "why": "1 live importer file(s)"
+    },
+    {
+      "pkg": "ui",
       "name": "product-page.css",
       "kind": "css",
       "title": "Product page",
@@ -6623,14 +6843,14 @@
         "agents-site": 1,
         "krizaka-com": 4,
         "blog": 3,
-        "ui-site": 4,
+        "ui-site": 5,
         "java-site": 1,
         "ts-site": 1,
         "motion-lab": 1,
         "cockpit": 1
       },
       "nativeUse": {},
-      "live": 22,
+      "live": 23,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -6645,7 +6865,7 @@
       "lastChange": null,
       "created": null,
       "verdict": "keep",
-      "why": "21 live importer file(s)"
+      "why": "22 live importer file(s)"
     },
     {
       "pkg": "ui",
@@ -6972,7 +7192,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 7188,
+      "sizeGzip": 7189,
       "budget": 4297,
       "tests": 10,
       "stories": 4,
@@ -7065,7 +7285,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 2779,
+      "sizeGzip": 2777,
       "budget": 3503,
       "tests": 10,
       "stories": 4,
@@ -7155,7 +7375,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 831,
+      "sizeGzip": 834,
       "budget": 1348,
       "tests": 10,
       "stories": 4,
@@ -7186,7 +7406,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 1466,
+      "sizeGzip": 1465,
       "budget": 1994,
       "tests": 10,
       "stories": 4,
@@ -7216,7 +7436,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 734,
+      "sizeGzip": 733,
       "budget": 1274,
       "tests": 10,
       "stories": 4,
@@ -7247,7 +7467,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 684,
+      "sizeGzip": 685,
       "budget": 1216,
       "tests": 10,
       "stories": 4,
@@ -7278,7 +7498,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 1059,
+      "sizeGzip": 1060,
       "budget": 1493,
       "tests": 10,
       "stories": 4,
@@ -7309,7 +7529,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 894,
+      "sizeGzip": 897,
       "budget": 1394,
       "tests": 10,
       "stories": 4,
@@ -7339,7 +7559,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 770,
+      "sizeGzip": 772,
       "budget": 1306,
       "tests": 10,
       "stories": 4,
@@ -7369,7 +7589,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 881,
+      "sizeGzip": 882,
       "budget": 1388,
       "tests": 10,
       "stories": 4,
@@ -7400,7 +7620,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 1030,
+      "sizeGzip": 1029,
       "budget": 1564,
       "tests": 10,
       "stories": 4,

@@ -38,6 +38,7 @@ export const meta = {
     examples: [
       { name: "journey", title: "The journey of a change", description: "Six steps that play by themselves, each opened by its button." },
       { name: "reading", title: "A method that is read", description: "The panel stays in place and follows the step being read." },
+      { name: "home", title: "A home that shows its gesture", description: "Template: the journey as the first screen of a landing page." },
     ],
   },
 } satisfies ComponentMeta;

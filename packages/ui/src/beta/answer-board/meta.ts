@@ -13,7 +13,7 @@ export const meta = {
     "A page that says what is proven and what is not.",
   ],
   whenNotToUse: [
-    { when: "Many questions, or long answers.", use: "shop/faq" },
+    { when: "Many questions, or long answers.", use: "shop" },
   ],
   bestPractices: [
     "Import `@krizaka/ui/beta.css` once, beside `blocks.css`.",
@@ -28,7 +28,7 @@ export const meta = {
       "Under `prefers-reduced-motion` nothing turns and the first answer stays.",
     ],
   },
-  related: ["shop/faq", "mascots"],
+  related: ["shop", "mascots"],
   web: {
     imports: ["AnswerBoard"],
     examples: [

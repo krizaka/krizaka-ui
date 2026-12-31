@@ -28,7 +28,7 @@ export const meta = {
       "A struck claim is said to be struck, in words, by `struckLabel`.",
     ],
   },
-  related: ["page-hero", "motion"],
+  related: ["page-hero"],
   web: {
     imports: ["Zigzag", "StruckClaims"],
     examples: [
