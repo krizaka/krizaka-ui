@@ -41,7 +41,7 @@ export const fitView = (content: ZoomSize, box: ZoomSize, limits: ZoomLimits): Z
 
 /** The view moved back so that a strip of the content stays in the box. Unknown sizes (before the first measure) change nothing. */
 export function keepInSight(view: ZoomView, content: ZoomSize, box: ZoomSize): ZoomView {
-  if (!content.width || !content.height || !box.width || !box.height) return view;
+  if (!content.width || !content.height || !box.width || !box.height) {return view;}
   const strip = (inside: number, room: number) => Math.min(KEEP, inside, room);
   const w = content.width * view.zoom;
   const h = content.height * view.zoom;

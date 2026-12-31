@@ -11,80 +11,72 @@ const sizeOf = (el: HTMLElement | null): ZoomSize => (el ? { width: el.offsetWid
 const sameSize = (a: ZoomSize, b: ZoomSize) => a.width === b.width && a.height === b.height;
 
 type Options = Readonly<{ value?: ZoomView; defaultValue?: ZoomView; onChange?: (view: ZoomView) => void; limits: ZoomLimits }>;
+type Box = React.RefObject<HTMLDivElement | null>;
+type Latest = React.RefObject<{ view: ZoomView; limits: ZoomLimits; onChange?: (view: ZoomView) => void }>;
+/** Draws a view; `eased` when it comes from a button, a key or a call, not from a hand on the content. */
+type Show = (next: ZoomView, eased: boolean) => void;
 
-export function useZoomView({ value, defaultValue, onChange, limits }: Options) {
-  const box = React.useRef<HTMLDivElement>(null);
-  const layer = React.useRef<HTMLDivElement>(null);
-  const [own, setOwn] = React.useState<ZoomView>(defaultValue ?? ACTUAL_SIZE);
+const pointIn = (box: Box, e: { clientX: number; clientY: number }): ZoomPoint => {
+  const at = box.current?.getBoundingClientRect();
+  return { x: e.clientX - (at?.left ?? 0), y: e.clientY - (at?.top ?? 0) };
+};
+
+/** The sizes of the pane and of its content, followed; `onFirst` runs once, at the first measure of both. */
+function useSizes(box: Box, layer: Box, onFirst: (content: ZoomSize, box: ZoomSize) => void) {
   const [sizes, setSizes] = React.useState({ box: NO_SIZE, content: NO_SIZE });
-  // `glide`: the last move came from a button, a key or a call, not from a hand on the content.
-  const [glide, setGlide] = React.useState(false);
-  const view = value ?? own;
-  const latest = React.useRef({ view, limits, onChange });
-  React.useLayoutEffect(() => {
-    latest.current = { view, limits, onChange };
-  });
-
-  const show = React.useCallback((next: ZoomView, eased: boolean) => {
-    const kept = keepInSight(next, sizeOf(layer.current), sizeOf(box.current));
-    latest.current.view = kept; // two moves of one frame add up
-    setGlide(eased);
-    setOwn(kept);
-    latest.current.onChange?.(kept);
-  }, []);
-
-  const openWhole = React.useRef(value === undefined && defaultValue === undefined);
+  const first = React.useRef<typeof onFirst | null>(onFirst);
   React.useLayoutEffect(() => {
     const measure = () => {
       const now = { box: sizeOf(box.current), content: sizeOf(layer.current) };
       setSizes((was) => (sameSize(was.box, now.box) && sameSize(was.content, now.content) ? was : now));
-      if (!openWhole.current || !now.box.width || !now.content.width) return;
-      openWhole.current = false; // no view asked for: the pane opens on the whole drawing, once
-      show(fitView(now.content, now.box, latest.current.limits), false);
+      if (!now.box.width || !now.content.width) {return;}
+      first.current?.(now.content, now.box);
+      first.current = null;
     };
     measure();
-    if (typeof ResizeObserver === "undefined") return;
+    if (typeof ResizeObserver === "undefined") {return;}
     const seen = new ResizeObserver(measure);
-    if (box.current) seen.observe(box.current);
-    if (layer.current) seen.observe(layer.current);
+    if (box.current) {seen.observe(box.current);}
+    if (layer.current) {seen.observe(layer.current);}
     return () => seen.disconnect();
-  }, [show]);
+  }, [box, layer]);
+  return sizes;
+}
 
-  const pointIn = React.useCallback((e: { clientX: number; clientY: number }): ZoomPoint => {
-    const at = box.current?.getBoundingClientRect();
-    return { x: e.clientX - (at?.left ?? 0), y: e.clientY - (at?.top ?? 0) };
-  }, []);
-
-  // React listens to the wheel passively: only a listener of our own may keep the page from scrolling.
+/** React listens to the wheel passively: only a listener of our own may keep the page from scrolling. */
+function useWheel(box: Box, latest: Latest, show: Show) {
   React.useEffect(() => {
     const el = box.current;
-    if (!el) return;
+    if (!el) {return;}
     const wheel = (e: WheelEvent) => {
       e.preventDefault();
-      show(wheelView(latest.current.view, pointIn(e), e, latest.current.limits), false);
+      show(wheelView(latest.current.view, pointIn(box, e), e, latest.current.limits), false);
     };
     el.addEventListener("wheel", wheel, { passive: false });
     return () => el.removeEventListener("wheel", wheel);
-  }, [pointIn, show]);
+  }, [box, latest, show]);
+}
 
+/** One finger or the mouse moves the content, two fingers zoom it. */
+function useHand(box: Box, latest: Latest, show: Show) {
   const fingers = React.useRef(new Map<number, ZoomPoint>());
   const dragged = React.useRef(false);
   const start = React.useRef<ZoomPoint>({ x: 0, y: 0 });
   const [held, setHeld] = React.useState(false);
 
   const onPointerDown = (e: React.PointerEvent) => {
-    if (e.button !== 0) return;
+    if (e.button !== 0) {return;}
     if (fingers.current.size === 0) {
       dragged.current = false;
-      start.current = pointIn(e);
+      start.current = pointIn(box, e);
     }
-    fingers.current.set(e.pointerId, pointIn(e));
+    fingers.current.set(e.pointerId, pointIn(box, e));
   };
   const onPointerMove = (e: React.PointerEvent) => {
     const was = fingers.current.get(e.pointerId);
-    if (!was) return;
-    const now = pointIn(e);
-    if (!dragged.current && fingers.current.size === 1 && Math.hypot(now.x - start.current.x, now.y - start.current.y) < DRAG_FROM) return;
+    if (!was) {return;}
+    const now = pointIn(box, e);
+    if (!dragged.current && fingers.current.size === 1 && Math.hypot(now.x - start.current.x, now.y - start.current.y) < DRAG_FROM) {return;}
     if (!dragged.current) {
       dragged.current = true;
       setHeld(true);
@@ -97,17 +89,21 @@ export function useZoomView({ value, defaultValue, onChange, limits }: Options) 
   };
   const onPointerUp = (e: React.PointerEvent) => {
     fingers.current.delete(e.pointerId);
-    if (fingers.current.size === 0) setHeld(false);
+    if (fingers.current.size === 0) {setHeld(false);}
   };
   /** The click that ends a drag opens nothing. */
   const onClickCapture = (e: React.MouseEvent) => {
-    if (!dragged.current) return;
+    if (!dragged.current) {return;}
     dragged.current = false;
     e.preventDefault();
     e.stopPropagation();
   };
+  return { held, hand: { onPointerDown, onPointerMove, onPointerUp, onPointerCancel: onPointerUp, onClickCapture } };
+}
 
-  const moves = React.useMemo(() => {
+/** The moves asked with a button, a key, the minimap or a call. */
+function useMoves(box: Box, layer: Box, latest: Latest, show: Show) {
+  return React.useMemo(() => {
     const centre = (): ZoomPoint => {
       const { width, height } = sizeOf(box.current);
       return { x: width / 2, y: height / 2 };
@@ -126,8 +122,35 @@ export function useZoomView({ value, defaultValue, onChange, limits }: Options) 
         show({ x: c.x - point.x * zoom, y: c.y - point.y * zoom, zoom }, false);
       },
     };
-  }, [show]);
+  }, [box, layer, latest, show]);
+}
 
-  const hand = { onPointerDown, onPointerMove, onPointerUp, onPointerCancel: onPointerUp, onClickCapture };
+export function useZoomView({ value, defaultValue, onChange, limits }: Options) {
+  const box = React.useRef<HTMLDivElement>(null);
+  const layer = React.useRef<HTMLDivElement>(null);
+  const [own, setOwn] = React.useState<ZoomView>(defaultValue ?? ACTUAL_SIZE);
+  const [glide, setGlide] = React.useState(false);
+  const view = value ?? own;
+  const latest: Latest = React.useRef({ view, limits, onChange });
+  React.useLayoutEffect(() => {
+    latest.current = { view, limits, onChange };
+  });
+
+  const show = React.useCallback<Show>((next, eased) => {
+    const kept = keepInSight(next, sizeOf(layer.current), sizeOf(box.current));
+    latest.current.view = kept; // two moves of one frame add up
+    setGlide(eased);
+    setOwn(kept);
+    latest.current.onChange?.(kept);
+  }, []);
+
+  const asked = value !== undefined || defaultValue !== undefined;
+  // No view asked for: the pane opens on the whole drawing, once.
+  const sizes = useSizes(box, layer, (content, room) => {
+    if (!asked) {show(fitView(content, room, latest.current.limits), false);}
+  });
+  useWheel(box, latest, show);
+  const { held, hand } = useHand(box, latest, show);
+  const moves = useMoves(box, layer, latest, show);
   return { box, layer, view, sizes, glide, held, hand, moves };
 }

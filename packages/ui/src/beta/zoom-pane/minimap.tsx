@@ -3,14 +3,14 @@ import * as React from "react";
 
 import type { ZoomPoint, ZoomRect, ZoomSize } from "./view";
 
-type MinimapProps = Readonly<{ content: ZoomSize; part: ZoomRect; className: string; frameClassName: string; onMove: (point: ZoomPoint) => void; children?: React.ReactNode }>;
+type MinimapProps = { content: ZoomSize; part: ZoomRect; className: string; frameClassName: string; onMove: (point: ZoomPoint) => void; children?: React.ReactNode };
 
 /** Pointer only and hidden from assistive technology: the arrows and the buttons of the pane do the same. */
-export function Minimap({ content, part, className, frameClassName, onMove, children }: MinimapProps) {
+export function Minimap({ content, part, className, frameClassName, onMove, children }: Readonly<MinimapProps>) {
   const plan = React.useRef<HTMLDivElement>(null);
   const move = (e: React.PointerEvent) => {
     const at = plan.current?.getBoundingClientRect();
-    if (!at?.width || !at.height) return;
+    if (!at?.width || !at.height) {return;}
     onMove({ x: ((e.clientX - at.left) / at.width) * content.width, y: ((e.clientY - at.top) / at.height) * content.height });
   };
   const share = (value: number, whole: number) => `${((value / (whole || 1)) * 100).toFixed(2)}%`;
@@ -26,7 +26,7 @@ export function Minimap({ content, part, className, frameClassName, onMove, chil
         move(e);
       }}
       onPointerMove={(e) => {
-        if (e.buttons & 1) move(e);
+        if (e.buttons & 1) {move(e);}
       }}
     >
       {children}

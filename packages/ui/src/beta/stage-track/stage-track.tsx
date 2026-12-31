@@ -94,7 +94,8 @@ export function summaryText({ stages, items }: Readonly<{ stages: readonly Stage
     .map((stage) => {
       const here = itemsAt(items, stage);
       const names = here.map((item) => (item.off ? `${item.label} (${item.off.words})` : item.label)).join(", ");
-      return `${stage.label}: ${countAt(stage, here)}${names ? ` · ${names}` : ""}`;
+      const head = `${stage.label}: ${countAt(stage, here)}`;
+      return names ? `${head} · ${names}` : head;
     })
     .join("\n");
 }

@@ -112,9 +112,9 @@ export function ZoomPane({ label, value, defaultValue, onChange, min = 0.1, max 
   };
   const onKeyDown = (e: React.KeyboardEvent) => {
     // Only the pane itself: a field or a list inside keeps its own keys, the browser keeps its shortcuts.
-    if (e.target !== e.currentTarget || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target !== e.currentTarget || e.ctrlKey || e.metaKey || e.altKey) {return;}
     const act = keys[e.key];
-    if (!act) return;
+    if (!act) {return;}
     e.preventDefault();
     act();
   };
