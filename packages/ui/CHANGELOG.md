@@ -1,5 +1,21 @@
 # @krizaka/ui
 
+## 5.18.0
+
+### Minor Changes
+
+- [#1250](https://github.com/krizaka/krizaka-ui/pull/1250) [`424fac2`](https://github.com/krizaka/krizaka-ui/commit/424fac2901be2546c1ba3b37e75ef197ba3d489d) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - One more trial for the homes of the products: `@krizaka/ui/beta/place-map`. `PlaceMap` draws a map of the North Atlantic side of the world (no engine, no tile, no request) beside the list of its places, each `planned` (a full pin) or `later` (a hollow pin), always said in words. Pointing at a place marks its pin, and the reverse. Its styles are in `@krizaka/ui/beta.css`. Nothing changes for a site that does not import it.
+
+- [#1249](https://github.com/krizaka/krizaka-ui/pull/1249) [`85aca6a`](https://github.com/krizaka/krizaka-ui/commit/85aca6a20dfa4a9c5abb2835763a45f678517258) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - Krizaka Lab is retired: `sites` and `sitesByGroup()` no longer list it, so no bar and no footer draws it. `siteById("lab")` and `siteById("motion")` still answer until the next major version.
+
+- [#1248](https://github.com/krizaka/krizaka-ui/pull/1248) [`b02056a`](https://github.com/krizaka/krizaka-ui/commit/b02056aaaf8a59a3a860299110852a7c50652e0f) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - Two trials for the console, judged on 2027-03-25. `ZoomPane` (`@krizaka/ui/beta/zoom-pane`): a viewport over a drawing larger than its box, zoomed and moved with the pointer, two fingers, the keyboard or named buttons, with `fit()`, `focusOn(rect)`, an optional minimap and `useZoomLevel()` for a drawing that says more as it grows. `StageTrack` (`@krizaka/ui/beta/stage-track`): several items along one line of named stages, with the true count of each and what left the line under its stage, its reason in words.
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @krizaka/tailwind@5.18.0
+  - @krizaka/tokens@5.18.0
+
 ## 5.17.0
 
 ### Minor Changes
