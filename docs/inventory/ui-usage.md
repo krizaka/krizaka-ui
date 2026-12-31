@@ -22,11 +22,11 @@ an entry with itself over time, not with its budget).
 | Feedback & overlays | 14 | 26.8 | 114.4 |
 | Geolocation & maps | 5 | 24.5 | 34.1 |
 | Media | 9 | 45.8 | 57.3 |
-| Commerce | 30 | 129.8 | 120.4 |
+| Commerce | 30 | 129.7 | 120.3 |
 | Identity & people | 7 | 35.0 | 13.6 |
 | Abuse protection | 1 | 5.9 | 5.0 |
 | Conversation & AI | 7 | 74.4 | 36.7 |
-| Page blocks & templates | 41 | 93.2 | 184.0 |
+| Page blocks & templates | 41 | 93.1 | 184.0 |
 | Cahier (sites register) | 8 | 45.9 | 33.8 |
 
 | Entry | Domain | Status | Live importers (files) | Paused | Built on by | gzip kB / budget | Tests | Stories | Last change | Verdict | Why |
@@ -175,7 +175,7 @@ an entry with itself over time, not with its budget).
 | `vertical-video` | Media | deprecated | — | — | 1 | 11.3 / 7.1 | 1 | 2 | 2026-12-31 | **retire** | no live importer left to move: `video-player` replaces it |
 | `video-player` | Media | beta | www 2 ui 1 | — | 2 | 10.3 / 15.5 | 1 | 2 | 2026-12-27 | **keep** | 3 live importer file(s) |
 | `waveform` | Media | deprecated | motion 1 | — | — | 2.0 / 1.1 | 1 | 2 | 2026-12-31 | **retire** | already deprecated (#674), removed in 4.0 |
-| `agenda` | Commerce | beta | Ak 1 | — | — | 2.0 / 1.6 | 1 | 1 | 2026-12-26 | **keep** | 1 live importer file(s) |
+| `agenda` | Commerce | beta | Ak 1 | — | — | 2.0 / 1.5 | 1 | 1 | 2026-12-31 | **keep** | 1 live importer file(s) |
 | `kind-config-editor` | Commerce | beta | Yo 1 Ak 1 | — | — | 17.1 / 21.1 | 2 | 2 | 2026-11-19 | **keep** | 2 live importer file(s) |
 | `money-input` | Commerce | experimental | — | — | 2 | 3.1 / 1.8 | 1 | 1 | 2026-11-15 | **keep** | built on by price-catalogue-editor, schema-form |
 | `opening-hours` | Commerce | beta | Ak 1 | — | 1 | 1.9 / 1.1 | 1 | 1 | 2026-12-26 | **keep** | 1 live importer file(s) |
@@ -205,7 +205,7 @@ an entry with itself over time, not with its budget).
 | `shop/tv` | Commerce | — | — | — | 1 | 0.4 / 0.6 | 10 | 4 | 2026-12-26 | **keep** | built on by shop-composer |
 | `shop/video` | Commerce | — | Ak 1 | — | 1 | 0.8 / 1.3 | 10 | 4 | 2026-12-26 | **keep** | 1 live importer file(s) |
 | `shop/visit` | Commerce | — | Ak 1 | — | 2 | 1.1 / 1.5 | 10 | 4 | 2026-12-26 | **keep** | 1 live importer file(s) |
-| `slot-picker` | Commerce | beta | Ak 2 | — | — | 3.4 / 2.4 | 1 | 1 | 2026-12-26 | **keep** | 2 live importer file(s) |
+| `slot-picker` | Commerce | beta | Ak 2 | — | — | 3.4 / 2.3 | 1 | 1 | 2026-12-31 | **keep** | 2 live importer file(s) |
 | `usage` | Commerce | experimental | — | — | — | 7.3 / 4.6 | 1 | 1 | 2026-12-31 | **keep** | filed need krizaka-internal#853 |
 | `account-menu` | Identity & people | beta | Yo 2 Ak 1 Kd 1 | — | 1 | 5.7 / 4.2 | 1 | 1 | 2026-11-14 | **keep** | 4 live importer file(s) |
 | `account-settings` | Identity & people | beta | Yo 7 Ak 3 Kd 1 | — | 1 | 19.6 / — | 3 | 1 | 2026-12-11 | **keep** | 11 live importer file(s) |
@@ -230,12 +230,12 @@ an entry with itself over time, not with its budget).
 | `argument-card` | Page blocks & templates | deprecated | www 1 java 1 ts 1 | — | — | 5.2 / 1.7 | 1 | 1 | 2026-12-31 | **merge** → `link-card` | ADR-006 merge (#675), or deprecated in favour of another entry |
 | `beta.css` | Page blocks & templates | — | ui 1 | — | — | — / — | — | — | 2026-12-31 | **keep** | 1 live importer file(s) |
 | `beta/answer-board` | Page blocks & templates | beta | — | — | — | 1.5 / 7.7 | 1 | 1 | 2026-12-31 | **keep** | a trial until 2027-03-20 |
-| `beta/booking-pair` | Page blocks & templates | beta | — | — | — | 5.4 / 5.0 | 1 | 1 | — | **keep** | a trial until 2027-03-20 |
+| `beta/booking-pair` | Page blocks & templates | beta | — | — | — | 5.4 / 5.0 | 1 | 1 | 2026-12-31 | **keep** | a trial until 2027-03-20 |
 | `beta/decision-card` | Page blocks & templates | beta | — | — | — | 0.7 / 3.6 | 1 | 1 | 2026-12-31 | **keep** | a trial until 2027-03-20 |
 | `beta/gate-lane` | Page blocks & templates | beta | — | — | — | 2.8 / 3.6 | 1 | 1 | 2026-12-31 | **keep** | a trial until 2027-03-20 |
 | `beta/given-received` | Page blocks & templates | beta | — | — | — | 6.3 / 13.8 | 1 | 1 | 2026-12-31 | **keep** | a trial until 2027-03-20 |
 | `beta/journey-scene` | Page blocks & templates | beta | — | — | — | 5.6 / 20.9 | 3 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
-| `beta/plain-figures` | Page blocks & templates | beta | — | — | — | 0.5 / 0.6 | 2 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
+| `beta/plain-figures` | Page blocks & templates | beta | — | — | — | 0.5 / 0.6 | 2 | 1 | 2026-12-31 | **keep** | a trial until 2027-03-20 |
 | `beta/reading-line` | Page blocks & templates | beta | — | — | — | 1.2 / 1.6 | 1 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
 | `beta/setting-history` | Page blocks & templates | beta | — | — | — | 4.3 / 13.8 | 1 | 1 | 2026-12-31 | **keep** | a trial until 2027-03-20 |
 | `beta/word-marks` | Page blocks & templates | beta | — | — | — | 0.6 / 0.7 | 1 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
