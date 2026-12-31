@@ -42,6 +42,10 @@
   letter-spacing: -0.022em;
   text-wrap: balance;
 }
+/* The largest words are the lightest, as on the approved mock-up. */
+:is(.kz-reading-verdict, .kz-answer-title, .kz-answer-stamp, .kz-lane-title, .kz-struck-claim, .kz-line[data-kind="roles"] h3) {
+  font-weight: 530;
+}
 :is(.kz-journey-steps, .kz-lane-choice, .kz-answer-choice) button {
   font: inherit;
   cursor: pointer;
@@ -1468,7 +1472,7 @@
 }
 .kz-place-map:has(.kz-place-helpers) {
   align-items: center;
-  padding-bottom: 90px;
+  padding-bottom: 116px;
 }
 .kz-place-helpers {
   position: absolute;
