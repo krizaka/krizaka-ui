@@ -14,7 +14,7 @@ export const meta = {
     "Any metered product (checks, runs, storage) that bills or limits by credits.",
   ],
   whenNotToUse: [
-    { when: "A single quota against a plan, with no period.", use: "quota-meter" },
+    { when: "A single quota against a plan, with no period.", use: "meter" },
     { when: "A free-form dashboard of charts.", use: "dashboard-layout" },
     { when: "A single key figure.", use: "stat" },
   ],
@@ -34,7 +34,7 @@ export const meta = {
       "Loading is `aria-busy`; the skeleton does not animate under reduced motion.",
     ],
   },
-  related: ["meter", "stat", "quota-meter", "dashboard-layout"],
+  related: ["meter", "stat", "dashboard-layout"],
   web: {
     imports: ["CreditsMeter", "PeriodSwitch", "UsageTiles", "UsageChart", "parsePeriod"],
     examples: [

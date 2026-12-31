@@ -3,7 +3,13 @@ import type { ComponentMeta } from "../meta";
 export const meta = {
   title: "Quota meter",
   summary: "Space or time used against a plan: the figure in words, a meter that turns amber at 80 % and red at 95 %, the sentence that says what to do, the small figures and the way out.",
-  status: "beta",
+  status: "deprecated",
+  deprecated: {
+    since: "5.17.0",
+    removedIn: "7.0.0",
+    use: "meter",
+    reason: "No product shows a plan quota this way. No live repository imports it (read on 2026-12-30).",
+  },
   category: "data-display",
   domain: "commerce",
   platforms: "web",

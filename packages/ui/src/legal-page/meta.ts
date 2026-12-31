@@ -3,7 +3,13 @@ import type { ComponentMeta } from "../meta";
 export const meta = {
   title: "Legal page",
   summary: "A policy or terms: the date in force, the short version in plain words, the sections in a narrow column with their contents beside them.",
-  status: "beta",
+  status: "deprecated",
+  deprecated: {
+    since: "5.17.0",
+    removedIn: "7.0.0",
+    use: "docs-article-page",
+    reason: "No site sets its legal texts with it. No live repository imports it (read on 2026-12-30).",
+  },
   category: "templates",
   domain: "page-blocks",
   platforms: "web",

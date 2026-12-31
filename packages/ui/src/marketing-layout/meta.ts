@@ -3,7 +3,13 @@ import type { ComponentMeta } from "../meta";
 export const meta = {
   title: "Marketing layout",
   summary: "A site's page: the link that skips to the content, the floating bar, the page made of a PageHero and Sections in one frame, the footer.",
-  status: "beta",
+  status: "deprecated",
+  deprecated: {
+    since: "5.17.0",
+    removedIn: "7.0.0",
+    use: "landing-page",
+    reason: "The sites compose their bar, their content and their footer themselves. No live repository imports it (read on 2026-12-30).",
+  },
   category: "layouts",
   domain: "page-blocks",
   platforms: "web",

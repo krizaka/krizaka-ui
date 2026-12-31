@@ -3,7 +3,13 @@ import type { ComponentMeta } from "../meta";
 export const meta = {
   title: "Vertical video",
   summary: "A 9:16 short video with the action rail of a short-video feed — follow, like, comments, share, your own tip button — and the creator's caption over the picture; `ShortFeed` stacks them as a snap-scrolling feed that plays the one in view.",
-  status: "beta",
+  status: "deprecated",
+  deprecated: {
+    since: "5.17.0",
+    removedIn: "7.0.0",
+    use: "video-player",
+    reason: "No product shows a feed of vertical clips. No live repository imports it (read on 2026-12-30).",
+  },
   category: "media",
   domain: "media",
   platforms: "both",
@@ -47,7 +53,6 @@ export const meta = {
   },
   native: {
     entry: "@krizaka/ui/native/vertical-video",
-    deprecated: { since: "3.55.0", removedIn: "4.0.0", reason: "No app imports `@krizaka/ui/native/vertical-video` (ADR-006 audit, 2026-10-25). The web entry stays." },
     imports: ["VerticalVideo", "ShortFeed", "verticalVideoLabels"],
     differences: [
       "Its own entry (`@krizaka/ui/native/vertical-video`): it plays on expo-video, an optional peer.",

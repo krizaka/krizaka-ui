@@ -5,6 +5,8 @@ import { SkipLink } from "@krizaka/ui/skip-link";
 import type * as React from "react";
 import { tv } from "tailwind-variants";
 
+import { warnDeprecated } from "../deprecated";
+
 export const marketingLayout = tv({
   slots: {
     root: "flex min-h-dvh w-full flex-col bg-surface-0 text-fg",
@@ -25,8 +27,12 @@ export type MarketingLayoutProps = React.ComponentProps<"div"> & {
   children: React.ReactNode;
 };
 
-/** A site's page: skip link, floating bar, the page, the footer. */
+/**
+ * A site's page: skip link, floating bar, the page, the footer.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `landing-page`.
+ */
 export function MarketingLayout({ header, footer, skipLabel, className, children, ...props }: Readonly<MarketingLayoutProps>) {
+  warnDeprecated("marketing-layout", "5.17.0");
   return (
     <div className={s.root({ className })} {...props}>
       <SkipLink>{skipLabel}</SkipLink>

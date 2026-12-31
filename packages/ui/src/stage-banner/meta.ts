@@ -3,7 +3,13 @@ import type { ComponentMeta } from "../meta";
 export const meta = {
   title: "Stage banner",
   summary: "The announcement of a chapter: a stage and its name on one line, or, large, a stage above a title and a line — a sober eyebrow by default, a stage call that slams in for the arcade flavour.",
-  status: "beta",
+  status: "deprecated",
+  deprecated: {
+    since: "5.17.0",
+    removedIn: "7.0.0",
+    use: "page",
+    reason: "Notebook look: a chapter of a page opens with a section title. No live repository imports it (read on 2026-12-30).",
+  },
   category: "blocks",
   domain: "page-blocks",
   platforms: "web",

@@ -3,7 +3,13 @@ import type { ComponentMeta } from "../meta";
 export const meta = {
   title: "Contact page",
   summary: "Reaching the team: the public channels as cards beside the form, then what happens after sending.",
-  status: "beta",
+  status: "deprecated",
+  deprecated: {
+    since: "5.17.0",
+    removedIn: "7.0.0",
+    use: "field",
+    reason: "No site draws a contact page with it. No live repository imports it (read on 2026-12-30).",
+  },
   category: "templates",
   domain: "page-blocks",
   platforms: "web",

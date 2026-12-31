@@ -34,7 +34,7 @@ export const meta = {
       "Dark is chalk on slate and light is ink on paper, both at AA; the regions keep a phone layout and never scroll sideways.",
     ],
   },
-  related: ["page-hero", "taped-photo", "bird-plate", "site-footer", "changelog-page", "doodle", "grade-stamp", "versus-card", "speed-lines"],
+  related: ["page-hero", "taped-photo", "site-footer", "changelog-page", "versus-card", "speed-lines"],
   web: {
     imports: ["SiteCahier", "SiteCahierHero", "SiteCahierDoc"],
     examples: [

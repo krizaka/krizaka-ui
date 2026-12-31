@@ -34,7 +34,7 @@ export const meta = {
       "The tilt is a transform: nothing moves and nothing animates, under `prefers-reduced-motion` as well.",
     ],
   },
-  related: ["taped-photo", "specimen-tag", "doodle", "bird-plate"],
+  related: ["taped-photo", "specimen-tag"],
   web: {
     imports: ["Stuck"],
     examples: [

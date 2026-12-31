@@ -8,6 +8,7 @@ import * as React from "react";
 import { Avatar } from "../avatar/avatar";
 import { IconButton } from "../button/button";
 import { cn } from "../cn";
+import { warnDeprecated } from "../deprecated";
 import { VerifiedBadge } from "../verified-badge/verified-badge";
 import { verticalVideoLabels, type VerticalVideoShared } from "./model";
 
@@ -63,7 +64,10 @@ const useReducedMotion = () =>
     () => false,
   );
 
-/** One short video: 9:16, the rail of actions on the right, the creator's caption bottom-left, a progress hairline. */
+/**
+ * One short video: 9:16, the rail of actions on the right, the creator's caption bottom-left, a progress hairline.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `video-player`.
+ */
 export function VerticalVideo({
   title,
   src,
@@ -97,6 +101,7 @@ export function VerticalVideo({
   onKeyDown,
   ...props
 }: Readonly<VerticalVideoProps>) {
+  warnDeprecated("vertical-video", "5.17.0");
   const labels = { ...verticalVideoLabels, ...custom };
   const reduce = useReducedMotion();
   const video = React.useRef<HTMLVideoElement>(null);

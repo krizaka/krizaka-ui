@@ -5,6 +5,7 @@
 import type * as React from "react";
 
 import { cn } from "../cn";
+import { warnDeprecated } from "../deprecated";
 import { type MascotBird, type MascotMood, type MascotTone } from "../mascots/geometry";
 import { Mascot } from "../mascots/mascot";
 
@@ -43,8 +44,12 @@ export type BirdPlateProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> & 
   animated?: boolean;
 };
 
-/** A naturalist's plate of the flock: numbered figures, a leader line from each bird to its caption, its promise. */
+/**
+ * A naturalist's plate of the flock: numbered figures, a leader line from each bird to its caption, its promise.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `card-grid`.
+ */
 export function BirdPlate({ title, subtitle, figures, start = 1, figureLabel = "fig.", separator = " · ", layout = "grid", animated = false, className, ...props }: Readonly<BirdPlateProps>) {
+  warnDeprecated("bird-plate", "5.17.0");
   const single = layout === "single";
   // A figure keys on its bird and on how many figures before it show that bird: unique even when a bird repeats.
   const seen = new Map<string, number>();

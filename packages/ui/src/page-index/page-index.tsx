@@ -5,6 +5,7 @@ import type * as React from "react";
 
 import { BlockLink, type LinkComponent } from "../block-link";
 import { cn } from "../cn";
+import { warnDeprecated } from "../deprecated";
 
 export interface IndexEntry {
   /** The entry: `Button`. */
@@ -32,8 +33,12 @@ export type PageIndexProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> & 
   linkAs?: LinkComponent;
 };
 
-/** A book's index: headings, entries, a dotted leader and the page number; the current entry marked in the margin. */
+/**
+ * A book's index: headings, entries, a dotted leader and the page number; the current entry marked in the margin.
+ * @deprecated Since 5.17.0, removed in 7.0.0: only Krizaka Lab still uses it, and moves off it before then. Use `toc`.
+ */
 export function PageIndex({ groups, label = "Index", linkAs, className, ...props }: Readonly<PageIndexProps>) {
+  warnDeprecated("page-index", "5.17.0");
   return (
     <nav aria-label={label} className={cn("kz-index", className)} {...props}>
       {groups.map((g, gi) => (

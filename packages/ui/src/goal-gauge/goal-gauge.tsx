@@ -3,6 +3,7 @@
 import type * as React from "react";
 
 import { cn } from "../cn";
+import { warnDeprecated } from "../deprecated";
 import { brandClass, type StoryVariant, storyVariantClass } from "../story-variant";
 
 export type GoalGaugeProps = Omit<React.HTMLAttributes<HTMLDivElement>, "children"> & {
@@ -37,8 +38,12 @@ export type GoalGaugeProps = Omit<React.HTMLAttributes<HTMLDivElement>, "childre
   brand?: string;
 };
 
-/** A goal in steps: `role="meter"`, the reached steps lit, the value in words beside the label. */
+/**
+ * A goal in steps: `role="meter"`, the reached steps lit, the value in words beside the label.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `meter`.
+ */
 export function GoalGauge({ label, segments, value, valueText, mode = "fill", showLabel = true, variant, brand, className, style, ...props }: Readonly<GoalGaugeProps>) {
+  warnDeprecated("goal-gauge", "5.17.0");
   const total = Math.max(1, Math.round(segments));
   const lit = Math.min(total, Math.max(0, Math.round(value ?? total)));
   const words = valueText ?? `${lit} / ${total}`;

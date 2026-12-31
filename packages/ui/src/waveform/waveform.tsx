@@ -4,6 +4,7 @@
 import * as React from "react";
 import { tv } from "tailwind-variants";
 
+import { warnDeprecated } from "../deprecated";
 import { useInView } from "../media";
 import { resamplePeaks } from "./bars";
 
@@ -50,8 +51,12 @@ export type WaveformProps = {
   className?: string;
 };
 
-/** A decorative waveform: the bars of a sound, in the accent or a neutral tone, breathing gently while it plays. */
+/**
+ * A decorative waveform: the bars of a sound, in the accent or a neutral tone, breathing gently while it plays.
+ * @deprecated Since 5.17.0, removed in 7.0.0: only Krizaka Lab still uses it, and moves off it before then.
+ */
 export function Waveform({ peaks, bars = 32, size, tone, playing = false, label, className }: Readonly<WaveformProps>) {
+  warnDeprecated("waveform", "5.17.0");
   const s = waveform({ size, tone });
   const root = React.useRef<HTMLDivElement>(null);
   const [visible, setVisible] = React.useState(true);

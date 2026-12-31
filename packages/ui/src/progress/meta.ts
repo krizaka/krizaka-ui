@@ -17,7 +17,7 @@ export const meta = {
   whenNotToUse: [
     { when: "For a short, unknown wait with nothing to show.", use: "spinner" },
     { when: "While the content of a page loads.", use: "skeleton" },
-    { when: "For the time left until a moment.", use: "countdown" },
+    { when: "For the time left until a moment." },
   ],
   bestPractices: [
     "Always a `label` (“Upload”), translated: it names the bar.",
@@ -34,7 +34,7 @@ export const meta = {
       "`eta` is appended to `aria-valuetext` (“64%, About 40 s left”); the visible header is a copy hidden from assistive technology.",
     ],
   },
-  related: ["spinner", "skeleton", "countdown"],
+  related: ["spinner", "skeleton"],
   web: {
     imports: ["Progress"],
     examples: [

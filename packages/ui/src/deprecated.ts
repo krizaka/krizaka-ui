@@ -5,8 +5,8 @@
 
 /** The release that deprecated the batch. */
 export const DEPRECATED_SINCE = "3.55.0";
-/** The major that removes it. */
-export const REMOVED_IN = "4.0.0";
+/** The major that removes an entry, unless the entry names another one (`tree-view`, which the cockpit still imports). */
+export const REMOVED_IN = "7.0.0";
 
 const warned = new Set<string>();
 
@@ -15,12 +15,13 @@ const warned = new Set<string>();
  * components; it costs a `Set` lookup and nothing in production.
  * @param entry the entry's name as imported: `tree-view` for `@krizaka/ui/tree-view`.
  * @param since the release that deprecated it, when it is not this batch's.
+ * @param removedIn the major that removes it, when it is not this batch's.
  */
-export function warnDeprecated(entry: string, since: string = DEPRECATED_SINCE): void {
+export function warnDeprecated(entry: string, since: string = DEPRECATED_SINCE, removedIn: string = REMOVED_IN): void {
   if (typeof process === "undefined" || process.env.NODE_ENV === "production" || warned.has(entry)) return;
   warned.add(entry);
   console.warn(
-    `@krizaka/ui/${entry} is deprecated since ${since} and is removed in ${REMOVED_IN} (ADR-006): no product uses it. ` +
+    `@krizaka/ui/${entry} is deprecated since ${since} and is removed in ${removedIn} (ADR-006): no product uses it. ` +
       `Keep it? Comment on krizaka-ui#674 with the issue that needs it. https://ui.krizaka.com/components/${entry.replace(/^native\//, "")}`,
   );
 }

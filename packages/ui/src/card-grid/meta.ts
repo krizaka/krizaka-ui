@@ -10,7 +10,7 @@ export const meta = {
   platforms: "web",
   parity: { native: { status: "n/a", reason: "A block of a public site's page; an app screen on a phone is built from Screen, Header and Card.", use: "card" }, desktop: { status: "n/a", reason: "A public site's page, not a window of the Mac app." } },
   whenToUse: [
-    "Entry points of a hub (`LinkCard`), the reasons of a product page (`ArgumentCard`), plans, products.",
+    "Entry points of a hub (`LinkCard`), plans, products.",
     "Any set of peer cards that should read as one group with one rhythm.",
   ],
   whenNotToUse: [
@@ -33,7 +33,7 @@ export const meta = {
       "Revealed cells are only hidden visually until they enter the viewport; under reduced motion they never move.",
     ],
   },
-  related: ["link-card", "argument-card"],
+  related: ["link-card"],
   web: {
     imports: ["CardGrid"],
     examples: [

@@ -1,5 +1,4 @@
 import { ProductLogo } from "@krizaka/ui";
-import { ArgumentCard } from "@krizaka/ui/argument-card";
 import { CardGrid } from "@krizaka/ui/card-grid";
 import { LinkCard } from "@krizaka/ui/link-card";
 
@@ -27,7 +26,7 @@ export default function CardGridFoundation() {
       }
     >
       {products.map((p) => (
-        <ArgumentCard key={p.id} id={`product-${p.id}`} icon={<ProductLogo id={p.id} size={32} animated={false} />} title={p.name} hook={{ label: "Uses it for", text: p.hook }} more={{ href: `#${p.id}`, label: "Details" }} />
+        <LinkCard key={p.id} href={`#${p.id}`} icon={<ProductLogo id={p.id} size={28} animated={false} />} title={p.name} description={p.hook} cta="Details" />
       ))}
     </CardGrid>
   );

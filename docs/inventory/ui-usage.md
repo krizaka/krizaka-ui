@@ -6,7 +6,7 @@ Package: @krizaka/ui@5.16.0; sizes measured from packages/ui/dist (@krizaka/ui@5
 Consumers: verikora 54bf555b · folioviv f97a75c6 · kridoc c7731f78 · sovkora-web b6f79af8 · sovkora-mobile b6f79af8 · sovkora-desktop b6f79af8 · agents-console 0848a326 · agents-site 0db9af8c · krizaka-com 60dc8c9e · blog 3b0af50f · ui-site · java-site d27db31e · ts-site bf6fd0ea · motion-lab 0212e534 · cockpit.
 Paused (counted apart): .
 
-Verdicts: keep 214 · retire 40 · merge 8.
+Verdicts: keep 202 · retire 44 · merge 16.
 
 Sizes: the gzip of an entry's own file and every chunk it pulls in (shared chunks are counted in each entry, so a sum
 over-counts); the budget is the entry's size-limit row in packages/ui/package.json (size-limit measures differently: compare
@@ -18,16 +18,16 @@ an entry with itself over time, not with its budget).
 | Foundations | 26 | 63.1 | 111.0 |
 | Forms | 14 | 87.6 | 202.9 |
 | Data display | 13 | 81.1 | 76.0 |
-| Navigation & shell | 28 | 185.8 | 196.8 |
+| Navigation & shell | 28 | 186.1 | 196.8 |
 | Feedback & overlays | 14 | 26.8 | 114.4 |
 | Geolocation & maps | 5 | 24.5 | 34.1 |
-| Media | 10 | 50.3 | 59.9 |
+| Media | 9 | 45.8 | 57.3 |
 | Commerce | 30 | 129.7 | 120.3 |
 | Identity & people | 7 | 35.0 | 13.6 |
 | Abuse protection | 1 | 5.9 | 5.0 |
 | Conversation & AI | 7 | 74.4 | 36.7 |
-| Page blocks & templates | 43 | 89.7 | 156.5 |
-| Cahier (sites register) | 14 | 72.7 | 70.6 |
+| Page blocks & templates | 38 | 79.7 | 151.4 |
+| Cahier (sites register) | 8 | 45.9 | 33.8 |
 
 | Entry | Domain | Status | Live importers (files) | Paused | Built on by | gzip kB / budget | Tests | Stories | Last change | Verdict | Why |
 | :-- | :-- | :-- | :-- | :-- | --: | :-- | --: | --: | :-- | :-- | :-- |
@@ -59,7 +59,7 @@ an entry with itself over time, not with its budget).
 | `sites` | Foundations | beta | Yo 1 Ak 1 Kd 1 Oz 2 agents 1 www 2 blog 1 java 2 ts 2 motion 1 | — | 3 | 2.4 / 2.3 | 1 | 1 | 2026-11-22 | **keep** | 13 live importer file(s) |
 | `skeleton` | Foundations | stable | Yo 2 Ak 1 Oz 3 console 2 | — | 3 | 0.6 / 0.5 | 1 | 2 | 2026-11-15 | **keep** | 8 live importer file(s) |
 | `skip-link` | Foundations | stable | Ak 2 agents 1 blog 1 ui 5 java 1 ts 1 | — | 2 | 0.8 / 0.6 | 1 | 1 | 2026-11-15 | **keep** | 11 live importer file(s) |
-| `slot` | Foundations | stable | — | — | — | 0.2 / 2.0 | 1 | 0 | 2026-10-29 | **retire** | no live importer, no paused importer, no filed need, no kept entry built on it |
+| `slot` | Foundations | deprecated | — | — | — | 0.2 / 2.0 | 1 | 0 | 2026-10-29 | **retire** | already deprecated (#674), removed in 4.0 |
 | `spinner` | Foundations | stable | Oz 1 ui 1 cockpit 2 (native: Oz-phone 1) | — | 7 | 1.2 / 0.9 | 1 | 2 | 2026-11-29 | **keep** | 5 live importer file(s) |
 | `tailwind.css` | Foundations | — | Yo 2 Ak 1 Kd 1 Oz 1 console 1 agents 1 www 4 blog 3 ui 5 java 1 ts 1 motion 1 cockpit 1 | — | 1 | — / — | — | — | — | **keep** | 22 live importer file(s) |
 | `text-style` | Foundations | beta | — | — | — | 6.0 / 41.4 | 2 | 1 | 2026-11-29 | **keep** | a sub-entry of it is imported |
@@ -85,10 +85,10 @@ an entry with itself over time, not with its budget).
 | `activity-feed` | Data display | beta | Kd 1 Oz-mac 2 cockpit 1 | — | — | 2.5 / 2.5 | 0 | 2 | 2026-11-17 | **keep** | 4 live importer file(s) |
 | `architecture-diagram` | Data display | experimental | agents 2 blog 2 | — | — | 4.6 / 3.5 | 1 | 1 | 2026-11-19 | **keep** | 4 live importer file(s) |
 | `beta/list-shift` | Data display | beta | — | — | — | 2.8 / 2.5 | 1 | 1 | 2026-12-26 | **keep** | a trial until 2027-03-20 |
-| `countdown` | Data display | stable | — | — | — | 1.2 / 2.0 | 1 | 2 | 2026-11-15 | **retire** | no live importer, no paused importer, no filed need, no kept entry built on it |
+| `countdown` | Data display | deprecated | — | — | — | 1.8 / 2.0 | 1 | 2 | 2026-11-15 | **retire** | already deprecated (#674), removed in 4.0 |
 | `data-table` | Data display | beta | Yo 16 Ak 10 Kd 3 Oz 22 www 1 ui 2 motion 4 cockpit 6 | — | 2 | 39.2 / — | 3 | 1 | 2026-12-24 | **keep** | 60 live importer file(s) |
 | `description-list` | Data display | beta | Yo 7 Ak 6 Oz 3 console 4 ui 1 cockpit 2 (native: Yo 1 Ak 1 Oz-phone 1) | — | 1 | 1.7 / 1.1 | 1 | 2 | 2026-12-25 | **keep** | 26 live importer file(s) |
-| `goal-gauge` | Data display | beta | — | — | — | 1.2 / 1.0 | 1 | 2 | 2026-11-19 | **retire** | no live importer left to move: `meter` replaces it |
+| `goal-gauge` | Data display | deprecated | — | — | — | 1.7 / 1.0 | 1 | 2 | 2026-11-19 | **retire** | no live importer left to move: `meter` replaces it |
 | `list` | Data display | beta | Yo 10 Ak 1 Oz 3 console 7 ui 1 | — | — | 6.2 / 8.0 | 1 | 2 | 2026-12-25 | **keep** | 22 live importer file(s) |
 | `meter` | Data display | beta | Yo 1 Ak 3 Oz 1 console 2 www 1 ui 1 | — | 4 | 2.4 / 2.0 | 2 | 2 | 2026-11-15 | **keep** | 9 live importer file(s) |
 | `native:swipeable-row` | Data display | beta | — | — | — | — / — | — | — | 2026-10-29 | **keep** | filed need krizaka-internal#7399 (it rewrites the row) |
@@ -107,11 +107,11 @@ an entry with itself over time, not with its budget).
 | `columns` | Navigation & shell | beta | — | — | — | 1.7 / 1.3 | 1 | 1 | 2026-11-15 | **retire** | no live importer, no paused importer, no filed need, no kept entry built on it |
 | `command` | Navigation & shell | beta | Yo 1 Ak 1 www 1 ui 1 | — | 1 | 7.4 / 21.0 | 1 | 1 | 2026-11-15 | **keep** | 4 live importer file(s) |
 | `dashboard-layout` | Navigation & shell | beta | Ak 2 console 11 | — | — | 1.8 / 2.0 | 1 | 1 | 2026-11-15 | **keep** | 13 live importer file(s) |
-| `desktop-window` | Navigation & shell | experimental | — | — | — | 4.2 / 3.5 | 1 | 1 | 2026-11-29 | **retire** | no live importer, no paused importer, no filed need, no kept entry built on it |
+| `desktop-window` | Navigation & shell | deprecated | — | — | — | 4.5 / 3.5 | 1 | 1 | 2026-11-29 | **retire** | no live importer left to move: `app-shell` replaces it |
 | `detail-layout` | Navigation & shell | beta | Yo 3 Ak 2 | — | — | 3.0 / 2.4 | 1 | 1 | 2026-12-24 | **keep** | 5 live importer file(s) |
 | `language-switch` | Navigation & shell | beta | Yo 3 Ak 3 Oz 2 www 1 blog 1 ui 2 java 1 ts 1 cockpit 1 | — | 1 | 2.6 / 2.4 | 2 | 1 | 2026-12-26 | **keep** | 15 live importer file(s) |
 | `language-switch/server` | Navigation & shell | — | Kd 1 | — | 1 | 0.5 / 0.6 | 2 | 1 | 2026-12-26 | **keep** | 1 live importer file(s) |
-| `native` | Navigation & shell | — | Yo 17 Ak 22 Oz-phone 48 blog 2 ui 3 | — | — | 94.3 / 74.4 | — | — | 2026-12-24 | **keep** | 92 live importer file(s) |
+| `native` | Navigation & shell | — | Yo 17 Ak 22 Oz-phone 48 blog 2 ui 3 | — | — | 94.7 / 74.4 | — | — | 2026-12-24 | **keep** | 92 live importer file(s) |
 | `native:form-flow` | Navigation & shell | experimental | — | — | — | — / — | — | — | 2026-11-06 | **retire** | no live importer, no paused importer, no filed need, no kept entry built on it |
 | `native:grid` | Navigation & shell | beta | Ak 1 | — | 1 | — / — | — | — | 2026-11-14 | **keep** | 1 live importer file(s) |
 | `native:header` | Navigation & shell | beta | Yo 3 Ak 3 Oz-phone 9 | — | 1 | — / — | — | — | 2026-10-29 | **keep** | 15 live importer file(s) |
@@ -129,7 +129,7 @@ an entry with itself over time, not with its budget).
 | `settings-layout` | Navigation & shell | beta | Yo 7 Ak 11 Kd 1 Oz 8 | — | 2 | 6.2 / 5.8 | 1 | 2 | 2026-11-29 | **keep** | 27 live importer file(s) |
 | `site-footer` | Navigation & shell | beta | Yo 4 Ak 5 Kd 1 Oz 3 agents 1 www 3 blog 1 ui 1 java 1 ts 1 motion 1 | — | 3 | 12.5 / 11.7 | 4 | 1 | 2026-11-29 | **keep** | 21 live importer file(s) |
 | `split-view` | Navigation & shell | beta | Ak 1 | — | — | 0.8 / 1.0 | 1 | 1 | 2026-11-15 | **keep** | 1 live importer file(s) |
-| `step-progress` | Navigation & shell | beta | motion 2 | — | 1 | 0.6 / 1.0 | 1 | 2 | 2026-11-15 | **retire** | no live importer left to move: `stepper` replaces it |
+| `step-progress` | Navigation & shell | deprecated | motion 2 | — | 1 | 1.1 / 1.0 | 1 | 2 | 2026-11-15 | **retire** | no live importer left to move: `stepper` replaces it |
 | `stepper` | Navigation & shell | beta | Yo 5 Oz 1 console 2 motion 1 (native: Yo 1) | — | — | 2.1 / 2.0 | 1 | 2 | 2026-11-16 | **keep** | 9 live importer file(s) |
 | `sticky-action` | Navigation & shell | beta | Ak 1 | — | 1 | 2.0 / 1.4 | 1 | 1 | 2026-12-27 | **keep** | 1 live importer file(s) |
 | `tabs` | Navigation & shell | beta | Yo 6 Ak 2 Oz 8 Oz-mac 1 blog 1 ui 4 motion 2 cockpit 3 | — | 1 | 6.0 / 12.9 | 1 | 2 | 2026-12-25 | **keep** | 25 live importer file(s) |
@@ -154,7 +154,7 @@ an entry with itself over time, not with its budget).
 | `progress` | Feedback & overlays | beta | Yo 3 Oz 2 console 1 ui 1 motion 4 (native: Oz-phone 3) | — | 1 | 2.1 / 1.8 | 1 | 2 | 2026-11-16 | **keep** | 10 live importer file(s) |
 | `toast` | Feedback & overlays | stable | Yo 2 Oz 8 motion 2 | — | — | 3.1 / 11.5 | 1 | 2 | 2026-11-16 | **keep** | 10 live importer file(s) |
 | `tooltip` | Feedback & overlays | stable | Oz 1 cockpit 1 | — | 4 | 1.3 / 20.0 | 1 | 1 | 2026-11-15 | **keep** | 2 live importer file(s) |
-| `update-prompt` | Feedback & overlays | deprecated | — | — | — | 4.9 / 3.5 | 1 | 2 | 2026-11-29 | **retire** | already deprecated (#674), removed in 4.0 |
+| `update-prompt` | Feedback & overlays | deprecated | — | — | — | 5.0 / 3.5 | 1 | 2 | 2026-11-29 | **retire** | already deprecated (#674), removed in 4.0 |
 | `upload-queue` | Feedback & overlays | beta | Yo 1 | — | — | 1.9 / — | 1 | 1 | 2026-11-15 | **keep** | 1 live importer file(s) |
 | `map` | Geolocation & maps | beta | Ak 3 ui 1 motion 2 | — | 5 | 12.8 / 17.3 | 2 | 2 | 2026-12-27 | **keep** | 4 live importer file(s) |
 | `map/cards` | Geolocation & maps | — | — | — | 5 | 1.5 / 1.4 | 2 | 2 | 2026-12-27 | **keep** | built on by entity-header, kind-config-editor, native/map… |
@@ -171,18 +171,18 @@ an entry with itself over time, not with its budget).
 | `native/vertical-video` | Media | — | — | — | — | 3.0 / 6.0 | — | — | 2026-12-24 | **retire** | no live importer, no paused importer, no filed need, no kept entry built on it |
 | `native/video-player` | Media | — | — | — | 1 | 1.0 / 0.9 | — | — | 2026-12-24 | **keep** | the native twin of `video-player`, which is kept (parity) |
 | `retro-tv` | Media | beta | Ak 3 | — | 1 | 13.8 / 22.0 | 1 | 1 | 2026-12-26 | **keep** | 3 live importer file(s) |
-| `terminal-replay` | Media | stable | blog 1 | — | — | 4.5 / 2.6 | 1 | 1 | 2026-12-27 | **keep** | 1 live importer file(s) |
-| `vertical-video` | Media | beta | — | — | 1 | 10.8 / 7.1 | 1 | 2 | 2026-11-27 | **retire** | no live importer, no paused importer, no filed need, no kept entry built on it |
+| `terminal-replay` | Media | deprecated | blog 1 | — | — | 5.0 / 2.6 | 1 | 1 | 2026-12-27 | **merge** → `code-block` | ADR-006 merge (#675), or deprecated in favour of another entry |
+| `vertical-video` | Media | deprecated | — | — | 1 | 11.3 / 7.1 | 1 | 2 | 2026-11-27 | **retire** | no live importer left to move: `video-player` replaces it |
 | `video-player` | Media | beta | www 2 ui 1 | — | 2 | 10.3 / 15.5 | 1 | 2 | 2026-12-27 | **keep** | 3 live importer file(s) |
-| `waveform` | Media | beta | motion 1 | — | — | 1.5 / 1.1 | 1 | 2 | 2026-11-15 | **retire** | used only by Krizaka Lab, which keeps nothing |
+| `waveform` | Media | deprecated | motion 1 | — | — | 2.0 / 1.1 | 1 | 2 | 2026-11-15 | **retire** | already deprecated (#674), removed in 4.0 |
 | `agenda` | Commerce | beta | Ak 1 | — | — | 1.9 / 1.5 | 1 | 1 | 2026-12-26 | **keep** | 1 live importer file(s) |
 | `kind-config-editor` | Commerce | beta | Yo 1 Ak 1 | — | — | 17.1 / 21.1 | 2 | 2 | 2026-11-19 | **keep** | 2 live importer file(s) |
 | `money-input` | Commerce | experimental | — | — | 2 | 3.1 / 1.8 | 1 | 1 | 2026-11-15 | **keep** | built on by price-catalogue-editor, schema-form |
 | `opening-hours` | Commerce | beta | Ak 1 | — | 1 | 1.9 / 1.1 | 1 | 1 | 2026-12-26 | **keep** | 1 live importer file(s) |
 | `price-catalogue-editor` | Commerce | experimental | Yo 1 Oz 4 | — | — | 9.8 / 6.6 | 1 | 1 | 2026-11-15 | **keep** | 5 live importer file(s) |
 | `pricing-page` | Commerce | beta | Yo 1 Oz 1 | — | — | 1.6 / 1.1 | 1 | 1 | 2026-11-15 | **keep** | 2 live importer file(s) |
-| `promo-code-field` | Commerce | experimental | — | — | — | 6.0 / 4.3 | 1 | 1 | 2026-11-14 | **retire** | no live importer, no paused importer, no filed need, no kept entry built on it |
-| `quota-meter` | Commerce | beta | — | — | — | 3.3 / 2.3 | 1 | 1 | 2026-11-15 | **retire** | no live importer left to move: `meter` replaces it |
+| `promo-code-field` | Commerce | deprecated | — | — | — | 6.5 / 4.3 | 1 | 1 | 2026-11-14 | **retire** | no live importer left to move: `field` replaces it |
+| `quota-meter` | Commerce | deprecated | — | — | — | 3.9 / 2.3 | 1 | 1 | 2026-11-15 | **retire** | no live importer left to move: `meter` replaces it |
 | `reviews` | Commerce | beta | Ak 1 | — | 1 | 4.4 / 2.6 | 1 | 1 | 2026-12-26 | **keep** | 1 live importer file(s) |
 | `service-card` | Commerce | beta | — | — | 1 | 8.1 / 3.0 | 1 | 1 | 2026-11-29 | **keep** | built on by shop |
 | `shop` | Commerce | beta | Ak 10 ui 1 | — | 1 | 7.2 / 4.3 | 10 | 4 | 2026-12-26 | **keep** | 11 live importer file(s) |
@@ -209,12 +209,12 @@ an entry with itself over time, not with its budget).
 | `usage` | Commerce | experimental | — | — | — | 7.3 / 4.6 | 1 | 1 | 2026-11-15 | **keep** | filed need krizaka-internal#853 |
 | `account-menu` | Identity & people | beta | Yo 2 Ak 1 Kd 1 | — | 1 | 5.7 / 4.2 | 1 | 1 | 2026-11-14 | **keep** | 4 live importer file(s) |
 | `account-settings` | Identity & people | beta | Yo 7 Ak 3 Kd 1 | — | 1 | 19.6 / — | 3 | 1 | 2026-12-11 | **keep** | 11 live importer file(s) |
-| `achievement` | Identity & people | beta | motion 1 | — | — | 1.5 / 1.2 | 1 | 1 | 2026-11-19 | **retire** | used only by Krizaka Lab, which keeps nothing |
+| `achievement` | Identity & people | deprecated | motion 1 | — | — | 2.0 / 1.2 | 1 | 1 | 2026-11-19 | **retire** | already deprecated (#674), removed in 4.0 |
 | `auth-layout` | Identity & people | beta | Yo 3 Ak 3 Kd 1 Oz 2 | — | — | 1.2 / 1.2 | 1 | 1 | 2026-12-11 | **keep** | 9 live importer file(s) |
 | `avatar` | Identity & people | stable | Yo 1 Ak 2 Oz 2 www 1 motion 1 cockpit 1 (native: Yo 1 Ak 1 Oz-phone 1) | — | 9 | 3.1 / 5.5 | 2 | 2 | 2026-12-26 | **keep** | 10 live importer file(s) |
 | `avatar/defaults` | Identity & people | — | Yo 1 | — | 9 | 2.2 / — | 2 | 2 | 2026-12-26 | **keep** | 1 live importer file(s) |
 | `identity-card` | Identity & people | beta | — | — | — | 9.3 / 6.5 | 1 | 1 | 2026-11-15 | **retire** | no live importer, no paused importer, no filed need, no kept entry built on it |
-| `notification-preferences` | Identity & people | beta | — | — | — | 4.4 / 3.3 | 1 | 1 | 2026-11-16 | **retire** | no live importer, no paused importer, no filed need, no kept entry built on it |
+| `notification-preferences` | Identity & people | deprecated | — | — | — | 4.9 / 3.3 | 1 | 1 | 2026-11-16 | **retire** | no live importer left to move: `settings-layout` replaces it |
 | `profile-card` | Identity & people | beta | — | — | 1 | 2.4 / 1.7 | 1 | 2 | 2026-11-15 | **keep** | built on by detail-layout |
 | `verified-badge` | Identity & people | beta | ui 1 motion 1 | — | 2 | 0.7 / 1.0 | 1 | 2 | 2026-11-15 | **keep** | 1 live importer file(s) |
 | `captcha` | Abuse protection | beta | Ak 1 | — | — | 5.9 / 5.0 | 1 | 1 | 2026-11-18 | **keep** | 1 live importer file(s) |
@@ -227,7 +227,7 @@ an entry with itself over time, not with its budget).
 | `next-actions` | Conversation & AI | beta | Ak 1 | — | — | 0.5 / 0.4 | 1 | 1 | 2026-11-14 | **keep** | 1 live importer file(s) |
 | `proposal` | Conversation & AI | experimental | — | — | — | 6.7 / 5.0 | 1 | 1 | 2026-11-06 | **keep** | filed need krizaka-internal#853 |
 | `action-bar` | Page blocks & templates | beta | Oz 1 www 2 | — | — | 5.3 / 1.4 | 1 | 1 | 2026-12-25 | **keep** | 3 live importer file(s) |
-| `argument-card` | Page blocks & templates | beta | www 1 java 1 ts 1 | — | — | 5.2 / 1.7 | 1 | 1 | 2026-11-29 | **keep** | 3 live importer file(s) |
+| `argument-card` | Page blocks & templates | deprecated | www 1 java 1 ts 1 | — | — | 5.2 / 1.7 | 1 | 1 | 2026-11-29 | **merge** → `link-card` | ADR-006 merge (#675), or deprecated in favour of another entry |
 | `beta.css` | Page blocks & templates | — | ui 1 | — | — | — / — | — | — | 2026-12-30 | **keep** | 1 live importer file(s) |
 | `beta/answer-board` | Page blocks & templates | beta | — | — | — | 1.5 / 7.7 | 1 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
 | `beta/decision-card` | Page blocks & templates | beta | — | — | — | 3.1 / 3.6 | 1 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
@@ -237,21 +237,21 @@ an entry with itself over time, not with its budget).
 | `beta/reading-line` | Page blocks & templates | beta | — | — | — | 1.2 / 1.6 | 1 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
 | `beta/word-marks` | Page blocks & templates | beta | — | — | — | 0.6 / 0.7 | 1 | 1 | 2026-12-30 | **keep** | a trial until 2027-03-20 |
 | `blocks.css` | Page blocks & templates | — | Yo 3 Ak 3 Kd 1 Oz 2 console 1 agents 1 www 1 blog 2 ui 1 java 1 ts 1 motion 1 cockpit 1 | — | — | — / — | — | — | 2026-12-27 | **keep** | 18 live importer file(s) |
-| `card-grid` | Page blocks & templates | beta | Oz 1 console 1 www 2 blog 2 java 1 ts 1 motion 1 cockpit 2 | — | — | 1.3 / 0.8 | 1 | 1 | 2026-11-29 | **keep** | 10 live importer file(s) |
-| `catalogue-page` | Page blocks & templates | beta | — | — | — | 2.7 / 2.3 | 1 | 1 | 2026-11-15 | **retire** | no live importer, no paused importer, no filed need, no kept entry built on it |
+| `card-grid` | Page blocks & templates | beta | Oz 1 console 1 www 2 blog 2 java 1 ts 1 motion 1 cockpit 2 | — | — | 1.8 / 0.8 | 1 | 1 | 2026-11-29 | **keep** | 10 live importer file(s) |
+| `catalogue-page` | Page blocks & templates | deprecated | — | — | — | 3.2 / 2.3 | 1 | 1 | 2026-11-15 | **retire** | no live importer left to move: `data-table` replaces it |
 | `changelog-page` | Page blocks & templates | beta | www 2 ui 3 java 3 | — | — | 3.4 / 2.7 | 2 | 1 | 2026-12-26 | **keep** | 8 live importer file(s) |
 | `clause-demo` | Page blocks & templates | beta | Yo 1 | — | 1 | 1.6 / 1.1 | 1 | 1 | 2026-11-23 | **keep** | 1 live importer file(s) |
 | `code-block` | Page blocks & templates | beta | Yo 1 Oz 3 www 4 blog 1 ui 4 java 1 ts 1 motion 6 cockpit 2 | — | 3 | 7.3 / 21.8 | 1 | 1 | 2026-12-27 | **keep** | 17 live importer file(s) |
-| `comparison-table` | Page blocks & templates | beta | blog 1 java 1 | — | — | 1.9 / 1.4 | 1 | 1 | 2026-11-15 | **keep** | 2 live importer file(s) |
-| `contact-page` | Page blocks & templates | beta | — | — | — | 0.5 / 0.4 | 1 | 1 | 2026-11-15 | **retire** | no live importer, no paused importer, no filed need, no kept entry built on it |
+| `comparison-table` | Page blocks & templates | deprecated | blog 1 java 1 | — | — | 2.4 / 1.4 | 1 | 1 | 2026-11-15 | **merge** → `data-table` | ADR-006 merge (#675), or deprecated in favour of another entry |
+| `contact-page` | Page blocks & templates | deprecated | — | — | — | 1.0 / 0.4 | 1 | 1 | 2026-11-15 | **retire** | no live importer left to move: `field` replaces it |
 | `cover-hero` | Page blocks & templates | beta | — | — | 1 | 4.1 / 1.9 | 1 | 1 | 2026-12-26 | **keep** | built on by shop |
 | `cta-panel` | Page blocks & templates | beta | www 3 ui 1 ts 1 | — | 2 | 0.8 / 0.5 | 1 | 1 | 2026-11-15 | **keep** | 5 live importer file(s) |
-| `decision-list` | Page blocks & templates | beta | www 1 | — | — | 1.9 / 1.0 | 1 | 1 | 2026-11-15 | **keep** | 1 live importer file(s) |
+| `decision-list` | Page blocks & templates | deprecated | www 1 | — | — | 2.5 / 1.0 | 1 | 1 | 2026-11-15 | **merge** → `list` | ADR-006 merge (#675), or deprecated in favour of another entry |
 | `docs-article-page` | Page blocks & templates | beta | Yo 1 Ak 1 Oz 1 | — | — | 0.7 / 0.6 | 1 | 1 | 2026-12-22 | **keep** | 3 live importer file(s) |
 | `docs-hub-page` | Page blocks & templates | beta | Ak 1 Oz 1 | — | — | 1.1 / 0.9 | 1 | 1 | 2026-11-15 | **keep** | 2 live importer file(s) |
 | `docs-layout` | Page blocks & templates | beta | — | — | 1 | 1.5 / 1.0 | 1 | 1 | 2026-11-15 | **keep** | built on by docs-article-page |
 | `docs-nav` | Page blocks & templates | beta | Yo 1 Ak 1 | — | — | 1.3 / 1.0 | 1 | 1 | 2026-11-19 | **keep** | 2 live importer file(s) |
-| `docs-source` | Page blocks & templates | beta | — | — | — | 2.8 / 7.0 | 1 | 1 | 2026-11-18 | **retire** | no live importer, no paused importer, no filed need, no kept entry built on it |
+| `docs-source` | Page blocks & templates | deprecated | — | — | — | 3.1 / 7.0 | 1 | 1 | 2026-11-18 | **retire** | no live importer left to move: `docs-nav` replaces it |
 | `docs-source/node` | Page blocks & templates | — | — | — | — | 0.4 / 0.5 | 1 | 1 | 2026-11-18 | **retire** | no live importer, no paused importer, no filed need, no kept entry built on it |
 | `entity-header` | Page blocks & templates | beta | — | — | — | 2.8 / 39.8 | 1 | 2 | 2026-11-27 | **keep** | filed need krizaka-internal#7204 |
 | `environment-notice` | Page blocks & templates | beta | Yo 2 Ak 1 Oz 2 (native: Yo 1 Ak 1) | — | — | 0.9 / 0.7 | 1 | 2 | 2026-11-19 | **keep** | 7 live importer file(s) |
@@ -261,35 +261,35 @@ an entry with itself over time, not with its budget).
 | `glow-card` | Page blocks & templates | beta | Oz 2 motion 1 cockpit 1 | — | — | 0.8 / 1.8 | 1 | 1 | 2026-11-15 | **keep** | 3 live importer file(s) |
 | `kpi-explained` | Page blocks & templates | beta | Ak 1 | — | — | 1.1 / 1.6 | 1 | 1 | 2026-11-19 | **merge** → `stat` | ADR-006 merge (#675), or deprecated in favour of another entry |
 | `landing-page` | Page blocks & templates | beta | Oz 1 java 1 | — | — | 1.0 / 0.8 | 1 | 1 | 2026-11-15 | **keep** | 2 live importer file(s) |
-| `legal-page` | Page blocks & templates | beta | www 1 | — | — | 0.5 / 0.4 | 1 | 1 | 2026-12-22 | **keep** | 1 live importer file(s) |
+| `legal-page` | Page blocks & templates | deprecated | www 1 | — | — | 1.0 / 0.4 | 1 | 1 | 2026-12-22 | **merge** → `docs-article-page` | ADR-006 merge (#675), or deprecated in favour of another entry |
 | `link-card` | Page blocks & templates | beta | Oz 2 www 1 blog 1 java 1 ts 1 motion 1 | — | — | 2.8 / 1.1 | 1 | 1 | 2026-11-29 | **keep** | 6 live importer file(s) |
-| `longform-page` | Page blocks & templates | beta | — | — | — | 1.0 / 0.7 | 1 | 1 | 2026-11-15 | **retire** | no live importer left to move: `docs-article-page` replaces it |
-| `marketing-layout` | Page blocks & templates | beta | — | — | — | 0.9 / 0.8 | 1 | 1 | 2026-11-23 | **retire** | no live importer left to move: `landing-page` replaces it |
+| `longform-page` | Page blocks & templates | deprecated | — | — | — | 1.5 / 0.7 | 1 | 1 | 2026-11-15 | **retire** | no live importer left to move: `docs-article-page` replaces it |
+| `marketing-layout` | Page blocks & templates | deprecated | — | — | — | 1.2 / 0.8 | 1 | 1 | 2026-11-23 | **retire** | no live importer left to move: `landing-page` replaces it |
 | `number-ticker` | Page blocks & templates | beta | Oz 3 www 2 blog 1 java 1 motion 3 | — | 1 | 1.7 / 1.1 | 1 | 2 | 2026-12-30 | **keep** | 7 live importer file(s) |
 | `page` | Page blocks & templates | beta | Yo 8 Ak 11 Oz 4 www 14 blog 9 ui 3 java 1 ts 1 motion 5 cockpit 10 | — | 14 | 3.1 / 1.9 | 1 | 1 | 2026-12-30 | **keep** | 61 live importer file(s) |
 | `page-hero` | Page blocks & templates | beta | Yo 6 Ak 7 Kd 1 Oz 1 www 6 blog 5 ui 1 ts 1 motion 3 cockpit 6 | — | 10 | 4.4 / 1.3 | 1 | 1 | 2026-12-30 | **keep** | 34 live importer file(s) |
-| `page-index` | Page blocks & templates | beta | motion 1 | — | — | 1.3 / 0.7 | 1 | 1 | 2026-11-15 | **retire** | used only by Krizaka Lab, which keeps nothing |
+| `page-index` | Page blocks & templates | deprecated | motion 1 | — | — | 1.8 / 0.7 | 1 | 1 | 2026-11-15 | **retire** | no live importer left to move: `toc` replaces it |
 | `product-page` | Page blocks & templates | beta | Yo 4 Ak 4 Oz 2 | — | 1 | 3.3 / 2.6 | 1 | 1 | 2026-12-20 | **keep** | 10 live importer file(s) |
 | `product-page.css` | Page blocks & templates | beta | Yo 1 Ak 1 Oz 1 ui 1 | — | 1 | — / — | — | — | 2026-12-20 | **keep** | 4 live importer file(s) |
 | `section-backdrop` | Page blocks & templates | beta | Oz 1 www 1 | — | 5 | 0.6 / 0.4 | 1 | 1 | 2026-11-15 | **keep** | 2 live importer file(s) |
-| `stage-banner` | Page blocks & templates | beta | blog 1 | — | — | 1.0 / 0.6 | 0 | 1 | 2026-11-15 | **keep** | 1 live importer file(s) |
+| `stage-banner` | Page blocks & templates | deprecated | blog 1 | — | — | 1.5 / 0.6 | 0 | 1 | 2026-11-15 | **merge** → `page` | ADR-006 merge (#675), or deprecated in favour of another entry |
 | `step-showcase` | Page blocks & templates | beta | Yo 1 Ak 1 Oz 1 | — | 1 | 4.9 / 3.4 | 1 | 2 | 2026-12-27 | **keep** | 3 live importer file(s) |
 | `story-scroll` | Page blocks & templates | beta | — | — | 1 | 1.6 / 1.2 | 1 | 1 | 2026-12-11 | **keep** | built on by product-page |
 | `story.css` | Page blocks & templates | — | Ak 1 www 1 blog 1 ui 1 motion 1 cockpit 1 | — | — | — / — | — | — | 2026-10-21 | **keep** | 5 live importer file(s) |
 | `toc` | Page blocks & templates | beta | www 2 blog 2 | — | 2 | 1.2 / 0.8 | 1 | 1 | 2026-12-27 | **keep** | 4 live importer file(s) |
 | `wall` | Page blocks & templates | beta | Ak 1 | — | 1 | 4.0 / 2.8 | 1 | 1 | 2026-11-18 | **keep** | 1 live importer file(s) |
-| `bird-plate` | Cahier (sites register) | beta | — | — | — | 9.0 / 6.3 | 1 | 1 | 2026-11-15 | **retire** | nothing stands on it |
-| `chapter` | Cahier (sites register) | beta | agents 1 blog 3 | — | — | 2.6 / 1.8 | 1 | 1 | 2026-11-15 | **keep** | 4 live importer file(s) |
-| `doodle` | Cahier (sites register) | beta | — | — | — | 2.2 / 1.6 | 1 | 1 | 2026-11-27 | **keep** | the notebook look, sorted as one batch by krizaka-internal#8032 |
-| `flock` | Cahier (sites register) | beta | — | — | — | 15.8 / 10.5 | 1 | 1 | 2026-12-27 | **keep** | the notebook look, sorted as one batch by krizaka-internal#8032 |
+| `bird-plate` | Cahier (sites register) | deprecated | — | — | — | 9.6 / 6.3 | 1 | 1 | 2026-11-15 | **retire** | no live importer left to move: `card-grid` replaces it |
+| `chapter` | Cahier (sites register) | deprecated | agents 1 blog 3 | — | — | 3.2 / 1.8 | 1 | 1 | 2026-11-15 | **merge** → `list` | ADR-006 merge (#675), or deprecated in favour of another entry |
+| `doodle` | Cahier (sites register) | deprecated | — | — | — | 2.8 / 1.6 | 1 | 1 | 2026-11-27 | **retire** | already deprecated (#674), removed in 4.0 |
+| `flock` | Cahier (sites register) | deprecated | — | — | — | 16.4 / 10.5 | 1 | 1 | 2026-12-27 | **retire** | no live importer left to move: `media-gallery` replaces it |
 | `footnote` | Cahier (sites register) | beta | Yo 2 www 2 motion 1 | — | — | 1.0 / 0.7 | 1 | 1 | 2026-11-15 | **keep** | 4 live importer file(s) |
-| `grade-stamp` | Cahier (sites register) | beta | — | — | — | 1.6 / 19.4 | 1 | 1 | 2026-11-15 | **keep** | the notebook look, sorted as one batch by krizaka-internal#8032 |
-| `margin-layout` | Cahier (sites register) | beta | — | — | — | 0.6 / 0.6 | 1 | 1 | 2026-11-15 | **keep** | the notebook look, sorted as one batch by krizaka-internal#8032 |
+| `grade-stamp` | Cahier (sites register) | deprecated | — | — | — | 2.2 / 19.4 | 1 | 1 | 2026-11-15 | **retire** | no live importer left to move: `stat` replaces it |
+| `margin-layout` | Cahier (sites register) | deprecated | — | — | — | 1.2 / 0.6 | 1 | 1 | 2026-11-15 | **retire** | no live importer left to move: `page` replaces it |
 | `mascot-quote` | Cahier (sites register) | beta | www 1 | — | 1 | 8.8 / 6.1 | 1 | 1 | 2026-11-15 | **keep** | 1 live importer file(s) |
-| `site-cahier` | Cahier (sites register) | beta | ui 1 | — | — | 22.3 / 17.3 | 1 | 1 | 2026-12-22 | **keep** | 1 live importer file(s) |
-| `sketch` | Cahier (sites register) | experimental | blog 15 | — | — | 4.0 / 3.0 | 1 | 1 | 2026-11-16 | **keep** | 15 live importer file(s) |
+| `site-cahier` | Cahier (sites register) | beta | ui 1 | — | — | 22.2 / 17.3 | 1 | 1 | 2026-12-22 | **keep** | 1 live importer file(s) |
+| `sketch` | Cahier (sites register) | deprecated | blog 15 | — | — | 4.3 / 3.0 | 1 | 1 | 2026-11-16 | **merge** → `architecture-diagram` | ADR-006 merge (#675), or deprecated in favour of another entry |
 | `specimen-tag` | Cahier (sites register) | beta | Ak 2 Kd 1 www 3 blog 1 java 1 ts 1 | — | 3 | 1.2 / 0.8 | 1 | 1 | 2026-11-15 | **keep** | 9 live importer file(s) |
 | `speed-lines` | Cahier (sites register) | beta | — | — | — | 1.4 / 1.0 | 1 | 1 | 2026-11-15 | **keep** | the notebook look, sorted as one batch by krizaka-internal#8032 |
 | `stuck` | Cahier (sites register) | beta | Ak 1 | — | 1 | 1.1 / 0.7 | 1 | 1 | 2026-11-15 | **keep** | 1 live importer file(s) |
-| `taped-photo` | Cahier (sites register) | beta | — | — | 3 | 1.1 / 0.6 | 1 | 1 | 2026-11-15 | **keep** | built on by chapter, site-cahier, wall |
+| `taped-photo` | Cahier (sites register) | beta | — | — | 3 | 1.1 / 0.6 | 1 | 1 | 2026-11-15 | **keep** | built on by site-cahier, wall |
 | `versus-card` | Cahier (sites register) | beta | ui 1 | — | — | 9.1 / 6.5 | 1 | 1 | 2026-11-15 | **keep** | 1 live importer file(s) |

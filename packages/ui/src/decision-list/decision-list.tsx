@@ -4,6 +4,7 @@
 import type * as React from "react";
 
 import { cn } from "../cn";
+import { warnDeprecated } from "../deprecated";
 import { ArrowGlyph, CheckGlyph, CloseGlyph, WarningGlyph } from "../glyphs";
 
 export interface Decision {
@@ -33,8 +34,12 @@ export type DecisionListProps = React.HTMLAttributes<HTMLOListElement> & {
 
 const ICON = "h-3.5 w-3.5";
 
-/** Numbered decisions: chose, then refused · because · what it costs, side by side. */
+/**
+ * Numbered decisions: chose, then refused · because · what it costs, side by side.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `list`.
+ */
 export function DecisionList({ decisions, labels, reveal = true, className, ...props }: Readonly<DecisionListProps>) {
+  warnDeprecated("decision-list", "5.17.0");
   return (
     <ol className={cn("kz-decisions", className)} {...props}>
       {decisions.map((d, i) => (
