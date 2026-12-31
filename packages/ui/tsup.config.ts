@@ -377,6 +377,8 @@ export default defineConfig([
       "beta/plain-figures": "src/beta/plain-figures/index.ts",
       "beta/reading-line": "src/beta/reading-line/index.ts",
       "beta/word-marks": "src/beta/word-marks/index.ts",
+      "beta/stage-track": "src/beta/stage-track/index.ts",
+      "beta/zoom-pane": "src/beta/zoom-pane/index.ts",
       "beta/booking-pair": "src/beta/booking-pair/index.ts",
       "beta/given-received": "src/beta/given-received/index.ts",
       "beta/place-map": "src/beta/place-map/index.ts",
