@@ -22,7 +22,7 @@ export const meta = {
     "`changed` washes a row once per change. A marked row put back or reordered can wash again: wrap the agenda in `ListShift` (`@krizaka/ui/beta/list-shift`). On the selected row, the wash shows beside its content only.",
   ],
   accessibility: {
-    keyboard: [{ keys: "Tab, Enter or Space", action: "Each row is one link or button; its action is the next stop." }],
+    keyboard: [{ keys: "Tab, Enter or Space", action: "Each row is one link or button (plain text when it opens nothing); its action is the next stop." }],
     notes: ["An ordered list named by `aria-label`; the open row is `aria-current`.", "The « now » line is a list item with its time in words.", "The action is never inside the row's link."],
   },
   related: ["date-picker", "stat", "badge", "avatar", "split-view"],

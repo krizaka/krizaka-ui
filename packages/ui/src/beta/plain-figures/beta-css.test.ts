@@ -11,8 +11,8 @@ describe("beta.css under reduced motion", () => {
   });
 
   it("every block stops, with what it draws before and after its elements", () => {
-    const moving = [...css.matchAll(/^\.(kz-(?:journey|reading|answer|lane|trail|struck|decide|notices|place-map))\b/gm)].map(([, block]) => block!);
-    expect(new Set(moving).size).toBeGreaterThan(7);
+    const moving = [...css.matchAll(/^\.(kz-(?:journey|reading|answer|lane|trail|struck|decide|notices|place-map|pair|settings|booking))\b/gm)].map(([, block]) => block!);
+    expect(new Set(moving).size).toBeGreaterThan(10);
     for (const what of ["*", "*::before", "*::after"]) {
       const [, blocks] = reduced.split("\n").map((line) => /^ {2}:is\((.+)\) (\S+),$/.exec(line)).find((found) => found?.[2] === what)!;
       for (const block of new Set(moving)) {
@@ -46,9 +46,13 @@ describe("beta.css beside the stable blocks", () => {
   /** The tokens a daylight scene sets on its own frame, on purpose: it keeps its colours in both themes. */
   const daylight = ["border-strong", "surface-0", "surface-3", "success", "danger", "text-secondary", "ring"].map((token) => `--kz-${token}`);
 
+  /** given-received draws the findings with the stable `FindingCard`, and only takes the frame off inside its own sheet. */
+  const reused = "kz-pp-finding";
+
   it("no class, no animation and no custom property takes the name of a stable one", () => {
     const names = [...css.matchAll(/(?:\.|@keyframes )(kz-[a-z0-9-]+)|(?<![\w-])(--[a-z0-9-]+)\s*:/g)].map(([, name, property]) => name ?? property!);
     expect(taken.has("kz-block-card")).toBe(true);
-    expect([...new Set(names)].filter((name) => taken.has(name)).sort((a, b) => a.localeCompare(b))).toEqual([...daylight].sort((a, b) => a.localeCompare(b)));
+    expect(css.match(/^.*\.kz-pp-finding.*$/gm)?.every((line) => line.startsWith(".kz-pair-received "))).toBe(true);
+    expect([...new Set(names)].filter((name) => taken.has(name) && name !== reused).sort((a, b) => a.localeCompare(b))).toEqual([...daylight].sort((a, b) => a.localeCompare(b)));
   });
 });

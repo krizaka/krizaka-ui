@@ -188,6 +188,18 @@
       "types": "./dist/beta/word-marks.d.ts",
       "import": "./dist/beta/word-marks.js"
     },
+    "./beta/booking-pair": {
+      "types": "./dist/beta/booking-pair.d.ts",
+      "import": "./dist/beta/booking-pair.js"
+    },
+    "./beta/setting-history": {
+      "types": "./dist/beta/setting-history.d.ts",
+      "import": "./dist/beta/setting-history.js"
+    },
+    "./beta/given-received": {
+      "types": "./dist/beta/given-received.d.ts",
+      "import": "./dist/beta/given-received.js"
+    },
     "./beta/step-transition": {
       "types": "./dist/beta/step-transition.d.ts",
       "import": "./dist/beta/step-transition.js"
@@ -1489,6 +1501,36 @@
       "name": "./beta/journey-scene (landscape, on demand)",
       "path": "dist/beta/journey-world.js",
       "limit": "9.4 kB",
+      "gzip": true,
+      "ignore": [
+        "tailwind-variants",
+        "clsx"
+      ]
+    },
+    {
+      "name": "./beta/booking-pair",
+      "path": "dist/beta/booking-pair.js",
+      "limit": "5 kB",
+      "gzip": true,
+      "ignore": [
+        "tailwind-variants",
+        "clsx"
+      ]
+    },
+    {
+      "name": "./beta/setting-history",
+      "path": "dist/beta/setting-history.js",
+      "limit": "13.8 kB",
+      "gzip": true,
+      "ignore": [
+        "tailwind-variants",
+        "clsx"
+      ]
+    },
+    {
+      "name": "./beta/given-received",
+      "path": "dist/beta/given-received.js",
+      "limit": "13.8 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",

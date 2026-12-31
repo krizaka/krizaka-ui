@@ -1,6 +1,6 @@
 /* @krizaka/ui/beta.css — the sheet of the trials that need one (docs/agents.md § 3.0): import it once, beside blocks.css, in
    an app that draws `beta/journey-scene`, `beta/gate-lane`, `beta/answer-board`, `beta/reading-line`, `beta/word-marks`,
-   `beta/decision-card` or `beta/plain-figures`: `import "@krizaka/ui/beta.css"`. Opt-in, so no other site carries it, and it
+   `beta/decision-card`, `beta/plain-figures`, `beta/given-received`, `beta/setting-history` or `beta/booking-pair`: `import "@krizaka/ui/beta.css"`. Opt-in, so no other site carries it, and it
    leaves with its trials.
    The page follows the theme. The drawn frames do not: they are daylight pictures, as a photo is, and carry their own ink
    on their own paper (`.kz-journey-frame, .kz-reading-panel, .kz-answer`, a lane with a backdrop). */
@@ -31,7 +31,7 @@
   --kz-pink: #ef5d8f;
   --kz-fine: color-mix(in srgb, var(--kz-text-primary) 20%, transparent);
 }
-:is(.kz-journey, .kz-reading, .kz-answer, .kz-lane, .kz-trail, .kz-struck, .kz-decide, .kz-notices, .kz-place-map) :is(p, ol, ul, h3) {
+:is(.kz-journey, .kz-reading, .kz-answer, .kz-lane, .kz-trail, .kz-struck, .kz-decide, .kz-notices, .kz-place-map, .kz-pair, .kz-settings, .kz-booking) :is(p, ol, ul, h3) {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1521,11 +1521,231 @@
   @keyframes kz-travel-down { 0% { opacity: 0; transform: translateY(-20px); } 12%, 88% { opacity: 1; } 100% { opacity: 0; transform: translateY(20px); } }
 }
 
+/* given-received: one sheet, what was given and what came back; one under the other on a phone. */
+.kz-pair {
+  margin: 0;
+}
+.kz-pair-tabs {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.kz-pair-sheet {
+  display: grid;
+  border: 1px solid var(--kz-border-default);
+  background: var(--kz-surface-1);
+}
+.kz-pair-given,
+.kz-pair-received {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: clamp(18px, 3vw, 32px);
+}
+.kz-pair-received {
+  border-top: 1px solid var(--kz-border-default);
+}
+.kz-pair-label {
+  color: var(--kz-text-secondary);
+  font-size: 14px;
+}
+.kz-pair-label strong {
+  margin-right: 8px;
+  color: var(--kz-text-primary);
+}
+.kz-pair-text {
+  color: var(--kz-text-primary);
+  font-size: 18px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.kz-pair mark {
+  background: linear-gradient(color-mix(in srgb, var(--kz-warning) 38%, transparent) 0 0) no-repeat 0 80% / 100% 62%;
+  color: inherit;
+  box-decoration-break: clone;
+}
+.kz-pair[data-opened] mark {
+  animation: kz-pair-mark 0.7s 0.15s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+}
+@keyframes kz-pair-mark { from { background-size: 0% 62%; } }
+.kz-pair-verdict {
+  color: var(--kz-text-primary);
+  font-family: var(--kz-font-display);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.kz-pair-count,
+.kz-pair-why,
+.kz-pair-more {
+  color: var(--kz-text-secondary);
+}
+.kz-pair-received li {
+  padding: 16px 0;
+  border-top: 1px solid var(--kz-border-default);
+}
+.kz-pair-received li:last-child {
+  padding-bottom: 0;
+}
+.kz-pair-received .kz-pp-finding {
+  padding: 0;
+}
+.kz-pair-why {
+  margin-top: 8px !important;
+}
+.kz-pair-respected {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding-top: 16px !important;
+  border-top: 1px solid var(--kz-border-default);
+  color: var(--kz-success-text);
+  font-weight: 600;
+}
+.kz-pair-respected svg {
+  flex: none;
+  width: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.kz-pair figcaption {
+  margin-top: 12px;
+  color: var(--kz-text-secondary);
+  font-size: 14px;
+}
+
+/* setting-history: the settings, and the lines their changes leave. */
+.kz-settings {
+  display: grid;
+  gap: 28px;
+}
+.kz-settings-controls {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+.kz-settings-history {
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--kz-border-default);
+  background: var(--kz-surface-1);
+}
+.kz-settings-history > p:first-child {
+  color: var(--kz-text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+}
+.kz-settings-history li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--kz-border-default);
+}
+.kz-settings-history li:last-child {
+  padding-bottom: 0;
+  border: 0;
+}
+.kz-settings-history li > span:first-child {
+  display: block;
+  font-size: 14px;
+}
+.kz-settings-empty,
+.kz-settings-before {
+  color: var(--kz-text-secondary);
+}
+.kz-settings-history li[data-new] {
+  animation: kz-settings-line 0.45s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+@keyframes kz-settings-line { from { opacity: 0; transform: translateY(-14px); } }
+
+/* booking-pair: the customer's phone, and the shop's agenda beside it (under it on a phone). */
+.kz-booking {
+  display: grid;
+  gap: 20px;
+}
+.kz-booking-shop,
+.kz-booking-agenda {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--kz-border-default);
+  border-radius: var(--kz-radius-lg);
+  background: var(--kz-surface-1);
+}
+.kz-booking-shop {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  border: 8px solid var(--kz-text-primary);
+  border-radius: 34px;
+}
+.kz-booking-title {
+  color: var(--kz-text-primary);
+  font-size: 18px;
+  font-weight: 700;
+}
+.kz-booking-line {
+  margin-bottom: 8px;
+  color: var(--kz-text-secondary);
+  font-size: 14px;
+}
+.kz-booking-shop ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+}
+/* The day lines up with the times: its strip keeps 4px for the focus ring. */
+.kz-booking-shop fieldset {
+  margin-inline: -4px;
+}
+.kz-booking-shop li > button {
+  width: 100%;
+  min-width: 0;
+  padding-inline: 4px;
+}
+/* The word of a taken time is read, not drawn: the chip keeps its size, struck out. */
+.kz-booking-shop li > button > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.kz-booking-shop li > button[aria-pressed="true"] {
+  animation: kz-booking-jump 0.32s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+@keyframes kz-booking-jump { 45% { transform: translateY(-6px) scale(1.06); } }
+/* One row is 3.875rem high, the line of the hour 1.5rem. */
+.kz-booking-agenda ol {
+  min-height: calc(var(--kz-booking-rows) * 3.875rem + 1.5rem);
+}
+/* « 11:30 AM » stays on one line, so every row has the same height. */
+.kz-booking-agenda li > div > span:first-child {
+  width: 4.5rem;
+  white-space: nowrap;
+}
+
+@media (min-width: 48rem) {
+  .kz-booking {
+    grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+    align-items: start;
+  }
+  .kz-pair-sheet,
+  .kz-settings {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .kz-pair-received {
+    border-top: 0;
+    border-left: 1px solid var(--kz-border-default);
+  }
+}
+
 /* Less motion: every text is there, nothing moves, no step waits for another. */
 @media (prefers-reduced-motion: reduce) {
-  :is(.kz-journey, .kz-reading, .kz-answer, .kz-lane, .kz-trail, .kz-struck, .kz-decide, .kz-notices, .kz-place-map) *,
-  :is(.kz-journey, .kz-reading, .kz-answer, .kz-lane, .kz-trail, .kz-struck, .kz-decide, .kz-notices, .kz-place-map) *::before,
-  :is(.kz-journey, .kz-reading, .kz-answer, .kz-lane, .kz-trail, .kz-struck, .kz-decide, .kz-notices, .kz-place-map) *::after,
+  :is(.kz-journey, .kz-reading, .kz-answer, .kz-lane, .kz-trail, .kz-struck, .kz-decide, .kz-notices, .kz-place-map, .kz-pair, .kz-settings, .kz-booking) *,
+  :is(.kz-journey, .kz-reading, .kz-answer, .kz-lane, .kz-trail, .kz-struck, .kz-decide, .kz-notices, .kz-place-map, .kz-pair, .kz-settings, .kz-booking) *::before,
+  :is(.kz-journey, .kz-reading, .kz-answer, .kz-lane, .kz-trail, .kz-struck, .kz-decide, .kz-notices, .kz-place-map, .kz-pair, .kz-settings, .kz-booking) *::after,
   .kz-decide,
   .kz-trail {
     animation: none !important;
