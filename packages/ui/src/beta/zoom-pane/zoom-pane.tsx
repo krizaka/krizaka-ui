@@ -129,11 +129,11 @@ export function ZoomPane({ label, value, defaultValue, onChange, min = 0.1, max 
 
   return (
     <div className={s.root({ className })} {...props}>
-      <div ref={box} role="group" aria-label={label} tabIndex={0} data-held={held} className={s.viewport()} onKeyDown={onKeyDown} {...hand}>
+      <section ref={box} aria-label={label} tabIndex={0} data-held={held} className={s.viewport()} onKeyDown={onKeyDown} {...hand}>
         <div ref={layer} data-slot="layer" className={s.layer()} style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.zoom})` }}>
           <ZoomLevel.Provider value={view.zoom}>{children}</ZoomLevel.Provider>
         </div>
-      </div>
+      </section>
       {minimap ? (
         <Minimap content={sizes.content} part={partInView(view, sizes.content, sizes.box)} className={s.minimap()} frameClassName={s.frame()} onMove={moves.centreOn}>
           {minimap === true ? null : minimap}

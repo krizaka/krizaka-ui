@@ -11,7 +11,7 @@ const sizeOf = (el: HTMLElement | null): ZoomSize => (el ? { width: el.offsetWid
 const sameSize = (a: ZoomSize, b: ZoomSize) => a.width === b.width && a.height === b.height;
 
 type Options = Readonly<{ value?: ZoomView; defaultValue?: ZoomView; onChange?: (view: ZoomView) => void; limits: ZoomLimits }>;
-type Box = React.RefObject<HTMLDivElement | null>;
+type Box = React.RefObject<HTMLElement | null>;
 type Latest = React.RefObject<{ view: ZoomView; limits: ZoomLimits; onChange?: (view: ZoomView) => void }>;
 /** Draws a view; `eased` when it comes from a button, a key or a call, not from a hand on the content. */
 type Show = (next: ZoomView, eased: boolean) => void;
@@ -61,14 +61,25 @@ function useWheel(box: Box, latest: Latest, show: Show) {
   }, [box, latest, show]);
 }
 
-/** The browser scrolls the box to show a link that takes the focus or a word it finds: that scroll becomes a move of the view. */
+/**
+ * The browser scrolls the box to show a link that takes the focus or a word it finds: that scroll becomes a move of the view.
+ * A press gives the focus too, to a link already under the hand: the view stays.
+ */
 function useReveal(box: Box, latest: Latest, show: Show) {
+  const pressed = React.useRef(false);
+  /** The focus of a press, by mouse or by touch, comes in the same task as its `mousedown`. */
+  const onMouseDown = () => {
+    pressed.current = true;
+    setTimeout(() => {
+      pressed.current = false;
+    });
+  };
   const settle = (dx: number, dy: number) => {
     const el = box.current;
     if (!el) {return;}
     const { scrollLeft, scrollTop } = el;
-    el.scrollLeft = 0;
-    el.scrollTop = 0;
+    el.scrollTo({ left: 0, top: 0, behavior: "instant" });
+    if (pressed.current) {return;}
     if (dx - scrollLeft || dy - scrollTop) {show(panBy(latest.current.view, dx - scrollLeft, dy - scrollTop), false);}
   };
   const onFocus = (e: React.FocusEvent) => {
@@ -78,7 +89,7 @@ function useReveal(box: Box, latest: Latest, show: Show) {
     const at = e.target.getBoundingClientRect();
     settle(shiftInto(at.left + from.x, at.right + from.x, width), shiftInto(at.top + from.y, at.bottom + from.y, height));
   };
-  return { onScroll: () => settle(0, 0), onFocus };
+  return { onScroll: () => settle(0, 0), onFocus, onMouseDown };
 }
 
 /** One finger or the mouse moves the content, two fingers zoom it. */
@@ -156,7 +167,7 @@ function useMoves(box: Box, layer: Box, latest: Latest, show: Show) {
 }
 
 export function useZoomView({ value, defaultValue, onChange, limits }: Options) {
-  const box = React.useRef<HTMLDivElement>(null);
+  const box = React.useRef<HTMLElement>(null);
   const layer = React.useRef<HTMLDivElement>(null);
   const [own, setOwn] = React.useState<ZoomView>(defaultValue ?? ACTUAL_SIZE);
   const [glide, setGlide] = React.useState(false);

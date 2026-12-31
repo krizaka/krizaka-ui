@@ -25,7 +25,7 @@ afterEach(() => {
 });
 
 const layer = () => document.querySelector<HTMLElement>('[data-slot="layer"]')!;
-const pane = () => screen.getByRole("group", { name: "Plan" });
+const pane = () => screen.getByRole("region", { name: "Plan" });
 /** The transform read back as a view. */
 function shown(): ZoomView {
   const [x, y, zoom] = [...layer().style.transform.matchAll(/-?\d+(?:\.\d+)?(?:e-?\d+)?/g)].map(Number);
@@ -93,6 +93,20 @@ describe("ZoomPane", () => {
     fireEvent.pointerMove(pane(), at(200, 80));
     expect(shown()).toEqual({ x: -30, y: -20, zoom: 1 });
     expect(pane().dataset.held).toBe("false");
+  });
+
+  it("stays still under a press on a link cut by its edge: only a focus with no press moves it", async () => {
+    render(<ZoomPane label="Plan" defaultValue={START}><a href="#cut">Cut</a></ZoomPane>);
+    const cut = screen.getByRole("link", { name: "Cut" });
+    vi.spyOn(pane(), "getBoundingClientRect").mockReturnValue({ left: 0, top: 0 } as DOMRect);
+    vi.spyOn(cut, "getBoundingClientRect").mockReturnValue({ left: -90, right: 60, top: 20, bottom: 40 } as DOMRect);
+    fireEvent.mouseDown(cut);
+    pane().scrollLeft = 5;
+    fireEvent.focus(cut);
+    expect([pane().scrollLeft, shown()]).toEqual([0, START]);
+    await new Promise((done) => setTimeout(done));
+    fireEvent.focus(cut);
+    expect(shown().x).toBe(90);
   });
 
   it("brings what takes the focus into view by moving the view, never by a scroll of its box", () => {

@@ -29,7 +29,7 @@ export const meta = {
       { keys: "Arrows", action: "Move the view." },
     ],
     notes: [
-      "The pane is a group named by `label`; each control is a named button and the zoom is said in an `output`.",
+      "The pane is a region named by `label`, so two on a page need two names; each control is a named button and the zoom is said in an `output`.",
       "The minimap is for the pointer and hidden from assistive technology: the arrows do the same.",
       "Under `prefers-reduced-motion` a zoom or a move is instant; the level still says where the view stands.",
     ],
