@@ -47,9 +47,9 @@ export function DecisionCard({ subject, words, actions, face, className, ...prop
         </div>
       )}
       <h3>{subject}</h3>
-      <p role="status">
+      <output>
         <strong>{words[decision].title}</strong> {words[decision].text}
-      </p>
+      </output>
       <div ref={buttons} className="kz-decide-actions">
         {decision === "waiting" ? (
           <>

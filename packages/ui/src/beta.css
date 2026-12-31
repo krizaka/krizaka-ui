@@ -1347,7 +1347,7 @@
   font-size: 30px;
   line-height: 1.15;
 }
-.kz-decide p {
+.kz-decide output {
   max-width: 28em;
   font-size: 19px;
   line-height: 1.5;

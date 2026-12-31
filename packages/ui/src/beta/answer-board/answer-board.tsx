@@ -113,9 +113,9 @@ export function AnswerBoard({ label, questions, stamps, autoplay = true, labels 
         <p>{current.text}</p>
         <p className="sr-only">{stamps[current.stamp]}</p>
       </div>
-      <p className="sr-only" role="status">
+      <output className="sr-only">
         {pressed ? `${current.answer} ${current.text} ${stamps[current.stamp]}` : ""}
-      </p>
+      </output>
       <div className="kz-answer-proof" aria-hidden="true">
         <RecordDisc />
         <span key={current.id} className="kz-answer-stamp" data-stamp={current.stamp}>
