@@ -1,5 +1,15 @@
 # @krizaka/charts
 
+## 1.1.1
+
+### Patch Changes
+
+- [#1236](https://github.com/krizaka/krizaka-ui/pull/1236) [`4f28467`](https://github.com/krizaka/krizaka-ui/commit/4f284676bd9dfbd6b8e37469c306ab6aa640d728) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - What follows the screen reads what is on screen now: an `IntersectionObserver` may give several entries of one element in one call, oldest first, and several components read the first one. A film (`PausableLoop`, `VideoPlayer`, `MediaCarousel`) or a recording stayed stopped while the reader looked at it. `NumberTicker`, `DepthField`, `Route`, `TerminalReplay`, `StepShowcase`, `Flock`, `MediaGallery`, `StickyAction` and `Toc` read the last entry too, as do the turning globe of `@krizaka/charts` and `ClipPlayer` of `@krizaka/sovkora-design-system`.
+  
+  A film whose files change while it runs (the theme changes) goes on in the new take: `PausableLoop`, `MediaCarousel` and `StepShowcase` left the new `<video>` stopped.
+- Updated dependencies [[`3e2ec54`](https://github.com/krizaka/krizaka-ui/commit/3e2ec5496f5302d00bb4a4e83006c98595032eb1), [`b58e143`](https://github.com/krizaka/krizaka-ui/commit/b58e143fc6c6e48cb1a98898a282a17ac5c0323d), [`4f28467`](https://github.com/krizaka/krizaka-ui/commit/4f284676bd9dfbd6b8e37469c306ab6aa640d728), [`5487f5f`](https://github.com/krizaka/krizaka-ui/commit/5487f5f44dec662af54936cf80137a55b0a6be80), [`336fff2`](https://github.com/krizaka/krizaka-ui/commit/336fff26003879ca573bb3dacce7353c9eba8a05)]:
+  - @krizaka/ui@5.16.0
+
 ## 1.1.0
 
 ### Minor Changes

@@ -1,5 +1,28 @@
 # @krizaka/ui
 
+## 5.16.0
+
+### Minor Changes
+
+- [#1234](https://github.com/krizaka/krizaka-ui/pull/1234) [`5487f5f`](https://github.com/krizaka/krizaka-ui/commit/5487f5f44dec662af54936cf80137a55b0a6be80) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - One quiet scroll bar for every site and product, given by `@krizaka/tailwind`: thin, on a transparent track, its thumb in the new token `--kz-scrollbar` (at least 3:1 on the surfaces 0 to 2 in both registers and both themes, and stronger under the pointer). In forced colours the system draws its own bar. An app deletes its own `scrollbar-*` and `::-webkit-scrollbar` rules; a region that hides its bar on purpose says `scrollbar-width: none`, because `::-webkit-scrollbar { display: none }` alone no longer hides it in Chromium. A `CodeBlock` wider than its frame no longer stands on a grey strip: the bar takes the room under the last line. `@krizaka/sovkora-design-system` drops its own copy of the rule. React Native draws its own scroll indicator: `@krizaka/tokens/native` does not carry the token.
+
+- [#1241](https://github.com/krizaka/krizaka-ui/pull/1241) [`336fff2`](https://github.com/krizaka/krizaka-ui/commit/336fff26003879ca573bb3dacce7353c9eba8a05) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - The arrival of a public page, in CSS and once. `PageHero data-arrive`: its title is written sentence by sentence and the rest rises into place. `Section` takes `reveal="section"`: its title is written and its content rises as the reader reaches it. `data-reveal="rise"` and `data-reveal="write"` do the same for one block, `--kz-delay` staggers a list and `data-reveal-mark` lands a row's mark. Under reduced motion nothing moves. `reveal` alone and `data-reveal` keep their short fade, for working screens.
+  
+  Nothing waits for the script any more. `[data-reveal]` was hidden in the HTML: a page whose script was late or off missed its content. `MotionObserver` now hides only what is below the screen, once it runs, so a site can drop its `noscript` rule. A section taller than the screen appears when its top enters, and the focus or an anchor that lands in a hidden block shows it at once.
+
+### Patch Changes
+
+- [#1240](https://github.com/krizaka/krizaka-ui/pull/1240) [`3e2ec54`](https://github.com/krizaka/krizaka-ui/commit/3e2ec5496f5302d00bb4a4e83006c98595032eb1) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - An autoplaying `MediaCarousel` that loads below the screen turns once it is seen. Drawn on the server, its clock ran before anyone looked; its end was dropped, and the first picture stayed for ever. The clock now waits for the reader, and an end that comes while it is held turns the slide on resume.
+
+- [#1239](https://github.com/krizaka/krizaka-ui/pull/1239) [`b58e143`](https://github.com/krizaka/krizaka-ui/commit/b58e143fc6c6e48cb1a98898a282a17ac5c0323d) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - fix(number-ticker): each frame of a climb keeps the decimals of its target, so a climb to a whole number never shows a decimal.
+
+- [#1236](https://github.com/krizaka/krizaka-ui/pull/1236) [`4f28467`](https://github.com/krizaka/krizaka-ui/commit/4f284676bd9dfbd6b8e37469c306ab6aa640d728) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - What follows the screen reads what is on screen now: an `IntersectionObserver` may give several entries of one element in one call, oldest first, and several components read the first one. A film (`PausableLoop`, `VideoPlayer`, `MediaCarousel`) or a recording stayed stopped while the reader looked at it. `NumberTicker`, `DepthField`, `Route`, `TerminalReplay`, `StepShowcase`, `Flock`, `MediaGallery`, `StickyAction` and `Toc` read the last entry too, as do the turning globe of `@krizaka/charts` and `ClipPlayer` of `@krizaka/sovkora-design-system`.
+  
+  A film whose files change while it runs (the theme changes) goes on in the new take: `PausableLoop`, `MediaCarousel` and `StepShowcase` left the new `<video>` stopped.
+- Updated dependencies [[`5487f5f`](https://github.com/krizaka/krizaka-ui/commit/5487f5f44dec662af54936cf80137a55b0a6be80)]:
+  - @krizaka/tokens@5.16.0
+  - @krizaka/tailwind@5.16.0
+
 ## 5.15.0
 
 ### Minor Changes
