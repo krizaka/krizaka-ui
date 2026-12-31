@@ -190,7 +190,7 @@ export function GateLane({ label, gates, cases, defaultCase, autoplay = false, m
     <div ref={root} className={cn("kz-lane", className)} data-single={cases.length === 1 ? "" : undefined} {...props}>
       {cases.length > 1 && (
         <div className="kz-lane-choice">
-          <div ref={radios} role="radiogroup" aria-label={label} onKeyDown={onKeyDown}>
+          <div ref={radios} role="radiogroup" tabIndex={-1} aria-label={label} onKeyDown={onKeyDown}>
             {cases.map((one, i) => (
               <button key={one.id} type="button" role="radio" aria-checked={i === shown.index} tabIndex={i === shown.index ? 0 : -1} onClick={() => pick(i)}>
                 {one.label}
@@ -205,9 +205,9 @@ export function GateLane({ label, gates, cases, defaultCase, autoplay = false, m
         <Verdict key={current.id} current={current} />
       </div>
       {/* Said once, and only for a case the reader picked: what plays by itself does not speak over them. */}
-      <p className="sr-only" role="status">
+      <output className="sr-only">
         {picked ? said : ""}
-      </p>
+      </output>
     </div>
   );
 }
