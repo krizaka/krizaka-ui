@@ -6,9 +6,11 @@ const WHEEL_SPEED = 0.0015;
 const PINCH_SPEED = 0.01;
 // @fixed: pixels of one line, for a wheel that counts in lines (deltaMode 1)
 const LINE = 16;
+// @fixed: and one that counts in pages (deltaMode 2)
+const PAGE = 400;
 
 export function wheelView(view: ZoomView, at: ZoomPoint, wheel: Pick<WheelEvent, "deltaY" | "deltaMode" | "ctrlKey">, limits: ZoomLimits): ZoomView {
-  const pixels = wheel.deltaMode === 1 ? wheel.deltaY * LINE : wheel.deltaY;
+  const pixels = wheel.deltaY * ([1, LINE, PAGE][wheel.deltaMode] ?? 1);
   return zoomAt(view, at, view.zoom * Math.exp(-pixels * (wheel.ctrlKey ? PINCH_SPEED : WHEEL_SPEED)), limits);
 }
 

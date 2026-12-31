@@ -69,14 +69,59 @@ describe("ZoomPane", () => {
     fireEvent.pointerDown(part, at(100, 100));
     fireEvent.pointerMove(part, at(70, 80));
     fireEvent.pointerUp(part, at(70, 80));
-    fireEvent.click(part);
+    fireEvent.click(part, { detail: 1 });
     expect(shown()).toEqual({ x: -30, y: -20, zoom: 1 });
     expect(opened).not.toHaveBeenCalled();
+    fireEvent.click(part, { detail: 0 }); // Enter on it, after a touch drag that ended without a click
+    expect(opened).toHaveBeenCalledOnce();
+    opened.mockClear();
     fireEvent.pointerDown(part, at(70, 80));
     fireEvent.pointerMove(part, at(71, 80)); // a hand that trembles is not a drag
     fireEvent.pointerUp(part, at(71, 80));
     fireEvent.click(part);
     expect(opened).toHaveBeenCalledOnce();
+  });
+
+  it("follows a drag that starts on a link, and lets go of a button released outside", () => {
+    render(<ZoomPane label="Plan" defaultValue={START}><a href="#part">Part</a></ZoomPane>);
+    const part = screen.getByRole("link", { name: "Part" });
+    fireEvent.pointerDown(part, at(100, 100));
+    expect(fireEvent.dragStart(part)).toBe(false); // the browser's own drag of the link does not start
+    fireEvent.pointerMove(part, at(70, 80));
+    expect(pane().dataset.held).toBe("true");
+    fireEvent.pointerMove(pane(), { ...at(300, 80), buttons: 0 });
+    fireEvent.pointerMove(pane(), at(200, 80));
+    expect(shown()).toEqual({ x: -30, y: -20, zoom: 1 });
+    expect(pane().dataset.held).toBe("false");
+  });
+
+  it("brings what takes the focus into view by moving the view, never by a scroll of its box", () => {
+    render(<ZoomPane label="Plan" defaultValue={START}><a href="#far">Far</a></ZoomPane>);
+    const far = screen.getByRole("link", { name: "Far" });
+    vi.spyOn(pane(), "getBoundingClientRect").mockReturnValue({ left: 10, top: 10 } as DOMRect);
+    const place = vi.spyOn(far, "getBoundingClientRect").mockReturnValue({ left: 610, right: 660, top: 20, bottom: 40 } as DOMRect);
+    fireEvent.focus(far);
+    expect(shown()).toEqual({ x: -250, y: 0, zoom: 1 });
+    // The browser had scrolled the box by 300 to show it: the box is back at 0, the view has moved instead.
+    pane().scrollLeft = 300;
+    place.mockReturnValue({ left: 60, right: 110, top: 20, bottom: 40 } as DOMRect);
+    fireEvent.focus(far);
+    expect([pane().scrollLeft, shown().x]).toEqual([0, -550]);
+    pane().scrollTop = 40; // a word found in the page
+    fireEvent.scroll(pane());
+    expect([pane().scrollTop, shown().y]).toEqual([0, -40]);
+  });
+
+  it("lets the page scroll at its limit, and never takes a view that is no number", () => {
+    const handle = React.createRef<ZoomPaneHandle>();
+    open({ min: 0, max: 1, ref: handle });
+    expect(wheel(-10).defaultPrevented).toBe(false);
+    act(() => handle.current!.focusOn({ x: Number.NaN, y: 0, width: 1, height: 1 }));
+    expect(shown()).toEqual(START);
+    wheel(900_000);
+    expect(shown().zoom).toBeGreaterThan(0);
+    const out = screen.getByRole("button", { name: "Zoom out" });
+    expect([out.getAttribute("aria-disabled"), out.hasAttribute("disabled")]).toEqual(["true", false]); // it keeps the focus
   });
 
   it("zooms between two fingers", () => {

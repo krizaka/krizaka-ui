@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import FocusExample from "../../../registry/examples/beta/zoom-pane/focus";
 import PlanExample from "../../../registry/examples/beta/zoom-pane/plan";
 
-/** ZoomPane. Each story renders a named example of the registry (`registry/examples/zoom-pane/*`). */
+/** ZoomPane. Each story renders a named example of the registry (`registry/examples/beta/zoom-pane/*`). */
 const meta = { title: "Beta/ZoomPane", tags: ["beta"], parameters: { layout: "padded" } } satisfies Meta;
 export default meta;
 

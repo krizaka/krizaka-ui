@@ -13,10 +13,10 @@ function Plan({ words = true }: Readonly<{ words?: boolean }>) {
   const near = useZoomLevel() >= 0.75;
   return (
     <svg viewBox="0 0 1240 620" width={words ? 1240 : "100%"} height={words ? 620 : "100%"} aria-hidden={!words} role={words ? "img" : undefined} aria-label={words ? "Five services and their links" : undefined}>
-      <path d="M320 130H480M760 130H920M620 200V420M760 490H920" className="stroke-border-control" strokeWidth="4" />
+      <path d="M320 130H480M760 130H920M620 200V420M760 490H920" className="stroke-fg-muted" strokeWidth="4" />
       {boxes.map((b) => (
         <g key={b.name}>
-          <rect x={b.x} y={b.y} width="280" height="140" rx="12" className="fill-surface-1 stroke-border-control" strokeWidth="3" />
+          <rect x={b.x} y={b.y} width="280" height="140" rx="12" className="fill-surface-1 stroke-fg-muted" strokeWidth="3" />
           {words && <text x={b.x + 24} y={b.y + 62} className="fill-fg text-3xl font-semibold">{b.name}</text>}
           {words && near && <text x={b.x + 24} y={b.y + 102} className="fill-fg-secondary text-xl">{b.part}</text>}
         </g>

@@ -42,6 +42,13 @@ describe("StageTrack", () => {
     expect(screen.getByText("+1")).toBeTruthy();
   });
 
+  it("keeps what left the line when it cuts, and draws its marks in colours that read", () => {
+    const { container } = track({ max: 1, items: [items[3]!, items[1]!] });
+    expect(within(screen.getByRole("list", { name: "Open 2" })).getByText("One")).toBeTruthy();
+    expect(container.querySelector("[data-stage]")!.className).toContain("border-fg-muted");
+    expect(container.querySelector<HTMLElement>("[data-off] span span")!.style.getPropertyValue("--kz-st-tone")).toBe("var(--kz-text-muted)");
+  });
+
   it("stacks its stages until its own room is wide, and breaks a long word instead of cutting it", () => {
     const { container } = track();
     const line = container.querySelector("section > div")!;

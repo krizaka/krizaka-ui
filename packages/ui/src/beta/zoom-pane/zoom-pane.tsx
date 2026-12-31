@@ -7,7 +7,7 @@ import { IconButton } from "../../button";
 import { useMotionTier } from "../../motion-tier";
 import { Minimap } from "./minimap";
 import { useZoomView } from "./use-zoom-view";
-import { partInView, type ZoomRect, type ZoomView } from "./view";
+import { clampZoom, partInView, type ZoomRect, type ZoomView } from "./view";
 
 export const zoomPane = tv({
   slots: {
@@ -61,7 +61,7 @@ export type ZoomPaneProps = Omit<React.ComponentProps<"div">, "ref" | "onChange"
   /** Called with the view at each move. */
   onChange?: (view: ZoomView) => void;
   /**
-   * The smallest zoom.
+   * The smallest zoom, also for "Show all": give less for a very large drawing.
    * @default 0.1
    */
   min?: number;
@@ -119,8 +119,8 @@ export function ZoomPane({ label, value, defaultValue, onChange, min = 0.1, max 
     act();
   };
 
-  const button = (name: keyof typeof DRAWN, act: () => void, disabled = false) => (
-    <IconButton variant="ghost" className="h-8 w-8" label={labels[name]} onClick={act} disabled={disabled}>
+  const button = (name: keyof typeof DRAWN, act: () => void, atLimit = false) => (
+    <IconButton variant="ghost" className="h-8 w-8 aria-disabled:opacity-40" label={labels[name]} onClick={act} aria-disabled={atLimit || undefined}>
       <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" {...stroke}>
         <path d={DRAWN[name]} />
       </svg>
@@ -141,7 +141,7 @@ export function ZoomPane({ label, value, defaultValue, onChange, min = 0.1, max 
       ) : null}
       {controls ? (
         <div className={s.controls()}>
-          {button("zoomOut", () => moves.zoomBy(1 / STEP), view.zoom <= min)}
+          {button("zoomOut", () => moves.zoomBy(1 / STEP), view.zoom <= clampZoom(0, { min, max }))}
           <output className={s.level()}>{labels.level(Math.round(view.zoom * 100))}</output>
           {button("zoomIn", () => moves.zoomBy(STEP), view.zoom >= max)}
           {button("reset", moves.reset)}

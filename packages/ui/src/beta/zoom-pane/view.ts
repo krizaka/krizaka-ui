@@ -17,7 +17,17 @@ export const ACTUAL_SIZE: ZoomView = { x: 0, y: 0, zoom: 1 };
 
 const between = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
 
-export const clampZoom = (zoom: number, { min, max }: ZoomLimits): number => between(zoom, min, max);
+// @fixed: a zoom of nothing could never grow again
+const LEAST = 0.001;
+
+export const clampZoom = (zoom: number, { min, max }: ZoomLimits): number => between(zoom, Math.max(LEAST, min), max);
+export const isView = (view: ZoomView): boolean => [view.x, view.y, view.zoom].every(Number.isFinite);
+
+/** How far to move an element drawn from `low` to `high` so that it stands between 0 and `room`; its start wins when it is larger. */
+export function shiftInto(low: number, high: number, room: number): number {
+  if (low < 0 || high - low > room) {return -low;}
+  return Math.min(0, room - high);
+}
 
 /** The view at `zoom`, the content under `point` (in pixels of the pane) staying under it. */
 export function zoomAt(view: ZoomView, point: ZoomPoint, zoom: number, limits: ZoomLimits): ZoomView {

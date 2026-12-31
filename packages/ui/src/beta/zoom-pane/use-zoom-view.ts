@@ -2,7 +2,7 @@
 import * as React from "react";
 
 import { pinchView, wheelView } from "./gestures";
-import { ACTUAL_SIZE, fitView, keepInSight, panBy, viewOf, zoomAt, type ZoomLimits, type ZoomPoint, type ZoomRect, type ZoomSize, type ZoomView } from "./view";
+import { ACTUAL_SIZE, fitView, isView, keepInSight, panBy, shiftInto, viewOf, zoomAt, type ZoomLimits, type ZoomPoint, type ZoomRect, type ZoomSize, type ZoomView } from "./view";
 
 // @fixed: pixels a pointer travels before a press is a drag, so a link of the content still opens
 const DRAG_FROM = 4;
@@ -49,12 +49,36 @@ function useWheel(box: Box, latest: Latest, show: Show) {
     const el = box.current;
     if (!el) {return;}
     const wheel = (e: WheelEvent) => {
+      const { view: from, limits } = latest.current;
+      const next = wheelView(from, pointIn(box, e), e, limits);
+      // At its limit the pane lets the page scroll; a trackpad pinch never zooms the page around it.
+      if (next.zoom === from.zoom && !e.ctrlKey) {return;}
       e.preventDefault();
-      show(wheelView(latest.current.view, pointIn(box, e), e, latest.current.limits), false);
+      show(next, false);
     };
     el.addEventListener("wheel", wheel, { passive: false });
     return () => el.removeEventListener("wheel", wheel);
   }, [box, latest, show]);
+}
+
+/** The browser scrolls the box to show a link that takes the focus or a word it finds: that scroll becomes a move of the view. */
+function useReveal(box: Box, latest: Latest, show: Show) {
+  const settle = (dx: number, dy: number) => {
+    const el = box.current;
+    if (!el) {return;}
+    const { scrollLeft, scrollTop } = el;
+    el.scrollLeft = 0;
+    el.scrollTop = 0;
+    if (dx - scrollLeft || dy - scrollTop) {show(panBy(latest.current.view, dx - scrollLeft, dy - scrollTop), false);}
+  };
+  const onFocus = (e: React.FocusEvent) => {
+    if (e.target === e.currentTarget) {return;}
+    const { width, height } = sizeOf(box.current);
+    const from = pointIn(box, { clientX: 0, clientY: 0 });
+    const at = e.target.getBoundingClientRect();
+    settle(shiftInto(at.left + from.x, at.right + from.x, width), shiftInto(at.top + from.y, at.bottom + from.y, height));
+  };
+  return { onScroll: () => settle(0, 0), onFocus };
 }
 
 /** One finger or the mouse moves the content, two fingers zoom it. */
@@ -72,9 +96,17 @@ function useHand(box: Box, latest: Latest, show: Show) {
     }
     fingers.current.set(e.pointerId, pointIn(box, e));
   };
+  const onPointerUp = (e: React.PointerEvent) => {
+    fingers.current.delete(e.pointerId);
+    if (fingers.current.size === 0) {setHeld(false);}
+  };
   const onPointerMove = (e: React.PointerEvent) => {
     const was = fingers.current.get(e.pointerId);
     if (!was) {return;}
+    if (e.buttons === 0) {
+      onPointerUp(e); // released outside, before the pane held the pointer
+      return;
+    }
     const now = pointIn(box, e);
     if (!dragged.current && fingers.current.size === 1 && Math.hypot(now.x - start.current.x, now.y - start.current.y) < DRAG_FROM) {return;}
     if (!dragged.current) {
@@ -87,18 +119,16 @@ function useHand(box: Box, latest: Latest, show: Show) {
     const { view: from, limits: within } = latest.current;
     show(other ? pinchView(from, [was, other], [now, other], within) : panBy(from, now.x - was.x, now.y - was.y), false);
   };
-  const onPointerUp = (e: React.PointerEvent) => {
-    fingers.current.delete(e.pointerId);
-    if (fingers.current.size === 0) {setHeld(false);}
-  };
-  /** The click that ends a drag opens nothing. */
+  /** The click that ends a drag opens nothing; one from the keyboard (`detail` 0) always acts. */
   const onClickCapture = (e: React.MouseEvent) => {
-    if (!dragged.current) {return;}
+    if (!dragged.current || e.detail === 0) {return;}
     dragged.current = false;
     e.preventDefault();
     e.stopPropagation();
   };
-  return { held, hand: { onPointerDown, onPointerMove, onPointerUp, onPointerCancel: onPointerUp, onClickCapture } };
+  /** The browser's own drag of a link or a picture would take the pointer away. */
+  const onDragStart = (e: React.DragEvent) => e.preventDefault();
+  return { held, hand: { onPointerDown, onPointerMove, onPointerUp, onPointerCancel: onPointerUp, onClickCapture, onDragStart } };
 }
 
 /** The moves asked with a button, a key, the minimap or a call. */
@@ -137,6 +167,7 @@ export function useZoomView({ value, defaultValue, onChange, limits }: Options) 
   });
 
   const show = React.useCallback<Show>((next, eased) => {
+    if (!isView(next)) {return;}
     const kept = keepInSight(next, sizeOf(layer.current), sizeOf(box.current));
     latest.current.view = kept; // two moves of one frame add up
     setGlide(eased);
@@ -151,6 +182,7 @@ export function useZoomView({ value, defaultValue, onChange, limits }: Options) 
   });
   useWheel(box, latest, show);
   const { held, hand } = useHand(box, latest, show);
+  const reveal = useReveal(box, latest, show);
   const moves = useMoves(box, layer, latest, show);
-  return { box, layer, view, sizes, glide, held, hand, moves };
+  return { box, layer, view, sizes, glide, held, hand: { ...hand, ...reveal }, moves };
 }

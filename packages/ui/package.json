@@ -1467,7 +1467,7 @@
     {
       "name": "./beta/stage-track",
       "path": "dist/beta/stage-track.js",
-      "limit": "1.4 kB",
+      "limit": "1.5 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1477,7 +1477,7 @@
     {
       "name": "./beta/zoom-pane",
       "path": "dist/beta/zoom-pane.js",
-      "limit": "6.6 kB",
+      "limit": "6.9 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",

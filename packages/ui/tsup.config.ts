@@ -97,7 +97,6 @@ export default defineConfig([
       "qr-code": "src/qr-code/index.ts",
       "identity-card": "src/identity-card/index.ts",
       "section-backdrop": "src/section-backdrop/index.ts",
-      // Several items along one line of named stages.
       stepper: "src/stepper/index.ts",
       "chip-link": "src/chip-link/index.ts",
       "chip-row": "src/chip-row/index.ts",

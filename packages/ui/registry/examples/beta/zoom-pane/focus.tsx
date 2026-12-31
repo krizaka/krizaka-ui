@@ -23,7 +23,7 @@ export default function ZoomPaneFocus() {
       <ZoomPane ref={pane} label="Floor plan" className="h-72 w-full">
         <div className="relative h-[560px] w-[1120px]">
           {rooms.map(({ name, x, y, width, height }) => (
-            <p key={name} className="absolute m-0 grid place-items-center rounded-md border-2 border-border-control bg-surface-1 text-2xl font-semibold text-fg" style={{ left: x, top: y, width, height }}>{name}</p>
+            <p key={name} className="absolute m-0 grid place-items-center rounded-md border-2 border-fg-muted bg-surface-1 text-2xl font-semibold text-fg" style={{ left: x, top: y, width, height }}>{name}</p>
           ))}
         </div>
       </ZoomPane>
