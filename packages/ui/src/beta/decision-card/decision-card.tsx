@@ -40,9 +40,9 @@ export function DecisionCard({ subject, words, actions, face, className, ...prop
     setDecision(next);
   };
   return (
-    <div className={cn("kz-decision", className)} data-decision={decision} {...props}>
+    <div className={cn("kz-decide", className)} data-decision={decision} {...props}>
       {face && (
-        <div className="kz-decision-face" aria-hidden="true">
+        <div className="kz-decide-face" aria-hidden="true">
           {face}
         </div>
       )}
@@ -50,7 +50,7 @@ export function DecisionCard({ subject, words, actions, face, className, ...prop
       <p role="status">
         <strong>{words[decision].title}</strong> {words[decision].text}
       </p>
-      <div ref={buttons} className="kz-decision-actions">
+      <div ref={buttons} className="kz-decide-actions">
         {decision === "waiting" ? (
           <>
             <Button key="yes" type="button" variant="primary" size="lg" onClick={() => answer("yes")}>

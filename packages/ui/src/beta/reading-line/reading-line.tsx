@@ -38,11 +38,11 @@ export interface RoleLineProps extends Omit<React.ComponentProps<"ol">, "childre
 export function RoleLine({ roles, className, ...props }: Readonly<RoleLineProps>) {
   const { box, row } = useLine(0.55);
   return (
-    <ol ref={box} className={cn("kz-line", className)} data-kind="roles" data-refused={roles[row]?.refuses ? "" : undefined} {...props}>
+    <ol ref={box} className={cn("kz-trail", className)} data-kind="roles" data-refused={roles[row]?.refuses ? "" : undefined} {...props}>
       {roles.map((role, i) => (
         <li key={role.id} data-read={i === row ? "now" : undefined}>
           <h3>{role.verb}</h3>
-          <div className="kz-line-faces" aria-hidden="true">
+          <div className="kz-trail-faces" aria-hidden="true">
             {role.faces}
           </div>
           <p>
@@ -73,7 +73,7 @@ export interface DatedLineProps extends Omit<React.ComponentProps<"ol">, "childr
 export function DatedLine({ entries, className, ...props }: Readonly<DatedLineProps>) {
   const { box, row } = useLine(0.6);
   return (
-    <ol ref={box} className={cn("kz-line", className)} data-kind="dates" {...props}>
+    <ol ref={box} className={cn("kz-trail", className)} data-kind="dates" {...props}>
       {entries.map((entry, i) => (
         <li key={entry.href} data-read={i <= row ? "now" : undefined}>
           <time dateTime={entry.dateTime}>{entry.date}</time>
