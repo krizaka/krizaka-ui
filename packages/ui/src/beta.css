@@ -1404,14 +1404,18 @@
 .kz-place-map {
   display: grid;
   grid-template-columns: 1fr 1.25fr 1fr;
+  grid-template-rows: auto auto;
   gap: 0 110px;
 }
+/* The places share one row, the helpers the row under it: the rails stay level with the places, however long a helper is. */
 .kz-place-map > li {
   position: relative;
   display: grid;
-  align-content: center;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
 }
 .kz-place {
+  align-self: center;
   display: grid;
   gap: 4px;
   padding: 28px 22px;
@@ -1436,11 +1440,12 @@
 .kz-place-map [data-middle] strong {
   font-size: 27px;
 }
-/* The rail between two places, and what travels on it. */
+/* The rail between two places, and what travels on it: once, in under five seconds, then it rests half-way. */
 .kz-place-map > li + li::before,
 .kz-place-map > li + li::after {
   content: "";
   position: absolute;
+  grid-row: 1 / 2;
   top: calc(50% - 4px);
   left: -110px;
 }
@@ -1453,30 +1458,22 @@
   box-sizing: border-box;
   width: 14px;
   height: 14px;
-  margin-top: -4px;
+  margin: -4px 0 0 48px;
   border: 1.2px solid var(--kz-border-strong);
   border-radius: 4px;
   background: var(--kz-pink);
-  animation: kz-travel 2.8s linear infinite;
+  animation: kz-place-rest 0.5s 2.8s backwards, kz-travel 2.8s linear;
 }
 .kz-place-map > li:last-child::after {
   background: #2fb5b0;
-  animation-delay: 1.4s;
+  animation-delay: 4.2s, 1.4s;
 }
 [data-offscreen] .kz-place-map > li::after {
   animation-play-state: paused;
 }
-@keyframes kz-travel { 0% { opacity: 0; transform: none; } 12%, 88% { opacity: 1; } 100% { opacity: 0; transform: translateX(96px); } }
-.kz-place-map > li:not([data-middle]) {
-  align-self: center;
-}
-.kz-place-map:has(.kz-place-helpers) {
-  align-items: center;
-  padding-bottom: 116px;
-}
+@keyframes kz-travel { 0% { opacity: 0; transform: translateX(-48px); } 12%, 88% { opacity: 1; } 100% { opacity: 0; transform: translateX(48px); } }
+@keyframes kz-place-rest { from { opacity: 0; } }
 .kz-place-helpers {
-  position: absolute;
-  inset: 100% 0 auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
@@ -1500,14 +1497,12 @@
 }
 @media (width <= 760px) {
   .kz-place-map {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template: none / minmax(0, 1fr);
     gap: 54px;
   }
-  .kz-place-map:has(.kz-place-helpers) {
-    padding-bottom: 0;
-  }
-  .kz-place-helpers {
-    position: static;
+  .kz-place-map > li {
+    grid-template-rows: none;
+    grid-row: auto;
   }
   .kz-place-map > li + li::before,
   .kz-place-map > li + li::after {
@@ -1520,10 +1515,10 @@
     background: repeating-linear-gradient(var(--kz-border-strong) 0 1.4px, transparent 1.4px 8px), linear-gradient(90deg, var(--kz-border-strong) 1.2px, transparent 1.2px 5.8px, var(--kz-border-strong) 5.8px);
   }
   .kz-place-map > li + li::after {
-    margin: 0 0 0 -4px;
-    animation-name: kz-travel-down;
+    margin: 20px 0 0 -4px;
+    animation-name: kz-place-rest, kz-travel-down;
   }
-  @keyframes kz-travel-down { 0% { opacity: 0; transform: none; } 12%, 88% { opacity: 1; } 100% { opacity: 0; transform: translateY(40px); } }
+  @keyframes kz-travel-down { 0% { opacity: 0; transform: translateY(-20px); } 12%, 88% { opacity: 1; } 100% { opacity: 0; transform: translateY(20px); } }
 }
 
 /* Less motion: every text is there, nothing moves, no step waits for another. */
@@ -1535,8 +1530,5 @@
   .kz-line {
     animation: none !important;
     transition: none !important;
-  }
-  .kz-place-map > li + li::after {
-    left: -62px;
   }
 }

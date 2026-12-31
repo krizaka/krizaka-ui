@@ -22,6 +22,7 @@ export const meta = {
     "Three to six gates, one word or two each.",
     "A verdict in a few words, then one sentence that says what happens.",
     "Give `start`, `destination` and `journal` only when they say something: nothing is drawn in their place.",
+    "Mount `MotionObserver` once at the root of the page: it is what stills the mascot while the lane is out of view.",
     "With a `backdrop`, the lane stays a daylight picture in both themes.",
   ],
   accessibility: {
