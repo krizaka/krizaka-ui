@@ -111,14 +111,6 @@
       "files": 59
     },
     {
-      "name": "motion-lab",
-      "kind": "site",
-      "absent": false,
-      "head": "0212e534",
-      "sha": "0212e5348a23f4c6b832cc6100003639e0422077",
-      "files": 108
-    },
-    {
       "name": "cockpit",
       "kind": "tool",
       "absent": false,
@@ -150,11 +142,10 @@
         "ui-site": 5,
         "java-site": 1,
         "ts-site": 1,
-        "motion-lab": 4,
         "cockpit": 3
       },
       "nativeUse": {},
-      "live": 56,
+      "live": 52,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
@@ -340,7 +331,6 @@
         "ui-site": 10,
         "java-site": 3,
         "ts-site": 2,
-        "motion-lab": 18,
         "cockpit": 9
       },
       "nativeUse": {
@@ -350,7 +340,7 @@
         "blog": 2,
         "ui-site": 2
       },
-      "live": 322,
+      "live": 304,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -422,7 +412,6 @@
         "krizaka-com": 1,
         "blog": 1,
         "ui-site": 1,
-        "motion-lab": 4,
         "cockpit": 10
       },
       "nativeUse": {
@@ -430,7 +419,7 @@
         "folioviv": 5,
         "sovkora-mobile": 9
       },
-      "live": 163,
+      "live": 159,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -638,7 +627,6 @@
         "folioviv": 2,
         "sovkora-web": 2,
         "krizaka-com": 1,
-        "motion-lab": 1,
         "cockpit": 1
       },
       "nativeUse": {
@@ -646,7 +634,7 @@
         "folioviv": 1,
         "sovkora-mobile": 1
       },
-      "live": 11,
+      "live": 10,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -793,7 +781,6 @@
         "ui-site": 3,
         "java-site": 3,
         "ts-site": 3,
-        "motion-lab": 1,
         "cockpit": 3
       },
       "nativeUse": {
@@ -802,7 +789,7 @@
         "sovkora-mobile": 28,
         "ui-site": 2
       },
-      "live": 117,
+      "live": 116,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -965,7 +952,6 @@
         "krizaka-com": 1,
         "blog": 1,
         "ui-site": 2,
-        "motion-lab": 4,
         "cockpit": 2
       },
       "nativeUse": {
@@ -973,7 +959,7 @@
         "folioviv": 8,
         "sovkora-mobile": 6
       },
-      "live": 110,
+      "live": 106,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -1006,11 +992,10 @@
         "folioviv": 5,
         "sovkora-web": 16,
         "krizaka-com": 3,
-        "motion-lab": 3,
         "cockpit": 6
       },
       "nativeUse": {},
-      "live": 41,
+      "live": 38,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -1045,11 +1030,10 @@
       "adoption": null,
       "importers": {
         "verikora": 2,
-        "sovkora-web": 8,
-        "motion-lab": 2
+        "sovkora-web": 8
       },
       "nativeUse": {},
-      "live": 12,
+      "live": 10,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
@@ -1214,11 +1198,10 @@
         "agents-console": 1,
         "krizaka-com": 1,
         "blog": 2,
-        "motion-lab": 3,
         "cockpit": 2
       },
       "nativeUse": {},
-      "live": 17,
+      "live": 14,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -1992,11 +1975,10 @@
         "sovkora-desktop": 1,
         "blog": 1,
         "ui-site": 4,
-        "motion-lab": 2,
         "cockpit": 3
       },
       "nativeUse": {},
-      "live": 27,
+      "live": 25,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -2064,15 +2046,14 @@
         "sovkora-web": 3,
         "krizaka-com": 2,
         "ui-site": 1,
-        "java-site": 1,
-        "motion-lab": 4
+        "java-site": 1
       },
       "nativeUse": {
         "verikora": 1,
         "folioviv": 2,
         "sovkora-mobile": 2
       },
-      "live": 23,
+      "live": 19,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -2260,13 +2241,12 @@
         "sovkora-web": 8,
         "sovkora-desktop": 4,
         "krizaka-com": 1,
-        "ui-site": 1,
-        "motion-lab": 2
+        "ui-site": 1
       },
       "nativeUse": {
         "sovkora-mobile": 1
       },
-      "live": 23,
+      "live": 21,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -2301,11 +2281,10 @@
       "adoption": null,
       "importers": {
         "folioviv": 1,
-        "ui-site": 1,
-        "motion-lab": 2
+        "ui-site": 1
       },
       "nativeUse": {},
-      "live": 4,
+      "live": 2,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -2476,13 +2455,12 @@
         "verikora": 3,
         "sovkora-web": 2,
         "agents-console": 1,
-        "ui-site": 1,
-        "motion-lab": 4
+        "ui-site": 1
       },
       "nativeUse": {
         "sovkora-mobile": 3
       },
-      "live": 14,
+      "live": 10,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -2508,11 +2486,9 @@
       "status": "deprecated",
       "domain": "media",
       "adoption": null,
-      "importers": {
-        "motion-lab": 1
-      },
+      "importers": {},
       "nativeUse": {},
-      "live": 1,
+      "live": 0,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
@@ -2791,11 +2767,10 @@
         "blog": 1,
         "ui-site": 2,
         "java-site": 1,
-        "ts-site": 1,
-        "motion-lab": 3
+        "ts-site": 1
       },
       "nativeUse": {},
-      "live": 16,
+      "live": 13,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
@@ -2861,11 +2836,10 @@
         "blog": 1,
         "ui-site": 2,
         "java-site": 1,
-        "ts-site": 1,
-        "motion-lab": 3
+        "ts-site": 1
       },
       "nativeUse": {},
-      "live": 20,
+      "live": 17,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
@@ -3083,11 +3057,10 @@
         "blog": 1,
         "ui-site": 1,
         "java-site": 1,
-        "ts-site": 1,
-        "motion-lab": 1
+        "ts-site": 1
       },
       "nativeUse": {},
-      "live": 22,
+      "live": 21,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -3124,11 +3097,10 @@
         "krizaka-com": 2,
         "blog": 1,
         "java-site": 2,
-        "ts-site": 2,
-        "motion-lab": 1
+        "ts-site": 2
       },
       "nativeUse": {},
-      "live": 14,
+      "live": 13,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -3160,11 +3132,10 @@
         "sovkora-web": 3,
         "krizaka-com": 2,
         "blog": 1,
-        "java-site": 1,
-        "motion-lab": 3
+        "java-site": 1
       },
       "nativeUse": {},
-      "live": 10,
+      "live": 7,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -3221,11 +3192,10 @@
       "adoption": null,
       "importers": {
         "sovkora-web": 2,
-        "motion-lab": 1,
         "cockpit": 1
       },
       "nativeUse": {},
-      "live": 4,
+      "live": 3,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
@@ -3251,11 +3221,10 @@
       "adoption": null,
       "importers": {
         "krizaka-com": 2,
-        "ui-site": 1,
-        "motion-lab": 2
+        "ui-site": 1
       },
       "nativeUse": {},
-      "live": 5,
+      "live": 3,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
@@ -3344,13 +3313,12 @@
       "importers": {
         "verikora": 5,
         "sovkora-web": 1,
-        "agents-console": 2,
-        "motion-lab": 1
+        "agents-console": 2
       },
       "nativeUse": {
         "verikora": 1
       },
-      "live": 10,
+      "live": 9,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
@@ -3449,11 +3417,10 @@
         "sovkora-web": 22,
         "krizaka-com": 1,
         "ui-site": 2,
-        "motion-lab": 4,
         "cockpit": 6
       },
       "nativeUse": {},
-      "live": 64,
+      "live": 60,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -3851,11 +3818,10 @@
       "adoption": null,
       "importers": {
         "folioviv": 3,
-        "ui-site": 1,
-        "motion-lab": 2
+        "ui-site": 1
       },
       "nativeUse": {},
-      "live": 6,
+      "live": 4,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -4969,11 +4935,10 @@
         "ui-site": 3,
         "java-site": 1,
         "ts-site": 1,
-        "motion-lab": 5,
         "cockpit": 10
       },
       "nativeUse": {},
-      "live": 66,
+      "live": 61,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -5021,11 +4986,10 @@
         "blog": 5,
         "ui-site": 1,
         "ts-site": 1,
-        "motion-lab": 3,
         "cockpit": 6
       },
       "nativeUse": {},
-      "live": 37,
+      "live": 34,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -5067,11 +5031,10 @@
         "blog": 2,
         "java-site": 1,
         "ts-site": 1,
-        "motion-lab": 1,
         "cockpit": 2
       },
       "nativeUse": {},
-      "live": 11,
+      "live": 10,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
@@ -5100,11 +5063,10 @@
         "krizaka-com": 1,
         "blog": 1,
         "java-site": 1,
-        "ts-site": 1,
-        "motion-lab": 1
+        "ts-site": 1
       },
       "nativeUse": {},
-      "live": 7,
+      "live": 6,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
@@ -5445,11 +5407,9 @@
       "status": "deprecated",
       "domain": "page-blocks",
       "adoption": null,
-      "importers": {
-        "motion-lab": 1
-      },
+      "importers": {},
       "nativeUse": {},
-      "live": 1,
+      "live": 0,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
@@ -5505,11 +5465,10 @@
       "adoption": null,
       "importers": {
         "verikora": 2,
-        "krizaka-com": 2,
-        "motion-lab": 1
+        "krizaka-com": 2
       },
       "nativeUse": {},
-      "live": 5,
+      "live": 4,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
@@ -5597,11 +5556,10 @@
         "ui-site": 4,
         "java-site": 1,
         "ts-site": 1,
-        "motion-lab": 6,
         "cockpit": 2
       },
       "nativeUse": {},
-      "live": 23,
+      "live": 17,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -6268,11 +6226,9 @@
       "status": "deprecated",
       "domain": "identity",
       "adoption": null,
-      "importers": {
-        "motion-lab": 1
-      },
+      "importers": {},
       "nativeUse": {},
-      "live": 1,
+      "live": 0,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
@@ -6584,13 +6540,12 @@
       "domain": "conversation",
       "adoption": null,
       "importers": {
-        "sovkora-web": 1,
-        "motion-lab": 3
+        "sovkora-web": 1
       },
       "nativeUse": {
         "sovkora-mobile": 3
       },
-      "live": 7,
+      "live": 4,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -6697,11 +6652,9 @@
       "status": "deprecated",
       "domain": "navigation-shell",
       "adoption": null,
-      "importers": {
-        "motion-lab": 2
-      },
+      "importers": {},
       "nativeUse": {},
-      "live": 2,
+      "live": 0,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -6728,11 +6681,10 @@
       "domain": "identity",
       "adoption": null,
       "importers": {
-        "ui-site": 1,
-        "motion-lab": 1
+        "ui-site": 1
       },
       "nativeUse": {},
-      "live": 2,
+      "live": 1,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -6759,11 +6711,9 @@
       "status": null,
       "domain": "foundations",
       "adoption": null,
-      "importers": {
-        "motion-lab": 2
-      },
+      "importers": {},
       "nativeUse": {},
-      "live": 2,
+      "live": 0,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -6801,11 +6751,10 @@
         "ui-site": 1,
         "java-site": 1,
         "ts-site": 1,
-        "motion-lab": 1,
         "cockpit": 1
       },
       "nativeUse": {},
-      "live": 19,
+      "live": 18,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
@@ -6834,11 +6783,10 @@
         "krizaka-com": 1,
         "blog": 1,
         "ui-site": 1,
-        "motion-lab": 1,
         "cockpit": 1
       },
       "nativeUse": {},
-      "live": 6,
+      "live": 5,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [],
@@ -6935,11 +6883,10 @@
         "ui-site": 5,
         "java-site": 1,
         "ts-site": 1,
-        "motion-lab": 1,
         "cockpit": 1
       },
       "nativeUse": {},
-      "live": 23,
+      "live": 22,
       "paused": 0,
       "pausedBy": [],
       "builtOnBy": [
@@ -8609,6 +8556,5 @@
       "verdict": "keep",
       "why": "43 live importer file(s)"
     }
-  ],
-  "motion": []
+  ]
 }
