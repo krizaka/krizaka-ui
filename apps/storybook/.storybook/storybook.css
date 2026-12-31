@@ -10,6 +10,8 @@
 @import "@krizaka/ui/story.css";
 /* The product page's showroom (ProductPage, StoryScroll, ClauseDemo, DepthField), the same way. */
 @import "@krizaka/ui/product-page.css";
+/* The trials that need a sheet (`Beta/…`), opt-in like the others. */
+@import "@krizaka/ui/beta.css";
 
 /* The stories' own layout classes (they are not in @krizaka/ui's dist). */
 @source "../../../packages/ui/src/**/*.stories.tsx";

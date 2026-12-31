@@ -35,6 +35,14 @@ const retroTvPlaylistApart: NonNullable<Options["esbuildPlugins"]>[number] = {
   },
 };
 
+/** The landscape of `beta/journey-scene`, a file of its own fetched when the scene comes near the screen. */
+const journeyWorldApart: NonNullable<Options["esbuildPlugins"]>[number] = {
+  name: "krizaka-journey-world-apart",
+  setup(build) {
+    build.onResolve({ filter: /^\.\/journey-world$/ }, () => ({ path: "./journey-world.js", external: true }));
+  },
+};
+
 /** The package's own entries, imported by a block through `@krizaka/ui/<entry>`: left external (module ids, not user input). */
 // ast-grep-ignore: no-hand-written-validation-regex
 const OWN_ENTRIES = /^@krizaka\/ui(\/|$)/;
@@ -362,8 +370,23 @@ export default defineConfig([
     ...shared,
     entry: {
       "beta/list-shift": "src/beta/list-shift/index.ts",
+      "beta/answer-board": "src/beta/answer-board/index.ts",
+      "beta/decision-card": "src/beta/decision-card/index.ts",
+      "beta/gate-lane": "src/beta/gate-lane/index.ts",
+      "beta/journey-scene": "src/beta/journey-scene/index.ts",
+      "beta/plain-figures": "src/beta/plain-figures/index.ts",
+      "beta/reading-line": "src/beta/reading-line/index.ts",
+      "beta/word-marks": "src/beta/word-marks/index.ts",
       "beta/step-transition": "src/beta/step-transition/index.ts",
     },
+    esbuildPlugins: [oneRouter, journeyWorldApart],
+    banner: { js: '"use client";' },
+  },
+  {
+    // Client — the landscape of the `beta/journey-scene` trial, loaded on demand: a stable file name and its own size row. It leaves with the trial.
+    ...shared,
+    entry: { "beta/journey-world": "src/beta/journey-scene/journey-world.ts" },
+    dts: false,
     banner: { js: '"use client";' },
   },
   {
