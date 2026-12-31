@@ -1726,8 +1726,11 @@
   white-space: nowrap;
 }
 
-/* place-map: the drawn land with its pins, and the list of the same places. A pin keeps its size on a phone. */
+/* place-map: the drawn land with its pins, and the list of the same places. Its pins are smaller on a phone, where two places stand closer. */
 .kz-where {
+  --kz-where-pin: 10px;
+  --kz-where-marked: 1.2;
+  --kz-where-edge: 1px;
   display: grid;
   gap: 24px;
   align-items: center;
@@ -1774,6 +1777,12 @@
   border-radius: 50%;
   background: var(--kz-accent);
 }
+/* On the land a full pin keeps a light edge: its colour alone is too close to the land in the dark theme. */
+.kz-where-pin[data-stage]::before {
+  width: var(--kz-where-pin);
+  height: var(--kz-where-pin);
+  box-shadow: 0 0 0 var(--kz-where-edge) var(--kz-surface-1);
+}
 .kz-where [data-stage="later"]::before {
   border: 2px dashed var(--kz-text-secondary);
   background: var(--kz-surface-1);
@@ -1781,23 +1790,24 @@
 .kz-where-pin::before,
 .kz-where-pin::after {
   position: absolute;
-  top: calc(50% - 7px);
-  left: -7px;
+  top: calc(50% - var(--kz-where-pin) / 2);
+  left: calc(var(--kz-where-pin) / -2);
   transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 .kz-where-pin[data-side="left"]::before,
 .kz-where-pin[data-side="left"]::after {
-  right: -7px;
+  right: calc(var(--kz-where-pin) / -2);
   left: auto;
 }
 .kz-where-pin[data-marked]::before {
-  transform: scale(1.35);
+  transform: scale(var(--kz-where-marked));
 }
 /* The ring goes out twice from the marked pin, then rests. */
 .kz-where[data-seen] .kz-where-pin[data-marked]::after {
   content: "";
-  width: 14px;
-  height: 14px;
+  box-sizing: border-box;
+  width: var(--kz-where-pin);
+  height: var(--kz-where-pin);
   border: 2px solid var(--kz-accent);
   border-radius: 50%;
   opacity: 0;
@@ -1837,6 +1847,9 @@
 
 @media (min-width: 48rem) {
   .kz-where {
+    --kz-where-pin: 14px;
+    --kz-where-marked: 1.35;
+    --kz-where-edge: 2px;
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr);
     gap: 32px;
   }

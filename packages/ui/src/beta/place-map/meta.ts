@@ -18,7 +18,7 @@ export const meta = {
   bestPractices: [
     "Import `@krizaka/ui/beta.css` once, beside `blocks.css`.",
     "Say the stage in words (`status`): the pin only repeats it.",
-    "Two pins close to each other take their names on opposite sides (`nameSide`).",
+    "Two pins close to each other take their names on opposite sides (`nameSide`); near the right edge, the name goes on the left.",
     "The picture goes from western Canada to western Europe; a place outside it stays in the list.",
   ],
   accessibility: {
