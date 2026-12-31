@@ -38,6 +38,12 @@ describe("Agenda", () => {
     expect(screen.getByRole("button", { name: "Start b" })).toBeTruthy();
   });
 
+  it("a row that opens nothing is text, not a button", () => {
+    render(<Agenda {...base} />);
+    expect(screen.queryAllByRole("button")).toEqual([]);
+    expect(screen.getAllByRole("listitem")).toHaveLength(2);
+  });
+
   it("washes the row of an item marked as changed, once per change, and no other", () => {
     const view = (changed?: boolean | number) => <Agenda {...base} items={items.map((i) => (i.id === "a" ? { ...i, changed } : i))} />;
     const { rerender } = render(view());

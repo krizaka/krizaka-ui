@@ -11,8 +11,8 @@ describe("beta.css under reduced motion", () => {
   });
 
   it("every block stops, with what it draws before and after its elements", () => {
-    const moving = [...css.matchAll(/^\.(kz-(?:journey|reading|answer|lane|trail|struck|decide|notices|place-map|pair|settings))\b/gm)].map(([, block]) => block!);
-    expect(new Set(moving).size).toBeGreaterThan(9);
+    const moving = [...css.matchAll(/^\.(kz-(?:journey|reading|answer|lane|trail|struck|decide|notices|place-map|pair|settings|booking))\b/gm)].map(([, block]) => block!);
+    expect(new Set(moving).size).toBeGreaterThan(10);
     for (const what of ["*", "*::before", "*::after"]) {
       const [, blocks] = reduced.split("\n").map((line) => /^ {2}:is\((.+)\) (\S+),$/.exec(line)).find((found) => found?.[2] === what)!;
       for (const block of new Set(moving)) {

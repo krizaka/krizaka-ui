@@ -10,7 +10,7 @@ export const agenda = tv({
   slots: {
     root: "m-0 flex list-none flex-col p-0",
     item: "relative flex items-stretch gap-1 border-b border-border-subtle last:border-b-0",
-    main: "group flex min-w-0 flex-1 items-center gap-3 rounded-md px-2 py-3 text-left outline-none transition-colors hover:bg-surface-1 focus-visible:ring-2 focus-visible:ring-focus data-[selected=true]:bg-surface-2",
+    main: "group flex min-w-0 flex-1 items-center gap-3 rounded-md px-2 py-3 text-left data-[selected=true]:bg-surface-2",
     times: "flex w-16 shrink-0 flex-col text-sm tabular-nums text-fg",
     start: "font-semibold",
     end: "text-xs text-fg-secondary",
@@ -27,6 +27,8 @@ export const agenda = tv({
     empty: "py-6",
   },
   variants: {
+    // A row that opens something answers the pointer and the keyboard; a row that is only read is not a control.
+    opens: { true: { main: "outline-none transition-colors hover:bg-surface-1 focus-visible:ring-2 focus-visible:ring-focus" } },
     past: { true: { times: "text-fg-secondary", title: "font-medium text-fg-secondary", marker: "opacity-60" } },
   },
 });
@@ -86,7 +88,7 @@ export type AgendaProps<T extends AgendaItem> = {
   now?: Date | null;
   /** The open item: marked `aria-current`. */
   selectedId?: string | null;
-  /** Called with the item pressed, for items with no `href`. */
+  /** Called with the item pressed, for items with no `href`. With neither, the row is text, not a button. */
   onSelect?: (item: T) => void;
   /** The router's link for items with an `href` (`next/link`). Default `a`. */
   linkAs?: React.ElementType;
@@ -119,7 +121,7 @@ export function Agenda<T extends AgendaItem>({ items, locale = "en-US", timeZone
   const row = (item: T) => {
     const begun = at !== null && stamp(item.start) <= at;
     const over = begun && item.end !== undefined && stamp(item.end) <= at!;
-    const rowStyle = agenda({ past: over });
+    const rowStyle = agenda({ past: over, opens: !!(item.href ?? onSelect) });
     const inner = (
       <>
         <span className={rowStyle.times()}>
@@ -135,18 +137,21 @@ export function Agenda<T extends AgendaItem>({ items, locale = "en-US", timeZone
         {item.status ? <span className={s.status()}>{item.status}</span> : null}
       </>
     );
-    const common = { className: s.main(), "data-selected": selectedId === item.id, "data-current": begun && !over, "aria-current": selectedId === item.id ? ("true" as const) : undefined };
+    const common = { className: rowStyle.main(), "data-selected": selectedId === item.id, "data-current": begun && !over, "aria-current": selectedId === item.id ? ("true" as const) : undefined };
+    let Row: React.ElementType = "div";
+    let opens = {};
+    if (item.href) {
+      Row = Link;
+      opens = { href: item.href };
+    } else if (onSelect) {
+      Row = "button";
+      opens = { type: "button", onClick: () => onSelect(item) };
+    }
     return (
       <li key={item.id} className={s.item()} {...arriveMark(item.changed)}>
-        {item.href ? (
-          <Link href={item.href} {...common}>
-            {inner}
-          </Link>
-        ) : (
-          <button type="button" onClick={() => onSelect?.(item)} {...common}>
-            {inner}
-          </button>
-        )}
+        <Row {...opens} {...common}>
+          {inner}
+        </Row>
         {action ? <div className={s.action()}>{action(item)}</div> : null}
       </li>
     );

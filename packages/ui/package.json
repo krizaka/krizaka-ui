@@ -188,6 +188,10 @@
       "types": "./dist/beta/word-marks.d.ts",
       "import": "./dist/beta/word-marks.js"
     },
+    "./beta/booking-pair": {
+      "types": "./dist/beta/booking-pair.d.ts",
+      "import": "./dist/beta/booking-pair.js"
+    },
     "./beta/setting-history": {
       "types": "./dist/beta/setting-history.d.ts",
       "import": "./dist/beta/setting-history.js"
@@ -1405,7 +1409,7 @@
     {
       "name": "./agenda",
       "path": "dist/agenda.js",
-      "limit": "1.524 kB",
+      "limit": "1.6 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1497,6 +1501,16 @@
       "name": "./beta/journey-scene (landscape, on demand)",
       "path": "dist/beta/journey-world.js",
       "limit": "9.4 kB",
+      "gzip": true,
+      "ignore": [
+        "tailwind-variants",
+        "clsx"
+      ]
+    },
+    {
+      "name": "./beta/booking-pair",
+      "path": "dist/beta/booking-pair.js",
+      "limit": "5 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2329,7 +2343,7 @@
     {
       "name": "./slot-picker",
       "path": "dist/slot-picker.js",
-      "limit": "2.283 kB",
+      "limit": "2.35 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",

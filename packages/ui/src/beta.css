@@ -1,6 +1,6 @@
 /* @krizaka/ui/beta.css — the sheet of the trials that need one (docs/agents.md § 3.0): import it once, beside blocks.css, in
    an app that draws `beta/journey-scene`, `beta/gate-lane`, `beta/answer-board`, `beta/reading-line`, `beta/word-marks`,
-   `beta/decision-card`, `beta/plain-figures`, `beta/given-received` or `beta/setting-history`: `import "@krizaka/ui/beta.css"`. Opt-in, so no other site carries it, and it
+   `beta/decision-card`, `beta/plain-figures`, `beta/given-received`, `beta/setting-history` or `beta/booking-pair`: `import "@krizaka/ui/beta.css"`. Opt-in, so no other site carries it, and it
    leaves with its trials.
    The page follows the theme. The drawn frames do not: they are daylight pictures, as a photo is, and carry their own ink
    on their own paper (`.kz-journey-frame, .kz-reading-panel, .kz-answer`, a lane with a backdrop). */
@@ -31,7 +31,7 @@
   --kz-pink: #ef5d8f;
   --kz-fine: color-mix(in srgb, var(--kz-text-primary) 20%, transparent);
 }
-:is(.kz-journey, .kz-reading, .kz-answer, .kz-lane, .kz-trail, .kz-struck, .kz-decide, .kz-notices, .kz-place-map, .kz-pair, .kz-settings) :is(p, ol, ul, h3) {
+:is(.kz-journey, .kz-reading, .kz-answer, .kz-lane, .kz-trail, .kz-struck, .kz-decide, .kz-notices, .kz-place-map, .kz-pair, .kz-settings, .kz-booking) :is(p, ol, ul, h3) {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1661,7 +1661,76 @@
 }
 @keyframes kz-settings-line { from { opacity: 0; transform: translateY(-14px); } }
 
+/* booking-pair: the customer's phone, and the shop's agenda beside it (under it on a phone). */
+.kz-booking {
+  display: grid;
+  gap: 20px;
+}
+.kz-booking-shop,
+.kz-booking-agenda {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--kz-border-default);
+  border-radius: var(--kz-radius-lg);
+  background: var(--kz-surface-1);
+}
+.kz-booking-shop {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  border: 8px solid var(--kz-text-primary);
+  border-radius: 34px;
+}
+.kz-booking-title {
+  color: var(--kz-text-primary);
+  font-size: 18px;
+  font-weight: 700;
+}
+.kz-booking-line {
+  margin-bottom: 8px;
+  color: var(--kz-text-secondary);
+  font-size: 14px;
+}
+.kz-booking-shop ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+}
+/* The day lines up with the times: its strip keeps 4px for the focus ring. */
+.kz-booking-shop fieldset {
+  margin-inline: -4px;
+}
+.kz-booking-shop li > button {
+  width: 100%;
+  min-width: 0;
+  padding-inline: 4px;
+}
+/* The word of a taken time is read, not drawn: the chip keeps its size, struck out. */
+.kz-booking-shop li > button > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.kz-booking-shop li > button[aria-pressed="true"] {
+  animation: kz-booking-jump 0.32s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+@keyframes kz-booking-jump { 45% { transform: translateY(-6px) scale(1.06); } }
+/* One row is 3.875rem high, the line of the hour 1.5rem. */
+.kz-booking-agenda ol {
+  min-height: calc(var(--kz-booking-rows) * 3.875rem + 1.5rem);
+}
+/* « 11:30 AM » stays on one line, so every row has the same height. */
+.kz-booking-agenda li > div > span:first-child {
+  width: 4.5rem;
+  white-space: nowrap;
+}
+
 @media (min-width: 48rem) {
+  .kz-booking {
+    grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+    align-items: start;
+  }
   .kz-pair-sheet,
   .kz-settings {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1674,9 +1743,9 @@
 
 /* Less motion: every text is there, nothing moves, no step waits for another. */
 @media (prefers-reduced-motion: reduce) {
-  :is(.kz-journey, .kz-reading, .kz-answer, .kz-lane, .kz-trail, .kz-struck, .kz-decide, .kz-notices, .kz-place-map, .kz-pair, .kz-settings) *,
-  :is(.kz-journey, .kz-reading, .kz-answer, .kz-lane, .kz-trail, .kz-struck, .kz-decide, .kz-notices, .kz-place-map, .kz-pair, .kz-settings) *::before,
-  :is(.kz-journey, .kz-reading, .kz-answer, .kz-lane, .kz-trail, .kz-struck, .kz-decide, .kz-notices, .kz-place-map, .kz-pair, .kz-settings) *::after,
+  :is(.kz-journey, .kz-reading, .kz-answer, .kz-lane, .kz-trail, .kz-struck, .kz-decide, .kz-notices, .kz-place-map, .kz-pair, .kz-settings, .kz-booking) *,
+  :is(.kz-journey, .kz-reading, .kz-answer, .kz-lane, .kz-trail, .kz-struck, .kz-decide, .kz-notices, .kz-place-map, .kz-pair, .kz-settings, .kz-booking) *::before,
+  :is(.kz-journey, .kz-reading, .kz-answer, .kz-lane, .kz-trail, .kz-struck, .kz-decide, .kz-notices, .kz-place-map, .kz-pair, .kz-settings, .kz-booking) *::after,
   .kz-decide,
   .kz-trail {
     animation: none !important;
