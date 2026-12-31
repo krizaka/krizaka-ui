@@ -43,6 +43,11 @@ describe("GateLane", () => {
     expect(lamps(container)).toEqual(["passed", "passed", "passed"]);
     fireEvent.click(radio("A doubtful file"));
     expect(lamps(container)).toEqual(["passed", "passed", "pending"]);
+    // Said once: one region speaks, and it says the whole verdict one time.
+    fireEvent.click(radio("An infected file"));
+    expect(lamps(container)).toEqual(["passed", "refused", "idle"]);
+    expect(container.querySelectorAll("output, [role=status], [role=alert], [aria-live]")).toHaveLength(1);
+    expect(screen.getByRole("status").textContent).toBe("Virus: Refused. It never got in.");
   });
 
   it("a picked case names its gate", () => {
@@ -99,6 +104,12 @@ describe("GateLane", () => {
   it("the optional parts are optional", () => {
     const bare = lane();
     expect(bare.querySelector(".kz-lane-end, .kz-lane-aside, .kz-lane-journal, .kz-lane-backdrop")).toBeNull();
+    const load = bare.querySelector<HTMLElement>(".kz-lane-load")!;
+    expect([load.childNodes.length, load.dataset.marker]).toEqual([0, undefined]);
+    cleanup();
+    const dressed = lane({ marker: <svg data-testid="marker" />, backdrop: <svg data-testid="backdrop" /> });
+    expect(dressed.querySelector(".kz-lane-load[data-marker] [data-testid=marker]")).toBeTruthy();
+    expect(dressed.querySelector(".kz-lane-backdrop [data-testid=backdrop]")).toBeTruthy();
     cleanup();
     const { container } = render(<FileExample />);
     expect(container.querySelectorAll(".kz-lane-end")).toHaveLength(2);
