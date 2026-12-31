@@ -1,5 +1,50 @@
 # @krizaka/ui
 
+## 5.17.0
+
+### Minor Changes
+
+- [#1247](https://github.com/krizaka/krizaka-ui/pull/1247) [`2a5cf3f`](https://github.com/krizaka/krizaka-ui/commit/2a5cf3f7b57db27787c78ed13eb57c93be3f6c85) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - Three more trials for the homes of the products, under `@krizaka/ui/beta/*`, with their styles in `@krizaka/ui/beta.css`: `given-received` (`GivenReceived` puts what was given, its passages marked by `MarkedText`, beside what came back; up to four examples in tabs), `setting-history` (each committed change of a slider or a switch adds one line, what it was and what it is) and `booking-pair` (`BookingPair` puts the free times of a shop beside its agenda: a pressed time is taken and its row lands at its place in the day). Nothing changes for a site that imports none of them.
+  
+  `SlotPicker`: a time gives a little under the finger. `Agenda`: a row with neither `href` nor `onSelect` is text, no longer a button that does nothing.
+
+- [#1245](https://github.com/krizaka/krizaka-ui/pull/1245) [`81ffbdc`](https://github.com/krizaka/krizaka-ui/commit/81ffbdce7e3157828401f2aba300330915b1cc9d) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - Seven trials for a public page that tells a story, under `@krizaka/ui/beta/*`, with their opt-in sheet `@krizaka/ui/beta.css`: `journey-scene` (a change goes through a drawn landscape; its picture is fetched on demand), `gate-lane` (pick a case, see which checkpoint stops it), `answer-board` (a hard question, a large answer, a stamp), `reading-line` (roles or dated links on a line that fills as they are read), `word-marks` (a zigzag, struck claims), `decision-card` (yes, no, back on hold) and `plain-figures`. Nothing changes for a site that imports none of them.
+
+- [#1244](https://github.com/krizaka/krizaka-ui/pull/1244) [`f8eb086`](https://github.com/krizaka/krizaka-ui/commit/f8eb08688324a576f8a3c81041a883dc68957c50) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - Thirty entries are deprecated: they work as before, warn once in development (`slot` is two constants, only struck through in the editor), and leave in **7.0.0**. No product uses them. Four are still shown by Krizaka Lab (lab.krizaka.com), which moves off them before 7.0.0: `achievement`, `page-index`, `step-progress` and `waveform`.
+  
+  | Deprecated | Use |
+  | :-- | :-- |
+  | `argument-card` | `link-card` |
+  | `bird-plate` | `card-grid` |
+  | `catalogue-page`, `comparison-table` | `data-table` |
+  | `chapter`, `decision-list` | `list` |
+  | `contact-page`, `promo-code-field` | `field` |
+  | `desktop-window` | `app-shell` |
+  | `docs-source` | `docs-nav` |
+  | `flock` | `media-gallery` |
+  | `goal-gauge`, `quota-meter` | `meter` |
+  | `grade-stamp` | `stat` |
+  | `legal-page`, `longform-page` | `docs-article-page` |
+  | `margin-layout`, `stage-banner` | `page` |
+  | `marketing-layout` | `landing-page` |
+  | `notification-preferences` | `settings-layout` |
+  | `page-index` | `toc` |
+  | `sketch` | `architecture-diagram` |
+  | `step-progress` | `stepper` |
+  | `terminal-replay` | `code-block` |
+  | `vertical-video` | `video-player` |
+  | `achievement`, `countdown`, `doodle`, `slot`, `waveform` | nothing replaces them |
+  
+  The native twins of `countdown`, `goal-gauge`, `step-progress` and `waveform` are deprecated too, with the same warning.
+  
+  The entries deprecated in 3.55 (`update-prompt`, `force-update-screen`, `maintenance-screen`, `swipe-deck`, `match-dialog`, and the native `markdown` and `vertical-video`) said « removed in 4.0.0 »: they leave in 7.0.0. `tree-view` leaves in 8.0.0. The native `ForceUpdateScreen` and `MaintenanceScreen` stay.
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @krizaka/tailwind@5.17.0
+  - @krizaka/tokens@5.17.0
+
 ## 5.16.0
 
 ### Minor Changes
