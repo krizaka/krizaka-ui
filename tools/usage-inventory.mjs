@@ -51,7 +51,6 @@ export const CONSUMERS = [
   { name: "ui-site", kind: "site", local: join(ROOT, "apps/site") },
   { name: "java-site", kind: "site", repo: "krizaka-java", sub: "site" },
   { name: "ts-site", kind: "site", repo: "krizaka-ts", sub: "site" },
-  { name: "motion-lab", kind: "site", repo: "krizaka-lab" },
   // private, on the founder's machine only: read for import names, never cloned
   { name: "cockpit", kind: "tool", local: join(HOME, "Documents/krizaka/tools/cockpit-next") },
 ];
@@ -99,9 +98,6 @@ function cloneAt(list, pins) {
     git(dir, "checkout", "--quiet", "--force", "FETCH_HEAD");
   }
 }
-/** Consumers whose use alone does not keep an entry: Krizaka Lab only shows things off. */
-export const SHOWCASE = new Set(["motion-lab"]);
-
 /**
  * The functional domains (ADR-008 §3). An entry's domain is its override, else its registry category's default.
  * `cahier` is the sites' register (ADR-004): it never ships to a product.
@@ -385,16 +381,15 @@ export function gitHead(path, length = 8) {
 
 const sum = (values) => values.reduce((a, b) => a + b, 0);
 
-/** Importer files of an entry outside the showcase, web and native together. */
+/** Importer files of an entry in the live consumers, web and native together. */
 function realUse(e) {
-  const web = sum(Object.entries(e.importers).filter(([n]) => !SHOWCASE.has(n)).map(([, c]) => c));
-  const native = sum(Object.entries(e.nativeUse ?? {}).filter(([n]) => !SHOWCASE.has(n) && !PAUSED_NAMES.has(n)).map(([, c]) => c));
+  const web = sum(Object.values(e.importers));
+  const native = sum(Object.entries(e.nativeUse ?? {}).filter(([n]) => !PAUSED_NAMES.has(n)).map(([, c]) => c));
   return web + native;
 }
 
 function unusedVerdict(e, newDays, today) {
   if (e.paused > 0) return { verdict: "leave-core", why: `used only by paused products (${e.pausedBy.join(", ")})` };
-  if (e.live > 0) return { verdict: "retire", why: "used only by Krizaka Lab, which keeps nothing" };
   if (e.domain === "cahier") return { verdict: "ask", why: "unused, Cahier register (sites)" };
   const age = e.created ? (Date.parse(today) - Date.parse(e.created)) / 864e5 : Infinity;
   if (age <= newDays) return { verdict: "ask", why: `unused, new (${e.created}): its adoption issue?` };
@@ -697,26 +692,6 @@ function describe(r, ctx) {
   };
 }
 
-/** Krizaka Motion: its entries, their exported names and their importers outside the lab. */
-function motionRows(motionDir, motionPkg, scans) {
-  if (!motionPkg) return [];
-  return Object.keys(motionPkg.exports ?? {}).map((k) => {
-    const entry = k === "." ? "." : k.slice(2);
-    const importers = {};
-    for (const scan of scans) {
-      const n = scan.name === "motion-lab" ? 0 : (scan.entries.get(`motion:${entry}`) ?? 0);
-      if (n) importers[scan.name] = n;
-    }
-    const indexFile = join(motionDir, "src", entry === "." ? "index.ts" : `${entry}/index.ts`);
-    const text = existsSync(indexFile) ? readFileSync(indexFile, "utf8") : "";
-    const names = [];
-    for (const m of text.matchAll(/export \{([^}]*)\}/g)) names.push(...namesOf(m[1]));
-    for (const m of text.matchAll(/export (?:const|function|class) (\w+)/g)) names.push(m[1]);
-    for (const m of text.matchAll(/export \* from "([^"]+)"/g)) names.push(`* ${m[1]}`);
-    return { pkg: "motion", name: entry, exports: names, importers, live: sum(Object.values(importers)), private: motionPkg.private === true };
-  });
-}
-
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
 
 /** The decisions the data cannot derive (docs/inventory/decisions.json): entry name to { verdict, why }. */
@@ -759,8 +734,7 @@ export function buildInventory(opts) {
   const uiDir = join(ROOT, "packages/ui");
   const pkg = readJson(join(uiDir, "package.json"));
   const keys = new Set(Object.keys(pkg.exports));
-  const motionPkg = opts.motion && existsSync(join(opts.motion, "package.json")) ? readJson(join(opts.motion, "package.json")) : null;
-  const motionKeys = new Set(Object.keys(motionPkg?.exports ?? { ".": 1 }));
+  const motionKeys = new Set(["."]);
   const srcDir = join(uiDir, "src");
   const dirs = componentDirs(srcDir);
   const dist = join(uiDir, "dist");
@@ -793,7 +767,6 @@ export function buildInventory(opts) {
     consumers: consumers.map(head),
     paused: paused.map(head),
     entries: decideAll(rows.map((r) => carried(describe(r, ctx))), { today, decisions: readDecisions(), mockups: readMockups() }),
-    motion: motionRows(opts.motion, motionPkg, [...consumers, ...paused]),
   };
 }
 
@@ -817,7 +790,7 @@ export function summarise(inv) {
 }
 
 const kb = (b) => (b == null ? "—" : (b / 1000).toFixed(1));
-const SHORT = { verikora: "Yo", folioviv: "Ak", kridoc: "Kd", "sovkora-web": "Oz", "sovkora-mobile": "Oz-phone", "sovkora-desktop": "Oz-mac", "agents-console": "console", "agents-site": "agents", "krizaka-com": "www", blog: "blog", "ui-site": "ui", "java-site": "java", "ts-site": "ts", "motion-lab": "motion", cockpit: "cockpit" };
+const SHORT = { verikora: "Yo", folioviv: "Ak", kridoc: "Kd", "sovkora-web": "Oz", "sovkora-mobile": "Oz-phone", "sovkora-desktop": "Oz-mac", "agents-console": "console", "agents-site": "agents", "krizaka-com": "www", blog: "blog", "ui-site": "ui", "java-site": "java", "ts-site": "ts", cockpit: "cockpit" };
 const counts = (obj) => Object.entries(obj ?? {}).map(([k, v]) => `${SHORT[k] ?? k} ${v}`).join(" ");
 const listOf = (obj) => Object.entries(obj).map(([k, v]) => k + " " + v).join(" · ");
 const consumerLabel = (c) => (c.absent ? `${c.name} (absent)` : `${c.name} ${c.head ?? ""}`.trim());
@@ -872,10 +845,6 @@ export function toMarkdown(inv) {
     "| :-- | :-- | :-- | :-- | :-- | --: | :-- | --: | --: | :-- | :-- | :-- |",
     ...rows.map(entryLine),
   ];
-  if (inv.motion.length) {
-    lines.push("", "## @krizaka/motion (the lab)", "", "| Entry | Exports | Importers outside the lab |", "| :-- | :-- | :-- |");
-    for (const m of inv.motion) lines.push(`| \`${m.name}\` | ${m.exports.join(", ") || "—"} | ${counts(m.importers) || "—"} |`);
-  }
   return lines.join("\n") + "\n";
 }
 
@@ -1055,7 +1024,6 @@ function main() {
     restoreLocal: values["keep-local"] || !values.latest,
     consumers,
     paused: PAUSED.map(at),
-    motion: consumers.find((c) => c.name === "motion-lab").path,
   });
   const missing = [...inv.consumers, ...inv.paused].filter((c) => c.absent).map((c) => c.name);
   if (values["keep-local"] && missing.length) {

@@ -54,7 +54,6 @@ jobs:
             krizaka-blog
             krizaka-java
             krizaka-ts
-            krizaka-lab
           permission-contents: read
       - id: write
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
@@ -190,7 +189,6 @@ jobs:
             krizaka-blog
             krizaka-java
             krizaka-ts
-            krizaka-lab
           permission-contents: read
       - name: Regenerate, pinned
         working-directory: branch

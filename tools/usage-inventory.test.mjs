@@ -120,17 +120,17 @@ test("checkInventory lets a new beta wait for the next inventory: its trial says
   assert.deepEqual(checkInventory({ inventory: { entries: [] }, rows: [fresh] }), []);
 });
 
-test("the lab alone keeps nothing", () => {
-  const seen = { importers: { "motion-lab": 1 }, live: 1 };
-  assert.deepEqual(verdict(row(seen), { today: "2026-10-28" }), { verdict: "retire", why: "used only by Krizaka Lab, which keeps nothing" });
-  assert.equal(verdict(row({ ...seen, domain: "cahier", created: "2026-10-27" }), { today: "2026-10-28" }).verdict, "retire", "neither the notebook look nor a recent date asks for it");
+test("Krizaka Lab is read no more: neither the tool, the weekly run nor the committed inventory names it", () => {
+  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+  for (const path of ["tools/usage-inventory.mjs", ".github/workflows/usage-inventory.yml", "docs/inventory/ui-usage.json", "docs/inventory/ui-usage.md"]) {
+    assert.doesNotMatch(read(path), /krizaka-lab|motion-lab|Krizaka Lab/, path);
+  }
 });
 
 test("a merge without an importer is a removal", () => {
   const gone = verdict(row({ name: "step-progress", mergeInto: "stepper" }), { today: "2026-10-28" });
   assert.equal(gone.verdict, "retire");
   assert.match(gone.why, /`stepper`/);
-  assert.equal(verdict(row({ mergeInto: "stepper", importers: { "motion-lab": 2 }, live: 2 }), { today: "2026-10-28" }).verdict, "retire", "the lab is no importer");
   assert.equal(verdict(row({ mergeInto: "stepper", nativeUse: { folioviv: 1 }, live: 1 }), { today: "2026-10-28" }).verdict, "merge");
 });
 
@@ -196,7 +196,6 @@ test("every repository that imports the library is a consumer of the list", () =
     blog: "krizaka-blog",
     "java-site": "krizaka-java/site",
     "ts-site": "krizaka-ts/site",
-    "motion-lab": "krizaka-lab",
   });
 });
 
@@ -220,7 +219,7 @@ test("carryFacts: what this checkout cannot measure (no dist, shallow history) i
 
 test("rederive: the committed inventory is regenerated from its own facts, and a hand edit of a verdict, a reason or the markdown is caught", () => {
   const entry = (name, importers, extra = {}) => ({ pkg: "ui", name, kind: "entry", title: null, category: null, status: "stable", domain: "forms", adoption: null, importers, nativeUse: {}, live: Object.values(importers).reduce((a, b) => a + b, 0), paused: 0, pausedBy: [], builtOnBy: [], issue: null, mergeInto: null, sizeGzip: 100, budget: 200, tests: 1, stories: 1, lastChange: "2026-10-01", created: "2026-01-01", ...extra });
-  const base = { generated: "2026-10-28", package: { name: "@krizaka/ui", version: "1", distMeasured: null }, consumers: [], paused: [], motion: [] };
+  const base = { generated: "2026-10-28", package: { name: "@krizaka/ui", version: "1", distMeasured: null }, consumers: [], paused: [] };
   const entries = decideAll([entry("button", { folioviv: 4 }), entry("gone", {})], { today: base.generated });
   const inventory = { ...base, entries };
   const markdown = toMarkdown(inventory);

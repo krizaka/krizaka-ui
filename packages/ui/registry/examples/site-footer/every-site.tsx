@@ -17,7 +17,7 @@ const base = {
   line: { fr: "Une entreprise de Technologies Krizaka · Fait à Montréal", en: "A Technologies Krizaka company · Made in Montréal" },
 };
 const company = { legalName: "Technologies Krizaka Inc.", neq: "1182652231", city: "Montréal", region: "Québec" };
-const sites = [["krizaka", false], ["verikora", false], ["ui", true], ["lab", true]] as const;
+const sites = [["krizaka", false], ["verikora", false], ["ui", true], ["ts", true]] as const;
 // One `contentinfo` per page, each navigation named once: here every footer sits in its own section, named after its site.
 const words = familyLabels.en.footer!;
 const labelsOf = (id: string) => ({ ...familyLabels.en, family: `Krizaka family (${id})`, footer: { ...words, social: `${words.social} (${id})`, project: `${words.project} (${id})`, legal: `${words.legal} (${id})` } });

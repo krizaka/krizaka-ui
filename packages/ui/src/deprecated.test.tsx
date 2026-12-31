@@ -26,7 +26,7 @@ const NATIVE_WARNINGS = [...NATIVE_ONLY_DEPRECATIONS, "vertical-video", "countdo
 /** On watch (kept now, deprecated in the next pass if still unused): never deprecated here. */
 const ON_WATCH = ["pricing-page", "docs-layout"] as const;
 /**
- * What no product, tool or site imports, Krizaka Lab apart (krizaka-internal#8660): read on every repository's main on 2026-12-30,
+ * What no product, tool or site imports (krizaka-internal#8660): read on every repository's main on 2026-12-30,
  * marked in one minor, removed in 7.0.0. Six of the notebook look are not here: something still imports `speed-lines`, `engine-flow`,
  * `site-cahier`, `verified-badge`, `versus-card`, and `wall` is built on `taped-photo`.
  */
@@ -36,7 +36,7 @@ const UNUSED = [
   "margin-layout", "marketing-layout", "notification-preferences", "page-index", "promo-code-field", "quota-meter", "sketch", "slot",
   "stage-banner", "step-progress", "terminal-replay", "vertical-video", "waveform",
 ] as const;
-/** Still on lab.krizaka.com: they leave in 7.0.0 too, and the lab moves off them before. */
+/** The retired Krizaka Lab was the last to import them (krizaka-internal#8713): they leave in 7.0.0 with the others. */
 const ON_THE_LAB = ["achievement", "page-index", "step-progress", "waveform"] as const;
 const UNUSED_SINCE = "5.17.0";
 const DEPRECATED = [...WEB_ENTRIES, ...UNUSED] as const;
@@ -81,10 +81,10 @@ describe("what is left of the first reduction batch (#674)", () => {
     for (const entry of ON_WATCH) expect(metaText(entry), entry).not.toMatch(/status: "deprecated"/);
   });
 
-  it("says which ones the lab still shows, and never that nobody uses them", () => {
+  it("says which ones only the retired lab imported, and gives no address of it", () => {
     for (const entry of ON_THE_LAB) {
       expect(metaText(entry), entry).toMatch(/reason: "[^"]*Krizaka Lab/);
-      expect(metaText(entry), entry).not.toContain("No live repository");
+      expect(metaText(entry), entry).not.toContain("lab.krizaka.com");
     }
   });
 
