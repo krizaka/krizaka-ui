@@ -2,7 +2,7 @@ import { familyLabels, type OrgFacts, orgFamilyLabels, siteById, siteGroups, sit
 
 describe("sites — the Krizaka family", () => {
   it("lists every site once, with an https address and a repository on GitHub", () => {
-    expect(sites.map((s) => s.id)).toEqual(["krizaka", "blog", "sovkora", "verikora", "folioviv", "kridoc", "ui", "java", "ts", "rust", "motion", "github"]);
+    expect(sites.map((s) => s.id)).toEqual(["krizaka", "blog", "sovkora", "verikora", "folioviv", "kridoc", "ui", "java", "ts", "rust", "github"]);
     for (const site of sites) {
       expect(site.url).toMatch(/^https:\/\//);
       expect(site.repo).toMatch(/^https:\/\/github\.com\/krizaka(\/[a-z-]+)?$/);
@@ -23,7 +23,6 @@ describe("sites — the Krizaka family", () => {
       "java.krizaka.com",
       "ts.krizaka.com",
       "rust.krizaka.com",
-      "lab.krizaka.com",
       "github.com/krizaka",
     ]);
   });
@@ -40,8 +39,6 @@ describe("sites — the Krizaka family", () => {
     expect(siteById("java").repo).toBe("https://github.com/krizaka/krizaka-java");
     // Its full name, never « Krizaka TS » (#585).
     expect(siteById("ts")).toMatchObject({ name: "Krizaka TypeScript", kind: "open-source", status: "development", url: "https://ts.krizaka.com", repo: "https://github.com/krizaka/krizaka-ts" });
-    // The family lab: Krizaka UI's motion played live, built in the open, served at lab.krizaka.com.
-    expect(siteById("motion")).toMatchObject({ kind: "open-source", group: "open-source", status: "development", url: "https://lab.krizaka.com", repo: "https://github.com/krizaka/krizaka-lab" });
   });
 
   it("groups them in reading order: Krizaka · Products · Open source · GitHub", () => {
@@ -49,12 +46,15 @@ describe("sites — the Krizaka family", () => {
     expect(sitesByGroup().map((g) => [g.group, g.sites.map((s) => s.id)])).toEqual([
       ["krizaka", ["krizaka", "blog"]],
       ["products", ["sovkora", "verikora", "folioviv", "kridoc"]],
-      ["open-source", ["ui", "java", "ts", "rust", "motion"]],
+      ["open-source", ["ui", "java", "ts", "rust"]],
       ["github", ["github"]],
     ]);
   });
 
-  it("answers to `lab`, the org's id of the lab registered here as `motion`", () => {
+  it("lists the retired Krizaka Lab nowhere, and still answers for its two ids until the next major version", () => {
+    expect(sites.map((s) => s.name)).not.toContain("Krizaka Lab");
+    expect(sitesByGroup().flatMap((g) => g.sites.map((s) => s.host))).not.toContain("lab.krizaka.com");
+    expect(siteById("motion").name).toBe("Krizaka Lab");
     expect(siteById("lab")).toBe(siteById("motion"));
   });
 

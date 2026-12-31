@@ -55,7 +55,7 @@ const hostOf = (url: string): string => {
 const site = (s: Omit<Site, "host">): Site => ({ ...s, host: hostOf(s.url) });
 
 /**
- * Every site of the family, in reading order (the group order, then the order inside each group). `motion` is the family lab.
+ * Every site of the family, in reading order (the group order, then the order inside each group).
  * No comment inside the list: the build keeps it, and every page with a bar would download it.
  */
 export const sites: readonly Site[] = [
@@ -69,16 +69,17 @@ export const sites: readonly Site[] = [
   site({ id: "java", name: "Krizaka Java", url: "https://java.krizaka.com", kind: "open-source", group: "open-source", status: "development", mark: "krizaka", repo: "https://github.com/krizaka/krizaka-java" }),
   site({ id: "ts", name: "Krizaka TypeScript", url: "https://ts.krizaka.com", kind: "open-source", group: "open-source", status: "development", mark: "krizaka", repo: "https://github.com/krizaka/krizaka-ts", published: ["npm"] }),
   site({ id: "rust", name: "Krizaka Rust", url: "https://rust.krizaka.com", kind: "open-source", group: "open-source", status: "development", mark: "krizaka", repo: "https://github.com/krizaka/krizaka-rust" }),
-  site({ id: "motion", name: "Krizaka Lab", url: "https://lab.krizaka.com", kind: "open-source", group: "open-source", status: "development", mark: "krizaka", repo: "https://github.com/krizaka/krizaka-lab" }),
   site({ id: "github", name: "GitHub", url: "https://github.com/krizaka", kind: "open-source", group: "github", status: "released", mark: "github", repo: "https://github.com/krizaka" }),
 ];
 
 /**
- * A site the family does not list yet: it has a footer (`footerFor("agents")`) but no public address answers, so it stays out of
- * every list (the bar, the family columns) until the org flips its member to public and it moves into `sites`.
+ * What the family does not list (the bar, the family columns), and `siteById` still answers for. `agents` has a footer
+ * (`footerFor("agents")`) but no public address yet: it moves into `sites` when the org flips its member to public. `motion`
+ * is Krizaka Lab, retired: its two ids leave with the next major version, as `@krizaka/org` still names it.
  */
 const unlisted: readonly Site[] = [
   site({ id: "agents", name: "Krizaka Agents", url: "https://agents.krizaka.com", kind: "company", group: "krizaka", status: "upcoming", mark: "krizaka", repo: "https://github.com/krizaka/krizaka-agents" }),
+  site({ id: "motion", name: "Krizaka Lab", url: "https://lab.krizaka.com", kind: "open-source", group: "open-source", status: "development", mark: "krizaka", repo: "https://github.com/krizaka/krizaka-lab" }),
 ];
 
 /** The groups, in reading order. */
@@ -86,7 +87,7 @@ export const siteGroups: readonly SiteGroup[] = ["krizaka", "products", "open-so
 
 /** A site by id. */
 export function siteById(id: SiteId): Site {
-  // `lab` is the org's id of Krizaka Lab; the registry's own id is `motion` (kept, so nothing that names it breaks).
+  // `lab` is the org's id of the retired Krizaka Lab; this registry's own id is `motion`.
   const key = id === "lab" ? "motion" : id;
   const found = sites.find((s) => s.id === key) ?? unlisted.find((s) => s.id === key);
   if (!found) throw new Error(`Unknown Krizaka site "${id}".`);

@@ -35,7 +35,7 @@ export type PageIndexProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> & 
 
 /**
  * A book's index: headings, entries, a dotted leader and the page number; the current entry marked in the margin.
- * @deprecated Since 5.17.0, removed in 7.0.0: only Krizaka Lab still uses it, and moves off it before then. Use `toc`.
+ * @deprecated Since 5.17.0, removed in 7.0.0: nothing imports it. Use `toc`.
  */
 export function PageIndex({ groups, label = "Index", linkAs, className, ...props }: Readonly<PageIndexProps>) {
   warnDeprecated("page-index", "5.17.0");

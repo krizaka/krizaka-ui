@@ -20,7 +20,7 @@ export type StepProgressProps = {
 
 /**
  * The head of a sign-up or a profile to fill: back, segments that fill, the position in words.
- * @deprecated Since 5.17.0, removed in 7.0.0: only Krizaka Lab still uses it, and moves off it before then. Use `stepper`.
+ * @deprecated Since 5.17.0, removed in 7.0.0: nothing imports it. Use `stepper`.
  */
 export function StepProgress({ step, total, label, back, trailing, className }: Readonly<StepProgressProps>) {
   warnDeprecated("step-progress", "5.17.0");

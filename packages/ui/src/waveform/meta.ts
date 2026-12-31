@@ -8,7 +8,7 @@ export const meta = {
   deprecated: {
     since: "5.17.0",
     removedIn: "7.0.0",
-    reason: "No product draws a sound; the native twin has no user either. Only Krizaka Lab (lab.krizaka.com) still imports it: the lab moves off it before 7.0.0.",
+    reason: "No product draws a sound; the native twin has no user either. Krizaka Lab was the last to import it, and is retired.",
   },
   category: "data-display",
   domain: "media",
