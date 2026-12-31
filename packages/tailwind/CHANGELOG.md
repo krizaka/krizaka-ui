@@ -1,5 +1,13 @@
 # @krizaka/tailwind
 
+## 5.18.0
+
+### Patch Changes
+
+- Updated dependencies [[`424fac2`](https://github.com/krizaka/krizaka-ui/commit/424fac2901be2546c1ba3b37e75ef197ba3d489d), [`85aca6a`](https://github.com/krizaka/krizaka-ui/commit/85aca6a20dfa4a9c5abb2835763a45f678517258), [`b02056a`](https://github.com/krizaka/krizaka-ui/commit/b02056aaaf8a59a3a860299110852a7c50652e0f)]:
+  - @krizaka/ui@5.18.0
+  - @krizaka/tokens@5.18.0
+
 ## 5.17.0
 
 ### Patch Changes
