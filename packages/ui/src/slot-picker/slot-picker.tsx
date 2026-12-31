@@ -21,8 +21,8 @@ export const slotPicker = tv({
     times: "m-0 flex list-none flex-wrap gap-2 p-0",
     time:
       "inline-flex min-h-11 min-w-[4.75rem] items-center justify-center gap-1.5 rounded-sm border border-border-default bg-surface-1 px-4 text-sm font-semibold tabular-nums text-fg no-underline " +
-      "transition motion-safe:active:scale-95 disabled:scale-100 hover:border-accent/60 hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring " +
-      "aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent disabled:cursor-not-allowed disabled:border-dashed disabled:bg-transparent disabled:text-fg-muted disabled:line-through disabled:hover:border-border-default disabled:hover:bg-transparent",
+      "transition motion-safe:active:scale-95 hover:border-accent/60 hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring " +
+      "aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent disabled:pointer-events-none disabled:border-dashed disabled:bg-transparent disabled:text-fg-muted disabled:line-through",
     note: "text-[11px] font-medium text-fg-secondary group-aria-pressed:text-on-accent",
     weekBar: "flex flex-wrap items-center justify-between gap-2",
     weekLabel: "m-0 min-w-0 text-sm font-semibold tabular-nums text-fg",
@@ -112,11 +112,7 @@ export type SlotPickerProps = Omit<React.ComponentProps<"div">, "onChange" | "de
 };
 
 /** The ISO date `days` days after `iso` (UTC, so a time zone never moves it). */
-const addDays = (iso: string, days: number) => {
-  const d = new Date(`${iso}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + days);
-  return d.toISOString().slice(0, 10);
-};
+const addDays = (iso: string, days: number) => new Date(Date.parse(iso) + days * 86_400_000).toISOString().slice(0, 10);
 
 /** Tappable free times by day: the day strip, then the day's chips (in parts of the day if asked) — links or toggles — and, with `week`, ← Today →. */
 export function SlotPicker({
@@ -180,9 +176,10 @@ export function SlotPicker({
     );
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (!weeks || (e.key !== "PageUp" && e.key !== "PageDown")) return;
-    const to = e.key === "PageUp" ? prev : next;
-    if (!to || (e.key === "PageUp" ? prevOff : nextOff)) return;
+    const back = e.key === "PageUp";
+    if (!weeks || (!back && e.key !== "PageDown")) return;
+    const to = back ? prev : next;
+    if (!to || (back ? prevOff : nextOff)) return;
     e.preventDefault();
     refocusDays.current = true;
     onWeekChange?.(to);

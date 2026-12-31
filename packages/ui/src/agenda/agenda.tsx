@@ -112,10 +112,6 @@ export function Agenda<T extends AgendaItem>({ items, locale = "en-US", timeZone
   const sorted = [...items].sort((a, b) => stamp(a.start) - stamp(b.start));
   if (sorted.length === 0) return empty ? <div className={s.empty()}>{empty}</div> : null;
   const at = now ? now.getTime() : null;
-  // The line goes before the first item still to come, and after the last when every one has begun.
-  const upcoming = at === null ? -1 : sorted.findIndex((i) => stamp(i.start) > at);
-  let lineBefore = -1;
-  if (at !== null) lineBefore = upcoming === -1 ? sorted.length : upcoming;
   const Link = (linkAs ?? "a") as React.ElementType;
 
   const row = (item: T) => {
@@ -157,21 +153,20 @@ export function Agenda<T extends AgendaItem>({ items, locale = "en-US", timeZone
     );
   };
 
-  const nowLine =
-    at === null ? null : (
+  const rows = sorted.map(row);
+  if (at !== null) {
+    // The line goes before the first item still to come, and after the last when every one has begun.
+    const upcoming = sorted.findIndex((i) => stamp(i.start) > at);
+    rows.splice(
+      upcoming < 0 ? rows.length : upcoming,
+      0,
       <li key="now" className={s.now()} data-agenda-now>
         <span aria-hidden className={s.nowDot()} />
         <span>{labels.now(time(now!))}</span>
         <span aria-hidden className={s.nowLine()} />
-      </li>
+      </li>,
     );
-
-  const rows: React.ReactNode[] = [];
-  sorted.forEach((item, index) => {
-    if (index === lineBefore) rows.push(nowLine);
-    rows.push(row(item));
-  });
-  if (lineBefore === sorted.length) rows.push(nowLine);
+  }
 
   return (
     <ol aria-label={label} className={s.root({ className })} data-kz-arrival="flash">
