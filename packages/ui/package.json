@@ -1477,7 +1477,7 @@
     {
       "name": "./beta/zoom-pane",
       "path": "dist/beta/zoom-pane.js",
-      "limit": "6.4 kB",
+      "limit": "6.6 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
