@@ -314,7 +314,7 @@
       "budget": 2000,
       "tests": 1,
       "stories": 0,
-      "lastChange": "2026-10-29",
+      "lastChange": "2026-12-31",
       "created": "2026-10-09",
       "verdict": "retire",
       "why": "already deprecated (#674), removed in 4.0"
@@ -398,7 +398,7 @@
       "budget": 3300,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-16",
+      "lastChange": "2026-12-31",
       "created": "2026-10-09",
       "verdict": "keep",
       "why": "304 live importer file(s)"
@@ -728,7 +728,7 @@
       "budget": null,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-16",
+      "lastChange": "2026-12-31",
       "created": "2026-10-09",
       "verdict": "keep",
       "why": "an approved mockup draws it (ui)"
@@ -942,7 +942,7 @@
       "budget": 2000,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-31",
       "created": "2026-10-09",
       "verdict": "retire",
       "why": "already deprecated (#674), removed in 4.0"
@@ -1315,7 +1315,7 @@
       "budget": 3250,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-16",
+      "lastChange": "2026-12-31",
       "created": "2026-10-25",
       "verdict": "retire",
       "why": "no live importer left to move: `settings-layout` replaces it"
@@ -1393,7 +1393,7 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 1504,
+      "sizeGzip": 1527,
       "budget": 7700,
       "tests": 1,
       "stories": 1,
@@ -1612,7 +1612,7 @@
       "budget": 2250,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-31",
       "created": "2026-10-25",
       "verdict": "retire",
       "why": "no live importer left to move: `meter` replaces it"
@@ -1645,7 +1645,7 @@
       "budget": 740,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-19",
+      "lastChange": "2026-12-31",
       "created": "2026-10-26",
       "verdict": "keep",
       "why": "7 live importer file(s)"
@@ -1697,7 +1697,7 @@
       "budget": 600,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-31",
       "created": "2026-10-26",
       "verdict": "retire",
       "why": "no live importer left to move: `page` replaces it"
@@ -1723,7 +1723,7 @@
       "budget": 4649,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-31",
       "created": "2026-10-26",
       "verdict": "keep",
       "why": "filed need krizaka-internal#853"
@@ -1751,7 +1751,7 @@
       "budget": 4500,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-19",
+      "lastChange": "2026-12-31",
       "created": "2026-10-26",
       "verdict": "keep",
       "why": "2 live importer file(s)"
@@ -1854,7 +1854,7 @@
       "budget": 600,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-31",
       "created": "2026-10-13",
       "verdict": "keep",
       "why": "11 live importer file(s)"
@@ -2413,7 +2413,7 @@
       "budget": 1800,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-16",
+      "lastChange": "2026-12-31",
       "created": "2026-10-09",
       "verdict": "keep",
       "why": "10 live importer file(s)"
@@ -2441,7 +2441,7 @@
       "budget": 1100,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-31",
       "created": "2026-10-17",
       "verdict": "retire",
       "why": "already deprecated (#674), removed in 4.0"
@@ -2467,7 +2467,7 @@
       "budget": 5020,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-06",
+      "lastChange": "2026-12-31",
       "created": "2026-10-28",
       "verdict": "keep",
       "why": "filed need krizaka-internal#853"
@@ -3020,7 +3020,7 @@
       "budget": 11700,
       "tests": 4,
       "stories": 1,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-31",
       "created": "2026-10-14",
       "verdict": "keep",
       "why": "21 live importer file(s)"
@@ -3061,7 +3061,7 @@
       "budget": 2300,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-22",
+      "lastChange": "2026-12-31",
       "created": "2026-10-14",
       "verdict": "keep",
       "why": "13 live importer file(s)"
@@ -3095,7 +3095,7 @@
       "budget": 1150,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-12-30",
+      "lastChange": "2026-12-31",
       "created": "2026-10-11",
       "verdict": "keep",
       "why": "7 live importer file(s)"
@@ -3123,7 +3123,7 @@
       "budget": 2600,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-12-27",
+      "lastChange": "2026-12-31",
       "created": "2026-10-11",
       "verdict": "merge",
       "into": "code-block",
@@ -3213,7 +3213,7 @@
       "budget": 1390,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-31",
       "created": "2026-10-17",
       "verdict": "merge",
       "into": "data-table",
@@ -3246,7 +3246,7 @@
       "budget": 3350,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-12-27",
+      "lastChange": "2026-12-31",
       "created": "2026-10-17",
       "verdict": "keep",
       "why": "3 live importer file(s)"
@@ -3506,7 +3506,7 @@
       "budget": 16450,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-12-26",
+      "lastChange": "2026-12-31",
       "created": "2026-10-14",
       "verdict": "keep",
       "why": "6 live importer file(s)"
@@ -3950,7 +3950,7 @@
       "budget": 7100,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-27",
+      "lastChange": "2026-12-31",
       "created": "2026-10-14",
       "verdict": "retire",
       "why": "no live importer left to move: `video-player` replaces it"
@@ -4040,7 +4040,7 @@
       "budget": 22000,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-12-26",
+      "lastChange": "2026-12-31",
       "created": "2026-10-25",
       "verdict": "keep",
       "why": "3 live importer file(s)"
@@ -4070,7 +4070,7 @@
       "budget": 2634,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-12-26",
+      "lastChange": "2026-12-31",
       "created": "2026-10-26",
       "verdict": "keep",
       "why": "1 live importer file(s)"
@@ -4100,7 +4100,7 @@
       "budget": 2000,
       "tests": 2,
       "stories": 1,
-      "lastChange": "2026-11-14",
+      "lastChange": "2026-12-31",
       "created": "2026-10-26",
       "verdict": "keep",
       "why": "2 live importer file(s)"
@@ -4289,7 +4289,7 @@
       "budget": 3000,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-16",
+      "lastChange": "2026-12-31",
       "created": "2026-11-16",
       "verdict": "merge",
       "into": "architecture-diagram",
@@ -4406,7 +4406,7 @@
       "budget": 2951,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-31",
       "created": "2026-10-17",
       "verdict": "keep",
       "why": "built on by shop"
@@ -4520,7 +4520,7 @@
       "budget": 1100,
       "tests": 7,
       "stories": 1,
-      "lastChange": "2026-12-30",
+      "lastChange": "2026-12-31",
       "created": "2026-10-17",
       "verdict": "keep",
       "why": "built on by shop"
@@ -4864,7 +4864,7 @@
       "budget": 2500,
       "tests": 0,
       "stories": 1,
-      "lastChange": "2026-11-16",
+      "lastChange": "2026-12-31",
       "created": "2026-10-13",
       "verdict": "merge",
       "into": "list",
@@ -5000,7 +5000,7 @@
       "budget": 820,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-31",
       "created": "2026-10-11",
       "verdict": "keep",
       "why": "10 live importer file(s)"
@@ -5033,7 +5033,7 @@
       "budget": 1100,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-31",
       "created": "2026-10-11",
       "verdict": "keep",
       "why": "6 live importer file(s)"
@@ -5063,7 +5063,7 @@
       "budget": 1730,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-31",
       "created": "2026-10-11",
       "verdict": "merge",
       "into": "link-card",
@@ -5094,7 +5094,7 @@
       "budget": 6100,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-31",
       "created": "2026-10-11",
       "verdict": "keep",
       "why": "1 live importer file(s)"
@@ -5122,7 +5122,7 @@
       "budget": 1000,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-31",
       "created": "2026-10-11",
       "verdict": "merge",
       "into": "list",
@@ -5160,7 +5160,7 @@
       "budget": 800,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-31",
       "created": "2026-10-20",
       "verdict": "keep",
       "why": "9 live importer file(s)"
@@ -5186,7 +5186,7 @@
       "budget": 6300,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-31",
       "created": "2026-10-20",
       "verdict": "retire",
       "why": "no live importer left to move: `card-grid` replaces it"
@@ -5216,7 +5216,7 @@
       "budget": 600,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-31",
       "created": "2026-10-23",
       "verdict": "keep",
       "why": "built on by site-cahier, wall"
@@ -5242,7 +5242,7 @@
       "budget": 1020,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-31",
       "created": "2026-10-25",
       "verdict": "keep",
       "why": "the notebook look, sorted as one batch by krizaka-internal#8032"
@@ -5268,7 +5268,7 @@
       "budget": 19400,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-31",
       "created": "2026-10-25",
       "verdict": "retire",
       "why": "no live importer left to move: `stat` replaces it"
@@ -5296,7 +5296,7 @@
       "budget": 6500,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-31",
       "created": "2026-10-25",
       "verdict": "keep",
       "why": "1 live importer file(s)"
@@ -5324,7 +5324,7 @@
       "budget": 17330,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-12-22",
+      "lastChange": "2026-12-31",
       "created": "2026-10-25",
       "verdict": "keep",
       "why": "1 live importer file(s)"
@@ -5350,7 +5350,7 @@
       "budget": 10500,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-12-27",
+      "lastChange": "2026-12-31",
       "created": "2026-10-21",
       "verdict": "retire",
       "why": "no live importer left to move: `media-gallery` replaces it"
@@ -5378,7 +5378,7 @@
       "budget": 700,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-31",
       "created": "2026-10-20",
       "verdict": "retire",
       "why": "no live importer left to move: `toc` replaces it"
@@ -5407,7 +5407,7 @@
       "budget": 1800,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-31",
       "created": "2026-10-24",
       "verdict": "merge",
       "into": "list",
@@ -5438,7 +5438,7 @@
       "budget": 700,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-31",
       "created": "2026-10-20",
       "verdict": "keep",
       "why": "4 live importer file(s)"
@@ -5468,7 +5468,7 @@
       "budget": 700,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-31",
       "created": "2026-10-25",
       "verdict": "keep",
       "why": "1 live importer file(s)"
@@ -5494,7 +5494,7 @@
       "budget": 1550,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-27",
+      "lastChange": "2026-12-31",
       "created": "2026-10-25",
       "verdict": "retire",
       "why": "already deprecated (#674), removed in 4.0"
@@ -5563,7 +5563,7 @@
       "budget": 1400,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-12-25",
+      "lastChange": "2026-12-31",
       "created": "2026-10-11",
       "verdict": "keep",
       "why": "3 live importer file(s)"
@@ -5717,7 +5717,7 @@
       "budget": 18000,
       "tests": 3,
       "stories": 1,
-      "lastChange": "2026-12-11",
+      "lastChange": "2026-12-31",
       "created": "2026-10-11",
       "verdict": "keep",
       "why": "5 live importer file(s)"
@@ -5952,7 +5952,7 @@
       "budget": 800,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-23",
+      "lastChange": "2026-12-31",
       "created": "2026-10-11",
       "verdict": "retire",
       "why": "no live importer left to move: `landing-page` replaces it"
@@ -5980,7 +5980,7 @@
       "budget": 980,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-31",
       "created": "2026-10-11",
       "verdict": "keep",
       "why": "built on by docs-article-page"
@@ -6035,7 +6035,7 @@
       "budget": 6950,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-18",
+      "lastChange": "2026-12-31",
       "created": "2026-11-18",
       "verdict": "retire",
       "why": "no live importer left to move: `docs-nav` replaces it"
@@ -6061,7 +6061,7 @@
       "budget": 500,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-18",
+      "lastChange": "2026-12-31",
       "created": "2026-11-18",
       "verdict": "retire",
       "why": "no live importer, no paused importer, no filed need, no kept entry built on it"
@@ -6118,7 +6118,7 @@
       "budget": 1700,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-31",
       "created": "2026-10-11",
       "verdict": "keep",
       "why": "built on by detail-layout"
@@ -6146,7 +6146,7 @@
       "budget": 580,
       "tests": 0,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-31",
       "created": "2026-10-11",
       "verdict": "merge",
       "into": "page",
@@ -6173,7 +6173,7 @@
       "budget": 1000,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-19",
+      "lastChange": "2026-12-31",
       "created": "2026-10-11",
       "verdict": "retire",
       "why": "no live importer left to move: `meter` replaces it"
@@ -6201,7 +6201,7 @@
       "budget": 1200,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-19",
+      "lastChange": "2026-12-31",
       "created": "2026-10-11",
       "verdict": "retire",
       "why": "already deprecated (#674), removed in 4.0"
@@ -6315,7 +6315,7 @@
       "budget": 2250,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-31",
       "created": "2026-10-12",
       "verdict": "retire",
       "why": "no live importer left to move: `data-table` replaces it"
@@ -6341,7 +6341,7 @@
       "budget": 700,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-31",
       "created": "2026-10-12",
       "verdict": "retire",
       "why": "no live importer left to move: `docs-article-page` replaces it"
@@ -6371,7 +6371,7 @@
       "budget": 2700,
       "tests": 2,
       "stories": 1,
-      "lastChange": "2026-12-26",
+      "lastChange": "2026-12-31",
       "created": "2026-10-12",
       "verdict": "keep",
       "why": "8 live importer file(s)"
@@ -6397,7 +6397,7 @@
       "budget": 400,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-31",
       "created": "2026-10-12",
       "verdict": "retire",
       "why": "no live importer left to move: `field` replaces it"
@@ -6425,7 +6425,7 @@
       "budget": 440,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-12-22",
+      "lastChange": "2026-12-31",
       "created": "2026-10-12",
       "verdict": "merge",
       "into": "docs-article-page",
@@ -6547,7 +6547,7 @@
       "budget": 3000,
       "tests": 0,
       "stories": 2,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-31",
       "created": "2026-10-13",
       "verdict": "retire",
       "why": "already deprecated (#674), removed in 4.0"
@@ -6573,7 +6573,7 @@
       "budget": 20000,
       "tests": 0,
       "stories": 2,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-31",
       "created": "2026-10-13",
       "verdict": "retire",
       "why": "already deprecated (#674), removed in 4.0"
@@ -6632,7 +6632,7 @@
       "budget": 1000,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-15",
+      "lastChange": "2026-12-31",
       "created": "2026-10-13",
       "verdict": "retire",
       "why": "no live importer left to move: `stepper` replaces it"
@@ -6902,7 +6902,7 @@
       "budget": 74410,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-12-24",
+      "lastChange": "2026-12-31",
       "created": "2026-10-09",
       "verdict": "keep",
       "why": "92 live importer file(s)"
@@ -6928,7 +6928,7 @@
       "budget": 6000,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-12-24",
+      "lastChange": "2026-12-31",
       "created": "2026-10-09",
       "verdict": "retire",
       "why": "no live importer, no paused importer, no filed need, no kept entry built on it"
@@ -6956,7 +6956,7 @@
       "budget": 900,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-12-24",
+      "lastChange": "2026-12-31",
       "created": "2026-10-09",
       "verdict": "keep",
       "why": "the native twin of `video-player`, which is kept (parity)"
@@ -6984,7 +6984,7 @@
       "budget": 2500,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-12-24",
+      "lastChange": "2026-12-31",
       "created": "2026-10-09",
       "verdict": "keep",
       "why": "2 live importer file(s)"
@@ -7013,7 +7013,7 @@
       "budget": 2000,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-12-24",
+      "lastChange": "2026-12-31",
       "created": "2026-10-09",
       "verdict": "keep",
       "why": "4 live importer file(s)"
@@ -7039,7 +7039,7 @@
       "budget": 23000,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-12-24",
+      "lastChange": "2026-12-31",
       "created": "2026-10-09",
       "verdict": "keep",
       "why": "the native twin of `form`, which is kept (parity)"
@@ -7065,7 +7065,7 @@
       "budget": 13100,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-12-24",
+      "lastChange": "2026-12-31",
       "created": "2026-10-09",
       "verdict": "keep",
       "why": "filed need folioviv#235"
@@ -7091,7 +7091,7 @@
       "budget": null,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-12-24",
+      "lastChange": "2026-12-31",
       "created": "2026-10-09",
       "verdict": "retire",
       "why": "deprecated since 3.55.0 and imported by no app: the parity rule alone would keep it"
@@ -7117,7 +7117,7 @@
       "budget": 3500,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-31",
       "created": "2026-10-16",
       "verdict": "retire",
       "why": "already deprecated (#674), removed in 4.0"
@@ -7145,7 +7145,7 @@
       "budget": 3500,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-31",
       "created": "2026-10-16",
       "verdict": "retire",
       "why": "already deprecated (#674), removed in 4.0"
@@ -7173,7 +7173,7 @@
       "budget": 3500,
       "tests": 1,
       "stories": 2,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-31",
       "created": "2026-10-16",
       "verdict": "retire",
       "why": "already deprecated (#674), removed in 4.0"
@@ -7799,7 +7799,7 @@
       "budget": 3500,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-29",
+      "lastChange": "2026-12-31",
       "created": "2026-10-27",
       "verdict": "retire",
       "why": "no live importer left to move: `app-shell` replaces it"
@@ -7940,7 +7940,7 @@
       "budget": 4250,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-14",
+      "lastChange": "2026-12-31",
       "created": "2026-10-27",
       "verdict": "retire",
       "why": "no live importer left to move: `field` replaces it"
@@ -8307,7 +8307,7 @@
       "budget": null,
       "tests": null,
       "stories": null,
-      "lastChange": "2026-12-20",
+      "lastChange": "2026-12-31",
       "created": "2026-10-13",
       "verdict": "keep",
       "why": "27 live importer file(s)"
