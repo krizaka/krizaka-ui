@@ -4,5 +4,5 @@ export const SHOWN_COMPONENTS = [
   "theme", "skip-link", "page", "page-hero", "nav-bar", "language-switch", "button",
   "site-footer", "tabs", "code-block", "copy-button", "description-list", "data-table", "toc",
   "media-gallery", "step-showcase", "alert", "kbd", "error-page", "docs-layout", "docs-nav",
-  "command", "changelog-page", "legal-page", "field", "card", "empty-state", "action-bar",
+  "command", "changelog-page", "field", "card", "empty-state", "action-bar",
 ] as const;

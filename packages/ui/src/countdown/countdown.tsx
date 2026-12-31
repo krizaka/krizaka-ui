@@ -1,6 +1,7 @@
 // Client: the clock is a hook.
 import { tv } from "tailwind-variants";
 
+import { warnDeprecated } from "../deprecated";
 import { countdownParts, type CountdownUnits, useCountdown } from "./core";
 
 const countdown = tv({
@@ -43,8 +44,10 @@ export type CountdownProps = {
  * announces what matters. State: `data-urgent`, `data-ended`.
  *
  * The urgent colour is `--kz-danger-text` (≥ 4.5:1 on every surface in both themes), so `size="sm"` is safe too.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it.
  */
 export function Countdown({ target, skewMs = 0, units, urgentBelowMs = 60_000, size = "md", label, showLabel = false, className }: Readonly<CountdownProps>) {
+  warnDeprecated("countdown", "5.17.0");
   const ms = useCountdown(target, skewMs);
   const urgent = ms > 0 && ms < urgentBelowMs;
   const parts = countdownParts(ms, units);

@@ -60,6 +60,21 @@ function RecordDisc() {
   );
 }
 
+/** Without a script no question can be pressed: every answer is written out. */
+function EveryAnswer({ questions, stamps }: Readonly<Pick<AnswerBoardProps, "questions" | "stamps">>) {
+  return (
+    <noscript>
+      <ul className="kz-answer-all">
+        {questions.map((one) => (
+          <li key={one.id}>
+            {one.question} <strong>{one.answer}</strong> {one.text} ({stamps[one.stamp]})
+          </li>
+        ))}
+      </ul>
+    </noscript>
+  );
+}
+
 /** Questions, one large answer at a time, and a stamp that says how sure it is. */
 export function AnswerBoard({ label, questions, stamps, autoplay = true, labels = answerBoardLabels, className, ...props }: Readonly<AnswerBoardProps>) {
   const calm = useCalm();
@@ -116,16 +131,7 @@ export function AnswerBoard({ label, questions, stamps, autoplay = true, labels 
         ))}
         {!calm && <PlayButton playing={playing} labels={labels} onToggle={() => setPlaying((on) => !on)} />}
       </div>
-      {/* Without a script no question can be pressed: every answer is written out. */}
-      <noscript>
-        <ul className="kz-answer-all">
-          {questions.map((one) => (
-            <li key={one.id}>
-              {one.question} <strong>{one.answer}</strong> {one.text} ({stamps[one.stamp]})
-            </li>
-          ))}
-        </ul>
-      </noscript>
+      <EveryAnswer questions={questions} stamps={stamps} />
     </section>
   );
 }

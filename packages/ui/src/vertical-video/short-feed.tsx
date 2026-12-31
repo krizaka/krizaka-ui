@@ -4,6 +4,7 @@
 import * as React from "react";
 
 import { cn } from "../cn";
+import { warnDeprecated } from "../deprecated";
 
 export interface ShortFeedProps<T> extends Omit<React.ComponentProps<"section">, "children"> {
   /** The feed's accessible name ("Videos"), passed translated. */
@@ -20,8 +21,12 @@ export interface ShortFeedProps<T> extends Omit<React.ComponentProps<"section">,
   onActiveChange?: (index: number, item: T) => void;
 }
 
-/** A vertical snap-scrolling feed that plays the video in view, preloads the next and pauses the rest. */
+/**
+ * A vertical snap-scrolling feed that plays the video in view, preloads the next and pauses the rest.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `video-player`.
+ */
 export function ShortFeed<T>({ label, items, getId, renderItem, window: around = 1, onActiveChange, className, onKeyDown, ...props }: Readonly<ShortFeedProps<T>>) {
+  warnDeprecated("vertical-video", "5.17.0");
   const root = React.useRef<HTMLElement>(null);
   const [active, setActive] = React.useState(0);
   const slides = React.useRef<(HTMLDivElement | null)[]>([]);

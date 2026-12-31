@@ -2,6 +2,7 @@
 // documentation page needs — the page list, the nav groups (`DocsNav`), the headings (`Toc`) and previous / next
 // (`DocsArticlePage`). The heading ids are the ones `Markdown` gives with `headingIds`, so a `#section` link always lands.
 // `./node` reads the folder; this entry never touches the file system.
+import { warnDeprecated } from "../deprecated";
 import { parseSource, textOf } from "../markdown/parse";
 
 /** A file of the folder: its path under the folder (`guides/install.fr.md`) and its text. */
@@ -154,8 +155,12 @@ function pageOf(raw: Raw, o: { locale: string; fallback: boolean; basePath: stri
   };
 }
 
-/** Reads the files of a docs folder once and answers for one language. Throws, naming the file, on a name or a front matter it cannot use. */
+/**
+ * Reads the files of a docs folder once and answers for one language. Throws, naming the file, on a name or a front matter it cannot use.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `docs-nav`.
+ */
 export function docsSource(files: readonly DocsFile[], options: DocsSourceOptions): DocsSource {
+  warnDeprecated("docs-source", "5.17.0");
   const { locale, defaultLocale = "en", rootGroupTitle = "Docs", homeLabel = "Docs" } = options;
   const basePath = (options.basePath ?? "/docs").replace(/\/$/, "");
   const raws = parseFiles(files);

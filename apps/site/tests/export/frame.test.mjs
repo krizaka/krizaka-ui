@@ -6,6 +6,7 @@ import { test } from "node:test";
 
 import { org } from "@krizaka/org";
 
+import { SHOWN_COMPONENTS } from "../../lib/shown-components.ts";
 import { addressOnce, axeFindings, BASE, visit } from "./export.mjs";
 
 const DESKTOP = { viewport: { width: 1280, height: 900 } };
@@ -165,8 +166,8 @@ test("the index is fetched on the first opening", async () => {
     await open.click();
     await answer;
     const dialog = page.getByRole("dialog", { name: WORDS.fr.search });
-    // Empty, it proposes the guides and the 28 components of the boards.
-    assert.equal(await dialog.getByRole("option").count(), 30);
+    // Empty, it proposes the two guides and the components this site shows.
+    assert.equal(await dialog.getByRole("option").count(), 2 + SHOWN_COMPONENTS.length);
     await page.keyboard.press("Escape");
     await dialog.waitFor({ state: "detached" });
     await open.click();

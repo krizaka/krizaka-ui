@@ -4,7 +4,13 @@ export const meta = {
   title: "Comparison table",
   summary:
     "A fair “versus” block: one grid where every row lines up across the columns, your column drawn as a highlighted band of the same grid (the brand's tint and light, its header part of it), a small icon per question, each answer as a bold key phrase then its detail; the other answers stay neutral. On a phone, one card per question with the answers stacked.",
-  status: "beta",
+  status: "deprecated",
+  deprecated: {
+    since: "5.17.0",
+    removedIn: "7.0.0",
+    use: "data-table",
+    reason: "Notebook look: no page compares subjects this way any more. No live repository imports it (read on 2026-12-30).",
+  },
   category: "blocks",
   domain: "page-blocks",
   platforms: "web",

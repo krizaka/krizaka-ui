@@ -14,7 +14,7 @@ export const meta = {
     "Any link that deserves more than its words: what the reader finds there, in one sentence.",
   ],
   whenNotToUse: [
-    { when: "When the card holds several actions: a card that is a link holds no other link.", use: "argument-card" },
+    { when: "When the card holds several actions: a card that is a link holds no other link.", use: "card" },
     { when: "For a link inside a sentence or a list of plain links.", use: "chip-link" },
   ],
   bestPractices: [

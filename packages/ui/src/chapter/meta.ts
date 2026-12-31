@@ -4,7 +4,13 @@ export const meta = {
   title: "Chapter",
   summary:
     "The chapters of a story on the Cahier's ruled lines (ADR-004): `ChapterIndex` (one ruled line per chapter, the number in the margin, the serif title the link, the latest marked « New »), `ChapterHead` and `ChapterFoot` for the top and bottom of a chapter's page. No boxes. `variant=\"album\"` draws each chapter's cover as a taped print beside its title, the rows alternating left and right.",
-  status: "beta",
+  status: "deprecated",
+  deprecated: {
+    since: "5.17.0",
+    removedIn: "7.0.0",
+    use: "list",
+    reason: "Notebook look: the blog lists its chapters in plain dated rows. No live repository imports it (read on 2026-12-30).",
+  },
   category: "blocks",
   domain: "cahier",
   platforms: "web",

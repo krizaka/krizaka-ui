@@ -13,7 +13,7 @@ export const meta = {
     "Any place that rates a place, a person or a service with a 1 to 5 scale and wants the distribution visible.",
   ],
   whenNotToUse: [
-    { when: "A school-style mark out of 20 (a teacher's red): that is the tool sites' register.", use: "grade-stamp" },
+    { when: "A mark given by one person, not an average of reviews.", use: "stat" },
     { when: "A measure within a range that is not a rating (a quota, a balance).", use: "meter" },
   ],
   bestPractices: [
@@ -30,7 +30,7 @@ export const meta = {
       "A review's date is a `time` with its machine-readable value.",
     ],
   },
-  related: ["meter", "specimen-tag", "grade-stamp", "description-list"],
+  related: ["meter", "specimen-tag", "description-list"],
   web: {
     imports: ["ReviewSummary", "ReviewCard", "ReviewReply"],
     examples: [

@@ -19,7 +19,7 @@ export const meta = {
     "With `MarketingLayout`'s `footer` slot, under a bar of `@krizaka/ui/nav-bar` with `NavBar.Family`.",
   ],
   whenNotToUse: [
-    { when: "Twice on one page: a page that already sits under a layout's footer renders none of its own (one `contentinfo` per page).", use: "marketing-layout" },
+    { when: "Twice on one page: a page that already sits under a layout's footer renders none of its own (one `contentinfo` per page).", use: "page" },
     { when: "To list the family in the bar.", use: "nav-bar" },
   ],
   bestPractices: [
@@ -40,7 +40,7 @@ export const meta = {
       "The marks are decorative: every site's name is written beside its mark.",
     ],
   },
-  related: ["sites", "nav-bar", "marketing-layout"],
+  related: ["sites", "nav-bar"],
   web: {
     imports: ["FamilyFooter", "SiteFooter", "SiteFooterColumn", "SiteFooterLink", "resolveFooterSettings", "footerSettingsProblems", "FOOTER_LIMITS"],
     examples: [

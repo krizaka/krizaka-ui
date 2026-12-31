@@ -3,7 +3,12 @@ import type { ComponentMeta } from "../meta";
 export const meta = {
   title: "Countdown",
   summary: "The time left until a moment, in tabular figures, turning urgent under a threshold.",
-  status: "stable",
+  status: "deprecated",
+  deprecated: {
+    since: "5.17.0",
+    removedIn: "7.0.0",
+    reason: "No product counts down to a moment; the native twin has no user either. No live repository imports it (read on 2026-12-30).",
+  },
   category: "data-display",
   domain: "data-display",
   platforms: "both",

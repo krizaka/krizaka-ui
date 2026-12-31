@@ -15,7 +15,7 @@ export const meta = {
   ],
   whenNotToUse: [
     { when: "For a figure with its trend and comparison in a dashboard tile.", use: "stat" },
-    { when: "For time left until a moment.", use: "countdown" },
+    { when: "For time left until a moment." },
     { when: "Inside running text, or for every number of a table: motion there gets in the way of reading." },
   ],
   bestPractices: [
@@ -32,7 +32,7 @@ export const meta = {
       "Server-rendered at the final value: no layout shift (an invisible copy holds the width), nothing missing without JavaScript.",
     ],
   },
-  related: ["stat", "countdown", "progress"],
+  related: ["stat", "progress"],
   web: {
     imports: ["NumberTicker"],
     examples: [

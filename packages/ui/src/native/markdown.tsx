@@ -254,7 +254,7 @@ function Block({ node, ctx }: Readonly<{ node: BlockNode; ctx: Context }>): Reac
 
 /**
  * A Markdown text in Text and View: headings, paragraphs, lists (and tasks), quotes, tables, coloured code, links, pictures.
- * @deprecated Since 3.55 (ADR-006, krizaka-ui#674): no app imports it. Removed in 4.0.
+ * @deprecated Since 3.55 (ADR-006, krizaka-ui#674): no app imports it. Removed in 7.0.
  */
 export function Markdown({ children, streaming, generated, generatedLabel, onLinkPress, style }: Readonly<MarkdownProps>) {
   warnDeprecated("native/markdown");

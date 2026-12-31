@@ -3,6 +3,7 @@
 import type * as React from "react";
 
 import { cn } from "../cn";
+import { warnDeprecated } from "../deprecated";
 import { brandClass, type StoryVariant, storyVariantClass } from "../story-variant";
 
 export type StageBannerProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> & {
@@ -33,8 +34,12 @@ export type StageBannerProps = Omit<React.HTMLAttributes<HTMLElement>, "title"> 
   brand?: string;
 };
 
-/** Announces a chapter: a stage and its name on one line, or (`size="lg"`) a stage, a title and a line, centred. */
+/**
+ * Announces a chapter: a stage and its name on one line, or (`size="lg"`) a stage, a title and a line, centred.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `page`.
+ */
 export function StageBanner({ stage, name, title, subtitle, size = "sm", titleAs: Title = "p", variant, brand, className, ...props }: Readonly<StageBannerProps>) {
+  warnDeprecated("stage-banner", "5.17.0");
   const cls = cn("kzs-banner", storyVariantClass(variant), brandClass(brand), className);
   if (size === "lg")
     return (

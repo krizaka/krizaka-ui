@@ -10,7 +10,7 @@ export const meta = {
   parity: { native: { status: "n/a", reason: "On a phone the app shell is a tab bar, a header and a screen.", use: "tab-bar" }, desktop: "desktop" },
   whenToUse: ["Every signed-in screen of a product: a studio, a console, an administration.", "When the app has more than four destinations — fewer fit a NavBar."],
   whenNotToUse: [
-    { when: "For a public page of a site.", use: "marketing-layout" },
+    { when: "For a public page of a site.", use: "landing-page" },
     { when: "For a mobile app's tabs: React Native has its own tab bar." },
   ],
   bestPractices: ["Five to nine items, grouped by what the user does (`AppShell.Group`), the current one marked with `current`.", "Give every item an icon: it is all that remains when the sidebar collapses (its words become a tooltip).", "Persist the collapse with `collapsed` + `onCollapsedChange`; put the account in the sidebar's `footer`.", "Render your router's links with `AppShell.Item asChild`.", "Give the sections a `shortcut` (`g p`: G then P): it clicks the item, so a router link navigates, and the keys show on hover and focus.", "Put `AppShell.Search` in the header and open your `CommandDialog` from its `onOpen`: ⌘K (Ctrl+K) opens it from anywhere.", "In a desktop app (the Sovkora Mac app, Tauri 2) pass `desktop`: the header and the sidebar's top become the title bar that moves the window, there is no drawer, the density is the desktop's; build the native menu bar from the same shortcuts with `acceleratorOf` (`mod+k` → `CmdOrCtrl+K`)."],

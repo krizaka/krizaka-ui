@@ -54,7 +54,10 @@ const hostOf = (url: string): string => {
 };
 const site = (s: Omit<Site, "host">): Site => ({ ...s, host: hostOf(s.url) });
 
-/** Every site of the family, in reading order (the group order, then the order inside each group). */
+/**
+ * Every site of the family, in reading order (the group order, then the order inside each group). `motion` is the family lab.
+ * No comment inside the list: the build keeps it, and every page with a bar would download it.
+ */
 export const sites: readonly Site[] = [
   site({ id: "krizaka", name: "Krizaka", url: "https://www.krizaka.com", kind: "company", group: "krizaka", status: "released", mark: "krizaka", repo: "https://github.com/krizaka/krizaka-com" }),
   site({ id: "blog", name: "Blog", url: "https://blog.krizaka.com", kind: "company", group: "krizaka", status: "released", mark: "krizaka", repo: "https://github.com/krizaka/krizaka-blog" }),
@@ -66,7 +69,6 @@ export const sites: readonly Site[] = [
   site({ id: "java", name: "Krizaka Java", url: "https://java.krizaka.com", kind: "open-source", group: "open-source", status: "development", mark: "krizaka", repo: "https://github.com/krizaka/krizaka-java" }),
   site({ id: "ts", name: "Krizaka TypeScript", url: "https://ts.krizaka.com", kind: "open-source", group: "open-source", status: "development", mark: "krizaka", repo: "https://github.com/krizaka/krizaka-ts", published: ["npm"] }),
   site({ id: "rust", name: "Krizaka Rust", url: "https://rust.krizaka.com", kind: "open-source", group: "open-source", status: "development", mark: "krizaka", repo: "https://github.com/krizaka/krizaka-rust" }),
-  // The family lab: built in the open, served at lab.krizaka.com; what proves itself there moves into Krizaka UI.
   site({ id: "motion", name: "Krizaka Lab", url: "https://lab.krizaka.com", kind: "open-source", group: "open-source", status: "development", mark: "krizaka", repo: "https://github.com/krizaka/krizaka-lab" }),
   site({ id: "github", name: "GitHub", url: "https://github.com/krizaka", kind: "open-source", group: "github", status: "released", mark: "github", repo: "https://github.com/krizaka" }),
 ];

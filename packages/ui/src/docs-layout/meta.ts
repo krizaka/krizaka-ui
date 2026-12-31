@@ -20,7 +20,7 @@ export const meta = {
     ],
     notes: ["The pages are your `nav`; on a phone the same nav sits in a native `details`.", "The article is an `article`; the contents a `Toc`."],
   },
-  related: ["toc", "page", "marketing-layout"],
+  related: ["toc", "page"],
   web: {
     imports: ["DocsLayout"],
     examples: [

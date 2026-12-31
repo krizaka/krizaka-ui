@@ -3,6 +3,7 @@
 import * as React from "react";
 import { tv } from "tailwind-variants";
 
+import { warnDeprecated } from "../deprecated";
 import { Meter } from "../meter";
 
 export const quotaMeter = tv({
@@ -61,7 +62,9 @@ export type QuotaMeterProps = Omit<React.ComponentProps<"section">, "title"> & {
   compact?: boolean;
 };
 
+/** @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `meter`. */
 export function QuotaMeter({ title, icon, plan, value, max, usedText, meterLabel, level = "ok", statusText, notices = [], details = [], action, compact = false, className, ...props }: Readonly<QuotaMeterProps>) {
+  warnDeprecated("quota-meter", "5.17.0");
   const s = quotaMeter({ level });
   const alarming = level !== "ok";
   const titleId = React.useId();

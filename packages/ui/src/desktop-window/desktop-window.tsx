@@ -6,6 +6,7 @@ import { type ShortcutMap, useShortcuts } from "@krizaka/ui/app-shell";
 import * as React from "react";
 import { tv } from "tailwind-variants";
 
+import { warnDeprecated } from "../deprecated";
 import { type DesktopCommand, type DesktopMenus, desktopMenus } from "./commands";
 import { clamp, dragged, keyed, paneMax } from "./panes";
 
@@ -113,10 +114,14 @@ function useOpen(controlled: boolean | undefined, initial: boolean, onChange?: (
 
 type Edge = "sidebar" | "inspector";
 
-/** The window of a Mac app: sidebar · content · inspector, a toolbar that moves the window, the desktop's density. */
+/**
+ * The window of a Mac app: sidebar · content · inspector, a toolbar that moves the window, the desktop's density.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `app-shell`.
+ */
 export function DesktopWindow({
   sidebar, children, inspector, title, toolbarStart, toolbarEnd, labels, sidebarOpen, defaultSidebarOpen = true, onSidebarOpenChange, inspectorOpen, defaultInspectorOpen = true, onInspectorOpenChange, defaultSizes, onSizesChange, contentMin = 360, shortcuts, className,
 }: Readonly<DesktopWindowProps>) {
+  warnDeprecated("desktop-window", "5.17.0");
   const [sideOpen, setSideOpen] = useOpen(sidebarOpen, defaultSidebarOpen, onSidebarOpenChange);
   const [inspOpen, setInspOpen] = useOpen(inspectorOpen, defaultInspectorOpen, onInspectorOpenChange);
   const [sizes, setSizes] = React.useState({ sidebar: clamp(defaultSizes?.sidebar ?? 240, SIDEBAR.min, SIDEBAR.max), inspector: clamp(defaultSizes?.inspector ?? 300, INSPECTOR.min, INSPECTOR.max) });
@@ -261,8 +266,10 @@ export function DesktopWindow({
  * The window's commands as one source: registers their chords in the page (`useShortcuts`, the browser's too) and returns
  * the native menu bar's data — `menus` and `handlers` for `setNativeMenu(bridge, { labels, menus }, handlers)` of
  * `@krizaka/app-desktop` — so the menu shows the keys the page answers.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `app-shell`.
  */
 export function useDesktopCommands(commands: readonly DesktopCommand[]): DesktopMenus {
+  warnDeprecated("desktop-window", "5.17.0");
   const menus = React.useMemo(() => desktopMenus(commands), [commands]);
   useShortcuts(menus.shortcuts as ShortcutMap);
   return menus;

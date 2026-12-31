@@ -30,7 +30,7 @@ export const meta = {
       "The tooltip of an icon action is CSS only (no portal, no script): it repeats the accessible name.",
     ],
   },
-  related: ["cta-panel", "button", "argument-card"],
+  related: ["cta-panel", "button"],
   web: {
     imports: ["ActionBar"],
     examples: [

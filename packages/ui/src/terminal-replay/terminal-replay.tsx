@@ -7,6 +7,7 @@
 import * as React from "react";
 
 import { cn } from "../cn";
+import { warnDeprecated } from "../deprecated";
 import { PauseGlyph } from "../glyph/pause";
 import { PlayGlyph } from "../glyph/play";
 import { CheckGlyph, RetryGlyph } from "../glyphs";
@@ -117,6 +118,7 @@ function advance(steps: readonly TerminalStep[], pos: Position, timing: { typing
 
 /**
  * A terminal session played back: commands typed at the prompt, their output line by line — or the whole session at rest.
+ * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `code-block`.
  */
 export function TerminalReplay({
   steps,
@@ -138,6 +140,7 @@ export function TerminalReplay({
   style,
   ...props
 }: Readonly<TerminalReplayProps>) {
+  warnDeprecated("terminal-replay", "5.17.0");
   const root = React.useRef<HTMLElement>(null);
   const screenRef = React.useRef<HTMLDivElement>(null);
   // The server renders the session whole; the client takes it over unless the reader asked for less motion.

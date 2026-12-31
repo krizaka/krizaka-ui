@@ -16,7 +16,7 @@ export const meta = {
     "To open a changelog or a « why this one » page with a playful, honest face-off.",
   ],
   whenNotToUse: [
-    { when: "A feature-by-feature table of three subjects or more.", use: "comparison-table" },
+    { when: "A feature-by-feature table of three subjects or more.", use: "data-table" },
     { when: "One subject and its numbers.", use: "stat" },
   ],
   bestPractices: [
@@ -33,7 +33,7 @@ export const meta = {
       "On a phone the fighters stack with the mark between them; nothing moves.",
     ],
   },
-  related: ["comparison-table", "stat", "grade-stamp", "speed-lines"],
+  related: ["stat", "speed-lines"],
   web: {
     imports: ["VersusCard"],
     examples: [

@@ -57,7 +57,7 @@ function RailButton({ label, count, pressed, onPress, children }: Readonly<{ lab
 
 /**
  * One short video: 9:16, the rail of actions on the right, the creator's caption bottom-left.
- * @deprecated Since 3.55 (ADR-006, krizaka-ui#674): no app imports it. Removed in 4.0.
+ * @deprecated Since 3.55 (ADR-006, krizaka-ui#674): no app imports it. Removed in 7.0.
  */
 export function VerticalVideo({
   title,
@@ -194,7 +194,7 @@ export type ShortFeedProps<T> = {
 
 /**
  * A vertical paging feed: one video per screen, the one in view plays, the others pause.
- * @deprecated Since 3.55 (ADR-006, krizaka-ui#674): no app imports it. Removed in 4.0.
+ * @deprecated Since 3.55 (ADR-006, krizaka-ui#674): no app imports it. Removed in 7.0.
  */
 export function ShortFeed<T>({ label, items, getId, renderItem, height, onActiveChange, style }: Readonly<ShortFeedProps<T>>) {
   warnDeprecated("native/vertical-video");

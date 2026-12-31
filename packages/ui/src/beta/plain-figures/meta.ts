@@ -21,12 +21,14 @@ export const meta = {
     "Import `@krizaka/ui/beta.css` once, beside `blocks.css`.",
     "Three or four notices, one kept.",
     "Short words: a name and what it holds.",
+    "Mount `MotionObserver` once at the root of the page: what travels between the places then waits to be reached. Without it, it has already run.",
   ],
   accessibility: {
     keyboard: [],
     notes: [
       "Both are lists of real words, in the order they are read.",
       "A faded notice loses its frame, not its contrast.",
+      "What travels between the places goes once, in under five seconds, then rests: no pause button is needed.",
     ],
   },
   related: ["alert"],

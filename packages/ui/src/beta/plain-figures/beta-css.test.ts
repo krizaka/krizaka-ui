@@ -20,3 +20,15 @@ describe("beta.css under reduced motion", () => {
     }
   });
 });
+
+describe("what travels between the places", () => {
+  // WCAG 2.2.2: what moves by itself for more than five seconds needs a pause button, and this figure has none.
+  it("goes once and rests in under five seconds", () => {
+    const seconds = (value: string) => Number.parseFloat(value);
+    const [, rest, restDelay, travel] = /animation: kz-place-rest ([\d.]+s) ([\d.]+s) backwards, kz-travel ([\d.]+s) linear;/.exec(css)!;
+    const [, lastRest, lastTravel] = /animation-delay: ([\d.]+s), ([\d.]+s);/.exec(css)!;
+    expect(seconds(restDelay!)).toBe(seconds(travel!));
+    expect(seconds(lastRest!)).toBeCloseTo(seconds(lastTravel!) + seconds(travel!));
+    expect(seconds(lastRest!) + seconds(rest!)).toBeLessThan(5);
+  });
+});
