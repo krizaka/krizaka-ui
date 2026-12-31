@@ -173,9 +173,9 @@ export function SettingHistory({ settings, past = [], shows, onChange, labels = 
           ))}
         </ol>
       </div>
-      <p className="sr-only" role="status">
+      <output className="sr-only">
         {said ? `${said.name}: ${said.before} ${labels.to} ${said.after}` : ""}
-      </p>
+      </output>
     </div>
   );
 }
