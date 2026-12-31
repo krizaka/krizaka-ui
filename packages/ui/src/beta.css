@@ -1777,7 +1777,7 @@
   border-radius: 50%;
   background: var(--kz-accent);
 }
-/* On the land a full pin keeps a light edge: its colour alone is too close to the land in the dark theme. */
+/* On the land a pin has an edge in the colour of the surface: its own colour is too close to the land in the dark theme. */
 .kz-where-pin[data-stage]::before {
   width: var(--kz-where-pin);
   height: var(--kz-where-pin);
