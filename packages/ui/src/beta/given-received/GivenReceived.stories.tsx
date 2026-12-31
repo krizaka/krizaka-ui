@@ -9,8 +9,9 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 const phone = { phone: true, noOverflow: true };
+const desk = { viewportWidth: 1440, noOverflow: true };
 
-export const Leases: Story = { render: () => <LeasesExample /> };
+export const Leases: Story = { render: () => <LeasesExample />, parameters: desk };
 export const LeasesPhone: Story = { ...Leases, parameters: phone };
-export const Single: Story = { render: () => <SingleExample /> };
+export const Single: Story = { render: () => <SingleExample />, parameters: desk };
 export const SinglePhone: Story = { ...Single, parameters: phone };
