@@ -30,7 +30,7 @@ export type AchievementProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title
 
 /**
  * Something done: an eyebrow, a badge, what it replaced (struck through) and the outcome.
- * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it.
+ * @deprecated Since 5.17.0, removed in 7.0.0: only Krizaka Lab still uses it, and moves off it before then.
  */
 export function Achievement({ title, eyebrow, icon, badge, replaced, locked, variant, brand, className, ...props }: Readonly<AchievementProps>) {
   warnDeprecated("achievement", "5.17.0");
@@ -71,7 +71,7 @@ export type AchievementListProps = React.OlHTMLAttributes<HTMLOListElement> & {
 
 /**
  * An ordered list of `Achievement`s on one grid of hairlines.
- * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it.
+ * @deprecated Since 5.17.0, removed in 7.0.0: only Krizaka Lab still uses it, and moves off it before then.
  */
 export function AchievementList({ children, minWidth, variant, brand, className, style, ...props }: Readonly<AchievementListProps>) {
   warnDeprecated("achievement", "5.17.0");
@@ -103,7 +103,7 @@ export type EmblemProps = Omit<React.SVGProps<SVGSVGElement>, "children"> & {
 
 /**
  * Three line emblems for achievements and choices (`currentColor`, decorative).
- * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it.
+ * @deprecated Since 5.17.0, removed in 7.0.0: only Krizaka Lab still uses it, and moves off it before then.
  */
 export function Emblem({ kind, size = 20, ...props }: Readonly<EmblemProps>) {
   warnDeprecated("achievement", "5.17.0");

@@ -53,7 +53,7 @@ export type WaveformProps = {
 
 /**
  * A decorative waveform: the bars of a sound, in the accent or a neutral tone, breathing gently while it plays.
- * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it.
+ * @deprecated Since 5.17.0, removed in 7.0.0: only Krizaka Lab still uses it, and moves off it before then.
  */
 export function Waveform({ peaks, bars = 32, size, tone, playing = false, label, className }: Readonly<WaveformProps>) {
   warnDeprecated("waveform", "5.17.0");

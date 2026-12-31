@@ -8,7 +8,7 @@ export const meta = {
     since: "5.17.0",
     removedIn: "7.0.0",
     use: "stepper",
-    reason: "No form uses it; the native twin has no user either. No live repository imports it (read on 2026-12-30).",
+    reason: "No form uses it; the native twin has no user either. Only Krizaka Lab (lab.krizaka.com) still imports it: the lab moves off it before 7.0.0.",
   },
   category: "navigation",
   domain: "navigation-shell",

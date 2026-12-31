@@ -21,13 +21,13 @@ const WEB_ENTRIES = ["update-prompt", "force-update-screen", "maintenance-screen
 const RETURNED = ["retro-tv"] as const; // krizaka/folioviv#312 (the shop's reel), krizaka-ui#605
 /** Native entries no app imports, kept because a kept example leans on them (`chat`, `screen`): the web entry of `markdown` stays (products use it). */
 const NATIVE_ONLY_DEPRECATIONS = ["markdown"] as const;
-/** The native entries that warn: `vertical-video` was deprecated on native first; its web entry has now joined it. */
-const NATIVE_WARNINGS = [...NATIVE_ONLY_DEPRECATIONS, "vertical-video"] as const;
+/** The native parts that warn: `vertical-video` was deprecated on native first, its web entry has now joined it; the others leave with their web twin. */
+const NATIVE_WARNINGS = [...NATIVE_ONLY_DEPRECATIONS, "vertical-video", "countdown", "goal-gauge", "step-progress", "waveform"] as const;
 /** On watch (kept now, deprecated in the next pass if still unused): never deprecated here. */
 const ON_WATCH = ["pricing-page", "docs-layout"] as const;
 /**
- * What no live site, product or tool imports (krizaka-internal#8660): read on every repository's main on 2026-12-30, marked in one
- * minor, removed in 7.0.0. Six of the notebook look are not here: something still imports `speed-lines`, `engine-flow`,
+ * What no product, tool or site imports, Krizaka Lab apart (krizaka-internal#8660): read on every repository's main on 2026-12-30,
+ * marked in one minor, removed in 7.0.0. Six of the notebook look are not here: something still imports `speed-lines`, `engine-flow`,
  * `site-cahier`, `verified-badge`, `versus-card`, and `wall` is built on `taped-photo`.
  */
 const UNUSED = [
@@ -36,6 +36,8 @@ const UNUSED = [
   "margin-layout", "marketing-layout", "notification-preferences", "page-index", "promo-code-field", "quota-meter", "sketch", "slot",
   "stage-banner", "step-progress", "terminal-replay", "vertical-video", "waveform",
 ] as const;
+/** Still on lab.krizaka.com: they leave in 7.0.0 too, and the lab moves off them before. */
+const ON_THE_LAB = ["achievement", "page-index", "step-progress", "waveform"] as const;
 const UNUSED_SINCE = "5.17.0";
 const DEPRECATED = [...WEB_ENTRIES, ...UNUSED] as const;
 /** Two constants of Radix under their own names: nothing runs, so nothing can warn; an editor strikes them. */
@@ -77,6 +79,13 @@ describe("what is left of the first reduction batch (#674)", () => {
 
   it("does not deprecate what is on watch", () => {
     for (const entry of ON_WATCH) expect(metaText(entry), entry).not.toMatch(/status: "deprecated"/);
+  });
+
+  it("says which ones the lab still shows, and never that nobody uses them", () => {
+    for (const entry of ON_THE_LAB) {
+      expect(metaText(entry), entry).toMatch(/reason: "[^"]*Krizaka Lab/);
+      expect(metaText(entry), entry).not.toContain("No live repository");
+    }
   });
 
   it.each(DEPRECATED)("%s: its components carry @deprecated JSDoc and the development warning", (entry) => {

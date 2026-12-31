@@ -2,6 +2,7 @@ import * as React from "react";
 import { Animated, type StyleProp, StyleSheet, Text, type ViewStyle } from "react-native";
 
 import { countdownParts, type CountdownUnits, useCountdown } from "../countdown/core";
+import { warnDeprecated } from "../deprecated";
 import { useReducedMotion, useTheme } from "./theme";
 
 export type CountdownProps = {
@@ -33,6 +34,7 @@ const FONT = { sm: 14, md: 20, lg: 32 } as const;
  * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it.
  */
 export function Countdown({ target, skewMs = 0, units, urgentBelowMs = 60_000, size = "md", label, showLabel = false, style }: Readonly<CountdownProps>) {
+  warnDeprecated("native/countdown", "5.17.0");
   const { theme, fonts } = useTheme();
   const reduce = useReducedMotion();
   const ms = useCountdown(target, skewMs);

@@ -8,7 +8,7 @@ export const meta = {
     since: "5.17.0",
     removedIn: "7.0.0",
     use: "toc",
-    reason: "The dotted index of a book left with the notebook look. No live repository imports it (read on 2026-12-30).",
+    reason: "The dotted index of a book left with the notebook look. Only Krizaka Lab (lab.krizaka.com) still imports it: the lab moves off it before 7.0.0.",
   },
   category: "navigation",
   domain: "page-blocks",

@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Animated, StyleSheet, View, type ViewProps } from "react-native";
 
+import { warnDeprecated } from "../deprecated";
 import { useEntrance } from "./story-motion";
 import { useTheme } from "./theme";
 import { Txt } from "./txt";
@@ -43,6 +44,7 @@ function Cell({ lit, animate, order, animated, arcade }: Readonly<{ lit: boolean
  * @deprecated Since 5.17.0, removed in 7.0.0: no product or site uses it. Use `meter`.
  */
 export function GoalGauge({ label, segments, value, valueText, mode = "fill", showLabel = true, variant = "default", animated = true, style, ...props }: Readonly<GoalGaugeProps>) {
+  warnDeprecated("native/goal-gauge", "5.17.0");
   const { theme } = useTheme();
   const total = Math.max(1, Math.round(segments));
   const lit = Math.min(total, Math.max(0, Math.round(value ?? total)));

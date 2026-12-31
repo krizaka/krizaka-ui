@@ -2,7 +2,7 @@
 "@krizaka/ui": minor
 ---
 
-Thirty entries that no site or product uses are deprecated: they work as before, warn once in development, and leave in **7.0.0**.
+Thirty entries are deprecated: they work as before, warn once in development (`slot` is two constants, only struck through in the editor), and leave in **7.0.0**. No product uses them. Four are still shown by Krizaka Lab (lab.krizaka.com), which moves off them before 7.0.0: `achievement`, `page-index`, `step-progress` and `waveform`.
 
 | Deprecated | Use |
 | :-- | :-- |
@@ -27,6 +27,6 @@ Thirty entries that no site or product uses are deprecated: they work as before,
 | `vertical-video` | `video-player` |
 | `achievement`, `countdown`, `doodle`, `slot`, `waveform` | nothing replaces them |
 
-The native twins of `countdown`, `goal-gauge`, `step-progress` and `waveform` are deprecated too.
+The native twins of `countdown`, `goal-gauge`, `step-progress` and `waveform` are deprecated too, with the same warning.
 
 The entries deprecated in 3.55 (`update-prompt`, `force-update-screen`, `maintenance-screen`, `swipe-deck`, `match-dialog`, and the native `markdown` and `vertical-video`) said « removed in 4.0.0 »: they leave in 7.0.0. `tree-view` leaves in 8.0.0. The native `ForceUpdateScreen` and `MaintenanceScreen` stay.
