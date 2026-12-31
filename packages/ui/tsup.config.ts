@@ -97,6 +97,7 @@ export default defineConfig([
       "qr-code": "src/qr-code/index.ts",
       "identity-card": "src/identity-card/index.ts",
       "section-backdrop": "src/section-backdrop/index.ts",
+      // Several items along one line of named stages.
       stepper: "src/stepper/index.ts",
       "chip-link": "src/chip-link/index.ts",
       "chip-row": "src/chip-row/index.ts",
@@ -377,6 +378,8 @@ export default defineConfig([
       "beta/plain-figures": "src/beta/plain-figures/index.ts",
       "beta/reading-line": "src/beta/reading-line/index.ts",
       "beta/word-marks": "src/beta/word-marks/index.ts",
+      "beta/stage-track": "src/beta/stage-track/index.ts",
+      "beta/zoom-pane": "src/beta/zoom-pane/index.ts",
       "beta/booking-pair": "src/beta/booking-pair/index.ts",
       "beta/given-received": "src/beta/given-received/index.ts",
       "beta/setting-history": "src/beta/setting-history/index.ts",
