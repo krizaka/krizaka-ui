@@ -55,9 +55,10 @@ const gateOpens = (step: number, share: number) => step > FIXED || (step === FIX
 /** The first moment of a step; `whole` gives its last one, for a still picture. */
 export function startOf(step: number, whole = false, before?: Moment): Moment {
   const spent = whole ? LENGTHS[step]! : 0;
-  const at = placeAt(step, whole ? 1 : 0);
+  const share = whole ? 1 : 0;
+  const at = placeAt(step, share);
   const jumps = before !== undefined && (step === 0 || Math.abs(at - before.at) > 60);
-  return { step, spent, at, speed: 0, gate: gateOpens(step, whole ? 1 : 0) ? 1 : 0, lean: 0, veil: jumps && !whole ? 1 : 0 };
+  return { step, spent, at, speed: 0, gate: Number(gateOpens(step, share)), lean: 0, veil: jumps && !whole ? 1 : 0 };
 }
 
 /** The moment `seconds` later; after the last step, the journey starts again. */

@@ -1,8 +1,9 @@
 import { act, cleanup, render, screen } from "@testing-library/react";
+
+import ReadingExample from "../../../registry/examples/beta/journey-scene/reading";
 import { axeViolations } from "../../test/axe";
 import { type Clock, stubClock } from "../../test/frames";
 import { stubMotion } from "../../test/motion";
-import ReadingExample from "../../../registry/examples/beta/journey-scene/reading";
 import { driveTo } from "./journey-reading";
 import type { Frame } from "./world";
 

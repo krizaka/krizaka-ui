@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import TitleExample from "../../../registry/examples/beta/word-marks/title";
 import ClaimsExample from "../../../registry/examples/beta/word-marks/claims";
+import TitleExample from "../../../registry/examples/beta/word-marks/title";
 
 /** WordMarks, a trial (`@krizaka/ui/beta/word-marks`). Each story renders a named example. */
 const meta = { title: "Beta/WordMarks", parameters: { layout: "padded" } } satisfies Meta;

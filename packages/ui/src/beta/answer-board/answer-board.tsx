@@ -3,8 +3,8 @@
 import * as React from "react";
 
 import { cn } from "../../cn";
-import { useCalm, useInView, usePageHidden } from "../../media";
 import { Mascot } from "../../mascots";
+import { useCalm, useInView, usePageHidden } from "../../media";
 import { PlayButton } from "../play-button";
 import { Typed } from "../typed";
 

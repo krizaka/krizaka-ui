@@ -79,8 +79,8 @@ function gateState(gate: number, stop: number, outcome: LaneOutcome): GateState 
   }
   return outcome === "pending" ? "pending" : "refused";
 }
-/** Where a gate stands on the lane, in percent: the last one a step before the end. */
-const placeOf = (gate: number, count: number) => 15 + (gate * 80) / Math.max(1, count - 1);
+/** Where a gate stands on the lane, in percent. The last one is near the end, or a whole step before it when something stands there. */
+const placeOf = (gate: number, count: number, ends: boolean) => (ends ? ((gate + 1) * 100) / (count + 1) : 15 + (gate * 80) / Math.max(1, count - 1));
 
 interface Shown {
   index: number;
@@ -91,15 +91,16 @@ type TrackProps = Pick<GateLaneProps, "gates" | "marker" | "backdrop" | "start" 
 /** The drawing: the gates, their lamps, and what travels to the one that stops it. */
 function Track({ gates, marker, backdrop, start, destination, phone, current, shown, stop }: Readonly<TrackProps>) {
   const count = gates.length;
-  const reach = stop === count ? 100 : placeOf(stop, count);
+  const ends = Boolean(destination);
+  const reach = stop === count ? 100 : placeOf(stop, count, ends);
   const last = Math.min(stop, count - 1) + 1;
   return (
-    <div className="kz-lane-track" data-backdrop={backdrop ? "" : undefined} data-phone={phone} aria-hidden="true">
+    <div className="kz-lane-track" data-backdrop={backdrop ? "" : undefined} data-phone={phone} data-ends={ends ? "" : undefined} aria-hidden="true">
       {backdrop && <div className="kz-lane-backdrop">{backdrop}</div>}
       {start && <div className="kz-lane-end">{start}</div>}
       <div className="kz-lane-line" style={{ "--count": count } as React.CSSProperties}>
         {gates.map((gate, i) => (
-          <span key={gate.id} className="kz-lane-gate" data-gate={gate.id} data-shows={gateState(i, stop, current.outcome)} style={{ "--at": `${placeOf(i, count)}%`, "--late": (i + 1) / last } as React.CSSProperties}>
+          <span key={gate.id} className="kz-lane-gate" data-gate={gate.id} data-shows={gateState(i, stop, current.outcome)} style={{ "--at": `${placeOf(i, count, ends)}%`, "--late": (i + 1) / last } as React.CSSProperties}>
             <span>{gate.label}</span>
           </span>
         ))}
@@ -183,7 +184,8 @@ export function GateLane({ label, gates, cases, defaultCase, autoplay = false, m
   const current = cases[shown.index]!;
   const found = gates.findIndex((gate) => gate.id === current.gate);
   const stop = found === -1 ? gates.length : found;
-  const said = `${found === -1 ? "" : `${gates[found]!.label}: `}${current.title} ${current.text}`;
+  const verdict = `${current.title} ${current.text}`;
+  const said = found === -1 ? verdict : `${gates[found]!.label}: ${verdict}`;
   return (
     <div ref={root} className={cn("kz-lane", className)} data-single={cases.length === 1 ? "" : undefined} {...props}>
       {cases.length > 1 && (

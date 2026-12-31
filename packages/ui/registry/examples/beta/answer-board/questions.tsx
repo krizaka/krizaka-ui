@@ -8,5 +8,5 @@ const questions: BoardQuestion[] = [
 
 // Each answer carries its stamp: seen, not yet, not measured.
 export default function AnswerBoardQuestions() {
-  return <AnswerBoard label="The hard questions" questions={questions} stamps={{ seen: "Seen in-house", open: "Not yet", unknown: "Not measured" }} />;
+  return <AnswerBoard label="The hard questions" questions={questions} stamps={{ seen: "Seen here", open: "Not yet", unknown: "Not measured" }} />;
 }

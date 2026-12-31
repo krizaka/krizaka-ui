@@ -12,6 +12,7 @@
   --kz-paper: #fff;
   --kz-border-strong: #26304a;
   --kz-surface-0: #fff;
+  --kz-surface-3: #c9cede;
   --kz-success: #1b9a6c;
   --kz-danger: #dd3f2e;
   --kz-text-secondary: #576275;
@@ -444,6 +445,8 @@
 
 /* ——— JourneyReading ——— */
 .kz-reading {
+  /* The page's own ground, read here: the panel under it holds daylight colours. */
+  --kz-ground: var(--kz-surface-0);
   display: grid;
   grid-template-columns: 1.35fr 1fr;
   gap: 64px;
@@ -546,7 +549,7 @@
     z-index: 2;
     top: var(--kz-anchor-offset, 0px);
     height: 414px;
-    box-shadow: 0 0 0 12px var(--kz-surface-page, var(--kz-surface-0));
+    box-shadow: 0 0 0 12px var(--kz-ground);
   }
   .kz-reading-picture {
     height: 240px;
@@ -646,8 +649,14 @@
   color: var(--kz-text-secondary);
 }
 .kz-lane-track[data-backdrop] {
-  background: radial-gradient(circle, #8cc6df 1.1px, transparent 1.4px) 0 0 / 8px 8px, linear-gradient(#cfe8f0, #f3f7fa 74%, #fff);
+  background: linear-gradient(#cfe8f0, #f3f7fa 74%, #fff);
   color: #4a566a;
+}
+.kz-lane-backdrop {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 112px;
+  background: radial-gradient(circle, #8cc6df 1.1px, transparent 1.4px) 0 0 / 8px 8px;
 }
 .kz-lane-backdrop svg {
   position: absolute;
@@ -739,11 +748,7 @@
   white-space: nowrap;
   transform: translateX(-50%);
 }
-.kz-lane-gate:first-child > span {
-  left: -6px;
-  transform: none;
-}
-.kz-lane-gate:nth-last-child(2) > span {
+.kz-lane-track:not([data-ends]) .kz-lane-gate:nth-last-child(2) > span {
   right: -10px;
   left: auto;
   transform: none;
@@ -1148,6 +1153,12 @@
 }
 .kz-line[data-kind="dates"] {
   padding-inline-start: 44px;
+}
+.kz-line[data-kind="dates"]::before {
+  left: 5px;
+  width: 9px;
+  border-inline: 1.4px solid var(--kz-fine);
+  background: repeating-linear-gradient(var(--kz-fine) 0 1.4px, transparent 1.4px 9px);
 }
 .kz-line[data-kind="dates"] > li {
   display: grid;

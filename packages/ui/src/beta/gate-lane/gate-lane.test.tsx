@@ -1,8 +1,9 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+
+import FileExample from "../../../registry/examples/beta/gate-lane/file";
 import { axeViolations } from "../../test/axe";
 import { type Clock, stubClock } from "../../test/frames";
 import { stubMotion } from "../../test/motion";
-import FileExample from "../../../registry/examples/beta/gate-lane/file";
 import { GateLane, type GateLaneProps, type LaneCase } from "./gate-lane";
 
 const gates = [

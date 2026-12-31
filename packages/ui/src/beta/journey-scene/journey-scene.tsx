@@ -65,8 +65,8 @@ export interface JourneySceneProps extends Omit<React.ComponentProps<"section">,
 
 const birdMoods = (now: Moment): BirdMoods => {
   const { refused, accepted, reviewed, arrived } = moodsOf(now);
-  const duck = refused ? "error" : now.step === JOURNEY_STEPS.length - 1 ? "success" : "welcome";
-  return { duck, falcon: accepted ? "success" : "error", owl: reviewed ? "success" : "thinking", pigeon: arrived ? "success" : "welcome" };
+  const home = now.step === JOURNEY_STEPS.length - 1 ? "success" : "welcome";
+  return { duck: refused ? "error" : home, falcon: accepted ? "success" : "error", owl: reviewed ? "success" : "thinking", pigeon: arrived ? "success" : "welcome" };
 };
 
 /** Draws one moment, and puts the card, the birds and the small train where it says. */
@@ -135,8 +135,8 @@ function StoryText({ steps, change }: Readonly<Pick<JourneySceneProps, "steps" |
   );
 }
 
-/** The journey of a change through a drawn landscape: refused at a gate, corrected, reviewed, accepted. */
-export function JourneyScene({ label, steps, change, pointers, boards, autoplay = true, labels = journeySceneLabels, className, ...props }: Readonly<JourneySceneProps>) {
+/** The clock of the journey and the picture it moves: the step shown, and how to open another. */
+function useJourney(boards: BoardWords, autoplay: boolean) {
   const calm = useCalm();
   const hidden = usePageHidden();
   const [chosen, setChosen] = React.useState<number | null>(null);
@@ -147,19 +147,18 @@ export function JourneyScene({ label, steps, change, pointers, boards, autoplay 
   const canvas = React.useRef<HTMLCanvasElement>(null);
   const moment = React.useRef<Moment>(startOf(0));
   const step = chosen ?? (calm ? STILL_STEP : 0);
-  const id = JOURNEY_STEPS[step]!;
   const running = playing && seen && !hidden && !calm;
-
   // The boards are words of the page: a new object at each render must not sow the landscape again.
   const [plan] = React.useState<WorldPlan>(() => ({ stops: STOPS, reviewAt: STOPS[4], frame: "wide", boards }));
-  const paint = (dt: number) => {
+
+  const paint = (world: World | null, dt: number) => {
     const now = moment.current;
     route.current!.style.setProperty("--kz-journey-done", ((now.step + shareOf(now)) / JOURNEY_STEPS.length).toFixed(4));
-    if (world.current) {
-      drawMoment(scene.current!, world.current, now, dt, calm);
+    if (world) {
+      drawMoment(scene.current!, world, now, dt, calm);
     }
   };
-  const world = useWorld(canvas, plan, () => paint(0));
+  const world = useWorld(canvas, plan, (ready) => paint(ready, 0));
   useInView(scene, setSeen, true, 0);
   useFrames(running, (seconds) => {
     const before = moment.current.step;
@@ -167,7 +166,7 @@ export function JourneyScene({ label, steps, change, pointers, boards, autoplay 
     if (moment.current.step !== before) {
       setChosen(moment.current.step);
     }
-    paint(seconds);
+    paint(world.current, seconds);
     return true;
   });
   // Nothing moves: the end of the step shown, drawn once.
@@ -175,15 +174,22 @@ export function JourneyScene({ label, steps, change, pointers, boards, autoplay 
   React.useEffect(() => {
     if (calm) {
       moment.current = startOf(step, true);
-      draw.current(0);
+      draw.current(world.current, 0);
     }
-  }, [calm, step, draw]);
+  }, [calm, step, draw, world]);
 
   const open = (next: number) => {
     moment.current = startOf(next, !running, moment.current);
     setChosen(next);
-    paint(0);
+    paint(world.current, 0);
   };
+  return { scene, route, canvas, step, running, calm, playing, toggle: () => setPlaying((on) => !on), open };
+}
+
+/** The journey of a change through a drawn landscape: refused at a gate, corrected, reviewed, accepted. */
+export function JourneyScene({ label, steps, change, pointers, boards, autoplay = true, labels = journeySceneLabels, className, ...props }: Readonly<JourneySceneProps>) {
+  const { scene, route, canvas, step, running, calm, playing, toggle, open } = useJourney(boards, autoplay);
+  const id = JOURNEY_STEPS[step]!;
 
   return (
     <section aria-label={label} className={cn("kz-journey", className)} data-step={id} data-still={running ? undefined : ""} {...props}>
@@ -213,7 +219,7 @@ export function JourneyScene({ label, steps, change, pointers, boards, autoplay 
             <span>{steps[one].label}</span>
           </button>
         ))}
-        {!calm && <PlayButton playing={playing} labels={labels} onToggle={() => setPlaying((on) => !on)} />}
+        {!calm && <PlayButton playing={playing} labels={labels} onToggle={toggle} />}
       </div>
     </section>
   );

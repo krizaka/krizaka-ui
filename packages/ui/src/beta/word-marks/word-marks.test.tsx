@@ -1,7 +1,8 @@
 import { cleanup, render, screen } from "@testing-library/react";
-import { axeViolations } from "../../test/axe";
+
 import ClaimsExample from "../../../registry/examples/beta/word-marks/claims";
 import TitleExample from "../../../registry/examples/beta/word-marks/title";
+import { axeViolations } from "../../test/axe";
 
 afterEach(cleanup);
 

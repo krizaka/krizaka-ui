@@ -6,6 +6,7 @@ import type { Stage } from "./stage";
 /** The small jolt of the rails, as the train rolls. */
 export const jolt = (s: Stage) => (s.speed > 30 ? Math.sin(s.at / 34) * 0.9 : 0);
 /** Where the wheels touch the rail. */
+// @fixed: a depth of the drawing itself, not a setting
 export const RAIL = 0.955;
 
 export function track(s: Stage) {

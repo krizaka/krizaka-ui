@@ -9,7 +9,7 @@ import { useReading } from "../reading";
 import { Typed } from "../typed";
 import { type BirdMoods, placeBirds, SceneBirds } from "./scene-birds";
 import { useFrames, useWorld } from "./use-world";
-import type { Signal, WorldPlan } from "./world";
+import type { LoadMark, Signal, World, WorldPlan } from "./world";
 
 const GAP = 1000;
 /** Once at its signal, the picture goes on this long (the snow, the lamp), then rests. */
@@ -84,8 +84,27 @@ function panelMoods(drive: Drive, step: number, arrived: boolean): BirdMoods {
   };
 }
 
-/** A panel that follows the reading of a method: at each step, the signal that refuses and what is said there. */
-export function JourneyReading({ label, checks, agent, className, ...props }: Readonly<JourneyReadingProps>) {
+const markOf = (accepted: boolean, stopped: boolean): LoadMark => {
+  const waiting = stopped ? "refused" : "moving";
+  return accepted ? "accepted" : waiting;
+};
+
+/** Draws the panel `dt` later: the signals, the train and its load, the birds. */
+function drawPanel(picture: HTMLElement, world: World, plan: WorldPlan, now: Drive, step: number, dt: number) {
+  const last = plan.stops.length - 1;
+  const left = Math.abs(plan.stops[step]! - now.at);
+  const braking = step < last && now.speed > 60 && left < 260;
+  const arrived = step === last && left < 260;
+  now.opens = opened(now.opens, step, dt);
+  now.lean += ((braking ? 0.05 : 0) - now.lean) * Math.min(1, dt * 8);
+  const mark = markOf(step === last && left <= 500, now.speed <= 60);
+  const signals = now.opens.map((open, i): Signal => ({ at: plan.stops[i]!, open }));
+  const spots = world.draw({ at: now.at, speed: now.speed, dt, signals, braking, arrived: arrived && dt > 0, cardHeight: 0, load: { mark, lean: now.lean } });
+  placeBirds(picture, spots, panelMoods(now, step, arrived));
+}
+
+/** The step being read, and the panel that goes there. */
+function useMethod(count: number) {
   const calm = useCalm();
   const hidden = usePageHidden();
   const [step, setStep] = React.useState(0);
@@ -94,34 +113,20 @@ export function JourneyReading({ label, checks, agent, className, ...props }: Re
   const root = React.useRef<HTMLElement>(null);
   const picture = React.useRef<HTMLDivElement>(null);
   const canvas = React.useRef<HTMLCanvasElement>(null);
-  const [plan] = React.useState(() => planOf(checks.length));
+  const [plan] = React.useState(() => planOf(count));
   const drive = React.useRef<Drive>({ at: -520, speed: 0, opens: plan.stops.slice(0, -1).map(() => 0), lean: 0, rested: 0 });
   const target = plan.stops[step]!;
-  const last = checks.length - 1;
+  const running = seen && !hidden && !calm && !resting;
 
-  const paint = (dt: number) => {
-    const now = drive.current;
-    if (!world.current) {
-      return;
-    }
-    const near = Math.abs(target - now.at) < 260;
-    const braking = step < last && now.speed > 60 && near;
-    const arrived = step === last && near;
-    now.opens = opened(now.opens, step, dt);
-    now.lean += ((braking ? 0.05 : 0) - now.lean) * Math.min(1, dt * 8);
-    const accepted = step === last && Math.abs(target - now.at) <= 500;
-    const refused = !accepted && now.speed <= 60;
-    const mark = accepted ? "accepted" : refused ? "refused" : "moving";
-    const signals = now.opens.map((open, i): Signal => ({ at: plan.stops[i]!, open }));
-    const spots = world.current.draw({ at: now.at, speed: now.speed, dt, signals, braking, arrived: arrived && dt > 0, cardHeight: 0, load: { mark, lean: now.lean } });
-    placeBirds(picture.current!, spots, panelMoods(now, step, arrived));
-  };
-  const world = useWorld(canvas, plan, () => {
+  const paint = (world: World | null, dt: number) => {
     if (calm) {
-      drive.current.at = target;
+      Object.assign(drive.current, { at: target, speed: 0, lean: 0 });
     }
-    paint(0);
-  });
+    if (world) {
+      drawPanel(picture.current!, world, plan, drive.current, step, dt);
+    }
+  };
+  const world = useWorld(canvas, plan, (ready) => paint(ready, 0));
   useInView(picture, setSeen, true, 0);
   useReading(root, "[data-check]", eyeLine, ({ row }) => {
     if (row !== step) {
@@ -130,27 +135,29 @@ export function JourneyReading({ label, checks, agent, className, ...props }: Re
       setStep(row);
     }
   });
-  const running = seen && !hidden && !calm && !resting;
   useFrames(running, (seconds) => {
     const now = drive.current;
     Object.assign(now, driveTo(now, target, seconds));
     now.rested = now.at === target ? now.rested + seconds : 0;
-    paint(seconds);
-    if (now.rested > REST_S) {
-      setResting(true);
-      return false;
-    }
-    return true;
+    paint(world.current, seconds);
+    const rests = now.rested > REST_S;
+    setResting(rests);
+    return !rests;
   });
   // Nothing moves: the train is at the signal of the step read.
   const draw = useLatest(paint);
   React.useEffect(() => {
     if (calm) {
-      Object.assign(drive.current, { at: target, speed: 0, lean: 0 });
-      draw.current(0);
+      draw.current(world.current, 0);
     }
-  }, [calm, target, draw]);
+  }, [calm, target, draw, world]);
+  return { root, picture, canvas, step, running, calm };
+}
 
+/** A panel that follows the reading of a method: at each step, the signal that refuses and what is said there. */
+export function JourneyReading({ label, checks, agent, className, ...props }: Readonly<JourneyReadingProps>) {
+  const { root, picture, canvas, step, running, calm } = useMethod(checks.length);
+  const last = checks.length - 1;
   const read = checks[step]!;
   return (
     <section ref={root} aria-label={label} className={cn("kz-reading", className)} {...props}>

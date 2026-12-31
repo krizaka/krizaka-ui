@@ -1,7 +1,8 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
-import { axeViolations } from "../../test/axe";
+
 import NoticesExample from "../../../registry/examples/beta/plain-figures/notices";
 import PlacesExample from "../../../registry/examples/beta/plain-figures/places";
+import { axeViolations } from "../../test/axe";
 
 afterEach(cleanup);
 

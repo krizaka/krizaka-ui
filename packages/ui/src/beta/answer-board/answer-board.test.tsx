@@ -1,8 +1,9 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+
+import QuestionsExample from "../../../registry/examples/beta/answer-board/questions";
 import { axeViolations } from "../../test/axe";
 import { type Clock, stubClock } from "../../test/frames";
 import { stubMotion } from "../../test/motion";
-import QuestionsExample from "../../../registry/examples/beta/answer-board/questions";
 
 let clock: Clock;
 let motion: ReturnType<typeof stubMotion>;

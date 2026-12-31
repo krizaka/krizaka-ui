@@ -1,9 +1,10 @@
 import { act, cleanup, render, screen } from "@testing-library/react";
+
+import DatesExample from "../../../registry/examples/beta/reading-line/dates";
+import RolesExample from "../../../registry/examples/beta/reading-line/roles";
 import { axeViolations } from "../../test/axe";
 import { type Clock, stubClock } from "../../test/frames";
 import { stubMotion } from "../../test/motion";
-import DatesExample from "../../../registry/examples/beta/reading-line/dates";
-import RolesExample from "../../../registry/examples/beta/reading-line/roles";
 
 const ROW = 200;
 let clock: Clock;

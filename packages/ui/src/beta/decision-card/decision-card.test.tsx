@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { axeViolations } from "../../test/axe";
+
 import OnHoldExample from "../../../registry/examples/beta/decision-card/on-hold";
+import { axeViolations } from "../../test/axe";
 
 afterEach(cleanup);
 const press = (name: string) => fireEvent.click(screen.getByRole("button", { name }));

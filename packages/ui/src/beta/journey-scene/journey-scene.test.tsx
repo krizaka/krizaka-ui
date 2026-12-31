@@ -1,8 +1,9 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+
+import JourneyExample from "../../../registry/examples/beta/journey-scene/journey";
 import { axeViolations } from "../../test/axe";
 import { type Clock, stubClock } from "../../test/frames";
 import { stubMotion } from "../../test/motion";
-import JourneyExample from "../../../registry/examples/beta/journey-scene/journey";
 import { advance, GATE_AT, JOURNEY_STEPS, type Moment, moodsOf, placeAt, startOf, STOPS } from "./journey";
 import type { Frame } from "./world";
 

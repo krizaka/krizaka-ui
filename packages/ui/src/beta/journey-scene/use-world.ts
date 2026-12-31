@@ -10,9 +10,9 @@ const LONGEST_FRAME = 0.05;
 
 /**
  * Fetches the landscape once the canvas is near the screen, then prepares it. Until then, or when the file cannot be read,
- * the scene is its words and its flat sky. `onReady` also runs at each change of size.
+ * the scene is its words and its flat sky. `onReady` receives it, and also runs at each change of size.
  */
-export function useWorld(canvas: React.RefObject<HTMLCanvasElement | null>, plan: WorldPlan, onReady: () => void) {
+export function useWorld(canvas: React.RefObject<HTMLCanvasElement | null>, plan: WorldPlan, onReady: (world: World | null) => void) {
   const world = React.useRef<World | null>(null);
   const latest = useLatest(onReady);
   React.useEffect(() => {
@@ -20,7 +20,7 @@ export function useWorld(canvas: React.RefObject<HTMLCanvasElement | null>, plan
     let left = false;
     const sizes = new ResizeObserver(() => {
       world.current?.fit();
-      latest.current();
+      latest.current(world.current);
     });
     const load = async () => {
       const { createWorld } = await import("./journey-world");
@@ -29,7 +29,7 @@ export function useWorld(canvas: React.RefObject<HTMLCanvasElement | null>, plan
       }
       world.current = createWorld(element, plan);
       sizes.observe(element);
-      latest.current();
+      latest.current(world.current);
     };
     const near = new IntersectionObserver(
       (entries) => {
