@@ -3,7 +3,6 @@ import { expect, waitFor } from "storybook/test";
 
 import HomeExample from "../../../registry/examples/beta/journey-scene/home";
 import JourneyExample from "../../../registry/examples/beta/journey-scene/journey";
-import ReadingExample from "../../../registry/examples/beta/journey-scene/reading";
 
 /** JourneyScene, a trial (`@krizaka/ui/beta/journey-scene`). Each story renders a named example. */
 const meta = { title: "Beta/JourneyScene", tags: ["beta"], parameters: { layout: "padded" } } satisfies Meta;
@@ -19,8 +18,6 @@ const phone = { phone: true, noOverflow: true };
 
 export const Journey: Story = { render: () => <JourneyExample />, play: drawn };
 export const JourneyPhone: Story = { ...Journey, parameters: phone };
-export const Reading: Story = { render: () => <ReadingExample />, play: drawn };
-export const ReadingPhone: Story = { ...Reading, parameters: phone };
 /** In a product's register, as its home shows it. */
 export const Home: Story = { render: () => <div data-surface="product"><HomeExample /></div>, play: drawn };
 export const HomePhone: Story = { ...Home, parameters: phone };

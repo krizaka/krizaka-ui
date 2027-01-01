@@ -1,10 +1,9 @@
 // The clock of the journey, without a picture and without a browser: which step it is, how far the load is, whether the
 // gate is open. Pure: `advance` gives the next moment, the component draws it.
 import { clamp } from "../../media";
+import { JOURNEY_STEPS } from "./journey-step";
 
-/** The six moments of a change, in order. */
-export const JOURNEY_STEPS = ["ticket", "write", "refuse", "fix", "review", "arrive"] as const;
-export type JourneyStepId = (typeof JOURNEY_STEPS)[number];
+export { JOURNEY_STEP_EVENT, JOURNEY_STEPS, type JourneyStepEvent, type JourneyStepId } from "./journey-step";
 
 /** Where the load is at the end of each step; it does not move while it is refused and corrected. */
 export const STOPS = [0, 1250, 1900, 1900, 3250, 4900] as const;
@@ -30,6 +29,9 @@ export interface Moment {
   /** 1 as the picture jumps to another place, then 0: a veil hides the jump. */
   readonly veil: number;
 }
+
+/** The share of each step after which its result shows: the card has landed, the change is written, the stamp falls… */
+const SETTLED_AFTER = [0.5, 0.8, 0.5, 0.8, 0.82, 0.72] as const;
 
 /** The share of the step that is done, 0 to 1. */
 export const shareOf = ({ step, spent }: Moment) => Math.min(1, spent / LENGTHS[step]!);
@@ -83,6 +85,33 @@ export function advance(now: Moment, seconds: number): Moment {
   };
 }
 
+/** Whether the result of the step shows yet. */
+export const settledOf = (now: Moment) => shareOf(now) >= SETTLED_AFTER[now.step]!;
+
+/** The mark each step earns while it runs; the review is earned all along its step. */
+const EARNED = [null, "written", null, "proven"] as const;
+function doingAt(step: number, settled: boolean) {
+  if (step === REVIEWED) {
+    return "reviewed" as const;
+  }
+  return settled ? null : (EARNED[step] ?? null);
+}
+
+/** What the card and the sheet show at a step: what is written, proven and reviewed, and the stamp that stands on it. */
+export function marksOf(step: number, settled: boolean) {
+  const reached = (at: number) => step > at || (step === at && settled);
+  return {
+    written: reached(JOURNEY_STEPS.indexOf("write")),
+    proven: reached(FIXED),
+    // The review is done when the change is let through, not before: while it is read, the mark is being earned.
+    reviewed: step > REVIEWED,
+    /** The mark being earned at this step, if any. */
+    doing: doingAt(step, settled),
+    refused: (step === REFUSED && settled) || (step === FIXED && !settled),
+    accepted: step === ARRIVED && settled,
+  };
+}
+
 /** What the birds make of a moment, and whether it is a feast. */
 export function moodsOf(now: Moment) {
   const share = shareOf(now);
@@ -91,7 +120,7 @@ export function moodsOf(now: Moment) {
     refused: now.step === REFUSED,
     braking: now.step === REFUSED && share > 0.12 && share < 0.5,
     accepted: now.gate > 0.5,
-    reviewed: now.step === ARRIVED || (now.step === REVIEWED && share > 0.82),
+    reviewed: now.step === ARRIVED,
     arrived,
   };
 }

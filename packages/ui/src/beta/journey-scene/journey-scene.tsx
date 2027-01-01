@@ -1,23 +1,27 @@
-// Client (a clock, a canvas). The journey of one change, played by itself: the load sets off, is refused at a gate, is
-// corrected, reviewed, and arrives. The landscape is a drawing fetched on demand; the card, the words and the birds are
-// the page's own elements, placed on it. One clock, which stands still when paused, out of view or in a hidden tab.
+// Client (a clock, a canvas). The journey of one change at the blue hour, played by itself: the load sets off, is refused
+// at a gate, is corrected, reviewed, and arrives. The landscape is a drawing fetched on demand; the card, the words and
+// the birds are the page's own elements, placed on it. One clock, which stands still when paused, out of view or in a
+// hidden tab.
 import * as React from "react";
 
 import { cn } from "../../cn";
 import { useCalm, useInView, useLatest, usePageHidden } from "../../media";
+import { LaneLandscape } from "../gate-lane/lane-landscape";
 import { PlayButton } from "../play-button";
 import { SmallTrain } from "../small-train";
+import { type TicketRow, TicketSheet } from "../ticket-sheet";
 import { Typed } from "../typed";
-import { advance, GATE_AT, JOURNEY_STEPS, type JourneyStepId, type Moment, moodsOf, shareOf, startOf, STOPS } from "./journey";
+import { advance, GATE_AT, JOURNEY_STEP_EVENT, JOURNEY_STEPS, type JourneyStepEvent, type JourneyStepId, marksOf, type Moment, moodsOf, settledOf, shareOf, startOf, STOPS } from "./journey";
 import { type BirdMoods, placeBirds, SceneBirds } from "./scene-birds";
 import { useFrames, useWorld } from "./use-world";
-import type { BoardWords, World, WorldPlan } from "./world";
+import type { BoardWords, Spots, World, WorldPlan } from "./world";
 
 /** The step shown when nothing moves: the refusal, the point of the story. */
 const STILL_STEP = JOURNEY_STEPS.indexOf("refuse");
+/** The stop of the one who reviews. */
+const REVIEW_AT = STOPS[4];
 /** The card falls onto the wagon in this time, in milliseconds. */
 const DROP_MS = 620;
-
 export interface JourneyStepWords {
   /** The step's name, on its button. */
   label: string;
@@ -31,14 +35,39 @@ export interface JourneyStepWords {
 export interface JourneyChange {
   /** What the change is for. */
   title: string;
-  /** The line of code before, struck once the change is written. */
-  before: string;
-  /** The line after. */
-  after: string;
-  /** Why it is refused. */
-  missing: string;
-  /** The proof that opens the gate. */
+  /** What the ticket promises, in one line. */
+  promise: string;
+}
+/** The three marks a change earns, in order, and the two stamps. */
+export interface JourneyMarks {
+  written: string;
   proven: string;
+  reviewed: string;
+  refused: string;
+  accepted: string;
+  /** What the card says is missing while it is refused (“No proof”). */
+  missing: string;
+}
+/** One row of the ticket's sheet: what it says before, and from which step it is done. */
+export interface JourneySheetRow {
+  label: string;
+  todo: string;
+  done: string;
+  /** What it says while it is being done, when that differs from `todo`. */
+  doing?: string;
+  /** The step during which it is being done, when that is not `from` (a review is done at the arrival). */
+  doingAt?: JourneyStepId;
+  /** The step whose result makes the row done; left out, the row is done from the start (what the ticket promises). */
+  from?: JourneyStepId;
+  /** What it says while the change is refused, for the row the refusal is about. */
+  refused?: string;
+}
+export interface JourneySheet {
+  eyebrow: string;
+  tag?: string;
+  title: string;
+  note?: string;
+  rows: readonly JourneySheetRow[];
 }
 export interface JourneySceneLabels {
   play: string;
@@ -53,10 +82,12 @@ export interface JourneySceneProps extends Omit<React.ComponentProps<"section">,
   steps: Readonly<Record<JourneyStepId, JourneyStepWords>>;
   /** The change on the card. */
   change: JourneyChange;
-  /** The names under the two pointers that work on the card: the one who writes, the one who reviews. */
-  pointers: { writer: string; reviewer: string };
+  /** The words of the three marks and of the two stamps. */
+  marks: JourneyMarks;
   /** The names on the boards of the road, drawn on the picture. */
   boards: BoardWords;
+  /** The ticket's sheet beside the picture: its rows follow the journey. */
+  sheet?: JourneySheet;
   /** Plays by itself while in view (never under reduced motion). @default true */
   autoplay?: boolean;
   /** The controls' words, translated. */
@@ -69,65 +100,102 @@ const birdMoods = (now: Moment): BirdMoods => {
   return { duck: refused ? "error" : home, falcon: accepted ? "success" : "error", owl: reviewed ? "success" : "thinking", pigeon: arrived ? "success" : "welcome" };
 };
 
-/** Draws one moment, and puts the card, the birds and the small train where it says. */
+/** Who says the words of each step: a bird of the scene, or the card itself. The bubble comes out of them. */
+const SPEAKERS = ["card", "duck", "falcon", "duck", "owl", "pigeon"] as const;
+/** The birds of the gantries speak to their left, under the headline: above them is the sky's edge. */
+const BESIDE: ReadonlySet<string> = new Set(["falcon", "owl"]);
+/** Where the headline ends: no bubble goes higher. */
+const HEADROOM = 110;
+const GAP = 14;
+/** How far from the card's right corner its bubble points. */
+const CORNER = 34;
+
+/** Puts the bubble beside the one who speaks; on a phone it is a line of text under the picture, and is left alone. */
+function placeBubble(scene: HTMLElement, bubble: HTMLElement, spots: Spots, step: number, cardTop: number) {
+  const { style } = bubble;
+  if (spots.small) {
+    delete bubble.dataset.side;
+    style.translate = "";
+    style.visibility = "";
+    return;
+  }
+  const speaker = SPEAKERS[step]!;
+  const card = scene.querySelector<HTMLElement>("[data-scene-card]")!;
+  const spot = speaker === "card" ? { left: spots.card.center - card.offsetWidth / 2, top: cardTop, width: card.offsetWidth, height: card.offsetHeight } : spots[speaker];
+  const middle = spot.left + spot.width / 2;
+  const above = !BESIDE.has(speaker);
+  // The ticket speaks from its corner, beside the board of the place, which stands above its middle.
+  const from = speaker === "card" ? spot.left + spot.width - CORNER : middle;
+  const back = speaker === "card" ? CORNER : bubble.offsetWidth / 2;
+  const wanted = above ? from - back : spot.left - bubble.offsetWidth - GAP;
+  const left = Math.min(Math.max(wanted, 12), scene.clientWidth - bubble.offsetWidth - 12);
+  const top = above ? spot.top - bubble.offsetHeight - GAP : spot.top + spot.height * 0.3 - bubble.offsetHeight / 2;
+  bubble.dataset.side = above ? "above" : "beside";
+  style.translate = `${left.toFixed(1)}px ${Math.max(above ? 12 : HEADROOM, top).toFixed(1)}px`;
+  style.setProperty("--kz-tail", `${(from - left).toFixed(1)}px`);
+  style.visibility = middle < 0 || middle > scene.clientWidth ? "hidden" : "visible";
+}
+
+/** Draws one moment, and puts the card, the birds and the bubble where it says. */
 function drawMoment(scene: HTMLElement, world: World, now: Moment, dt: number, still: boolean) {
   const card = scene.querySelector<HTMLElement>("[data-scene-card]")!;
-  const { braking, arrived } = moodsOf(now);
-  const spots = world.draw({ at: now.at, speed: now.speed, dt, signals: [{ at: GATE_AT, open: now.gate }], braking, arrived: arrived && !still, cardHeight: card.offsetHeight });
+  const { braking, arrived, reviewed } = moodsOf(now);
+  const signals = [{ at: GATE_AT, open: now.gate }, { at: REVIEW_AT, open: Number(reviewed), waiting: true }];
+  const spots = world.draw({ at: now.at, speed: now.speed, dt, signals, braking, arrived: arrived && !still, cardHeight: card.offsetHeight });
   const drop = now.step === 0 && !still ? Math.max(0, 1 - now.spent / DROP_MS) : 0;
   const top = spots.card.bottom - card.offsetHeight - drop * drop * 260;
   card.style.translate = `${(spots.card.center - card.offsetWidth / 2).toFixed(1)}px ${top.toFixed(1)}px`;
   card.style.rotate = `${now.lean.toFixed(2)}deg`;
   card.style.opacity = drop > 0.9 ? "0" : "1";
   placeBirds(scene, spots, birdMoods(now));
+  placeBubble(scene, scene.nextElementSibling as HTMLElement, spots, now.step, top);
   scene.style.setProperty("--kz-veil", now.veil.toFixed(2));
 }
 
-function Pointer({ name, by }: Readonly<{ name: string; by: "writer" | "fixer" | "reviewer" }>) {
-  return (
-    <span className="kz-journey-pointer" data-by={by}>
-      <svg width="20" height="22" viewBox="0 0 20 22">
-        <path d="M2 2l15 8-7 2-3 7z" fill="currentColor" stroke="#fff" strokeWidth="1.5" strokeLinejoin="round" />
-      </svg>
-      <b>{name}</b>
-    </span>
-  );
-}
+type Marks = ReturnType<typeof marksOf>;
 
-function ChangeCard({ change, pointers }: Readonly<Pick<JourneySceneProps, "change" | "pointers">>) {
+function ChangeCard({ change, marks, shown }: Readonly<Pick<JourneySceneProps, "change" | "marks"> & { shown: Marks }>) {
   return (
     <div className="kz-journey-card" data-scene-card="">
       <strong>{change.title}</strong>
-      <div className="kz-journey-code">
-        <span data-line="before">{change.before}</span>
-        <span data-line="after">{change.after}</span>
-      </div>
-      <div className="kz-journey-proof">
-        <span data-proof="missing">{change.missing}</span>
-        <span data-proof="there">
-          <svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M4 12l5 5L18 6" />
-          </svg>
-          {change.proven}
-        </span>
-      </div>
-      <Pointer name={pointers.writer} by="writer" />
-      <Pointer name={pointers.writer} by="fixer" />
-      <Pointer name={pointers.reviewer} by="reviewer" />
+      <span>{change.promise}</span>
+      <ul>
+        {(["written", "proven", "reviewed"] as const).map((mark) => (
+          <li key={mark} data-on={shown[mark] ? "" : undefined} data-doing={shown.doing === mark ? "" : undefined} data-missing={mark === "proven" && shown.refused ? "" : undefined}>
+            {marks[mark]}
+          </li>
+        ))}
+      </ul>
+      {shown.refused && <em>{marks.missing}</em>}
+      {shown.refused && <b data-stamp="refused">{marks.refused}</b>}
+      {shown.accepted && <b data-stamp="accepted">{marks.accepted}</b>}
     </div>
   );
 }
 
+/** The rows of the sheet at a moment of the journey: done, refused, being done at its own step, or not started. */
+function sheetRows(rows: readonly JourneySheetRow[], step: number, settled: boolean, refused: boolean): TicketRow[] {
+  return rows.map((row) => {
+    const at = row.from ? JOURNEY_STEPS.indexOf(row.from) : -1;
+    if (step > at || (step === at && settled)) {
+      return { label: row.label, value: row.done, state: "done" };
+    }
+    if (refused && row.refused !== undefined) {
+      return { label: row.label, value: row.refused, state: "refused" };
+    }
+    const now = step === JOURNEY_STEPS.indexOf(row.doingAt ?? row.from ?? "ticket");
+    return { label: row.label, value: now ? (row.doing ?? row.todo) : row.todo, state: now ? "now" : "todo" };
+  });
+}
+
 /** The whole story as text, for a reader who does not see the picture. */
-function StoryText({ steps, change }: Readonly<Pick<JourneySceneProps, "steps" | "change">>) {
+function StoryText({ steps, change, marks }: Readonly<Pick<JourneySceneProps, "steps" | "change" | "marks">>) {
+  const more: Record<JourneyStepId, string> = { ticket: `${change.title} ${change.promise}`, write: marks.written, refuse: `${marks.refused} ${marks.missing}`, fix: marks.proven, review: "", arrive: `${marks.reviewed} ${marks.accepted}` };
   return (
     <ol className="sr-only">
       {JOURNEY_STEPS.map((id) => (
         <li key={id}>
-          {steps[id].headline} {steps[id].who} : {steps[id].says}
-          {id === "ticket" && ` ${change.title}`}
-          {id === "refuse" && ` ${change.missing}`}
-          {id === "fix" && ` ${change.proven}`}
+          {steps[id].headline} {steps[id].who} : {steps[id].says} {more[id]}
         </li>
       ))}
     </ol>
@@ -139,6 +207,7 @@ function useJourney(boards: BoardWords, autoplay: boolean) {
   const calm = useCalm();
   const hidden = usePageHidden();
   const [chosen, setChosen] = React.useState<number | null>(null);
+  const [settled, setSettled] = React.useState(false);
   const [playing, setPlaying] = React.useState(autoplay);
   const [seen, setSeen] = React.useState(false);
   const scene = React.useRef<HTMLDivElement>(null);
@@ -148,7 +217,7 @@ function useJourney(boards: BoardWords, autoplay: boolean) {
   const step = chosen ?? (calm ? STILL_STEP : 0);
   const running = playing && seen && !hidden && !calm;
   // The boards are words of the page: a new object at each render must not sow the landscape again.
-  const [plan] = React.useState<WorldPlan>(() => ({ stops: STOPS, reviewAt: STOPS[4], frame: "wide", boards }));
+  const [plan] = React.useState<WorldPlan>(() => ({ stops: STOPS, reviewAt: STOPS[4], boards }));
 
   const paint = (world: World | null, dt: number) => {
     const now = moment.current;
@@ -160,11 +229,9 @@ function useJourney(boards: BoardWords, autoplay: boolean) {
   const world = useWorld(canvas, plan, (ready) => paint(ready, 0));
   useInView(scene, setSeen, true, 0);
   useFrames(running, (seconds) => {
-    const before = moment.current.step;
     moment.current = advance(moment.current, seconds);
-    if (moment.current.step !== before) {
-      setChosen(moment.current.step);
-    }
+    setChosen(moment.current.step);
+    setSettled(settledOf(moment.current));
     paint(world.current, seconds);
     return true;
   });
@@ -180,39 +247,55 @@ function useJourney(boards: BoardWords, autoplay: boolean) {
   const open = (next: number) => {
     moment.current = startOf(next, !running, moment.current);
     setChosen(next);
+    setSettled(!running);
     paint(world.current, 0);
   };
-  return { scene, route, canvas, step, running, calm, playing, toggle: () => setPlaying((on) => !on), open };
+  return { scene, route, canvas, step, settled: calm || settled, running, calm, playing, toggle: () => setPlaying((on) => !on), open };
 }
 
-/** The journey of a change through a drawn landscape: refused at a gate, corrected, reviewed, accepted. */
-export function JourneyScene({ label, steps, change, pointers, boards, autoplay = true, labels = journeySceneLabels, className, ...props }: Readonly<JourneySceneProps>) {
-  const { scene, route, canvas, step, running, calm, playing, toggle, open } = useJourney(boards, autoplay);
+/** The journey of a change through a drawn night: refused at a gate, corrected, reviewed, accepted. */
+export function JourneyScene({ label, steps, change, marks, boards, sheet, autoplay = true, labels = journeySceneLabels, className, ...props }: Readonly<JourneySceneProps>) {
+  const { scene, route, canvas, step, settled, running, calm, playing, toggle, open } = useJourney(boards, autoplay);
   const id = JOURNEY_STEPS[step]!;
+  const shown = marksOf(step, settled);
+  // Other blocks of the page follow the journey (a board of departures): they listen, the page writes no code for it.
+  React.useEffect(() => {
+    document.dispatchEvent(new CustomEvent<JourneyStepEvent>(JOURNEY_STEP_EVENT, { detail: { step: id, settled, running } }));
+  }, [id, settled, running]);
 
   return (
     <section aria-label={label} className={cn("kz-journey", className)} data-step={id} data-still={running ? undefined : ""} {...props}>
-      <StoryText steps={steps} change={change} />
-      <div ref={scene} className="kz-journey-frame" aria-hidden="true">
-        <canvas ref={canvas} />
-        <SceneBirds animated={running} />
-        <span className="kz-journey-veil" />
-        <p key={id} className="kz-journey-headline">
-          {steps[id].headline}
-        </p>
-        <ChangeCard change={change} pointers={pointers} />
-        <p className="kz-journey-says">
-          <span>{steps[id].who}</span>
-          <span>
-            <Typed key={id} text={steps[id].says} every={30} delay={180} still={!running} />
-            <i />
-          </span>
-        </p>
+      <StoryText steps={steps} change={change} marks={marks} />
+      <div className="kz-journey-top">
+        <div className="kz-journey-stage" aria-hidden="true">
+          <div ref={scene} className="kz-journey-frame">
+            <span className="kz-journey-still">
+              <LaneLandscape />
+              <SmallTrain className="kz-journey-still-train" />
+            </span>
+            <canvas ref={canvas} />
+            <SceneBirds animated={running} />
+            <span className="kz-journey-veil" />
+            <p key={id} className="kz-journey-headline">
+              {steps[id].headline}
+            </p>
+            <ChangeCard change={change} marks={marks} shown={shown} />
+          </div>
+          <p className="kz-journey-says">
+            <span>{steps[id].who}</span>
+            <span>
+              <Typed key={id} text={steps[id].says} every={30} delay={180} still={!running} />
+              <i />
+            </span>
+          </p>
+        </div>
+        {sheet && <TicketSheet eyebrow={sheet.eyebrow} tag={sheet.tag} title={sheet.title} note={sheet.note} rows={sheetRows(sheet.rows, step, settled, shown.refused)} live={running ? "off" : "polite"} />}
       </div>
       <div ref={route} className="kz-journey-route" aria-hidden="true">
         <SmallTrain />
       </div>
       <div className="kz-journey-steps">
+        <p aria-hidden="true">{steps[id].label}</p>
         {JOURNEY_STEPS.map((one, i) => (
           <button key={one} type="button" aria-current={i === step ? "step" : undefined} onClick={() => open(i)}>
             <span>{steps[one].label}</span>

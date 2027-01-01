@@ -1,5 +1,5 @@
-// Client (a choice, a timer). The hard questions, one at a time: the question, a large answer, and a round stamp that
-// says how sure it is. It goes from one to the next by itself until a question is pressed.
+// Client (a choice, a timer). The hard questions, one at a time: the question, a large answer in a night panel, and a
+// stamp that says how sure it is. It goes from one to the next by itself until a question is pressed.
 import * as React from "react";
 
 import { cn } from "../../cn";
@@ -47,19 +47,6 @@ export interface AnswerBoardProps extends Omit<React.ComponentProps<"section">, 
   labels?: AnswerBoardLabels;
 }
 
-/** The record under the stamp: it turns while the board plays. */
-function RecordDisc() {
-  return (
-    <svg className="kz-answer-record" viewBox="0 0 300 300" focusable="false">
-      <circle cx="150" cy="150" r="146" fill="#ffc45a" stroke="#26304a" strokeWidth="1.4" />
-      {[112, 118, 124, 130, 136].map((r) => (
-        <circle key={r} cx="150" cy="150" r={r} fill="none" stroke="#be601e" strokeOpacity=".42" />
-      ))}
-      <path d="M150 150L8 116A146 146 0 0 1 32 64zM150 150L292 184A146 146 0 0 1 268 236z" fill="#fff" opacity=".4" />
-    </svg>
-  );
-}
-
 /** Without a script no question can be pressed: every answer is written out. */
 function EveryAnswer({ questions, stamps }: Readonly<Pick<AnswerBoardProps, "questions" | "stamps">>) {
   return (
@@ -102,6 +89,7 @@ export function AnswerBoard({ label, questions, stamps, autoplay = true, labels 
   };
   return (
     <section ref={root} aria-label={label} className={cn("kz-answer", className)} data-still={moving ? undefined : ""} {...props}>
+      <div className="kz-answer-night" aria-hidden="true" />
       <p className="kz-answer-question">
         <span className="sr-only">{current.question}</span>
         <Typed key={current.id} text={current.question} every={LETTER_MS} still={calm} />
@@ -117,7 +105,6 @@ export function AnswerBoard({ label, questions, stamps, autoplay = true, labels 
         {pressed ? `${current.answer} ${current.text} ${stamps[current.stamp]}` : ""}
       </output>
       <div className="kz-answer-proof" aria-hidden="true">
-        <RecordDisc />
         <span key={current.id} className="kz-answer-stamp" data-stamp={current.stamp}>
           {stamps[current.stamp]}
         </span>

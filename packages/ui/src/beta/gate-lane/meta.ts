@@ -24,7 +24,8 @@ export const meta = {
     "`look=\"card\"` for a file or a request with a name and a journal; the rail for a landscape and a marker that travels.",
     "Give `start`, `destination` and `journal` only when they say something: nothing is drawn in their place.",
     "Mount `MotionObserver` once at the root of the page: it is what stills the mascot while the lane is out of view.",
-    "With a `backdrop`, the lane stays a daylight picture in both themes.",
+    "With a `backdrop`, the lane is a night picture in both themes, and its verdict takes the colour of its lamp.",
+    "A `keeper` above a gate and `where` / `says` on a case tell who stops it; a `CheckTable` on the page lights the line that stops the case shown.",
   ],
   accessibility: {
     keyboard: [{ keys: "Arrow keys", action: "Pick the previous or the next case." }, { keys: "Home / End", action: "Pick the first or the last case." }],
@@ -36,7 +37,7 @@ export const meta = {
   },
   related: ["stepper", "upload-queue", "mascots"],
   web: {
-    imports: ["GateLane", "LaneLandscape", "LaneSheet", "LaneTrain"],
+    imports: ["GateLane", "LaneLandscape", "LaneSheet", "LaneTrain", "LANE_CASE_EVENT"],
     examples: [
       { name: "mistakes", title: "Try a mistake", description: "Six cases on a landscape, a small train as the marker." },
       { name: "file", title: "A file at its checks", description: "The file's card, its destination and the journal; the gates stand in a column on a phone." },

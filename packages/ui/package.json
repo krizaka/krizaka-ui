@@ -168,6 +168,26 @@
       "types": "./dist/beta/decision-card.d.ts",
       "import": "./dist/beta/decision-card.js"
     },
+    "./beta/ticket-sheet": {
+      "types": "./dist/beta/ticket-sheet.d.ts",
+      "import": "./dist/beta/ticket-sheet.js"
+    },
+    "./beta/departures-board": {
+      "types": "./dist/beta/departures-board.d.ts",
+      "import": "./dist/beta/departures-board.js"
+    },
+    "./beta/check-table": {
+      "types": "./dist/beta/check-table.d.ts",
+      "import": "./dist/beta/check-table.js"
+    },
+    "./beta/cast-card": {
+      "types": "./dist/beta/cast-card.d.ts",
+      "import": "./dist/beta/cast-card.js"
+    },
+    "./beta/exchange-line": {
+      "types": "./dist/beta/exchange-line.d.ts",
+      "import": "./dist/beta/exchange-line.js"
+    },
     "./beta/gate-lane": {
       "types": "./dist/beta/gate-lane.d.ts",
       "import": "./dist/beta/gate-lane.js"
@@ -1463,9 +1483,59 @@
       ]
     },
     {
+      "name": "./beta/ticket-sheet",
+      "path": "dist/beta/ticket-sheet.js",
+      "limit": "800 B",
+      "gzip": true,
+      "ignore": [
+        "tailwind-variants",
+        "clsx"
+      ]
+    },
+    {
+      "name": "./beta/departures-board",
+      "path": "dist/beta/departures-board.js",
+      "limit": "1.6 kB",
+      "gzip": true,
+      "ignore": [
+        "tailwind-variants",
+        "clsx"
+      ]
+    },
+    {
+      "name": "./beta/check-table",
+      "path": "dist/beta/check-table.js",
+      "limit": "900 B",
+      "gzip": true,
+      "ignore": [
+        "tailwind-variants",
+        "clsx"
+      ]
+    },
+    {
+      "name": "./beta/cast-card",
+      "path": "dist/beta/cast-card.js",
+      "limit": "1.2 kB",
+      "gzip": true,
+      "ignore": [
+        "tailwind-variants",
+        "clsx"
+      ]
+    },
+    {
+      "name": "./beta/exchange-line",
+      "path": "dist/beta/exchange-line.js",
+      "limit": "650 B",
+      "gzip": true,
+      "ignore": [
+        "tailwind-variants",
+        "clsx"
+      ]
+    },
+    {
       "name": "./beta/gate-lane",
       "path": "dist/beta/gate-lane.js",
-      "limit": "4 kB",
+      "limit": "4.1 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",

@@ -4,14 +4,14 @@ import { Button } from "@krizaka/ui/button";
 import { LandingPage } from "@krizaka/ui/landing-page";
 import { Section } from "@krizaka/ui/page";
 
-const says = (label: string, headline: string, who: string, words: string) => ({ label, headline, who, says: `> ${words}` });
+const says = (label: string, headline: string, who: string, words: string) => ({ label, headline, who, says: words });
 const steps = {
-  ticket: says("The order", "An order.", "The shop", "two lamps, for Friday."),
-  write: says("The packing", "Someone packs it.", "The workshop", "wrapped. writing the label."),
-  refuse: says("The refusal", "Not yet.", "The scale", "one lamp is missing."),
-  fix: says("The fix", "Complete.", "The workshop", "both are in now."),
+  ticket: says("The order", "An order.", "The order", "Two lamps, for Friday."),
+  write: says("The packing", "Someone packs it.", "The workshop", "Wrapped. Writing the label."),
+  refuse: says("The refusal", "Not yet.", "The scale", "One lamp is missing."),
+  fix: says("The fix", "Complete.", "The workshop", "Both are in now."),
   review: says("The last look", "Another one looks.", "The dispatcher", "I did not pack this one."),
-  arrive: says("The arrival", "Delivered.", "The dispatcher", "signed at the door."),
+  arrive: says("The arrival", "Delivered.", "The dispatcher", "Signed at the door."),
 };
 
 // TEMPLATE — a home whose first screen shows the product's one gesture, played as a journey.
@@ -27,8 +27,8 @@ export default function JourneySceneHome() {
           <JourneyScene
             label="A parcel, from the order to the door"
             steps={steps}
-            change={{ title: "Two lamps, for Friday", before: "1 lamp", after: "2 lamps", missing: "1.2 kg, expected 2.4", proven: "2.4 kg, as ordered" }}
-            pointers={{ writer: "The workshop", reviewer: "The dispatcher" }}
+            change={{ title: "Two lamps, for Friday", promise: "Promised: 2.4 kg." }}
+            marks={{ written: "packed", proven: "weighed", reviewed: "checked", refused: "Refused", accepted: "Delivered", missing: "1.2 kg only" }}
             boards={{ start: "The shop", checks: "The scale", review: "The last look", arrival: "The door" }}
           />
         </Section>

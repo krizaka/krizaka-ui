@@ -26,6 +26,7 @@ function place(element: HTMLElement, spot: Spot, mood: MascotMood, width: number
   style.visibility = spot.left > width || spot.left < -200 ? "hidden" : "visible";
   style.setProperty("--kz-bird", `${spot.bird}px`);
   element.dataset.mood = mood;
+  element.toggleAttribute("data-framed", spot.framed === true);
 }
 export function placeBirds(scene: HTMLElement, spots: Spots, moods: BirdMoods) {
   for (const element of scene.querySelectorAll<HTMLElement>("[data-scene-bird]")) {

@@ -1,37 +1,32 @@
-// A daylight landscape for the backdrop of a lane: a sun like a record, ridges, a row of pines. A drawing, server-safe.
-const RIDGES = [[60, 70], [230, 52], [400, 76], [540, 62], [700, 80]] as const;
-const TINTS = ["#4ba3a6", "#8b7ccf", "#4ba3a6", "#2f9c95", "#8b7ccf"] as const;
+// A night landscape for the backdrop of a lane: stars, a moon like a record, the hill and its cross, a row of pines
+// under the snow. A drawing, server-safe, the same in both themes.
 const BASE = 140;
-const HALF = 115;
 /** The heights of the pines, a hand's draw that repeats. */
 const TIPS = [119, 106, 113, 106, 111, 116, 108] as const;
-const PINES = Array.from({ length: 20 }, (_, i) => ({ x: 80 + i * 33, top: TIPS[i % TIPS.length]!, tint: TINTS[i % TINTS.length]! }));
+const PINES = Array.from({ length: 20 }, (_, i) => ({ x: 80 + i * 33, top: TIPS[i % TIPS.length]! }));
+const STARS = Array.from({ length: 34 }, (_, i) => ({ x: (i * 137) % 720, y: (i * 53) % 96, r: 0.6 + (i % 3) * 0.3, o: 0.2 + (i % 4) * 0.12 }));
 
-/** Ridges, pines and a low sun, in fine lines and flat colours. */
+/** The hill, its lit cross, the moon and the pines, in flat night colours. */
 export function LaneLandscape() {
   return (
     <svg viewBox="0 0 720 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-      <g stroke="#26304a" strokeWidth="1.1">
-        <circle cx="596" cy="104" r="58" fill="#ffc45a" />
-        {[50, 43, 36, 29].map((r) => (
-          <circle key={r} cx="596" cy="104" r={r} fill="none" stroke="#be601e" strokeOpacity=".4" />
-        ))}
-        <circle cx="596" cy="104" r="20" fill="#ef5d8f" />
-      </g>
-      {RIDGES.map(([x, y]) => (
-        <g key={x}>
-          <path d={`M${x - HALF} ${BASE}L${x} ${y}L${x + HALF} ${BASE}z`} fill="#dcd9f4" stroke="#6a679f" />
-          <path d={`M${x} ${y}L${x + HALF} ${BASE}H${x + 12}z`} fill="#c0bbe8" />
-          <path d={`M${x} ${y}l33 20l-18 -4l-13 7l-13 -7l-22 4z`} fill="#fff" />
-        </g>
+      {STARS.map(({ x, y, r, o }) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r={r} fill="#fff" opacity={o} />
       ))}
-      <rect y="138" width="720" height="40" fill="#f3f7fa" />
-      {PINES.map(({ x, top, tint }) => {
+      <circle cx="478" cy="46" r="26" fill="#f1c766" />
+      {[21, 16, 11].map((r) => (
+        <circle key={r} cx="478" cy="46" r={r} fill="none" stroke="#8c6e21" strokeOpacity=".45" />
+      ))}
+      <circle cx="478" cy="46" r="7" fill="#1d3654" />
+      <path d={`M-20,${BASE}C120,${BASE - 18} 170,64 262,58C340,54 390,96 470,104C560,114 640,124 740,${BASE}z`} fill="#223d72" />
+      <path d="M262 58v-15M256 48h12" stroke="#ffe9b0" strokeWidth="1.8" strokeLinecap="round" />
+      <rect y="138" width="720" height="40" fill="#a9bfde" />
+      {PINES.map(({ x, top }) => {
         const half = (143 - top) * 0.37;
         return (
           <g key={x}>
-            <path d={`M${x} ${top}L${x + half} 143H${x - half}z`} fill={tint} stroke="#26304a" strokeWidth=".9" strokeLinejoin="round" />
-            <path d={`M${x} ${top}l${half * 0.36} 13l-4 -3l-3 3.5l-3 -.5z`} fill="#fff" />
+            <path d={`M${x} ${top}L${x + half} 143H${x - half}z`} fill="#1c3a63" />
+            <path d={`M${x} ${top}l${half * 0.36} 13l-4 -3l-3 3.5l-3 -.5z`} fill="#c9d8ee" />
           </g>
         );
       })}
