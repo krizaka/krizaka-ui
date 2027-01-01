@@ -81,7 +81,7 @@
 }
 .kz-sheet-lines { margin: 0; padding: 0; list-style: none; }
 .kz-sheet-line { position: relative; font-size: 0.875rem; line-height: 1.75rem; }
-.kz-sheet-par { position: absolute; left: -2.75rem; width: 2.1rem; text-align: right; font-size: 0.7rem; font-style: italic; color: var(--kz-danger-text); }
+.kz-sheet-par { position: absolute; left: -2.75rem; width: 2.1rem; text-align: right; font-size: max(0.7rem, var(--kz-text-floor, 0px)); font-style: italic; color: var(--kz-danger-text); }
 .kz-sheet-ink { position: relative; opacity: 0.72; }
 .kz-sheet-ink[data-quiet] { opacity: 0.5; }
 .kz-sheet-line[data-flag] :is(.kz-sheet-ink, .kz-clause-line) {
@@ -89,7 +89,7 @@
   color: var(--kz-text-primary);
   background: linear-gradient(color-mix(in oklab, var(--kz-accent) 50%, transparent), color-mix(in oklab, var(--kz-accent) 50%, transparent)) no-repeat 0 88% / 100% 45%;
 }
-.kz-sheet-tag { position: absolute; top: -0.8rem; left: 1.25rem; padding: 0.35rem 0.7rem; border-radius: 999px; background: var(--kz-accent); color: var(--kz-on-accent); font: 600 0.75rem/1 var(--kz-font-sans); }
+.kz-sheet-tag { position: absolute; top: -0.8rem; left: 1.25rem; padding: 0.35rem 0.7rem; border-radius: 999px; background: var(--kz-accent); color: var(--kz-on-accent); font: 600 max(0.75rem, var(--kz-text-floor, 0px))/1 var(--kz-font-sans); }
 .kz-sheet[data-reading] .kz-sheet-line::before { content: ""; position: absolute; inset: 0 -0.5rem; background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--kz-accent) 26%, transparent), transparent); opacity: 0; animation: kz-pp-beam 0.5s var(--kz-pp-ease) calc(0.6s + var(--i) * 0.22s) both; }
 .kz-sheet[data-reading] .kz-sheet-line::after { content: ""; position: absolute; top: 0.4rem; left: 0; width: 2px; height: 1rem; background: var(--kz-accent); opacity: 0; animation: kz-pp-caret 0.5s var(--kz-pp-ease) calc(0.6s + var(--i) * 0.22s) both; }
 .kz-sheet[data-reading] .kz-sheet-line[data-flag] .kz-sheet-ink { background-size: 0% 45%; animation: kz-pp-mark 0.9s var(--kz-pp-ease) 2.3s forwards; }
@@ -160,7 +160,7 @@
 .kz-pp-attach { position: absolute; right: -2rem; bottom: -3.5rem; display: flex; align-items: flex-end; gap: 0.25rem; opacity: 0; transform: translateZ(40px) translateY(12px); transition: opacity 0.5s, transform 0.8s var(--kz-pp-ease); }
 .kz-pp-tie { width: 7rem; height: 3.5rem; overflow: visible; }
 .kz-pp-tie path { fill: none; stroke: var(--kz-accent); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; vector-effect: non-scaling-stroke; }
-.kz-pp-ref { padding: 0.5rem 0.8rem; border: 1.5px solid var(--kz-accent); background: var(--kz-surface-1); font: 600 0.85rem/1.2 var(--kz-font-sans); color: var(--kz-accent-text); white-space: nowrap; }
+.kz-pp-ref { padding: 0.5rem 0.8rem; border: 1.5px solid var(--kz-accent); background: var(--kz-surface-1); font: 600 max(0.85rem, var(--kz-text-floor, 0px))/1.2 var(--kz-font-sans); color: var(--kz-accent-text); white-space: nowrap; }
 [data-cues~="attach"] .kz-pp-attach { opacity: 1; transform: translateZ(40px); }
 [data-cues~="attach"] .kz-pp-tie path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.9s var(--kz-pp-ease) 0.2s; }
 .kz-pp-decision { position: absolute; left: -2.5rem; bottom: -6rem; width: min(85%, 21rem); display: grid; gap: 0.6rem; padding: 1.1rem 1.2rem 1.4rem; background: var(--kz-surface-2); border: 1px solid var(--kz-border-default); box-shadow: 0 30px 60px -24px color-mix(in oklab, var(--kz-text-primary) 40%, transparent); opacity: 0; transform: translateZ(90px) translateY(30px); transition: opacity 0.5s, transform 0.8s var(--kz-pp-ease); }
@@ -238,9 +238,9 @@
   .kz-pp-card { position: relative; right: auto; top: auto; margin: -2.5rem 0 0 10%; }
   .kz-story-grid { display: block; padding-inline: 1rem; }
   .kz-story-stage { top: 3.75rem; z-index: 0; height: 58svh; padding: 1rem 1.25rem 2.5rem; }
-  .kz-story-object { width: 92%; font-size: 0.8em; }
+  .kz-story-object { width: 92%; font-size: max(0.8em, var(--kz-text-floor, 0px)); }
   .kz-story-stage .kz-sheet { padding: 1.25rem 0.9rem 1.25rem 2.6rem; }
-  .kz-story-stage .kz-sheet-line { font-size: 0.72rem; line-height: 1.4rem; }
+  .kz-story-stage .kz-sheet-line { font-size: max(0.72rem, var(--kz-text-floor, 0px)); line-height: 1.4rem; }
   .kz-pp-attach { right: -0.5rem; bottom: -2.5rem; }
   .kz-pp-tie { width: 3rem; }
   .kz-pp-decision { left: -0.5rem; bottom: -3rem; }
