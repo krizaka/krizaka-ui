@@ -11,7 +11,9 @@ const numbers = (version) => version.split("-")[0].split(".").map(Number);
 
 /** A beta of 2.0.0 comes before 2.0.0: it is behind as soon as `latest` reaches its numbers. */
 export function isStaleBeta({ beta, latest }) {
-  if (!beta || !latest) return false;
+  if (!beta || !latest) {
+    return false;
+  }
   const [ours, theirs] = [numbers(beta), numbers(latest)];
   const at = ours.findIndex((n, i) => n !== theirs[i]);
   return at === -1 ? isPrerelease(beta) && !isPrerelease(latest) : ours[at] < theirs[at];
@@ -21,7 +23,9 @@ export function isStaleBeta({ beta, latest }) {
 export function removeStaleBetas(packages, npm) {
   return packages.flatMap((name) => {
     const seen = npm(["view", name, "dist-tags", "--json"]);
-    if (seen.status !== 0 || !isStaleBeta(JSON.parse(seen.stdout || "{}"))) return [];
+    if (seen.status !== 0 || !isStaleBeta(JSON.parse(seen.stdout || "{}"))) {
+      return [];
+    }
     const removed = npm(["dist-tag", "rm", name, "beta"]).status === 0;
     return [removed ? `${name}: old beta tag removed` : `::warning::${name}: its old beta tag is still there`];
   });
@@ -35,5 +39,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   // npm as Node ships it, never whatever the PATH finds first: this call holds the token.
   const cli = join(dirname(process.execPath), "../lib/node_modules/npm/bin/npm-cli.js");
   const npm = (args) => spawnSync(process.execPath, [cli, ...args], { env, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] });
-  for (const line of removeStaleBetas(published.map(({ name }) => name), npm)) console.log(line);
+  for (const line of removeStaleBetas(published.map(({ name }) => name), npm)) {
+    console.log(line);
+  }
 }
