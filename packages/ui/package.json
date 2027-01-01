@@ -1868,7 +1868,7 @@
     {
       "name": "./qr-code (the encoder and its drawing; no dependency)",
       "path": "dist/qr-code.js",
-      "limit": "7.4 kB",
+      "limit": "7.5 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",

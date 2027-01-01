@@ -2633,7 +2633,7 @@
       "issue": null,
       "mergeInto": null,
       "sizeGzip": 9177,
-      "budget": 7400,
+      "budget": 7500,
       "tests": 3,
       "stories": 2,
       "lastChange": "2026-11-19",

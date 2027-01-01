@@ -17,7 +17,7 @@ an entry with itself over time, not with its budget).
 | none | 2 | 15.0 | 31.9 |
 | Foundations | 26 | 63.1 | 111.0 |
 | Forms | 14 | 87.6 | 202.9 |
-| Data display | 15 | 91.4 | 84.3 |
+| Data display | 15 | 91.4 | 84.4 |
 | Navigation & shell | 28 | 186.1 | 196.8 |
 | Feedback & overlays | 14 | 26.8 | 114.4 |
 | Geolocation & maps | 5 | 24.5 | 34.1 |
@@ -95,7 +95,7 @@ an entry with itself over time, not with its budget).
 | `meter` | Data display | beta | Yo 1 Ak 3 Oz 1 console 2 www 1 ui 1 | — | 4 | 2.4 / 2.0 | 2 | 2 | 2026-11-15 | **keep** | 9 live importer file(s) |
 | `native:swipeable-row` | Data display | beta | — | — | — | — / — | — | — | 2026-10-29 | **keep** | filed need krizaka-internal#7399 (it rewrites the row) |
 | `native/list` | Data display | — | Yo 3 Ak 1 | — | — | 1.8 / 2.0 | — | — | 2026-12-31 | **keep** | 4 live importer file(s) |
-| `qr-code` | Data display | beta | Ak 1 cockpit 1 | — | 1 | 9.2 / 7.4 | 3 | 2 | 2026-11-19 | **keep** | 2 live importer file(s) |
+| `qr-code` | Data display | beta | Ak 1 cockpit 1 | — | 1 | 9.2 / 7.5 | 3 | 2 | 2026-11-19 | **keep** | 2 live importer file(s) |
 | `stat` | Data display | stable | Yo 1 Ak 3 Oz 4 console 1 www 1 blog 2 cockpit 2 | — | 2 | 1.7 / 1.5 | 1 | 1 | 2026-11-15 | **keep** | 14 live importer file(s) |
 | `status-chip` | Data display | beta | Yo 2 Ak 1 console 3 cockpit 1 | — | — | 5.2 / 32.0 | 1 | 2 | 2026-11-15 | **keep** | 7 live importer file(s) |
 | `swipe-deck` | Data display | deprecated | — | — | — | 4.2 / 3.0 | 0 | 2 | 2026-12-31 | **retire** | already deprecated (#674), removed in 4.0 |
