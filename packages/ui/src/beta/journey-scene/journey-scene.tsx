@@ -6,6 +6,7 @@ import * as React from "react";
 
 import { cn } from "../../cn";
 import { useCalm, useInView, useLatest, usePageHidden } from "../../media";
+import { LaneLandscape } from "../gate-lane/lane-landscape";
 import { PlayButton } from "../play-button";
 import { SmallTrain } from "../small-train";
 import { type TicketRow, TicketSheet } from "../ticket-sheet";
@@ -268,6 +269,9 @@ export function JourneyScene({ label, steps, change, marks, boards, sheet, autop
       <div className="kz-journey-top">
         <div className="kz-journey-stage" aria-hidden="true">
           <div ref={scene} className="kz-journey-frame">
+            <span className="kz-journey-still">
+              <LaneLandscape />
+            </span>
             <canvas ref={canvas} />
             <SceneBirds animated={running} />
             <span className="kz-journey-veil" />

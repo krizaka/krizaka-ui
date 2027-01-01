@@ -177,6 +177,12 @@ describe("JourneyScene", () => {
     expect(heard.at(-1)).toMatchObject({ step: "write", running: true });
   });
 
+  it("shows a drawn night before its picture, so a page without its script is not a blank", () => {
+    const { container } = render(<JourneyExample />);
+    expect(drawn).toHaveLength(0);
+    expect(container.querySelector(".kz-journey-still svg")).toBeTruthy();
+  });
+
   it("asks for the landscape only near the screen", () => {
     render(<JourneyExample />);
     expect(drawn).toHaveLength(0);
