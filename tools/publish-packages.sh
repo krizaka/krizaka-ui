@@ -28,4 +28,11 @@ for f in packages/*/package.json; do
     echo "::error::$name@$ver: publish failed (not an auth error)"; exit 1
   fi
 done
+# A `beta` behind `latest` sends its readers majors back: the tag goes, the version stays (krizaka-internal#8839). Only the token can move a tag.
+for f in packages/*/package.json; do
+  node -e 'process.exit(require("./"+process.argv[1]).private?1:0)' "$f" || continue
+  name=$(node -p "require('./$f').name")
+  { npm view "$name" dist-tags --json 2>/dev/null || true; } | node tools/stale-beta-tag.mjs || continue
+  NPM_CONFIG_USERCONFIG="$tmp/token.npmrc" npm dist-tag rm "$name" beta || echo "::warning::$name: its old beta tag is still there"
+done
 pnpm changeset tag
