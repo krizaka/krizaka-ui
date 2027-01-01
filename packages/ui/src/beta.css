@@ -1005,7 +1005,7 @@
   border: 2px solid currentColor;
   border-radius: 5px;
   color: var(--kz-stamp);
-  font: 800 13px/1.4 var(--kz-font-display);
+  font: 800 max(13px, var(--kz-text-floor, 0px))/1.4 var(--kz-font-display);
   letter-spacing: 0.05em;
   text-transform: uppercase;
   /* It lands from its right edge: grown from its centre, it would pass the screen of a small phone. */
