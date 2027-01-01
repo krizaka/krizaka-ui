@@ -41,6 +41,7 @@ export const meta = {
       { name: "warning", title: "Warning", description: "Something will go wrong soon, with what to do about it." },
       { name: "danger", title: "Danger", description: "Something went wrong: what failed and how to fix it." },
       { name: "title-only", title: "Title only", description: "A short message needs no icon and no text." },
+      { name: "long-button", title: "Long button", description: "In a narrow alert the action drops under the text, aligned with it." },
     ],
   },
 } satisfies ComponentMeta;
