@@ -217,6 +217,8 @@ describe("ArchitectureDiagram, selectable", () => {
     fireEvent.keyDown(options[1]!, { key: "ArrowUp" });
     fireEvent.keyDown(options[0]!, { key: "ArrowLeft" });
     expect(document.activeElement).toBe(options[0]);
+    fireEvent.keyDown(options[0]!, { key: "End" });
+    expect(document.activeElement).toBe(options[2]);
   });
 
   it("lights the selected element's links and neighbours, and dims the rest", () => {

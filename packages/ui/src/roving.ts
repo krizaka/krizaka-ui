@@ -44,7 +44,7 @@ export type FocusOptions = RovingOptions & {
 };
 
 /** Moves the focus along `items`, the ones of the list a key event is heard in; returns the index focused, or `null` when the key did nothing. */
-export function focusWithin(event: React.KeyboardEvent, items: Iterable<HTMLElement>, options: FocusOptions): number | null {
+export function focusWithin(event: React.KeyboardEvent, items: Iterable<Element & HTMLOrSVGElement>, options: FocusOptions): number | null {
   const all = [...items];
   const here = all.findIndex((el) => el.contains(document.activeElement));
   const to = here >= 0 || options.enter ? nextIndex(event.key, here, all.length, options) : null;

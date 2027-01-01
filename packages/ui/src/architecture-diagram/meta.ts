@@ -36,7 +36,7 @@ export const meta = {
     keyboard: [
       { keys: "Arrow keys", action: "Scroll the drawing in its frame (once the frame has focus) when it is wider than the screen." },
       { keys: "Tab", action: "With `onSelect`: reach the selected element, else the first one." },
-      { keys: "Arrow keys on an element", action: "Go to the next or the previous element." },
+      { keys: "Arrow keys on an element", action: "Go to the next or the previous element; Home and End, to the first and the last." },
       { keys: "Enter, Space", action: "Select the element." },
     ],
     notes: [

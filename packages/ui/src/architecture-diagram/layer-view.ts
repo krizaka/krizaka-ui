@@ -116,7 +116,9 @@ function curveOf(from: ArchNode, to: ArchNode, x1: number, x2: number): Point[] 
 function edgesOf(links: readonly LayerLink[], nodes: ReadonlyMap<string, ArchNode>): ArchEdge[] {
   const drawn = links.filter((l) => l.source !== l.target && nodes.has(l.source) && nodes.has(l.target));
   const ends = new Map<string, number>();
-  for (const id of drawn.flatMap((l) => [l.source, l.target])) ends.set(id, (ends.get(id) ?? 0) + 1);
+  for (const id of drawn.flatMap((l) => [l.source, l.target])) {
+    ends.set(id, (ends.get(id) ?? 0) + 1);
+  }
   const taken = new Map<string, number>();
   const port = (node: ArchNode) => {
     const place = taken.get(node.id) ?? 0;

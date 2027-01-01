@@ -10,6 +10,7 @@ import type * as React from "react";
 import { Fragment } from "react";
 
 import { cx } from "../cx";
+import { ENDS, focusWithin, HORIZONTAL, VERTICAL } from "../roving";
 
 /* Every size of the drawing, in the layout's units (the view's pixels): the SVG scales them with its column. */
 const SIZE = {
@@ -328,24 +329,17 @@ function spokenName(node: ArchNode, { tone, words }: Reading): string {
   return [node.title, node.technology, said === "present" ? null : words.tones[said]].filter(Boolean).join(" ");
 }
 
-/** The keys that move between the options; the step is the number of options to go. */
-const MOVES: ReadonlyMap<string, number> = new Map([["ArrowRight", 1], ["ArrowDown", 1], ["ArrowLeft", -1], ["ArrowUp", -1]]);
-
-/** The arrow keys take the focus to the next or the previous element, in the order of the view. */
-function moveFocus(event: React.KeyboardEvent<SVGSVGElement>) {
-  const step = MOVES.get(event.key);
-  const options = [...event.currentTarget.querySelectorAll<SVGGElement>('[role="option"]')];
-  const at = options.findIndex((option) => option === event.target);
-  const next = step === undefined || at < 0 ? undefined : options[at + step];
-  if (!next) return;
-  event.preventDefault();
-  next.focus();
-}
+/** The arrow keys go along the elements in the order of the view, Home and End to its ends. */
+const KEYS = { ...VERTICAL, ...HORIZONTAL, ...ENDS };
+const alongElements = (event: React.KeyboardEvent<SVGSVGElement>) =>
+  void focusWithin(event, event.currentTarget.querySelectorAll<SVGGElement>('[role="option"]'), { keys: KEYS, wrap: false });
 
 /** What makes an element an option of the list; nothing when the drawing is an image. */
 function optionProps(node: ArchNode, reading: Reading): React.SVGAttributes<SVGGElement> {
   const { onSelect } = reading;
-  if (!onSelect) return {};
+  if (!onSelect) {
+    return {};
+  }
   return {
     role: "option",
     "aria-selected": node.id === reading.selectedId,
@@ -353,9 +347,10 @@ function optionProps(node: ArchNode, reading: Reading): React.SVGAttributes<SVGG
     tabIndex: node.id === reading.tabStop ? 0 : -1,
     onClick: () => onSelect(node.id),
     onKeyDown: (event) => {
-      if (event.key !== "Enter" && event.key !== " ") return;
-      event.preventDefault();
-      onSelect(node.id);
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        onSelect(node.id);
+      }
     },
   };
 }
@@ -482,7 +477,9 @@ function ElementList({ nodes, parent, links, reading }: Readonly<{ nodes: readon
 /** The tones the drawing uses, each with its swatch; nothing when every element is in place. */
 function Legend({ nodes, reading }: Readonly<{ nodes: readonly ArchNode[]; reading: Reading }>) {
   const used = new Set(nodes.map((n) => reading.tone(n.id)));
-  if (used.size === 0 || (used.size === 1 && used.has("present"))) return null;
+  if (used.size === 0 || (used.size === 1 && used.has("present"))) {
+    return null;
+  }
   return (
     <ul className="kz-arch-legend">
       {TONES.filter((t) => used.has(t)).map((t) => (
@@ -531,7 +528,7 @@ export function ArchitectureDiagram({ view, title, subtitle, links, words, textO
           viewBox={`${x - m} ${y - m} ${vbWidth} ${vbHeight}`}
           role={onSelect ? "listbox" : "img"}
           aria-label={name}
-          onKeyDown={onSelect && moveFocus}
+          onKeyDown={onSelect && alongElements}
           className="kz-arch-svg"
           style={{ minWidth: vbWidth * SIZE.minScale, maxWidth: vbWidth }}
         >
