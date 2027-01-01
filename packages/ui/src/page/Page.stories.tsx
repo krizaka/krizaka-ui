@@ -57,9 +57,9 @@ export const Reading: Story = {
   play: async ({ canvasElement }) => {
     const page = canvasElement.querySelector<HTMLElement>("[data-reading]")!;
     await expect(smallestText(page)).toBeGreaterThanOrEqual(14);
-    page.removeAttribute("data-reading");
+    delete page.dataset.reading;
     await expect(smallestText(page)).toBeLessThan(14);
-    page.setAttribute("data-reading", "site");
+    page.dataset.reading = "site";
   },
 };
 export const Reading360: Story = { render: Reading.render, parameters: { viewportWidth: 360, noOverflow: true } };
