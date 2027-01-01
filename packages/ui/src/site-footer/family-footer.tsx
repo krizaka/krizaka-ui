@@ -2,7 +2,7 @@
 // JSON (`footerFor(siteId)` of `@krizaka/org`) and places it in five rows under one `<footer>` landmark, each group a
 // labelled `<nav>`:
 //   A  the family groups (+ at most one site column)      B  the four accounts, each its own glyph
-//   C  source · licence · version · release notes          D  the company, NEQ, city, legal links
+//   C  source · licence · version · release notes          D  the company, its city, legal links
 //   E  the signature line (+ the host's controls)
 // `kind` ("company" | "developer") changes row C only. The library does not fetch and types no word of the content: it
 // takes the resolved footer as a prop; the host passes only its own controls and, for the build, its version.
@@ -34,9 +34,10 @@ export interface FamilyFooterData {
   licenceHref?: string | null;
 }
 
-/** The company's facts of row D (`org.company` of `@krizaka/org`): `legalName · NEQ … · city (region)`. */
+/** The company's facts of row D (`org.company` of `@krizaka/org`): `legalName · city (region)`. */
 export interface FamilyFooterCompany {
   legalName: string;
+  /** @deprecated Ignored (krizaka-internal#8485). It leaves in the next major. */
   neq?: string;
   city: string;
   region?: string;
@@ -98,7 +99,7 @@ export function FamilyFooter({ footer, current, labels, sourceLabel, kind, compa
   const shownVersion = developer ? version : undefined;
   const source = footer.source;
   const licence = footer.license;
-  const identity = company && [company.legalName, company.neq && `NEQ ${company.neq}`, company.region ? `${company.city} (${company.region})` : company.city].filter(Boolean).join(" · ");
+  const identity = company && [company.legalName, company.region ? `${company.city} (${company.region})` : company.city].filter(Boolean).join(" · ");
   const hasProject = Boolean(source || licence || shownVersion || (developer && footer.releaseNotes) || extra);
   const rows = (
     <div className="flex flex-col gap-4 pt-2">

@@ -10,12 +10,13 @@ import { Slot } from "radix-ui";
 import * as React from "react";
 import { tv } from "tailwind-variants";
 
-// BrandLogo, not KrizakaLogo: one import path keeps every mark in one shared chunk (KrizakaLogo alone split it: +871 B gzip on the typical page); never ProductLogo, which carries Kridoc.
+// BrandLogo, not KrizakaLogo: one import path keeps every mark in one shared chunk (KrizakaLogo alone split it: +871 B gzip on the typical page). ProductLogo only draws the family's strip, which holds Kridoc.
 import type { LinkComponent } from "../block-link";
 import { BrandLogo } from "../marks/BrandLogo";
+import { ProductLogo } from "../marks/ProductLogo";
 import { columnStatus, familyGroups, orgIdOf } from "../sites/family-groups";
 import { type FamilyLabels, familyLabels, type OrgFacts, siteById, type SiteGroup, type SiteId, type SiteStatus } from "../sites/sites";
-import type { FooterLink, SiteFooterConfig } from "./footer-config";
+import type { FooterFamily, FooterLink, FooterMember, SiteFooterConfig } from "./footer-config";
 
 export const siteFooter = tv({
   slots: {
@@ -37,15 +38,15 @@ export const siteFooter = tv({
     note: "font-normal",
     list: "flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1 pb-2 lg:flex-col lg:flex-nowrap lg:items-start lg:pb-0",
     link:
-      "inline-flex min-h-6 min-w-0 items-center rounded-md text-sm [overflow-wrap:anywhere] text-fg-secondary no-underline transition-colors hover:text-fg " +
+      "inline-flex min-h-11 min-w-0 items-center rounded-md text-sm [overflow-wrap:anywhere] lg:min-h-6 text-fg-secondary no-underline transition-colors hover:text-fg " +
       "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:text-fg aria-[current=page]:font-semibold aria-[current=true]:text-fg aria-[current=true]:font-semibold",
-    bottom: "flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-fg-secondary",
+    bottom: "flex flex-wrap items-center gap-x-4 gap-y-0 text-xs text-fg-secondary",
     signature:
-      "inline-flex items-center gap-2 rounded-md font-medium text-fg no-underline hover:text-fg-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
+      "inline-flex min-h-11 items-center gap-2 rounded-md font-medium text-fg no-underline hover:text-fg-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
     version:
       "rounded-sm border border-border-subtle bg-surface-2 px-2 py-0.5 font-mono text-[11px] text-fg-secondary",
     // The legal line is the small size, links included (`link` is text-sm).
-    legal: "flex flex-wrap items-center gap-x-4 gap-y-2 text-xs [&_a]:text-xs",
+    legal: "flex flex-wrap items-center gap-x-4 gap-y-0 text-xs [&_a]:min-h-11 [&_a]:min-w-11 [&_a]:text-xs",
     controls: "flex flex-wrap items-center gap-2 sm:ml-auto",
     // `hosted`: « made with … » at the end of the one line (after the shop's legal links, before the controls).
     made: "flex flex-wrap items-center gap-x-3 gap-y-1 sm:ml-auto",
@@ -54,10 +55,15 @@ export const siteFooter = tv({
     stack: "flex min-w-0 flex-col gap-2",
     stackList: "flex min-w-0 flex-col gap-1",
     identity: "text-xs text-fg-secondary",
+    // `config.family` and `config.links`: rows of 44 px targets. Each entry carries its own side padding, so a short name («
+    // Blog ») is still 44 px wide, and the row is pulled back to the page's edge.
+    strip: "min-w-0",
+    stripList: "m-0 -mx-2 flex list-none flex-wrap gap-x-3 gap-y-0 p-0",
+    entry: "min-w-11 gap-2 px-2 lg:min-h-11",
     // The accounts drawn as their icon (the name stays for screen readers): colour change only on hover, never movement.
-    socials: "flex flex-wrap items-center gap-x-3 gap-y-2",
+    socials: "-mx-3 flex flex-wrap items-center gap-0",
     social:
-      "inline-flex min-h-6 min-w-6 items-center justify-center rounded-md text-fg-secondary no-underline transition-colors hover:text-fg " +
+      "inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-fg-secondary no-underline transition-colors hover:text-fg " +
       "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
   },
   variants: {
@@ -165,7 +171,7 @@ export type SiteFooterProps = Omit<React.ComponentProps<"footer">, "children"> &
   tone?: Tone;
   /**
    * The footer as the admin configured it (`resolveFooterSettings` of the app's settings): its columns, then one legal
-   * line — `legalName · NEQ … · city`, the version when `showVersion`, the legal links, the socials. With it the family
+   * line — `legalName · city`, the version when `showVersion`, the legal links, the socials. With it the family
    * is not drawn (the columns hold what the site wants) and the org's signature gives way to the legal identity.
    */
   config?: SiteFooterConfig;
@@ -272,12 +278,14 @@ export function SiteFooter({
       {controls && <div className={s.controls()}>{controls}</div>}
     </div>
   );
-  const configured = config && <ConfigBottom s={s} config={config} krizaka={krizaka.url} brand={org?.brand.name ?? "Krizaka"} tag={tag} env={env} versionLabel={labels.version} linkAs={linkAs} path={path} controls={controls} />;
+  const configured = config && <ConfigBottom s={s} config={config} inStrip={!slim && Boolean(config.family?.members.some((m) => m.id === "krizaka"))} krizaka={krizaka.url} brand={org?.brand.name ?? "Krizaka"} tag={tag} env={env} versionLabel={labels.version} linkAs={linkAs} path={path} controls={controls} />;
   const bottom = rows ?? configured ?? plainBottom;
   return (
     <ToneContext.Provider value={tone}>
       <footer className={s.root({ className })} {...props}>
         <div className={s.inner()}>
+          {config?.family && !slim && <FamilyStrip s={s} family={config.family} current={currentId} />}
+          {config?.links && !slim && <ConfigLinks s={s} label={config.links.label} links={config.links.items} linkAs={linkAs} path={path} />}
           {config && !slim && <ConfigColumns s={s} config={config} id={id} labels={labels} linkAs={linkAs} path={path} />}
           {(own || family) && (
             <div className={s.cols()}>
@@ -346,6 +354,7 @@ const isCurrent = (l: FooterLink, path?: string) => path !== undefined && !l.ext
 function ConfigBottom({
   s,
   config,
+  inStrip,
   krizaka,
   brand,
   tag,
@@ -357,6 +366,8 @@ function ConfigBottom({
 }: Readonly<{
   s: ReturnType<typeof siteFooter>;
   config: SiteFooterConfig;
+  /** The family's strip is drawn and links the company's home. */
+  inStrip: boolean;
   krizaka: string;
   brand: string;
   tag: string;
@@ -369,7 +380,7 @@ function ConfigBottom({
   const { legal, social } = config;
   const configured = (l: FooterLink) => <ConfigLink key={l.href} link={l} linkAs={linkAs} current={isCurrent(l, path)} />;
   const shown = legal.showVersion ? tag : env;
-  const identity = [legal.legalName, legal.neq && `NEQ ${legal.neq}`, legal.city].filter(Boolean).join(" · ");
+  const identity = `${legal.legalName} · ${legal.city}`;
   const versionText = (
     <>
       <span className="sr-only">{versionLabel} </span>
@@ -378,15 +389,17 @@ function ConfigBottom({
   );
   return (
     <div className={s.bottom()}>
-      {/* The company named once: its mark (home) beside its legal identity — never a second « by Technologies Krizaka ». */}
-      <a href={krizaka} className={s.signature()} aria-label={brand}>
-        <BrandLogo id="krizaka" size={18} animated={false} />
-      </a>
+      {/* The company named once: its mark (home) beside its legal identity — never a second « by Technologies Krizaka ». The family's strip already links it. */}
+      {!inStrip && (
+        <a href={krizaka} className={s.signature({ className: "-mr-5 min-w-11" })} aria-label={brand}>
+          <BrandLogo id="krizaka" size={18} animated={false} />
+        </a>
+      )}
       <span className={s.identity()}>{identity}</span>
       {shown &&
         (legal.showVersion && legal.versionHref ? (
-          <a href={legal.versionHref} className={s.version({ className: "no-underline hover:text-fg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring" })}>
-            {versionText}
+          <a href={legal.versionHref} className="inline-flex min-h-11 min-w-11 items-center rounded-md no-underline hover:text-fg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
+            <span className={s.version()}>{versionText}</span>
           </a>
         ) : (
           <span className={s.version()}>{versionText}</span>
@@ -416,6 +429,61 @@ export function FooterSocials({ s, links }: Readonly<{ s: ReturnType<typeof site
         );
       })}
     </div>
+  );
+}
+
+/** The family's strip: the members that have a mark, then the sites that wear the company's, in words. */
+function FamilyStrip({ s, family, current }: Readonly<{ s: ReturnType<typeof siteFooter>; family: FooterFamily; current: string }>) {
+  const rows = [family.members.filter((m) => m.mark), family.members.filter((m) => !m.mark)].filter((row) => row.length > 0);
+  if (rows.length === 0) return null;
+  return (
+    <nav aria-label={family.label} className={s.strip()} data-family-strip="">
+      {rows.map((row) => (
+        <ul key={row[0]!.id} className={s.stripList()}>
+          {row.map((m) => (
+            <li key={m.id}>
+              <FamilyMember s={s} member={m} current={m.id === current} />
+            </li>
+          ))}
+        </ul>
+      ))}
+    </nav>
+  );
+}
+
+/** One member: a link to its site, plain text for the site being read. */
+function FamilyMember({ s, member, current }: Readonly<{ s: ReturnType<typeof siteFooter>; member: FooterMember; current: boolean }>) {
+  const content = (
+    <>
+      {member.mark && <ProductLogo id={member.mark} size={20} animated={false} aria-hidden="true" />}
+      {member.name}
+    </>
+  );
+  const className = s.link({ className: s.entry() });
+  return current ? (
+    <span aria-current="page" className={className}>
+      {content}
+    </span>
+  ) : (
+    <a href={member.href} className={className}>
+      {content}
+    </a>
+  );
+}
+
+/** The site's own links, on one named row. */
+function ConfigLinks({ s, label, links, linkAs, path }: Readonly<{ s: ReturnType<typeof siteFooter>; label: string; links: readonly FooterLink[]; linkAs?: LinkComponent; path?: string }>) {
+  if (links.length === 0) return null;
+  return (
+    <nav aria-label={label} className={s.strip()}>
+      <ul className={s.stripList()}>
+        {links.map((l) => (
+          <li key={l.href}>
+            <ConfigLink link={l} linkAs={linkAs} current={isCurrent(l, path)} className={s.entry()} />
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }
 
@@ -456,11 +524,11 @@ function ConfigColumns({
 }
 
 /** A configured link: the router's link inside the site, a plain `<a>` when it leaves it. */
-function ConfigLink({ link, linkAs, current }: Readonly<{ link: FooterLink; linkAs?: LinkComponent; current: boolean }>) {
+function ConfigLink({ link, linkAs, current, className }: Readonly<{ link: FooterLink; linkAs?: LinkComponent; current: boolean; className?: string }>) {
   const s = siteFooter();
   const Comp = (link.external || !linkAs ? "a" : linkAs) as React.ElementType;
   return (
-    <Comp href={link.href} className={s.link()} aria-current={current ? "page" : undefined}>
+    <Comp href={link.href} className={s.link({ className })} aria-current={current ? "page" : undefined}>
       {link.label}
     </Comp>
   );

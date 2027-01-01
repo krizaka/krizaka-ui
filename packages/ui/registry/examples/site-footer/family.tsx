@@ -22,7 +22,7 @@ const footer: FamilyFooterData = {
   line: { fr: "Une entreprise de Technologies Krizaka · Fait à Montréal", en: "A Technologies Krizaka company · Made in Montréal" },
   version: true,
 };
-const company = { legalName: "Technologies Krizaka Inc.", neq: "1182652231", city: "Montréal", region: "Québec" };
+const company = { legalName: "Technologies Krizaka Inc.", city: "Montréal", region: "Québec" };
 
 export default function SiteFooterFamily() {
   return (
