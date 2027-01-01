@@ -1,6 +1,7 @@
 import { org } from "@krizaka/org";
 import { render, screen, within } from "@testing-library/react";
 
+import { ProductLogo } from "../marks/ProductLogo";
 import { familyLabels } from "../sites";
 import { axeViolations } from "../test/axe";
 import { footerFamily, type FooterOrg, siteFooterConfig } from "./config";
@@ -23,7 +24,7 @@ const family = [
 ];
 const facts: FooterOrg = { company: org.company, footer: org.footer, links: org.links, family };
 const links = { label: "Cette bibliothèque", items: [{ label: "Journal", href: "/fr/changelog" }, { label: "Code source", href: "https://github.com/krizaka/krizaka-java", external: true }] };
-const draw = () => render(<SiteFooter current="java" labels={familyLabels.fr} version="1.2.3" path="/fr/changelog" config={siteFooterConfig(facts, { labels: familyLabels.fr, links, version: { href: "/fr/releases" } })} />);
+const draw = () => render(<SiteFooter current="java" labels={familyLabels.fr} version="1.2.3" path="/fr/changelog" config={siteFooterConfig(facts, { labels: familyLabels.fr, mark: ProductLogo, links, version: { href: "/fr/releases" } })} />);
 
 describe("the footer built from the org", () => {
   it("draws the family as a strip of marks, then the sites in words, the current one marked", async () => {
@@ -36,6 +37,13 @@ describe("the footer built from the org", () => {
     const here = within(words!).getByText("Krizaka Java");
     expect([here.tagName, here.getAttribute("aria-current")]).toEqual(["SPAN", "page"]);
     expect(await axeViolations(container)).toEqual([]);
+  });
+
+  it("lists the whole family in words when the site gives no mark", () => {
+    render(<SiteFooter current="java" config={siteFooterConfig(facts, { labels: familyLabels.fr })} />);
+    const strip = screen.getByRole("navigation", { name: familyLabels.fr.family });
+    expect(within(strip).getAllByRole("list")).toHaveLength(1);
+    expect(strip.querySelector("svg")).toBeNull();
   });
 
   it("never lists the retired lab nor the code's host", () => {
@@ -82,6 +90,8 @@ describe("the footer built from the org", () => {
       expect(`${link.className} ${link.parentElement!.className}`, link.textContent!).toMatch(/(?<![:\w-])min-h-11|\[&_a\]:min-h-11/);
     }
     const strip = screen.getByRole("navigation", { name: familyLabels.fr.family });
-    for (const link of within(strip).getAllByRole("link")) expect(link.className).toContain("lg:min-h-11");
+    for (const link of within(strip).getAllByRole("link")) {
+      expect(link.className).toContain("lg:min-h-11");
+    }
   });
 });

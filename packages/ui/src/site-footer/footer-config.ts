@@ -2,7 +2,8 @@
 // — words as message keys, so FR and EN come from the app's catalogues — and the resolved config `SiteFooter` draws.
 // Pure: no React, no fetch. The structure is the design rule (founder, 2026-11-01): a few short columns, then one legal
 // line that names the company once.
-import type { MarkId } from "../marks/ProductLogo";
+import type { ReactNode } from "react";
+
 import type { SiteStatus } from "../sites/sites";
 
 /** At most four columns of at most six links: past that a footer is a sitemap, and nobody reads it. */
@@ -30,7 +31,7 @@ export type FooterLegal = {
 };
 
 /** A member of the family as the strip draws it: with its `mark` on the first line, in words on the second. */
-export type FooterMember = { id: string; name: string; href: string; mark?: MarkId };
+export type FooterMember = { id: string; name: string; href: string; mark?: ReactNode };
 
 /** The family's strip: its accessible name and its members, in reading order (`footerFamily`). */
 export type FooterFamily = { label: string; members: readonly FooterMember[] };

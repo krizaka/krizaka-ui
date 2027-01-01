@@ -10,10 +10,9 @@ import { Slot } from "radix-ui";
 import * as React from "react";
 import { tv } from "tailwind-variants";
 
-// BrandLogo, not KrizakaLogo: one import path keeps every mark in one shared chunk (KrizakaLogo alone split it: +871 B gzip on the typical page). ProductLogo only draws the family's strip, which holds Kridoc.
+// BrandLogo, not KrizakaLogo: one import path keeps every mark in one shared chunk (KrizakaLogo alone split it: +871 B gzip on the typical page).
 import type { LinkComponent } from "../block-link";
 import { BrandLogo } from "../marks/BrandLogo";
-import { ProductLogo } from "../marks/ProductLogo";
 import { columnStatus, familyGroups, orgIdOf } from "../sites/family-groups";
 import { type FamilyLabels, familyLabels, type OrgFacts, siteById, type SiteGroup, type SiteId, type SiteStatus } from "../sites/sites";
 import type { FooterFamily, FooterLink, FooterMember, SiteFooterConfig } from "./footer-config";
@@ -435,7 +434,9 @@ export function FooterSocials({ s, links }: Readonly<{ s: ReturnType<typeof site
 /** The family's strip: the members that have a mark, then the sites that wear the company's, in words. */
 function FamilyStrip({ s, family, current }: Readonly<{ s: ReturnType<typeof siteFooter>; family: FooterFamily; current: string }>) {
   const rows = [family.members.filter((m) => m.mark), family.members.filter((m) => !m.mark)].filter((row) => row.length > 0);
-  if (rows.length === 0) return null;
+  if (rows.length === 0) {
+    return null;
+  }
   return (
     <nav aria-label={family.label} className={s.strip()} data-family-strip="">
       {rows.map((row) => (
@@ -455,7 +456,7 @@ function FamilyStrip({ s, family, current }: Readonly<{ s: ReturnType<typeof sit
 function FamilyMember({ s, member, current }: Readonly<{ s: ReturnType<typeof siteFooter>; member: FooterMember; current: boolean }>) {
   const content = (
     <>
-      {member.mark && <ProductLogo id={member.mark} size={20} animated={false} aria-hidden="true" />}
+      {member.mark}
       {member.name}
     </>
   );
@@ -473,7 +474,9 @@ function FamilyMember({ s, member, current }: Readonly<{ s: ReturnType<typeof si
 
 /** The site's own links, on one named row. */
 function ConfigLinks({ s, label, links, linkAs, path }: Readonly<{ s: ReturnType<typeof siteFooter>; label: string; links: readonly FooterLink[]; linkAs?: LinkComponent; path?: string }>) {
-  if (links.length === 0) return null;
+  if (links.length === 0) {
+    return null;
+  }
   return (
     <nav aria-label={label} className={s.strip()}>
       <ul className={s.stripList()}>

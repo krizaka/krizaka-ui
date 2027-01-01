@@ -1932,7 +1932,7 @@
     {
       "name": "./nav-bar (Radix NavigationMenu, Slot, the family's marks)",
       "path": "dist/nav-bar.js",
-      "limit": "27.5 kB",
+      "limit": "26 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1950,9 +1950,9 @@
       ]
     },
     {
-      "name": "./site-footer (the family's marks, still) // 2026-11-18: rows A–E of FamilyFooter, 11 → 11.7 kB (krizaka-internal#3562) // 2027-01-01: the family's strip and the config from the org, 11.7 → 12.5 kB (krizaka-internal#8762)",
+      "name": "./site-footer (the family's marks, still) // 2026-11-18: rows A–E of FamilyFooter, 11 → 11.7 kB (krizaka-internal#3562) // 2027-01-01: the rows of config.family and config.links, 11.7 → 11.9 kB (krizaka-internal#8762)",
       "path": "dist/site-footer.js",
-      "limit": "12.5 kB",
+      "limit": "11.9 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2160,7 +2160,7 @@
     {
       "name": "./site-footer/config",
       "path": "dist/site-footer/config.js",
-      "limit": "1.2 kB",
+      "limit": "1.3 kB",
       "gzip": true
     },
     {
@@ -2744,9 +2744,9 @@
       ]
     },
     {
-      "name": "./site-cahier // 2026-11-18: carries the footer rows, 17 → 17.4 kB (krizaka-internal#3562) // 2027-01-01: carries the footer's strip, 17.33 → 18 kB (krizaka-internal#8762)",
+      "name": "./site-cahier // 2026-11-18: carries the footer rows, 17 → 17.4 kB (krizaka-internal#3562)",
       "path": "dist/site-cahier.js",
-      "limit": "18 kB",
+      "limit": "17.33 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",

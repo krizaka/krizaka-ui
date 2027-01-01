@@ -1,4 +1,5 @@
 import { org } from "@krizaka/org";
+import { ProductLogo } from "@krizaka/ui";
 import { SiteFooter } from "@krizaka/ui/site-footer";
 import { siteFooterConfig } from "@krizaka/ui/site-footer/config";
 import { familyLabels } from "@krizaka/ui/sites";
@@ -8,6 +9,7 @@ import { familyLabels } from "@krizaka/ui/sites";
 const labels = familyLabels.en;
 const config = siteFooterConfig(org, {
   labels,
+  mark: ProductLogo,
   links: {
     label: "This library",
     items: [

@@ -8,6 +8,6 @@ describe("@krizaka/ui/site-footer/config", () => {
   it("loads no client module: its data only", () => {
     expect(imports("config/index.ts")).toEqual(["../footer-config", "../org-footer"]);
     expect(imports("footer-config.ts")).toEqual([]);
-    expect(imports("org-footer.ts")).toEqual([]);
+    expect(imports("org-footer.ts")).toEqual(["react"]);
   });
 });
