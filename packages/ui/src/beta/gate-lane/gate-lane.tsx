@@ -163,7 +163,7 @@ function CardTrack({ gates, marker, start, destination, caption, current, shown,
               </li>
             );
           })}
-          <li key={turn} className="kz-lane-fill" role="presentation" aria-hidden="true">
+          <li key={turn} className="kz-lane-fill" aria-hidden="true">
             <span>{marker ?? <LaneSheet />}</span>
           </li>
         </ol>
