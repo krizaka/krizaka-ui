@@ -57,8 +57,8 @@ export interface JourneySheetRow {
   doing?: string;
   /** The step during which it is being done, when that is not `from` (a review is done at the arrival). */
   doingAt?: JourneyStepId;
-  /** The step whose result makes the row done. */
-  from: JourneyStepId;
+  /** The step whose result makes the row done; left out, the row is done from the start (what the ticket promises). */
+  from?: JourneyStepId;
   /** What it says while the change is refused, for the row the refusal is about. */
   refused?: string;
 }
@@ -176,14 +176,14 @@ function ChangeCard({ change, marks, shown }: Readonly<Pick<JourneySceneProps, "
 /** The rows of the sheet at a moment of the journey: done, refused, being done at its own step, or not started. */
 function sheetRows(rows: readonly JourneySheetRow[], step: number, settled: boolean, refused: boolean): TicketRow[] {
   return rows.map((row) => {
-    const at = JOURNEY_STEPS.indexOf(row.from);
+    const at = row.from ? JOURNEY_STEPS.indexOf(row.from) : -1;
     if (step > at || (step === at && settled)) {
       return { label: row.label, value: row.done, state: "done" };
     }
     if (refused && row.refused !== undefined) {
       return { label: row.label, value: row.refused, state: "refused" };
     }
-    const now = step === JOURNEY_STEPS.indexOf(row.doingAt ?? row.from);
+    const now = step === JOURNEY_STEPS.indexOf(row.doingAt ?? row.from ?? "ticket");
     return { label: row.label, value: now ? (row.doing ?? row.todo) : row.todo, state: now ? "now" : "todo" };
   });
 }
@@ -271,6 +271,7 @@ export function JourneyScene({ label, steps, change, marks, boards, sheet, autop
           <div ref={scene} className="kz-journey-frame">
             <span className="kz-journey-still">
               <LaneLandscape />
+              <SmallTrain className="kz-journey-still-train" />
             </span>
             <canvas ref={canvas} />
             <SceneBirds animated={running} />
