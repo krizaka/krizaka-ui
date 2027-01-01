@@ -900,6 +900,333 @@
   }
 }
 
+/* GateLane, the card: the choices, the checks on a line, the verdict, in one frame. */
+.kz-lane[data-look="card"] {
+  --kz-lane-passed: var(--kz-success-text);
+  --kz-lane-refused: var(--kz-danger-text);
+  --kz-lane-pending: var(--kz-warning-text);
+  --kz-lane-edge: color-mix(in srgb, var(--kz-text-primary) 16%, transparent);
+  container-type: inline-size;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--kz-lane-edge);
+  border-radius: var(--kz-radius-lg);
+  background: var(--kz-surface-1);
+  box-shadow: 0 18px 50px -30px color-mix(in srgb, var(--kz-text-primary) 40%, transparent);
+}
+.kz-lane[data-look="card"] > .kz-lane-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 12px;
+  border-bottom: 1px solid var(--kz-lane-edge);
+}
+.kz-lane-prompt {
+  margin-inline: 4px 6px;
+  color: var(--kz-text-secondary);
+  font-size: 15px;
+}
+.kz-lane[data-look="card"] > .kz-lane-choice [role="radiogroup"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border: 0;
+}
+.kz-lane[data-look="card"] > .kz-lane-choice [role="radio"] {
+  min-height: 44px;
+  border: 1px solid var(--kz-lane-edge);
+  border-radius: var(--kz-radius-md);
+  font-size: 15px;
+  transition: background-color 0.2s, color 0.2s;
+}
+.kz-lane[data-look="card"] > .kz-lane-choice [role="radio"][aria-checked="true"] {
+  padding-inline: 14px;
+  border-color: var(--kz-text-primary);
+  background: var(--kz-text-primary);
+  color: var(--kz-surface-0);
+  font-weight: inherit;
+}
+.kz-lane[data-look="card"] > .kz-lane-choice [aria-checked="true"]::before {
+  content: none;
+}
+/* Forced colours drop the fill, which is the only sign of the choice here. */
+@media (forced-colors: active) {
+  .kz-lane[data-look="card"] > .kz-lane-choice [role="radio"][aria-checked="true"] {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+.kz-lane[data-look="card"] > .kz-lane-choice > button {
+  margin-inline-start: auto;
+}
+.kz-lane[data-look="card"] > .kz-lane-board {
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+}
+.kz-lane-row {
+  display: flex;
+  border-bottom: 1px solid var(--kz-lane-edge);
+}
+.kz-lane-from,
+.kz-lane-to {
+  position: relative;
+  box-sizing: border-box;
+  flex: none;
+  width: 21%;
+  padding: 22px;
+}
+.kz-lane-from {
+  border-inline-end: 1px solid var(--kz-lane-edge);
+}
+.kz-lane-to {
+  width: 18%;
+  border-inline-start: 1px solid var(--kz-lane-edge);
+}
+.kz-lane-to[data-reached] svg,
+.kz-lane-to em {
+  color: var(--kz-lane-passed);
+  font-style: normal;
+}
+.kz-lane-to[data-reached] {
+  background: color-mix(in srgb, var(--kz-success) 10%, transparent);
+  animation: kz-lane-in 0.5s 1.4s backwards;
+}
+@keyframes kz-lane-in { from { background: transparent; } }
+.kz-lane-stamp {
+  --kz-stamp: var(--kz-lane-passed);
+  position: absolute;
+  top: 18px;
+  right: 14px;
+  padding: 3px 9px;
+  border: 2px solid currentColor;
+  border-radius: 5px;
+  color: var(--kz-stamp);
+  font: 800 13px/1.4 var(--kz-font-display);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  /* It lands from its right edge: grown from its centre, it would pass the screen of a small phone. */
+  transform-origin: 100% 50%;
+  transform: rotate(-4deg);
+  animation: kz-lane-stamp 0.4s 1.3s var(--kz-ease) backwards;
+}
+[data-outcome="refused"] > .kz-lane-from > .kz-lane-stamp { --kz-stamp: var(--kz-lane-refused); }
+[data-outcome="pending"] > .kz-lane-from > .kz-lane-stamp { --kz-stamp: var(--kz-lane-pending); }
+@keyframes kz-lane-stamp {
+  0% { opacity: 0; transform: scale(1.9) rotate(-14deg); }
+  70% { opacity: 1; transform: scale(0.95) rotate(-4deg); }
+}
+.kz-lane-zone {
+  flex: 1;
+  min-width: 0;
+  padding: 22px 0 20px;
+}
+.kz-lane-zone > p {
+  margin: 0 12px;
+  color: var(--kz-text-secondary);
+  font-size: 14px;
+  text-align: center;
+}
+.kz-lane-zone > ol {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  padding-top: 46px;
+  list-style: none;
+}
+.kz-lane-zone > ol::before,
+.kz-lane-fill {
+  content: "";
+  position: absolute;
+  top: 59px;
+  left: calc(50% / var(--count));
+  right: 0;
+  height: 2px;
+  background: var(--kz-lane-edge);
+}
+.kz-lane-fill {
+  right: auto;
+  width: min(calc(var(--stop) * 100% / var(--count)), calc(100% - 50% / var(--count)));
+  background: var(--kz-accent);
+  animation: kz-lane-fill 1.2s linear backwards;
+}
+@keyframes kz-lane-fill { from { width: 0; } }
+.kz-lane-fill > span {
+  position: absolute;
+  bottom: 20px;
+  right: -12px;
+  width: 24px;
+  color: var(--kz-accent-text);
+  opacity: 0;
+  animation: kz-lane-carried 1.6s backwards;
+}
+.kz-lane-fill svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@keyframes kz-lane-carried { 0%, 80% { opacity: 1; } }
+.kz-lane-zone [data-gate] {
+  position: relative;
+  z-index: 1;
+  padding: 0 6px;
+  text-align: center;
+}
+.kz-lane-node {
+  box-sizing: border-box;
+  display: block;
+  width: 28px;
+  height: 28px;
+  margin: 0 auto 10px;
+  border: 2px solid var(--kz-border-strong);
+  border-radius: 50%;
+  background: var(--kz-surface-1);
+}
+.kz-lane-node > svg {
+  box-sizing: border-box;
+  display: block;
+  width: 28px;
+  height: 28px;
+  margin: -2px;
+  padding: 7px;
+  border-radius: 50%;
+  background: var(--kz-lane-passed);
+  color: var(--kz-surface-1);
+  animation: kz-lane-sign 0.3s calc(var(--late) * 1.05s) var(--kz-ease) backwards;
+}
+[data-shows="refused"] > .kz-lane-node > svg { background: var(--kz-lane-refused); }
+[data-shows="pending"] > .kz-lane-node > svg { background: var(--kz-lane-pending); }
+@keyframes kz-lane-sign { from { opacity: 0; transform: scale(0.4); } }
+.kz-lane-zone b {
+  display: block;
+  color: var(--kz-text-title);
+  font: 700 16px/1.3 var(--kz-font-display);
+  /* A long name breaks in its own column, never over the next one. */
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.kz-lane-zone small {
+  display: block;
+  margin-top: 2px;
+  color: var(--kz-text-secondary);
+  font-size: 14px;
+  line-height: 1.35;
+}
+.kz-lane[data-look="card"] .kz-lane-verdict {
+  display: grid;
+  grid-template: "aside title journal" auto "aside text journal" 1fr / auto minmax(0, 1fr) minmax(0, 1fr);
+  gap: 4px 26px;
+  align-items: start;
+  min-height: 152px;
+  padding: 20px 22px;
+}
+.kz-lane[data-look="card"] .kz-lane-verdict > div:first-child {
+  display: contents;
+}
+.kz-lane[data-look="card"] .kz-lane-verdict p {
+  grid-area: text;
+  margin: 0;
+  font-size: 17px;
+}
+.kz-lane[data-look="card"] .kz-lane-verdict .kz-lane-title {
+  --kz-verdict: var(--kz-lane-passed);
+  grid-area: title;
+  align-self: end;
+  color: var(--kz-verdict);
+  font: 800 30px/1.15 var(--kz-font-display);
+}
+.kz-lane[data-look="card"] [data-outcome="refused"] .kz-lane-title { --kz-verdict: var(--kz-lane-refused); }
+.kz-lane[data-look="card"] [data-outcome="pending"] .kz-lane-title { --kz-verdict: var(--kz-lane-pending); }
+.kz-lane[data-look="card"] .kz-lane-journal {
+  grid-area: journal;
+  margin: 0;
+}
+/* What was found reads as a column beside the check's name. */
+.kz-lane[data-look="card"] .kz-lane-journal dl > div {
+  justify-content: start;
+}
+.kz-lane[data-look="card"] .kz-lane-journal dt {
+  flex: 0 0 7.5rem;
+}
+.kz-lane[data-look="card"] .kz-lane-journal dd {
+  text-align: start;
+}
+.kz-lane[data-look="card"] .kz-lane-aside {
+  grid-area: aside;
+  align-self: center;
+  margin: 0;
+}
+@container (width < 860px) {
+  /* The words and the pause on one line, the choices under them. */
+  .kz-lane[data-look="card"] > .kz-lane-choice > button {
+    order: 1;
+  }
+  .kz-lane[data-look="card"] > .kz-lane-choice [role="radiogroup"] {
+    flex-basis: 100%;
+    order: 2;
+  }
+  .kz-lane-row {
+    display: block;
+  }
+  .kz-lane-from,
+  .kz-lane-to {
+    width: auto;
+    padding: 18px 20px;
+    border: 0;
+  }
+  .kz-lane-zone {
+    padding: 18px 20px 4px;
+    border-block: 1px solid var(--kz-lane-edge);
+  }
+  .kz-lane-zone > p {
+    margin: 0 0 14px;
+    text-align: start;
+  }
+  .kz-lane-zone > ol {
+    display: block;
+    padding: 0;
+  }
+  .kz-lane-zone [data-gate] {
+    box-sizing: border-box;
+    min-height: 60px;
+    padding: 0 0 14px 42px;
+    text-align: start;
+  }
+  .kz-lane-node {
+    position: absolute;
+    inset: 0 auto auto 0;
+    margin: 0;
+  }
+  /* The line runs behind the circles, from one to the next. */
+  .kz-lane-zone > ol::before,
+  .kz-lane-fill {
+    display: none;
+  }
+  .kz-lane-zone [data-gate]:not(:nth-last-child(2))::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 14px auto -14px 13px;
+    width: 2px;
+    background: var(--kz-lane-edge);
+  }
+  .kz-lane-zone [data-shows="passed"]:not(:nth-last-child(2))::before {
+    background: var(--kz-accent);
+  }
+  .kz-lane[data-look="card"] .kz-lane-verdict {
+    grid-template: "aside title" auto "aside text" auto "journal journal" auto / auto minmax(0, 1fr);
+    gap: 4px 16px;
+  }
+  .kz-lane[data-look="card"] .kz-lane-journal {
+    margin-top: 14px;
+  }
+}
+
 /* ——— AnswerBoard ——— */
 .kz-answer {
   position: relative;
@@ -1658,6 +1985,30 @@
 }
 .kz-settings-history li[data-new] {
   animation: kz-settings-line 0.45s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+/* The card: the settings in one frame, each value in large figures. */
+.kz-settings[data-look="card"] > div {
+  padding: 24px;
+  border: 1px solid var(--kz-border-default);
+  border-radius: var(--kz-radius-lg);
+  background: var(--kz-surface-1);
+}
+.kz-settings[data-look="card"] > .kz-settings-history {
+  align-self: start;
+}
+.kz-settings[data-look="card"] .kz-settings-history > p:first-child {
+  margin-bottom: 6px;
+  color: var(--kz-text-primary);
+  font: 700 19px/1.3 var(--kz-font-display);
+}
+.kz-settings[data-look="card"] [data-orientation] > div:first-child:has([id]) {
+  align-items: baseline;
+  color: var(--kz-text-primary);
+  font-size: 16px;
+}
+.kz-settings[data-look="card"] [data-orientation] > div:first-child > [aria-hidden] {
+  color: var(--kz-accent-text);
+  font: 800 clamp(28px, 3.4vw, 40px)/1.2 var(--kz-font-display);
 }
 @keyframes kz-settings-line { from { opacity: 0; transform: translateY(-14px); } }
 
