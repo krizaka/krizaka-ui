@@ -86,12 +86,19 @@ describe("the footer built from the org", () => {
 
   it("gives every link of its rows a 44 px target", () => {
     draw();
-    for (const link of screen.getAllByRole("link")) {
-      expect(`${link.className} ${link.parentElement!.className}`, link.textContent!).toMatch(/(?<![:\w-])min-h-11|\[&_a\]:min-h-11/);
-    }
-    const strip = screen.getByRole("navigation", { name: familyLabels.fr.family });
-    for (const link of within(strip).getAllByRole("link")) {
-      expect(link.className).toContain("lg:min-h-11");
-    }
+    // The base link is 44 px on a phone and 24 px on a desktop (`lg:min-h-6`): a row's link says 44 px for the desktop too, by
+    // its own class or by its row's (`[&_a]`, which outweighs the class).
+    const tall = (link: HTMLElement) => {
+      const own = link.className.split(" ");
+      return own.includes("lg:min-h-11") || (own.includes("min-h-11") && !own.includes("lg:min-h-6")) || link.parentElement!.className.split(" ").includes("[&_a]:min-h-11");
+    };
+    const drawn = screen.getAllByRole("link");
+    expect(drawn.filter((link) => !tall(link)).map((link) => link.textContent)).toEqual([]);
+    expect(drawn.length).toBeGreaterThan(12);
+  });
+
+  it("keeps a link to the home page on krizaka.com, where the strip names Krizaka in plain text", () => {
+    render(<SiteFooter current="krizaka" config={siteFooterConfig(facts, { labels: familyLabels.fr, mark: ProductLogo })} />);
+    expect(screen.getByRole("link", { name: "Krizaka" }).querySelector("svg")).not.toBeNull();
   });
 });

@@ -170,8 +170,8 @@ export type SiteFooterProps = Omit<React.ComponentProps<"footer">, "children"> &
   tone?: Tone;
   /**
    * The footer as the admin configured it (`resolveFooterSettings` of the app's settings): its columns, then one legal
-   * line — `legalName · city`, the version when `showVersion`, the legal links, the socials. With it the family
-   * is not drawn (the columns hold what the site wants) and the org's signature gives way to the legal identity.
+   * line — `legalName · city`, the version when `showVersion`, the legal links, the socials. The family
+   * is drawn only when `config.family` gives it, and the org's signature gives way to the legal identity.
    */
   config?: SiteFooterConfig;
   /** The app's router link for the config's internal links (Next's `Link`). @default "a" */
@@ -277,7 +277,7 @@ export function SiteFooter({
       {controls && <div className={s.controls()}>{controls}</div>}
     </div>
   );
-  const configured = config && <ConfigBottom s={s} config={config} inStrip={!slim && Boolean(config.family?.members.some((m) => m.id === "krizaka"))} krizaka={krizaka.url} brand={org?.brand.name ?? "Krizaka"} tag={tag} env={env} versionLabel={labels.version} linkAs={linkAs} path={path} controls={controls} />;
+  const configured = config && <ConfigBottom s={s} config={config} inStrip={!slim && Boolean(config.family?.members.some((m) => m.id === "krizaka" && m.id !== currentId))} krizaka={krizaka.url} brand={org?.brand.name ?? "Krizaka"} tag={tag} env={env} versionLabel={labels.version} linkAs={linkAs} path={path} controls={controls} />;
   const bottom = rows ?? configured ?? plainBottom;
   return (
     <ToneContext.Provider value={tone}>
@@ -365,7 +365,7 @@ function ConfigBottom({
 }: Readonly<{
   s: ReturnType<typeof siteFooter>;
   config: SiteFooterConfig;
-  /** The family's strip is drawn and links the company's home. */
+  /** The family's strip is drawn and links the company's home (on krizaka.com it names it in plain text: the mark keeps the link). */
   inStrip: boolean;
   krizaka: string;
   brand: string;
@@ -379,7 +379,7 @@ function ConfigBottom({
   const { legal, social } = config;
   const configured = (l: FooterLink) => <ConfigLink key={l.href} link={l} linkAs={linkAs} current={isCurrent(l, path)} />;
   const shown = legal.showVersion ? tag : env;
-  const identity = `${legal.legalName} · ${legal.city}`;
+  const identity = [legal.legalName, legal.city].filter(Boolean).join(" · ");
   const versionText = (
     <>
       <span className="sr-only">{versionLabel} </span>
@@ -421,7 +421,7 @@ export function FooterSocials({ s, links }: Readonly<{ s: ReturnType<typeof site
       {links.map((x) => {
         const Icon = SOCIAL_ICONS[x.id];
         return (
-          <a key={x.id} href={x.href} target="_blank" rel="noopener noreferrer" className={Icon ? s.social() : s.link()}>
+          <a key={x.id} href={x.href} target="_blank" rel="noopener noreferrer" className={Icon ? s.social() : s.link({ className: s.entry() })}>
             {Icon && <Icon size={20} />}
             {Icon ? <span className="sr-only">{x.label}</span> : x.label}
           </a>
