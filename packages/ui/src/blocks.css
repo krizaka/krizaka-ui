@@ -1729,7 +1729,7 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
 .kz-arch-element[data-tone="retiring"] .kz-arch-body { fill: color-mix(in srgb, var(--kz-warning) 8%, var(--kz-surface-1)); stroke: var(--kz-warning-text); stroke-dasharray: 14 4 3 4; }
 .kz-arch-element[data-tone="retiring"] .kz-arch-title { text-decoration: line-through; }
 .kz-arch-element[data-tone="unverified"] .kz-arch-body { stroke: var(--kz-text-muted); stroke-dasharray: 2 5; }
-.kz-arch-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 12px; padding: 0; list-style: none; font-family: var(--kz-font-mono); font-size: 13px; line-height: 20px; color: var(--kz-text-secondary); }
+.kz-arch-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 12px; padding: 0; list-style: none; font-family: var(--kz-font-mono); font-size: max(13px, var(--kz-text-floor, 0px)); line-height: 20px; color: var(--kz-text-secondary); }
 .kz-arch-legend li { display: inline-flex; align-items: center; gap: 8px; }
 .kz-arch-legend li::before { content: ""; box-sizing: border-box; width: 18px; height: 12px; border: 2px solid var(--kz-text-primary); background: var(--kz-surface-1); }
 .kz-arch-legend li[data-tone="missing"]::before { border: 2px dashed var(--kz-danger); background: color-mix(in srgb, var(--kz-danger) 8%, var(--kz-surface-1)); }
