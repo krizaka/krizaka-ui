@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import DeparturesExample from "../../../registry/examples/beta/departures-board/departures";
 import { axeViolations } from "../../test/axe";
 import { JOURNEY_STEP_EVENT, type JourneyStepEvent, type JourneyStepId } from "../journey-scene/journey-step";
+import { DeparturesBoard, type DeparturesBoardProps } from "./departures-board";
 
 afterEach(cleanup);
 
@@ -14,6 +15,13 @@ describe("DeparturesBoard", () => {
     render(<DeparturesExample />);
     expect(screen.getByRole("region", { name: "Departures" }).textContent).toContain("Demonstration");
     expect(rows()[3]).toBe("Train : Close the old accountsStation : At the startState : Waits for a person");
+  });
+
+  it("cannot be written without its demonstration label", () => {
+    const given = {} as Omit<DeparturesBoardProps, "demo">;
+    // @ts-expect-error the label that says it is a demonstration is mandatory
+    const board = <DeparturesBoard {...given} />;
+    expect(board.props).not.toHaveProperty("demo");
   });
 
   it("has no clock: nothing changes until the scene changes step", () => {
