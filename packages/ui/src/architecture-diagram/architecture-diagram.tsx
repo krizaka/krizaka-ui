@@ -331,8 +331,9 @@ function spokenName(node: ArchNode, { tone, words }: Reading): string {
 
 /** The arrow keys go along the elements in the order of the view, Home and End to its ends. */
 const KEYS = { ...VERTICAL, ...HORIZONTAL, ...ENDS };
-const alongElements = (event: React.KeyboardEvent<SVGSVGElement>) =>
-  void focusWithin(event, event.currentTarget.querySelectorAll<SVGGElement>('[role="option"]'), { keys: KEYS, wrap: false });
+const alongElements = (event: React.KeyboardEvent<SVGSVGElement>) => {
+  focusWithin(event, event.currentTarget.querySelectorAll<SVGGElement>('[role="option"]'), { keys: KEYS, wrap: false });
+};
 
 /** What makes an element an option of the list; nothing when the drawing is an image. */
 function optionProps(node: ArchNode, reading: Reading): React.SVGAttributes<SVGGElement> {
