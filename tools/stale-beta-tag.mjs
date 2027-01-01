@@ -3,6 +3,7 @@
 // warning: an old tag never stops a release.
 import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const numbers = (version) => version.split("-")[0].split(".").map(Number);
@@ -30,6 +31,8 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
     .map((dir) => JSON.parse(readFileSync(`packages/${dir}/package.json`, "utf8")))
     .filter((manifest) => !manifest.private);
   const env = { ...process.env, "npm_config_//registry.npmjs.org/:_authToken": process.env.NODE_AUTH_TOKEN };
-  const npm = (args) => spawnSync("npm", args, { env, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] });
+  // npm as Node ships it, never whatever the PATH finds first: this call holds the token.
+  const cli = join(dirname(process.execPath), "../lib/node_modules/npm/bin/npm-cli.js");
+  const npm = (args) => spawnSync(process.execPath, [cli, ...args], { env, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] });
   for (const line of removeStaleBetas(published.map(({ name }) => name), npm)) console.log(line);
 }
