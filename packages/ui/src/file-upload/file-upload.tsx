@@ -398,7 +398,7 @@ export function useUploadQueue(options: UploadQueueOptions) {
   const add = React.useCallback(
     (files: readonly File[]) => {
       const { previews = true } = latest.current;
-      for (const file of list) {
+      for (const file of files) {
         const id = `${file.name}-${file.size}-${Math.random().toString(36).slice(2, 8)}`;
         const previewUrl = previews && typeof URL.createObjectURL === "function" ? URL.createObjectURL(file) : undefined;
         queue.add(
