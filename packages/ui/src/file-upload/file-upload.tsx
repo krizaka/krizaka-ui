@@ -151,14 +151,15 @@ export function Dropzone({
   };
 
   // On a slow page the person can choose a file before React takes over: the browser's `change` event is gone, only the input still holds the
-  // file. Every choice made after that empties the input at once, so there is nothing left to take at the next renders.
+  // file. Read once, when the zone mounts; every later choice comes by `onChange`.
+  const takeEarly = React.useRef(disabled ? undefined : take);
   React.useEffect(() => {
     const field = input.current;
-    if (field?.files?.length && !disabled) {
-      take(field.files);
+    if (field?.files?.length && takeEarly.current) {
+      takeEarly.current(field.files);
       field.value = "";
     }
-  });
+  }, []);
 
   return (
     <div

@@ -1,6 +1,7 @@
 import { act, fireEvent, render, renderHook, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import * as React from "react";
+import { flushSync } from "react-dom";
 import { renderToString } from "react-dom/server";
 
 import { axeViolations } from "../test/axe";
@@ -57,6 +58,25 @@ describe("Dropzone", () => {
     render(<Dropzone title="Drop" browseLabel="Browse" multiple onFiles={onFiles} />);
     await user.upload(document.querySelector("input[type=file]") as HTMLInputElement, [file("a.pdf", "application/pdf"), file("b.pdf", "application/pdf")]);
     expect(onFiles.mock.calls[0]![0]).toHaveLength(2);
+    expect(onFiles).toHaveBeenCalledTimes(1);
+  });
+
+  it("takes a choice once when the parent renders at once, and lets the same file be chosen again", async () => {
+    const user = userEvent.setup();
+    const names: string[] = [];
+    const Parent = () => {
+      const [, render] = React.useState(0);
+      const onFiles = (files: File[]) => {
+        names.push(...files.map((f) => f.name));
+        flushSync(() => render((n) => n + 1));
+      };
+      return <Dropzone title="Drop" browseLabel="Browse" onFiles={onFiles} />;
+    };
+    render(<Parent />);
+    const input = document.querySelector("input[type=file]") as HTMLInputElement;
+    await user.upload(input, file("a.pdf", "application/pdf"));
+    expect(names).toEqual(["a.pdf"]);
+    expect(input.files).toHaveLength(0);
   });
 
   describe("a file chosen before the page was ready", () => {
@@ -83,6 +103,10 @@ describe("Dropzone", () => {
       const chosen = file("report.pdf", "application/pdf");
       const { onFiles } = hydrated(chosen);
       expect(onFiles.mock.calls).toEqual([[[chosen]]]);
+    });
+
+    it("takes nothing when the zone is disabled", () => {
+      expect(hydrated(file("report.pdf", "application/pdf"), { disabled: true }).onFiles).not.toHaveBeenCalled();
     });
 
     it("refuses a too large file chosen before the page was ready", () => {
