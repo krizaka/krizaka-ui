@@ -38,7 +38,7 @@ jobs:
     steps:
       # Two App tokens, each as narrow as its job: one reads every consumer (some are private), one writes this repository.
       - id: read
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           app-id: ${{ vars.RELEASE_APP_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
@@ -56,7 +56,7 @@ jobs:
             krizaka-ts
           permission-contents: read
       - id: write
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           app-id: ${{ vars.RELEASE_APP_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
@@ -66,7 +66,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0 # the last-change and first-commit dates come from the history
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       # The sizes are measured on the published build: its dist, unpacked where the inventory looks for it.
@@ -168,12 +168,12 @@ jobs:
           # Each pin becomes a git fetch argument: a full sha or nothing.
           bad=$(jq -r '[.consumers[]?, .paused[]?] | map(.sha | select(. != null and (test("^[0-9a-f]{40}$") | not))) | length' branch/docs/inventory/ui-usage.json)
           if [ "$bad" != "0" ]; then echo "::error::ui-usage.json holds $bad pin(s) that are not a full sha."; exit 1; fi
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       # Two App tokens, minted only now: one reads the consumers (private), one writes this repository's contents.
       - id: read
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           app-id: ${{ vars.RELEASE_APP_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
@@ -202,7 +202,7 @@ jobs:
           node tools/usage-inventory.mjs --check
           node tools/usage-inventory.mjs --budgets --update
       - id: write
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           app-id: ${{ vars.RELEASE_APP_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
