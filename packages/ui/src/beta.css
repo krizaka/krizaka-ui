@@ -213,7 +213,7 @@
   gap: 6px;
   color: #405064;
   font-family: var(--kz-font-mono);
-  font-size: 12.5px;
+  font-size: max(12.5px, var(--kz-text-floor, 0px));
   font-weight: 600;
   transition: color 0.25s;
 }
@@ -251,7 +251,7 @@
   gap: 6px;
   margin-top: 8px;
   color: #a53127;
-  font-size: 13.5px;
+  font-size: max(13.5px, var(--kz-text-floor, 0px));
   font-style: normal;
   font-weight: 700;
 }
@@ -332,7 +332,7 @@
 .kz-journey-says > span:first-child {
   color: #64501a;
   font-family: var(--kz-font-mono);
-  font-size: 11px;
+  font-size: max(11px, var(--kz-text-floor, 0px));
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -424,7 +424,7 @@
   .kz-journey-card {
     width: 214px;
     padding: 10px 11px 11px;
-    font-size: 12.5px;
+    font-size: max(12.5px, var(--kz-text-floor, 0px));
   }
   .kz-journey-frame:not(:has(canvas[data-drawn])) .kz-journey-card {
     left: calc(50% - 107px);
@@ -442,10 +442,10 @@
     margin-top: 8px;
   }
   .kz-journey-card li {
-    font-size: 11.5px;
+    font-size: max(11.5px, var(--kz-text-floor, 0px));
   }
   .kz-journey-card [data-stamp] {
-    font-size: 12.5px;
+    font-size: max(12.5px, var(--kz-text-floor, 0px));
   }
   /* On a phone the bubble would hide the train: what is said is a line of text under the picture. */
   .kz-journey .kz-journey-says {
@@ -525,7 +525,7 @@
   gap: 12px;
   color: var(--kz-gold);
   font-family: var(--kz-font-mono);
-  font-size: 12px;
+  font-size: max(12px, var(--kz-text-floor, 0px));
   font-weight: 650;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -535,7 +535,7 @@
   border: 1px solid var(--kz-border-control, currentColor);
   border-radius: 4px;
   color: var(--kz-text-secondary);
-  font-size: 11.5px;
+  font-size: max(11.5px, var(--kz-text-floor, 0px));
   font-weight: 500;
   letter-spacing: 0;
   text-transform: none;
@@ -570,7 +570,7 @@
 .kz-ticket dt {
   color: var(--kz-text-secondary);
   font-family: var(--kz-font-mono);
-  font-size: 12.5px;
+  font-size: max(12.5px, var(--kz-text-floor, 0px));
 }
 .kz-ticket dd {
   color: var(--kz-text-secondary);
@@ -600,7 +600,7 @@
   padding-top: 12px;
   border-top: 1px dashed var(--kz-fine, rgb(0 0 0 / 0.2));
   color: var(--kz-text-secondary);
-  font-size: 13.5px;
+  font-size: max(13.5px, var(--kz-text-floor, 0px));
   line-height: 1.5;
 }
 
@@ -1067,7 +1067,7 @@
   border: 2px solid currentColor;
   border-radius: 5px;
   color: var(--kz-stamp);
-  font: 800 13px/1.4 var(--kz-font-display);
+  font: 800 max(13px, var(--kz-text-floor, 0px))/1.4 var(--kz-font-display);
   letter-spacing: 0.05em;
   text-transform: uppercase;
   /* It lands from its right edge: grown from its centre, it would pass the screen of a small phone. */
@@ -2211,7 +2211,7 @@
 .kz-where-pin {
   position: absolute;
   color: var(--kz-text-primary);
-  font-size: 13px;
+  font-size: max(13px, var(--kz-text-floor, 0px));
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;

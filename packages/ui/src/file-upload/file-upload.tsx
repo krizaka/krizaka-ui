@@ -150,6 +150,15 @@ export function Dropzone({
     if (rejections.length) onReject?.(rejections);
   };
 
+  // On a slow page the person can choose a file before React takes over: the input holds it, but its `change` event is gone. It is sent again,
+  // once, when the zone mounts.
+  React.useEffect(() => {
+    const field = input.current;
+    if (field?.files?.length && !field.disabled) {
+      field.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+  }, []);
+
   return (
     <div
       className={s.zone({ className })}

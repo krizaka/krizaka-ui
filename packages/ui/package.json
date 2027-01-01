@@ -1952,7 +1952,7 @@
     {
       "name": "./entity-header",
       "path": "dist/entity-header.js",
-      "limit": "39.77 kB",
+      "limit": "39.79 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2475,7 +2475,7 @@
     {
       "name": "./wall",
       "path": "dist/wall.js",
-      "limit": "2.79 kB",
+      "limit": "2.77 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",

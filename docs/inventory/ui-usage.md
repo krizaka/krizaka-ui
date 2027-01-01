@@ -166,7 +166,7 @@ an entry with itself over time, not with its budget).
 | `native/map` | Geolocation & maps | — | — | — | — | 7.7 / 13.1 | — | — | 2026-12-31 | **keep** | filed need folioviv#235 |
 | `document-viewer` | Media | beta | Yo 6 cockpit 1 | — | — | 6.1 / 4.3 | 2 | 1 | 2026-11-29 | **keep** | 7 live importer file(s) |
 | `embed-facade` | Media | beta | Ak 2 | — | 1 | 2.2 / 2.0 | 2 | 1 | 2026-12-31 | **keep** | 2 live importer file(s) |
-| `file-upload` | Media | beta | Yo 5 Oz 1 | — | 2 | 8.3 / 9.0 | 1 | 1 | 2026-11-24 | **keep** | 6 live importer file(s) |
+| `file-upload` | Media | beta | Yo 5 Oz 1 | — | 2 | 8.4 / 9.0 | 1 | 1 | 2027-01-01 | **keep** | 6 live importer file(s) |
 | `media-gallery` | Media | beta | — | — | 1 | 2.2 / 1.1 | 7 | 1 | 2026-12-31 | **keep** | built on by shop |
 | `native:image-viewer` | Media | beta | — | — | — | — / — | — | — | 2026-10-29 | **retire** | no live importer, no paused importer, no filed need, no kept entry built on it |
 | `native:media-picker` | Media | beta | Oz-phone 2 | — | — | — / — | — | — | 2026-10-29 | **keep** | 2 live importer file(s) |
@@ -211,7 +211,7 @@ an entry with itself over time, not with its budget).
 | `slot-picker` | Commerce | beta | Ak 2 | — | — | 3.4 / 2.3 | 1 | 1 | 2026-12-31 | **keep** | 2 live importer file(s) |
 | `usage` | Commerce | experimental | — | — | — | 7.3 / 4.6 | 1 | 1 | 2026-12-31 | **keep** | filed need krizaka-internal#853 |
 | `account-menu` | Identity & people | beta | Yo 2 Ak 1 Kd 1 | — | 1 | 5.7 / 4.2 | 1 | 1 | 2026-11-14 | **keep** | 4 live importer file(s) |
-| `account-settings` | Identity & people | beta | Yo 7 Ak 3 Kd 1 | — | 1 | 19.6 / — | 3 | 1 | 2026-12-11 | **keep** | 11 live importer file(s) |
+| `account-settings` | Identity & people | beta | Yo 7 Ak 3 Kd 1 | — | 1 | 19.7 / — | 3 | 1 | 2026-12-11 | **keep** | 11 live importer file(s) |
 | `achievement` | Identity & people | deprecated | — | — | — | 2.0 / 1.2 | 1 | 1 | 2026-12-31 | **retire** | already deprecated (#674), removed in 4.0 |
 | `auth-layout` | Identity & people | beta | Yo 3 Ak 3 Kd 1 Oz 2 | — | — | 1.2 / 1.2 | 1 | 1 | 2026-12-11 | **keep** | 9 live importer file(s) |
 | `avatar` | Identity & people | stable | Yo 1 Ak 2 Oz 2 www 1 cockpit 1 (native: Yo 1 Ak 1 Oz-phone 1) | — | 9 | 3.1 / 5.5 | 2 | 2 | 2026-12-26 | **keep** | 10 live importer file(s) |
