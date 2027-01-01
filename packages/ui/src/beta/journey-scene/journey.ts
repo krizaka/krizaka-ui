@@ -88,6 +88,15 @@ export function advance(now: Moment, seconds: number): Moment {
 /** Whether the result of the step shows yet. */
 export const settledOf = (now: Moment) => shareOf(now) >= SETTLED_AFTER[now.step]!;
 
+/** The mark each step earns while it runs; the review is earned all along its step. */
+const EARNED = [null, "written", null, "proven"] as const;
+function doingAt(step: number, settled: boolean) {
+  if (step === REVIEWED) {
+    return "reviewed" as const;
+  }
+  return settled ? null : (EARNED[step] ?? null);
+}
+
 /** What the card and the sheet show at a step: what is written, proven and reviewed, and the stamp that stands on it. */
 export function marksOf(step: number, settled: boolean) {
   const reached = (at: number) => step > at || (step === at && settled);
@@ -97,7 +106,7 @@ export function marksOf(step: number, settled: boolean) {
     // The review is done when the change is let through, not before: while it is read, the mark is being earned.
     reviewed: step > REVIEWED,
     /** The mark being earned at this step, if any. */
-    doing: step === REVIEWED ? ("reviewed" as const) : settled ? null : (([null, "written", null, "proven"] as const)[step] ?? null),
+    doing: doingAt(step, settled),
     refused: (step === REFUSED && settled) || (step === FIXED && !settled),
     accepted: step === ARRIVED && settled,
   };

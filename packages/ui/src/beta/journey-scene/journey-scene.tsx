@@ -125,7 +125,8 @@ function placeBubble(scene: HTMLElement, bubble: HTMLElement, spots: Spots, step
   const above = !BESIDE.has(speaker);
   // The ticket speaks from its corner, beside the board of the place, which stands above its middle.
   const from = speaker === "card" ? spot.left + spot.width - CORNER : middle;
-  const wanted = above ? from - (speaker === "card" ? CORNER : bubble.offsetWidth / 2) : spot.left - bubble.offsetWidth - GAP;
+  const back = speaker === "card" ? CORNER : bubble.offsetWidth / 2;
+  const wanted = above ? from - back : spot.left - bubble.offsetWidth - GAP;
   const left = Math.min(Math.max(wanted, 12), scene.clientWidth - bubble.offsetWidth - 12);
   const top = above ? spot.top - bubble.offsetHeight - GAP : spot.top + spot.height * 0.3 - bubble.offsetHeight / 2;
   bubble.dataset.side = above ? "above" : "beside";

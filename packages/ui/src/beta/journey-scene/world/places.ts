@@ -179,7 +179,8 @@ export function signal(s: Stage, { at, open, waiting = false }: Signal) {
   s.within(() => {
     s.g.translate(x, top + 92 * k);
     s.g.rotate(open * 0.85);
-    s.box([-84 * k, -9 * k, 90 * k, 18 * k], [accepted ? GREEN : waiting ? GOLD : ARM, 1, INK], 2);
+    const arm = waiting ? GOLD : ARM;
+    s.box([-84 * k, -9 * k, 90 * k, 18 * k], [accepted ? GREEN : arm, 1, INK], 2);
     s.fillRect(-66 * k, -8 * k, 9 * k, 16 * k, CREAM);
   });
 }

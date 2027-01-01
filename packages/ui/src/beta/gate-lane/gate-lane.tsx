@@ -260,7 +260,8 @@ export function GateLane({ label, gates, cases, defaultCase, autoplay = false, m
   const found = gates.findIndex((gate) => gate.id === current.gate);
   const stop = found === -1 ? gates.length : found;
   const verdict = `${current.title} ${current.text}`;
-  const said = `${found === -1 ? verdict : `${gates[found]!.label}: ${verdict}`}${current.says ? ` ${current.says}` : ""}`;
+  const gate = found === -1 ? undefined : `${gates[found]!.label}:`;
+  const said = [gate, verdict, current.says].filter(Boolean).join(" ");
   return (
     <div ref={root} className={cn("kz-lane", className)} data-look={card ? "card" : undefined} data-single={cases.length === 1 ? "" : undefined} {...props}>
       {cases.length > 1 && (

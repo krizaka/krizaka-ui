@@ -56,6 +56,22 @@ function sow(random: () => number, stops: readonly number[]): Tree[] {
 }
 
 const FLOORS = 3;
+/** The balcony under a floor whose windows start at `y`: its slab, its snow and its railing. */
+function balcony(g: CanvasRenderingContext2D, y: number) {
+  g.fillStyle = WALL_EDGE;
+  g.fillRect(34, y + 60, 192, 5);
+  g.fillStyle = SNOW;
+  g.fillRect(34, y + 57, 192, 3);
+  g.strokeStyle = WALL_EDGE;
+  g.lineWidth = 2;
+  for (let x = 38; x <= 222; x += 14) {
+    g.beginPath();
+    g.moveTo(x, y + 38);
+    g.lineTo(x, y + 60);
+    g.stroke();
+  }
+  g.strokeRect(34, y + 38, 192, 1);
+}
 /** A triplex of Montréal, seen from the street: three floors, a cornice, balconies and the stair that climbs outside. */
 const triplex = (n: number) =>
   sprite(260, 330, (g) => {
@@ -74,19 +90,7 @@ const triplex = (n: number) =>
         g.fillRect(46 + bay * 66, y, 36, door ? 60 : 44);
       }
       if (floor < FLOORS - 1) {
-        g.fillStyle = WALL_EDGE;
-        g.fillRect(34, y + 60, 192, 5);
-        g.fillStyle = SNOW;
-        g.fillRect(34, y + 57, 192, 3);
-        g.strokeStyle = WALL_EDGE;
-        g.lineWidth = 2;
-        for (let x = 38; x <= 222; x += 14) {
-          g.beginPath();
-          g.moveTo(x, y + 38);
-          g.lineTo(x, y + 60);
-          g.stroke();
-        }
-        g.strokeRect(34, y + 38, 192, 1);
+        balcony(g, y);
       }
     }
     // The outside stair, from the street to the first balcony.
