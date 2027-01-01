@@ -154,9 +154,10 @@ export function Dropzone({
   // file. Every choice made after that empties the input at once, so there is nothing left to take at the next renders.
   React.useEffect(() => {
     const field = input.current;
-    if (disabled || !field?.files?.length) return;
-    take(field.files);
-    field.value = "";
+    if (field?.files?.length && !disabled) {
+      take(field.files);
+      field.value = "";
+    }
   });
 
   return (
