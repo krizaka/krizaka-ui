@@ -36,7 +36,7 @@ describe("a page that is read", () => {
     const small = [...worn("px|rem").filter(([, value, unit]) => pixels(value!, unit!) > 0 && pixels(value!, unit!) < 14), ...worn("em").filter(([, value]) => Number(value) < 1)];
     expect(small.length).toBeGreaterThan(0);
     const names = new Set(small.map(([name]) => name));
-    expect([...names].filter((name) => !raised(name)).sort()).toEqual([...DRAWN, ...SHELL].sort());
+    expect(new Set([...names].filter((name) => !raised(name)))).toEqual(new Set([...DRAWN, ...SHELL]));
   });
 
   it("wins over the tokens, whichever sheet a site imports last", () => {
