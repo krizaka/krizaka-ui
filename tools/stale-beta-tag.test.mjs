@@ -1,6 +1,7 @@
-import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { test } from "node:test";
+
 import { isStaleBeta, removeStaleBetas } from "./stale-beta-tag.mjs";
 
 test("a beta older than latest is stale, a newer one is not", () => {
