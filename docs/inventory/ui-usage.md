@@ -166,7 +166,7 @@ an entry with itself over time, not with its budget).
 | `native/map` | Geolocation & maps | — | — | — | — | 7.7 / 13.1 | — | — | 2026-12-31 | **keep** | filed need folioviv#235 |
 | `document-viewer` | Media | beta | Yo 6 cockpit 1 | — | — | 6.1 / 4.3 | 2 | 1 | 2026-11-29 | **keep** | 7 live importer file(s) |
 | `embed-facade` | Media | beta | Ak 2 | — | 1 | 2.2 / 2.0 | 2 | 1 | 2026-12-31 | **keep** | 2 live importer file(s) |
-| `file-upload` | Media | beta | Yo 5 Oz 1 | — | 2 | 8.3 / 9.0 | 1 | 1 | 2027-01-01 | **keep** | 6 live importer file(s) |
+| `file-upload` | Media | beta | Yo 5 Oz 1 | — | 2 | 8.4 / 9.0 | 1 | 1 | 2027-01-01 | **keep** | 6 live importer file(s) |
 | `media-gallery` | Media | beta | — | — | 1 | 2.2 / 1.1 | 7 | 1 | 2026-12-31 | **keep** | built on by shop |
 | `native:image-viewer` | Media | beta | — | — | — | — / — | — | — | 2026-10-29 | **retire** | no live importer, no paused importer, no filed need, no kept entry built on it |
 | `native:media-picker` | Media | beta | Oz-phone 2 | — | — | — / — | — | — | 2026-10-29 | **keep** | 2 live importer file(s) |
