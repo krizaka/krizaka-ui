@@ -1,5 +1,25 @@
 # @krizaka/ui
 
+## 5.19.0
+
+### Minor Changes
+
+- [#1257](https://github.com/krizaka/krizaka-ui/pull/1257) [`fa56d0a`](https://github.com/krizaka/krizaka-ui/commit/fa56d0a43b3d134f2c937ea461f537ab184d7837) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - `beta/gate-lane` can be drawn as one card (`look="card"`): the choices over the checks, a hint under each check, a stamp on what goes in, the verdict and the journal under them. The rail stays the default.
+  
+  For the same page: `beta/setting-history` takes `look="card"` (large values, the two ends of each range) and an `aside`; `CtaPanel` takes `align="center"`. Their defaults do not change.
+
+- [#1253](https://github.com/krizaka/krizaka-ui/pull/1253) [`7ee4354`](https://github.com/krizaka/krizaka-ui/commit/7ee4354c8917ede4a11be5a275b0d0e5239c25e5) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - `ArchitectureDiagram` is selectable: with `onSelect` each element takes a click, Enter or Space, the arrow keys go from one to the next, and `selectedId` lights its links and dims the rest. `tones` marks an element as missing, retiring or not verified, with a legend. `layerView` lays elements out in rows, one per layer.
+
+- [#1254](https://github.com/krizaka/krizaka-ui/pull/1254) [`c0f0527`](https://github.com/krizaka/krizaka-ui/commit/c0f0527a4cc2dc09548843f1eb463add6586f7eb) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - `SiteFooter`: `config.family` draws the family's strip with its marks and `config.links` the site's own links on one row. `siteFooterConfig(org, options)`, in the new server-safe entry `@krizaka/ui/site-footer/config`, builds the whole footer from `@krizaka/org`; give it `mark: ProductLogo` to draw the marks. The rows' links are 44 px targets. The legal line no longer shows the enterprise number (NEQ): the `neq` fields are deprecated and ignored.
+  
+  The README's install command gives the current version, no longer the old `beta` tag.
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @krizaka/tailwind@5.19.0
+  - @krizaka/tokens@5.19.0
+
 ## 5.18.0
 
 ### Minor Changes
