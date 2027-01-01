@@ -58,6 +58,8 @@ const SIZE = {
   /** The plate under an edge's label. */
   labelPad: 4,
   /** A step's numbered badge. */
+  /** How far the focus ring stands from the box it marks: past the drop shadow. */
+  focusOut: 9,
   badge: 13,
   badgeText: 14,
   badgeGap: 6,
@@ -356,6 +358,12 @@ function optionProps(node: ArchNode, reading: Reading): React.SVGAttributes<SVGG
   };
 }
 
+/** The focus mark: a ring around the box, apart from the stroke that says « selected », so the two never look alike. */
+function FocusRing({ node }: Readonly<{ node: ArchNode }>) {
+  const out = SIZE.focusOut;
+  return <rect x={node.x - out} y={node.y - out} width={node.width + 2 * out} height={node.height + 2 * out} className="kz-arch-focus" />;
+}
+
 /** An element: its shape, its title and its technology centred in it. */
 function Element({ node, reading }: Readonly<{ node: ArchNode; reading: Reading }>) {
   const tone = reading.tone(node.id);
@@ -380,6 +388,7 @@ function Element({ node, reading }: Readonly<{ node: ArchNode; reading: Reading 
       {...optionProps(node, reading)}
     >
       <ShapeOf node={node} shape={shape} />
+      {reading.onSelect && <FocusRing node={node} />}
       <Lines rows={title} x={cx} y={top} size={SIZE.title} leading={SIZE.titleLeading} className="kz-arch-title" />
       {tech.length > 0 && " "}
       <Lines rows={tech} x={cx} y={top + titleHeight + SIZE.gap} size={SIZE.technology} leading={SIZE.technologyLeading} className="kz-arch-technology" />
@@ -392,9 +401,17 @@ function middleOf(points: readonly Point[]): Point | undefined {
   return points[Math.floor(points.length / 2)];
 }
 
+interface EdgeProps {
+  edge: ArchEdge;
+  dynamic: boolean;
+  selectedId: string | null;
+}
+
+const touches = (edge: ArchEdge, id: string | null) => edge.source === id || edge.target === id;
+
 /** An edge's line and arrowhead (drawn under the elements). */
-function Stroke({ edge, dynamic, selectedId }: Readonly<{ edge: ArchEdge; dynamic: boolean; selectedId: string | null }>) {
-  const lit = edge.source === selectedId || edge.target === selectedId;
+function Stroke({ edge, dynamic, selectedId }: Readonly<EdgeProps>) {
+  const lit = touches(edge, selectedId);
   const arrow = arrowOf(edge.back ? [...edge.points].reverse() : edge.points);
   return (
     <g className="kz-arch-edge" data-dynamic={dynamic || undefined} data-lit={lit || undefined} data-dim={(selectedId !== null && !lit) || undefined}>
@@ -405,7 +422,7 @@ function Stroke({ edge, dynamic, selectedId }: Readonly<{ edge: ArchEdge; dynami
 }
 
 /** An edge's label on its plate and, in a dynamic view, its numbered badge (drawn over the elements). */
-function EdgeLabel({ edge, dynamic }: Readonly<{ edge: ArchEdge; dynamic: boolean }>) {
+function EdgeLabel({ edge, dynamic, selectedId }: Readonly<EdgeProps>) {
   const step = dynamic ? edge.step : null;
   const box: Box | null = edge.labelBBox;
   const rows = edge.label && box ? wrap(edge.label, box.width + 2 * SIZE.labelPad, SIZE.label, SIZE.monoEm) : [];
@@ -417,7 +434,7 @@ function EdgeLabel({ edge, dynamic }: Readonly<{ edge: ArchEdge; dynamic: boolea
   const height = rows.length * SIZE.label * SIZE.technologyLeading + 2 * SIZE.labelPad;
   const badgeX = rows.length ? cx - width / 2 - SIZE.badgeGap - SIZE.badge : cx;
   return (
-    <g className="kz-arch-label">
+    <g className="kz-arch-label" data-dim={(selectedId !== null && !touches(edge, selectedId)) || undefined}>
       {rows.length > 0 && (
         <>
           <rect x={tenth(cx - width / 2)} y={tenth(cy - height / 2)} width={tenth(width)} height={tenth(height)} className="kz-arch-label-plate" />
@@ -543,7 +560,7 @@ export function ArchitectureDiagram({ view, title, subtitle, links, words, textO
             <Element key={n.id} node={n} reading={reading} />
           ))}
           {view.edges.map((e) => (
-            <EdgeLabel key={e.id} edge={e} dynamic={view.dynamic} />
+            <EdgeLabel key={e.id} edge={e} dynamic={view.dynamic} selectedId={reading.selectedId} />
           ))}
         </svg>
       </section>

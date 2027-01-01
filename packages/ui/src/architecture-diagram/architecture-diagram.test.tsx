@@ -231,6 +231,19 @@ describe("ArchitectureDiagram, selectable", () => {
     ]);
   });
 
+  it("dims the label of a link that is not the selected element's", () => {
+    const edges = staticView.edges.map((e) => ({ ...e, label: e.id, labelBBox: { x: 0, y: 0, width: 80, height: 20 } }));
+    const { container } = render(<ArchitectureDiagram view={{ ...staticView, edges }} onSelect={() => undefined} selectedId="db" />);
+    expect([...container.querySelectorAll<SVGGElement>(".kz-arch-label")].map((g) => g.dataset.dim)).toEqual(["true", undefined]);
+  });
+
+  it("marks the focus with a ring of its own, never with the stroke that says selected", () => {
+    const { container } = render(<ArchitectureDiagram view={staticView} onSelect={() => undefined} selectedId="db" />);
+    expect(container.querySelectorAll('[role="option"] > .kz-arch-focus')).toHaveLength(3);
+    const css = readFileSync(join(import.meta.dirname, "../blocks.css"), "utf8");
+    expect(css).toMatch(/\[role="option"\]:focus-visible \.kz-arch-focus \{ display: inline; \}/);
+  });
+
   it("stays one image when nobody listens", () => {
     render(<ArchitectureDiagram view={staticView} />);
     expect(screen.queryByRole("option")).toBeNull();
@@ -310,6 +323,13 @@ describe("layerView", () => {
     const [x, y] = long.nodes.filter((n) => !n.compound);
     expect(x!.width).toBeGreaterThan(at("p0").width);
     expect(y!.width).toBe(x!.width);
+  });
+
+  it("draws an id met twice once, in its first place", () => {
+    const twice = [{ id: "a", title: "A", items: [{ id: "x", title: "First" }] }, { id: "b", title: "B", items: [{ id: "x", title: "Second" }] }];
+    const once = layerView({ id: "t", title: "T", links: [{ source: "x", target: "x" }], layers: twice });
+    expect(once.nodes.map((n) => n.title)).toEqual(["A", "First"]);
+    expect(once.edges).toEqual([]);
   });
 
   it("gives an empty view for no element", () => {

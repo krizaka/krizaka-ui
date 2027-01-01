@@ -51,9 +51,9 @@ export interface LayerLink {
 export interface LayerViewInput {
   id: string;
   title: string;
-  /** From top to bottom; a layer with no element is left out. */
+  /** From top to bottom; a layer with no element is left out, and an id met twice keeps its first place. */
   layers: readonly Layer[];
-  /** A link whose end is not in a layer is left out. */
+  /** A link whose end is not in a layer is left out, and so is a link from an element to itself. */
   links: readonly LayerLink[];
   /** The boxes on one line of a layer. @default 5 */
   columns?: number;
@@ -132,12 +132,19 @@ function edgesOf(links: readonly LayerLink[], nodes: ReadonlyMap<string, ArchNod
   });
 }
 
+/** An element is drawn once: the links and the selection name it by its id. */
+function oncePerId(layers: readonly Layer[]): Layer[] {
+  const seen = new Set<string>();
+  const first = ({ id }: LayerItem) => !seen.has(id) && seen.add(id);
+  return layers.map((layer) => ({ ...layer, items: layer.items.filter(first) }));
+}
+
 /**
  * A view with one row per layer, to pass to `ArchitectureDiagram`. The links carry their label for the text version only: on the
  * drawing, many short links between rows leave no room for words.
  */
 export function layerView({ id, title, layers, links, columns = COLUMNS }: LayerViewInput): ArchView {
-  const filled = layers.filter((l) => l.items.length > 0);
+  const filled = oncePerId(layers).filter((l) => l.items.length > 0);
   const widest = Math.min(columns, Math.max(1, ...filled.map((l) => l.items.length)));
   const box = boxWidthOf(filled);
   const width = spanOf(widest, box) + 2 * ROW.pad;
