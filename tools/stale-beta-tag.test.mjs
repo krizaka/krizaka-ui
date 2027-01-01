@@ -1,8 +1,9 @@
-import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+
 import { isStaleBeta } from "./stale-beta-tag.mjs";
 
 test("a beta older than latest is stale, a newer one is not", () => {
