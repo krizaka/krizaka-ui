@@ -433,7 +433,7 @@ export function FooterSocials({ s, links }: Readonly<{ s: ReturnType<typeof site
 
 /** The family's strip: the members that have a mark, then the sites that wear the company's, in words. */
 function FamilyStrip({ s, family, current }: Readonly<{ s: ReturnType<typeof siteFooter>; family: FooterFamily; current: string }>) {
-  const rows = [family.members.filter((m) => m.mark), family.members.filter((m) => !m.mark)].filter((row) => row.length > 0);
+  const rows = [family.members.filter((m) => m.mark !== undefined), family.members.filter((m) => m.mark === undefined)].filter((row) => row.length > 0);
   if (rows.length === 0) {
     return null;
   }
