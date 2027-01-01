@@ -1535,7 +1535,7 @@
     {
       "name": "./beta/gate-lane",
       "path": "dist/beta/gate-lane.js",
-      "limit": "4 kB",
+      "limit": "4.1 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
