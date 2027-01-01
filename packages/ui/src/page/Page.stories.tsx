@@ -40,7 +40,9 @@ function smallestText(root: HTMLElement) {
     node.textContent?.trim() && !node.parentElement?.closest("svg, script, style") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
   );
   const sizes: number[] = [];
-  while (texts.nextNode()) sizes.push(Number.parseFloat(getComputedStyle(texts.currentNode.parentElement!).fontSize));
+  while (texts.nextNode()) {
+    sizes.push(Number.parseFloat(getComputedStyle(texts.currentNode.parentElement!).fontSize));
+  }
   return Math.min(...sizes);
 }
 // A site's page says `data-reading="site"`: nothing of it is under 14 px. The same blocks keep their sizes without it.
