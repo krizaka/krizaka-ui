@@ -6,6 +6,7 @@ import { cn } from "../../cn";
 import { useCalm, useInView, useLatest, usePageHidden } from "../../media";
 import { ENDS, HORIZONTAL, nextIndex, VERTICAL } from "../../roving";
 import { PlayButton } from "../play-button";
+import { sendLaneCase } from "./lane-event";
 import { LaneSheet } from "./lane-sheet";
 
 /** How long a case stays, when the lane shows them by itself. */
@@ -18,6 +19,8 @@ export interface LaneGate {
   label: string;
   /** What it looks at, in a few words. Shown by the card only. */
   hint?: string;
+  /** Who keeps it, above its lamp: a mascot, a mark. Decoration. */
+  keeper?: React.ReactNode;
 }
 export type LaneOutcome = "accepted" | "refused" | "pending";
 export interface LaneCase {
@@ -29,11 +32,15 @@ export interface LaneCase {
   gate?: string;
   /** `accepted`: it goes through. `refused`: the gate stops it. `pending`: it waits there for someone. */
   outcome: LaneOutcome;
+  /** Who stops it, above the verdict (“Who stops it: the check, at hand-in”). */
+  where?: string;
   /** The verdict, in a few words. */
   title: string;
   /** What happens then, in a sentence. */
   text: string;
-  /** Something beside the verdict: a mascot, an icon. Decoration. */
+  /** What the one who stops it says, under the verdict. */
+  says?: string;
+  /** Something beside the verdict, or beside what is said: a mascot, an icon. Decoration. */
   aside?: React.ReactNode;
   /** What was written down on the way, under the verdict: an `UploadQueue`, a `List`. */
   journal?: React.ReactNode;
@@ -110,6 +117,7 @@ function Track({ gates, marker, backdrop, start, destination, phone, current, sh
       <div className="kz-lane-line" style={{ "--count": count } as React.CSSProperties}>
         {gates.map((gate, i) => (
           <span key={gate.id} className="kz-lane-gate" data-gate={gate.id} data-shows={gateState(i, stop, current.outcome)} style={{ "--at": `${placeOf(i, count, ends)}%`, "--late": (i + 1) / last } as React.CSSProperties}>
+            {gate.keeper && <i>{gate.keeper}</i>}
             <span>{gate.label}</span>
           </span>
         ))}
@@ -181,8 +189,10 @@ function Verdict({ current }: Readonly<{ current: LaneCase }>) {
   return (
     <div className="kz-lane-verdict" data-outcome={current.outcome}>
       <div>
+        {current.where && <p className="kz-lane-where">{current.where}</p>}
         <p className="kz-lane-title">{current.title}</p>
         <p>{current.text}</p>
+        {current.says && <p className="kz-lane-says">{current.says}</p>}
         {current.journal && <div className="kz-lane-journal">{current.journal}</div>}
       </div>
       {current.aside && (
@@ -243,10 +253,14 @@ export function GateLane({ label, gates, cases, defaultCase, autoplay = false, m
 
   const card = look === "card";
   const current = cases[shown.index]!;
+  // Other blocks of the page follow the case shown (a table of checks lights its line): they listen, the page writes no code.
+  React.useEffect(() => {
+    sendLaneCase(current.id);
+  }, [current.id]);
   const found = gates.findIndex((gate) => gate.id === current.gate);
   const stop = found === -1 ? gates.length : found;
   const verdict = `${current.title} ${current.text}`;
-  const said = found === -1 ? verdict : `${gates[found]!.label}: ${verdict}`;
+  const said = `${found === -1 ? verdict : `${gates[found]!.label}: ${verdict}`}${current.says ? ` ${current.says}` : ""}`;
   return (
     <div ref={root} className={cn("kz-lane", className)} data-look={card ? "card" : undefined} data-single={cases.length === 1 ? "" : undefined} {...props}>
       {cases.length > 1 && (

@@ -11,8 +11,8 @@ describe("beta.css under reduced motion", () => {
   });
 
   it("every block stops, with what it draws before and after its elements", () => {
-    const moving = [...css.matchAll(/^\.(kz-(?:journey|reading|answer|lane|trail|struck|decide|notices|place-map|pair|settings|booking|where))\b/gm)].map(([, block]) => block!);
-    expect(new Set(moving).size).toBeGreaterThan(11);
+    const moving = [...css.matchAll(/^\.(kz-(?:journey|answer|lane|trail|struck|decide|notices|place-map|pair|settings|booking|where|board|checks|ticket|exchanges))\b/gm)].map(([, block]) => block!);
+    expect(new Set(moving).size).toBeGreaterThan(14);
     for (const what of ["*", "*::before", "*::after"]) {
       const [, blocks] = reduced.split("\n").map((line) => /^ {2}:is\((.+)\) (\S+),$/.exec(line)).find((found) => found?.[2] === what)!;
       for (const block of new Set(moving)) {
@@ -22,15 +22,12 @@ describe("beta.css under reduced motion", () => {
   });
 });
 
-describe("what travels between the places", () => {
+describe("the train between the places", () => {
   // WCAG 2.2.2: what moves by itself for more than five seconds needs a pause button, and this figure has none.
   it("goes once and rests in under five seconds", () => {
-    const seconds = (value: string) => Number.parseFloat(value);
-    const [, rest, restDelay, travel] = /animation: kz-place-rest ([\d.]+s) ([\d.]+s) backwards, kz-travel ([\d.]+s) linear;/.exec(css)!;
-    const [, lastRest, lastTravel] = /animation-delay: ([\d.]+s), ([\d.]+s);/.exec(css)!;
-    expect(seconds(restDelay!)).toBe(seconds(travel!));
-    expect(seconds(lastRest!)).toBeCloseTo(seconds(lastTravel!) + seconds(travel!));
-    expect(seconds(lastRest!) + seconds(rest!)).toBeLessThan(5);
+    const [, seconds, rest] = /animation: kz-place-train ([\d.]+)s ([^;]+);/.exec(css)!;
+    expect(Number(seconds)).toBeLessThan(5);
+    expect(rest).not.toContain("infinite");
   });
 });
 
@@ -43,8 +40,8 @@ describe("beta.css beside the stable blocks", () => {
     .join("\n");
   const taken = new Set([...stable.matchAll(/(?<![\w-])(?:kz-|--)[a-z0-9-]+/g)].map(([name]) => name));
 
-  /** The tokens a daylight scene sets on its own frame, on purpose: it keeps its colours in both themes. */
-  const daylight = ["border-strong", "surface-0", "surface-3", "success", "danger", "text-secondary", "ring"].map((token) => `--kz-${token}`);
+  /** The tokens a night picture sets on its own frame, on purpose: it keeps its colours in both themes. */
+  const night = ["border-strong", "surface-0", "surface-3"].map((token) => `--kz-${token}`);
 
   /** given-received draws the findings with the stable `FindingCard`, and only takes the frame off inside its own sheet. */
   const reused = "kz-pp-finding";
@@ -53,6 +50,6 @@ describe("beta.css beside the stable blocks", () => {
     const names = [...css.matchAll(/(?:\.|@keyframes )(kz-[a-z0-9-]+)|(?<![\w-])(--[a-z0-9-]+)\s*:/g)].map(([, name, property]) => name ?? property!);
     expect(taken.has("kz-block-card")).toBe(true);
     expect(css.match(/^.*\.kz-pp-finding.*$/gm)?.every((line) => line.startsWith(".kz-pair-received "))).toBe(true);
-    expect([...new Set(names)].filter((name) => taken.has(name) && name !== reused).sort((a, b) => a.localeCompare(b))).toEqual([...daylight].sort((a, b) => a.localeCompare(b)));
+    expect([...new Set(names)].filter((name) => taken.has(name) && name !== reused).sort((a, b) => a.localeCompare(b))).toEqual([...night].sort((a, b) => a.localeCompare(b)));
   });
 });

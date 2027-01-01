@@ -1,209 +1,185 @@
-// What is far: the printed sky, the turning sun, the clouds, the ridges.
-import { INK, PINK, WHITE } from "./palette";
-import { type Point, sprite, type Stage } from "./stage";
+// What is far: the night sky and its stars, the moon that is a record, Mount Royal and its cross, the town's lit windows.
+import { BRASS, DUSK, faded, GOLD, HILL, HILL_NEAR, HORIZON, LAMP_LIGHT, NIGHT, seeded, TOWN, WHITE, WINDOW_LIGHT } from "./palette";
+import { sprite, type Stage } from "./stage";
+
+/** The draw of the stars and of the town: the same ones after a change of size. */
+const SKY_SEED = 4211;
 
 const TAU = 7;
-const DOTS = 9;
+/** How far the hill and the town slide for the road travelled: the hill is the farthest. */
+const HILL_SLIDE = 0.022;
+const TOWN_SLIDE = 0.055;
+/** The longest road a scene travels: the town is drawn once, wide enough for it. */
+const LONGEST_ROAD = 9000;
 
-/** The sky: a flat fade and a printer's screen that dies out towards the horizon. */
-export function skyOf({ width, density, framing: { horizon } }: Stage): HTMLCanvasElement {
-  return sprite(width * density, (horizon + 4) * density, (g) => {
+/** A soft round light. */
+export function glow(g: CanvasRenderingContext2D, x: number, y: number, radius: number, color: string, share: number) {
+  const light = g.createRadialGradient(x, y, 0, x, y, radius);
+  light.addColorStop(0, faded(color, share));
+  light.addColorStop(0.3, faded(color, share * 0.45));
+  light.addColorStop(1, faded(color, 0));
+  g.fillStyle = light;
+  g.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+}
+
+/** The sky down to the horizon, its stars and the last light of the day. */
+function skyOf({ width, density, framing: { horizon } }: Stage, random: () => number): HTMLCanvasElement {
+  return sprite(width * density, (horizon + 10) * density, (g) => {
     g.scale(density, density);
-    const fade = g.createLinearGradient(0, 0, 0, horizon);
-    fade.addColorStop(0, "#bfe0ee");
-    fade.addColorStop(0.62, "#e6f1f1");
-    fade.addColorStop(1, "#ffe6d3");
+    const fade = g.createLinearGradient(0, 0, 0, horizon + 10);
+    fade.addColorStop(0, NIGHT);
+    fade.addColorStop(0.55, DUSK);
+    fade.addColorStop(0.94, "#2b4a7e");
+    fade.addColorStop(1, HORIZON);
     g.fillStyle = fade;
-    g.fillRect(0, 0, width, horizon + 4);
-    g.fillStyle = "#8cc6df";
-    const depth = horizon * 0.62;
-    for (let row = 0; row * DOTS * 0.5 < depth; row++) {
-      dotRow(g, row, width, depth);
+    g.fillRect(0, 0, width, horizon + 10);
+    g.fillStyle = WHITE;
+    for (let i = 0; i < 46; i++) {
+      g.globalAlpha = 0.15 + random() * 0.55;
+      g.beginPath();
+      g.arc(random() * width, random() * horizon * 0.72, 0.5 + random() * 0.9, 0, TAU);
+      g.fill();
     }
+    g.globalAlpha = 1;
+    g.save();
+    g.translate(width / 2, horizon + 10);
+    g.scale(1, 0.18);
+    glow(g, 0, 0, width * 0.7, "#f2b98a", 0.5);
+    g.restore();
   });
 }
-function dotRow(g: CanvasRenderingContext2D, row: number, width: number, depth: number) {
-  const y = row * DOTS * 0.5;
-  const radius = 2.1 * (1 - y / depth);
-  if (radius < 0.35) {
-    return;
-  }
-  for (let x = row % 2 ? DOTS / 2 : 0; x < width + DOTS; x += DOTS) {
-    g.beginPath();
-    g.arc(x, y, radius, 0, TAU);
-    g.fill();
-  }
-}
 
-/** The sun is a record: it turns with the road travelled. */
-export const sunSprite = () =>
-  sprite(460, 460, (g) => {
-    const disc = (radius: number, fill: string) => {
-      g.beginPath();
-      g.arc(0, 0, radius, 0, TAU);
-      g.fillStyle = fill;
-      g.fill();
-      g.strokeStyle = INK;
-      g.lineWidth = 2.6;
-      g.stroke();
-    };
-    g.translate(230, 230);
-    disc(222, "#ffc45a");
-    g.strokeStyle = "rgba(190,96,30,.42)";
-    g.lineWidth = 1.8;
-    for (let radius = 92; radius < 214; radius += 10) {
+/** The moon is a record: it turns with the road travelled, and scratches at a refusal. */
+const moonSprite = () =>
+  sprite(240, 240, (g) => {
+    g.translate(120, 120);
+    g.beginPath();
+    g.arc(0, 0, 108, 0, TAU);
+    g.fillStyle = "#f1c766";
+    g.fill();
+    g.strokeStyle = faded(BRASS, 0.42);
+    g.lineWidth = 1.6;
+    for (let radius = 44; radius <= 100; radius += 8) {
       g.beginPath();
       g.arc(0, 0, radius, 0, TAU);
       g.stroke();
     }
-    g.fillStyle = "rgba(255,255,255,.42)";
-    for (const angle of [-0.95, 2.2]) {
+    for (const [angle, share] of [[-0.42, 0.28], [2.72, 0.22]] as const) {
+      g.fillStyle = faded(WHITE, share);
       g.beginPath();
       g.moveTo(0, 0);
-      g.arc(0, 0, 214, angle, angle + 0.34);
+      g.arc(0, 0, 108, angle, angle + 0.32);
       g.fill();
     }
-    disc(74, PINK);
-    g.strokeStyle = WHITE;
-    g.lineWidth = 6;
     g.beginPath();
-    for (let i = 0; i <= 6; i++) {
-      g.lineTo(-48 + i * 16, 36 + (i % 2 ? -9 : 9));
+    g.arc(0, 0, 34, 0, TAU);
+    g.fillStyle = "#1d3654";
+    g.fill();
+    g.strokeStyle = GOLD;
+    g.lineWidth = 3.2;
+    g.lineJoin = "round";
+    g.beginPath();
+    for (const [x, y] of [[-18, 0], [-10, -10], [-2, 10], [6, -10], [14, 10], [20, 0]] as const) {
+      g.lineTo(x, y);
     }
     g.stroke();
-    disc(10, WHITE);
+    g.beginPath();
+    g.arc(0, -22, 4.4, 0, TAU);
+    g.fillStyle = "#f3ead3";
+    g.fill();
   });
 
-const PUFFS: readonly (readonly (readonly [number, number, number])[])[] = [
-  [[80, 116, 30], [132, 96, 42], [204, 72, 54], [276, 100, 42], [326, 118, 28]],
-  [[90, 112, 34], [150, 82, 50], [222, 92, 44], [290, 106, 38]],
-];
-/** Two clouds, flat, with a fine outline and a level base. */
-export const cloudSprites = () =>
-  PUFFS.map((puffs) =>
-    sprite(420, 170, (g) => {
-      const left = puffs[0]![0];
-      const span = puffs.at(-1)![0] - left;
-      const cloud = (grow: number, fill: string) => {
-        g.fillStyle = fill;
-        for (const [x, y, radius] of puffs) {
-          g.beginPath();
-          g.arc(x, y, radius + grow, 0, TAU);
-          g.fill();
+interface Building {
+  readonly x: number;
+  readonly width: number;
+  readonly height: number;
+}
+/** The town, drawn once on a long strip: low at its ends, tall at its heart, a few windows lit. */
+function townOf(s: Stage, random: () => number): HTMLCanvasElement {
+  const length = s.width + LONGEST_ROAD * TOWN_SLIDE + 80;
+  const tall = s.framing.small ? 0.62 : 1;
+  const buildings: Building[] = [];
+  for (let x = -20; x < length; ) {
+    const width = 26 + random() * 40;
+    const heart = Math.exp(-(((x - length * 0.55) / 330) ** 2));
+    buildings.push({ x, width, height: (26 + random() * 44 + heart * (40 + random() * 60)) * tall });
+    x += width + random() * 10;
+  }
+  return sprite(length * s.density, 190 * s.density, (g) => {
+    g.scale(s.density, s.density);
+    for (const { x, width, height } of buildings) {
+      g.fillStyle = TOWN;
+      g.fillRect(x, 190 - height, width, height);
+      g.fillStyle = WINDOW_LIGHT;
+      for (let y = 190 - height + 7; y < 178; y += 9) {
+        for (let pane = x + 5; pane < x + width - 6; pane += 8) {
+          if (random() < 0.2) {
+            g.globalAlpha = 0.45 + random() * 0.5;
+            g.fillRect(pane, y, 3, 4);
+          }
         }
-        g.fillRect(left, 116 - grow, span, 30 + grow * 2);
-      };
-      g.beginPath();
-      g.rect(0, 0, 420, 146);
-      g.clip();
-      cloud(2, "#7fa9c4");
-      cloud(0, WHITE);
-      g.fillStyle = "#7fa9c4";
-      g.fillRect(left - 28, 143.6, span + 56, 2.4);
-      const [x, y, radius] = puffs[2]!;
-      g.lineWidth = 2.2;
-      g.lineCap = "round";
-      g.strokeStyle = "#a9c6da";
-      g.beginPath();
-      g.arc(x, y, radius - 14, -2.2, -1.1);
-      g.stroke();
-    }),
-  );
-
-/** The shade of the ridges: fine slanted lines. */
-export const hatchSprite = () =>
-  sprite(12, 12, (g) => {
-    g.strokeStyle = "rgba(62,58,130,.34)";
-    g.lineWidth = 1.2;
-    g.beginPath();
-    for (const shift of [-6, 0, 6]) {
-      g.moveTo(-2 + shift, 14 + shift);
-      g.lineTo(14 + shift, -2 + shift);
+      }
+      g.globalAlpha = 1;
     }
-    g.stroke();
   });
+}
 
-/** A number that belongs to a place: the same peak each time the road passes it. */
-const fixed = (place: number, salt: number) => {
-  const v = Math.sin(place * 127.1 + salt * 311.7) * 43758.5453;
-  return v - Math.floor(v);
-};
-
-function peak(s: Stage, hatch: CanvasPattern | null, front: boolean, i: number) {
-  const { small, horizon } = s.framing;
-  const gap = small ? 120 : 190;
-  const base = horizon + 8;
-  const x = i * gap + fixed(i, 1) * 50 - s.at * 0.035;
-  const height = (front ? 62 : 96) * (small ? 0.62 : 1) * (0.75 + fixed(i, 2) * 0.6);
-  const half = gap * (0.9 + fixed(i, 3) * 0.35);
-  const top = x + (fixed(i, 4) - 0.5) * 30;
-  const y = base - height;
-  const snow = 0.34;
-  s.shape([[x - half, base], [top, y], [x + half, base]], front ? "#cfc9ef" : "#dcd9f4", 0);
-  s.shape([[top, y], [x + half, base], [top + half * 0.12, base], [top - half * 0.06, y + height * 0.5]], front ? "#aaa3df" : "#c0bbe8", 0);
-  if (hatch) {
-    s.g.fillStyle = hatch;
+/** Mount Royal, two rounded backs, and the cross that is lit at night. */
+function hill(s: Stage) {
+  const { horizon, small } = s.framing;
+  const k = small ? 0.6 : 1;
+  const base = horizon + 10;
+  const left = s.width * 0.42 - s.at * HILL_SLIDE;
+  const back = (rise: number, fill: string) => {
+    s.g.beginPath();
+    s.g.moveTo(left - 640 * k, base);
+    s.g.bezierCurveTo(left - 400 * k, base - 24 * k, left - 220 * k, base - rise * k, left, base - (rise + 10) * k);
+    s.g.bezierCurveTo(left + 180 * k, base - (rise + 16) * k, left + 310 * k, base - rise * 0.5 * k, left + 490 * k, base - rise * 0.34 * k);
+    s.g.bezierCurveTo(left + 680 * k, base - 50 * k, left + 900 * k, base - 36 * k, left + 1180 * k, base);
+    s.g.closePath();
+    s.g.fillStyle = fill;
     s.g.fill();
-  }
-  const foot = y + height * snow;
-  const cap: Point[] = [[top, y], [top + (x + half - top) * snow, foot], [top + half * 0.16, y + height * 0.25], [top + half * 0.04, y + height * 0.42], [top - half * 0.12, y + height * 0.27], [top + (x - half - top) * snow, foot]];
-  s.shape(cap, WHITE, 0);
-  s.line([[x - half, base], [top, y], [x + half, base]], 1.1, "#6a679f");
+  };
+  // The summit stays under the headline of the scene: the cross never falls into its letters.
+  back(138, HILL);
+  back(100, HILL_NEAR);
+  const top = base - 148 * k;
+  glow(s.g, left, top - 14 * k, 24 * k, LAMP_LIGHT, 0.55);
+  s.line([[left, top], [left, top - 29 * k]], 2.4 * k, LAMP_LIGHT);
+  s.line([[left - 9 * k, top - 20 * k], [left + 9 * k, top - 20 * k]]);
 }
 
-function ridge(s: Stage, hatch: CanvasPattern | null) {
-  const gap = s.framing.small ? 120 : 190;
-  const seen = s.at * 0.035;
-  const from = Math.floor(seen / gap) - 2;
-  const places = Array.from({ length: Math.ceil(s.width / gap) + 5 }, (_, i) => from + i);
-  for (const front of [false, true]) {
-    for (const i of places.filter((place) => Math.abs(place % 2) === (front ? 1 : 0))) {
-      peak(s, hatch, front, i);
-    }
-  }
-  const base = s.framing.horizon + 8;
-  const shift = s.at * 0.075;
-  const STEP = 15;
-  for (let i = Math.floor(shift / STEP) - 1; i < (shift + s.width) / STEP + 1; i++) {
-    const x = i * STEP - shift;
-    s.shape([[x - 9, base + 3], [x, base - 13 - fixed(i, 7) * 17], [x + 9, base + 3]], fixed(i, 9) > 0.8 ? "#b7b0e3" : "#a9d0d3", 0.8, "#6f93a6");
-  }
-}
-
-/** Everything behind the fields, made once and drawn at each frame. */
-export function skyline(s: Stage, random: () => number) {
-  const sun = sunSprite();
-  const clouds = cloudSprites();
-  const drift = Array.from({ length: 5 }, (_, i) => ({ x: i * 410 + random() * 160, y: 0.12 + random() * 0.42, size: 0.55 + random() * 0.45, kind: i % 2 }));
-  const hatch = s.g.createPattern(hatchSprite(), "repeat");
-  let sky = skyOf(s);
+/** Everything behind the houses, made once and drawn at each frame. `turn` is how far the moon has turned, in radians. */
+export function skyline(s: Stage) {
+  const moon = moonSprite();
+  let sky = skyOf(s, seeded(SKY_SEED));
+  let town = townOf(s, seeded(SKY_SEED + 1));
   return {
     fit: () => {
-      sky = skyOf(s);
+      sky = skyOf(s, seeded(SKY_SEED));
+      town = townOf(s, seeded(SKY_SEED + 1));
     },
-    draw: () => {
-      const { small, horizon } = s.framing;
-      s.g.drawImage(sky, 0, 0, s.width, horizon + 4);
-      const radius = small ? 74 : 122;
+    draw: (turn: number) => {
+      const { small, horizon, track } = s.framing;
+      s.g.drawImage(sky, 0, 0, s.width, horizon + 10);
+      const radius = small ? 34 : 54;
+      const x = s.width * (small ? 0.8 : 0.78);
+      const y = small ? 58 : 98;
+      glow(s.g, x, y, radius * 1.95, GOLD, 0.45);
       s.within(() => {
-        s.g.translate(s.width * (small ? 0.74 : 0.8), horizon - radius * 0.42);
-        s.g.rotate(s.at / 420);
-        s.g.drawImage(sun, -radius, -radius, radius * 2, radius * 2);
+        s.g.translate(x, y);
+        s.g.rotate(turn);
+        s.g.drawImage(moon, -radius, -radius, radius * 2, radius * 2);
       });
-      const LOOP = 2050;
-      for (const cloud of drift) {
-        const x = ((((cloud.x - s.at * 0.05 - s.time * 5) % LOOP) + LOOP) % LOOP) - 420;
-        const size = cloud.size * (small ? 0.5 : 0.8);
-        s.g.drawImage(clouds[cloud.kind]!, x, cloud.y * horizon * 0.62 + 16, 420 * size, 170 * size);
-      }
-      ridge(s, hatch);
-      const snow = s.g.createLinearGradient(0, horizon, 0, s.height);
-      snow.addColorStop(0, "#e3edf4");
-      snow.addColorStop(0.35, "#f3f7fa");
-      snow.addColorStop(1, "#fdfdfc");
+      hill(s);
+      s.g.drawImage(town, -s.at * TOWN_SLIDE - 20, horizon + 10 - 190, town.width / s.density, 190);
+      const snow = s.g.createLinearGradient(0, horizon + 10, 0, s.height);
+      snow.addColorStop(0, "#c3d3ea");
+      snow.addColorStop(Math.min(0.9, (track - horizon) / Math.max(1, s.height - horizon)), "#a9bfde");
+      snow.addColorStop(1, "#8ea8cf");
       s.g.fillStyle = snow;
-      s.g.fillRect(0, horizon + 8, s.width, s.height);
-      s.fillRect(0, horizon + 8, s.width, 1, "#6a7fa0");
+      s.g.fillRect(0, horizon + 10, s.width, s.height);
+      s.fillRect(0, horizon + 10, s.width, 2, faded("#e6eefb", 0.7));
     },
   };
 }

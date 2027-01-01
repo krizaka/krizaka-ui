@@ -4,11 +4,11 @@ import JourneyExample from "../../../registry/examples/beta/journey-scene/journe
 import { axeViolations } from "../../test/axe";
 import { type Clock, stubClock } from "../../test/frames";
 import { stubMotion } from "../../test/motion";
-import { advance, GATE_AT, JOURNEY_STEPS, type Moment, moodsOf, placeAt, startOf, STOPS } from "./journey";
+import { advance, GATE_AT, JOURNEY_STEP_EVENT, JOURNEY_STEPS, type JourneyStepEvent, marksOf, type Moment, moodsOf, placeAt, settledOf, startOf, STOPS } from "./journey";
 import type { Frame } from "./world";
 
 const drawn: Frame[] = [];
-const spot = { left: 10, top: 10, width: 50, height: 50, bird: 60 };
+const spot = { left: 300, top: 200, width: 50, height: 50, bird: 60 };
 vi.mock("./journey-world", () => ({
   createWorld: () => ({
     fit: () => undefined,
@@ -73,6 +73,18 @@ describe("the clock of the journey", () => {
   it("the birds follow the story", () => {
     expect(moodsOf(startOf(2, true))).toMatchObject({ refused: true, accepted: false, arrived: false });
     expect(moodsOf(startOf(5, true))).toMatchObject({ refused: false, accepted: true, reviewed: true, arrived: true });
+    expect(moodsOf(startOf(4, true)).reviewed).toBe(false);
+  });
+
+  it("a mark is earned at the end of its step, and the review only at the arrival", () => {
+    expect(marksOf(0, true)).toMatchObject({ written: false, proven: false, reviewed: false, doing: null });
+    expect(marksOf(1, false)).toMatchObject({ written: false, doing: "written" });
+    expect(marksOf(2, true)).toMatchObject({ written: true, proven: false, refused: true });
+    expect(marksOf(3, true)).toMatchObject({ proven: true, refused: false });
+    expect(marksOf(4, true)).toMatchObject({ reviewed: false, doing: "reviewed", accepted: false });
+    expect(marksOf(5, true)).toMatchObject({ reviewed: true, accepted: true });
+    expect(settledOf(startOf(2))).toBe(false);
+    expect(settledOf(startOf(2, true))).toBe(true);
   });
 });
 
@@ -127,9 +139,42 @@ describe("JourneyScene", () => {
     const scene = await show();
     const story = within(scene).getByRole("list");
     expect(within(story).getAllByRole("listitem")).toHaveLength(6);
-    expect(story.textContent).toContain("no. where is the proof?");
-    expect(story.textContent).toContain("3 items, 3 counted");
+    expect(story.textContent).toContain("No. Where is the proof?");
+    expect(story.textContent).toContain("Refused No proof");
     expect(await axeViolations(scene)).toEqual([]);
+  });
+
+  it("the card and the sheet show the refusal, then the proof", async () => {
+    motion.reduce();
+    const scene = await show();
+    const card = scene.querySelector<HTMLElement>("[data-scene-card]")!;
+    expect(card.querySelector("[data-stamp]")!.textContent).toBe("Refused");
+    expect(card.querySelector("[data-missing]")!.textContent).toBe("proven");
+    expect(scene.querySelector(".kz-ticket")!.textContent).toContain("None. Nothing shows the result.");
+    fireEvent.click(screen.getByRole("button", { name: "The review" }));
+    expect(card.querySelector("[data-stamp]")).toBeNull();
+    expect(card.querySelector("[data-doing]")!.textContent).toBe("reviewed");
+    expect(scene.querySelector(".kz-ticket")!.textContent).toContain("Under way, by an agent that did not write it.");
+  });
+
+  it("the words come out of the one who says them: beside the falcon, above the team", async () => {
+    motion.reduce();
+    const scene = await show();
+    const bubble = scene.querySelector<HTMLElement>(".kz-journey-says")!;
+    expect(bubble.dataset.side).toBe("beside");
+    fireEvent.click(screen.getByRole("button", { name: "The fix" }));
+    expect(bubble.dataset.side).toBe("above");
+  });
+
+  it("tells the page each step, for a block that follows it", async () => {
+    const heard: JourneyStepEvent[] = [];
+    const hear = (event: Event) => heard.push((event as CustomEvent<JourneyStepEvent>).detail);
+    document.addEventListener(JOURNEY_STEP_EVENT, hear);
+    await show();
+    clock.run(2800);
+    document.removeEventListener(JOURNEY_STEP_EVENT, hear);
+    expect(heard[0]).toMatchObject({ step: "ticket" });
+    expect(heard.at(-1)).toMatchObject({ step: "write", running: true });
   });
 
   it("asks for the landscape only near the screen", () => {
