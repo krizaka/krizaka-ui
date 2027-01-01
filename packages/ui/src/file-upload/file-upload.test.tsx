@@ -1,8 +1,10 @@
 import { act, fireEvent, render, renderHook, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import * as React from "react";
+import { renderToString } from "react-dom/server";
 
 import { axeViolations } from "../test/axe";
-import { acceptsFile, Dropzone, formatBytes, UploadList, useUploadQueue } from "./index";
+import { acceptsFile, Dropzone, type DropzoneProps, formatBytes, UploadList, useUploadQueue } from "./index";
 
 const file = (name: string, type: string, size = 10) => new File([new Uint8Array(size)], name, { type });
 
@@ -55,6 +57,41 @@ describe("Dropzone", () => {
     render(<Dropzone title="Drop" browseLabel="Browse" multiple onFiles={onFiles} />);
     await user.upload(document.querySelector("input[type=file]") as HTMLInputElement, [file("a.pdf", "application/pdf"), file("b.pdf", "application/pdf")]);
     expect(onFiles.mock.calls[0]![0]).toHaveLength(2);
+  });
+
+  describe("a file chosen before the page was ready", () => {
+    /** The page as the server sent it, its input already holding the file, then React taking over. */
+    const hydrated = (chosen: File, props: Partial<DropzoneProps> = {}) => {
+      const onFiles = vi.fn();
+      const zone = (
+        <React.StrictMode>
+          <Dropzone title="Drop" browseLabel="Browse" onFiles={onFiles} {...props} />
+        </React.StrictMode>
+      );
+      const container = document.createElement("div");
+      document.body.append(container);
+      container.innerHTML = renderToString(zone);
+      const input = container.querySelector<HTMLInputElement>("input[type=file]")!;
+      let files: File[] = [chosen];
+      Object.defineProperty(input, "files", { configurable: true, get: () => files });
+      Object.defineProperty(input, "value", { configurable: true, get: () => "", set: () => (files = []) });
+      render(zone, { container, hydrate: true });
+      return { onFiles };
+    };
+
+    it("takes a file chosen before the page was ready, once", () => {
+      const chosen = file("report.pdf", "application/pdf");
+      const { onFiles } = hydrated(chosen);
+      expect(onFiles.mock.calls).toEqual([[[chosen]]]);
+    });
+
+    it("refuses a too large file chosen before the page was ready", () => {
+      const onReject = vi.fn();
+      const { onFiles } = hydrated(file("big.pdf", "application/pdf", 500), { maxSize: 100, onReject, refusalLabel: (r) => r.reason });
+      expect(onFiles).not.toHaveBeenCalled();
+      expect(onReject).toHaveBeenCalledTimes(1);
+      expect(screen.getByRole("alert").textContent).toBe("size");
+    });
   });
 });
 
