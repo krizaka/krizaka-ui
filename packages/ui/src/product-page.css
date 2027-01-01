@@ -238,7 +238,7 @@
   .kz-pp-card { position: relative; right: auto; top: auto; margin: -2.5rem 0 0 10%; }
   .kz-story-grid { display: block; padding-inline: 1rem; }
   .kz-story-stage { top: 3.75rem; z-index: 0; height: 58svh; padding: 1rem 1.25rem 2.5rem; }
-  .kz-story-object { width: 92%; font-size: 0.8em; }
+  .kz-story-object { width: 92%; font-size: max(0.8em, var(--kz-text-floor, 0px)); }
   .kz-story-stage .kz-sheet { padding: 1.25rem 0.9rem 1.25rem 2.6rem; }
   .kz-story-stage .kz-sheet-line { font-size: max(0.72rem, var(--kz-text-floor, 0px)); line-height: 1.4rem; }
   .kz-pp-attach { right: -0.5rem; bottom: -2.5rem; }

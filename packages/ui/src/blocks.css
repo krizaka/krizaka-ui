@@ -11,8 +11,9 @@
 /* ─── A page that is read: nothing under 14 px (founder, 2027-01-01) ───
    A site says `data-reading="site"` on `<html>`. The small sizes of the blocks, the small roles and the small utilities are
    14 px under it; a product's screen does not say it, and keeps its sizes. A new small size is written
-   `max(12px, var(--kz-text-floor, 0px))`: reading-floor.test.ts refuses a bare one. */
-[data-reading="site"] {
+   `max(12px, var(--kz-text-floor, 0px))`: reading-floor.test.ts refuses a bare one.
+   Not raised: a drawing (an avatar's initials, a map pin, the units of a diagram, which shrink with it) and the shell of an app. */
+[data-reading="site"], :root[data-reading="site"] {
   --kz-text-floor: 14px;
   --kz-type-caption-size: 14px;
   --kz-type-overline-size: 14px;
@@ -20,6 +21,8 @@
   --text-xs: 14px;
 }
 [data-reading="site"] :is([class~="text-[0.625rem]"], [class~="text-[0.6875rem]"], [class~="text-[0.8125rem]"], [class~="text-[10px]"], [class~="text-[10.5px]"], [class~="text-[11px]"], [class~="text-[11.5px]"], [class~="text-[13px]"]) { font-size: 14px; }
+[data-reading="site"] [class~="text-[0.5em]"] { font-size: max(0.5em, 14px); }
+[data-reading="site"] [class~="text-[0.6em]"] { font-size: max(0.6em, 14px); }
 
 /* ─── Wall: a real list on a handcrafted surface; phone order is the DOM's z order ─── */
 .kz-wall {
@@ -2144,7 +2147,7 @@ html[data-session] [data-signed-out-only] { display: none !important; }
 .kz-sketch-on-accent { fill: var(--kz-on-accent); }
 .kz-sketch-lead { fill: none; stroke: var(--kz-paper-rule-margin); stroke-width: 1.6px; }
 /* A callout's number: HTML over the drawing, 26 px on a phone up to 40 px on a wide drawing, never shrunk with it; its pen circle, filled with the paper, hides the lead's start. */
-.kz-sketch-badge { position: absolute; z-index: 0; inline-size: clamp(26px, 3.2cqi, 40px); block-size: clamp(26px, 3.2cqi, 40px); translate: -50% -50%; display: grid; place-items: center; font: 700 clamp(13px, 1.6cqi, 20px)/1 var(--kz-font-mono); color: var(--kz-paper-rule-margin); }
+.kz-sketch-badge { position: absolute; z-index: 0; inline-size: clamp(26px, 3.2cqi, 40px); block-size: clamp(26px, 3.2cqi, 40px); translate: -50% -50%; display: grid; place-items: center; font: 700 clamp(max(13px, var(--kz-text-floor, 0px)), 1.6cqi, 20px)/1 var(--kz-font-mono); color: var(--kz-paper-rule-margin); }
 .kz-sketch-badge svg { position: absolute; z-index: -1; inset: 0; overflow: visible; }
 .kz-sketch-badge path { fill: var(--kz-surface-0); stroke: var(--kz-paper-rule-margin); stroke-width: 1.6px; stroke-linecap: round; }
 .kz-sketch-legend { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--kz-text-secondary); font-size: 15px; line-height: 24px; }
