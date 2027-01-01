@@ -18,15 +18,20 @@ export type CtaPanelProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> 
    * @default 2
    */
   level?: 2 | 3;
+  /**
+   * `center`: the title in the large size with its actions under it, to close a page.
+   * @default "start"
+   */
+  align?: "start" | "center";
   /** Rises once into place (`[data-reveal]`). Never on the first screen. */
   reveal?: boolean;
 };
 
 /** A call to act: title, why, the actions — the closing panel of a section or a page. */
-export function CtaPanel({ id, title, body, children, level = 2, reveal, className, ...props }: Readonly<CtaPanelProps>) {
+export function CtaPanel({ id, title, body, children, level = 2, align = "start", reveal, className, ...props }: Readonly<CtaPanelProps>) {
   const H = level === 2 ? "h2" : "h3";
   return (
-    <div className={cn("kz-cta", className)} data-reveal={reveal ? "" : undefined} {...props}>
+    <div className={cn("kz-cta", className)} data-align={align === "center" ? align : undefined} data-reveal={reveal ? "" : undefined} {...props}>
       <div className="kz-cta-text">
         <H id={id} className="kz-cta-title">
           {title}

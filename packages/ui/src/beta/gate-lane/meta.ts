@@ -21,6 +21,7 @@ export const meta = {
     "Import `@krizaka/ui/beta.css` once, beside `blocks.css`.",
     "Three to six gates, one word or two each.",
     "A verdict in a few words, then one sentence that says what happens.",
+    "`look=\"card\"` for a file or a request with a name and a journal; the rail for a landscape and a marker that travels.",
     "Give `start`, `destination` and `journal` only when they say something: nothing is drawn in their place.",
     "Mount `MotionObserver` once at the root of the page: it is what stills the mascot while the lane is out of view.",
     "With a `backdrop`, the lane stays a daylight picture in both themes.",
@@ -35,10 +36,11 @@ export const meta = {
   },
   related: ["stepper", "upload-queue", "mascots"],
   web: {
-    imports: ["GateLane", "LaneLandscape", "LaneTrain"],
+    imports: ["GateLane", "LaneLandscape", "LaneSheet", "LaneTrain"],
     examples: [
       { name: "mistakes", title: "Try a mistake", description: "Six cases on a landscape, a small train as the marker." },
       { name: "file", title: "A file at its checks", description: "The file's card, its destination and the journal; the gates stand in a column on a phone." },
+      { name: "card", title: "One card", description: "`look=\"card\"`: the choices over the checks, a stamp on the file, the verdict and the journal under them." },
     ],
   },
 } satisfies ComponentMeta;

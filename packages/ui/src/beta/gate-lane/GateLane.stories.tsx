@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import CardExample from "../../../registry/examples/beta/gate-lane/card";
 import FileExample from "../../../registry/examples/beta/gate-lane/file";
 import MistakesExample from "../../../registry/examples/beta/gate-lane/mistakes";
 
@@ -14,3 +15,5 @@ export const Mistakes: Story = { render: () => <MistakesExample /> };
 export const MistakesPhone: Story = { ...Mistakes, parameters: phone };
 export const File: Story = { render: () => <FileExample /> };
 export const FilePhone: Story = { ...File, parameters: phone };
+export const Card: Story = { render: () => <CardExample /> };
+export const CardPhone: Story = { ...Card, parameters: phone };

@@ -15,6 +15,13 @@ describe("CtaPanel", () => {
     expect(await axeViolations(container)).toEqual([]);
   });
 
+  it("can be centred, to close a page", () => {
+    const { container, rerender } = render(<CtaPanel title="Write to us" align="center" />);
+    expect(container.firstElementChild?.getAttribute("data-align")).toBe("center");
+    rerender(<CtaPanel title="Write to us" />);
+    expect(container.firstElementChild?.hasAttribute("data-align")).toBe(false);
+  });
+
   it("can be an h3", () => {
     render(<CtaPanel title="Later" level={3} />);
     expect(screen.getByRole("heading", { level: 3, name: "Later" })).toBeTruthy();
