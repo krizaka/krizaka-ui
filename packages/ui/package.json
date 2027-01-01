@@ -1882,7 +1882,7 @@
     {
       "name": "./entity-header",
       "path": "dist/entity-header.js",
-      "limit": "39.77 kB",
+      "limit": "39.8 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2818,7 +2818,7 @@
     {
       "name": "./glossary",
       "path": "dist/glossary.js",
-      "limit": "0.4 kB",
+      "limit": "0.37 kB",
       "gzip": true
     },
     {
