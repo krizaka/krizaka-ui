@@ -3,9 +3,11 @@
 // from typed fields; no tag or attribute name is read from the view, every word is a React text child, and a link is
 // only an href the host passes, checked by `safeHref`. The drawing is an image (`role="img"`, named by `aria-label`: an
 // SVG `<title>` would count as a second document title for the sites' SEO check); its full text version
-// (elements, relations or the numbered steps) is a `<details>` built from the same view.
+// (elements, relations or the numbered steps) is a `<details>` built from the same view. With `onSelect` the drawing is a list
+// of options instead of an image; the selected id is the host's, so this file holds no state and stays server-safe.
 import type { ArchEdge, ArchNode, ArchView, Box, Point } from "@krizaka/architecture";
 import type * as React from "react";
+import { Fragment } from "react";
 
 import { cx } from "../cx";
 
@@ -77,7 +79,14 @@ const SHAPES: ReadonlyMap<string, Shape> = new Map([
 /** The kinds drawn as outside the system (a paler body). */
 const OUTSIDE: ReadonlySet<string> = new Set(["external"]);
 
-/** The words of the text version: props, never translated here. */
+/**
+ * What an element is beside the system as it runs: `missing` (planned, nothing in the code yet), `retiring` (on its way out),
+ * `unverified` (drawn by hand, no place in the code proves it). An element without a tone is `present`.
+ */
+export type ArchTone = "present" | "missing" | "retiring" | "unverified";
+const TONES: readonly ArchTone[] = ["present", "missing", "retiring", "unverified"];
+
+/** The words of the text version and of the legend: props, never translated here. */
 export interface ArchitectureDiagramWords {
   /** The disclosure that opens the text version. @default "The diagram in words" */
   summary: string;
@@ -87,6 +96,8 @@ export interface ArchitectureDiagramWords {
   relations: string;
   /** The heading of a dynamic view's ordered steps. @default "Steps" */
   steps: string;
+  /** The tones, in the legend and beside an element's name. @default "In place", "Missing", "Retiring", "Not verified" */
+  tones: Readonly<Record<ArchTone, string>>;
 }
 
 /* The frame scrolls sideways on a narrow screen: it takes the keyboard focus so the arrow keys can scroll it (axe: scrollable-region-focusable). */
@@ -97,9 +108,10 @@ const WORDS: ArchitectureDiagramWords = {
   elements: "Elements",
   relations: "Relations",
   steps: "Steps",
+  tones: { present: "In place", missing: "Missing", retiring: "Retiring", unverified: "Not verified" },
 };
 
-export type ArchitectureDiagramProps = Omit<React.HTMLAttributes<HTMLElement>, "title" | "children"> & {
+export type ArchitectureDiagramProps = Omit<React.HTMLAttributes<HTMLElement>, "title" | "children" | "onSelect"> & {
   /** One laid-out view, as `@krizaka/architecture` emits it: the component draws it and lays out nothing. */
   view: ArchView;
   /** The figure's title, shown above the drawing and read as the image's name. @default view.title */
@@ -115,6 +127,12 @@ export type ArchitectureDiagramProps = Omit<React.HTMLAttributes<HTMLElement>, "
   words?: Partial<ArchitectureDiagramWords>;
   /** Opens the text version from the start (a page where the words are the main reading). @default false */
   textOpen?: boolean;
+  /** The tone of the elements, by node id. A legend names the tones drawn as soon as one is not `present`. */
+  tones?: Readonly<Record<string, ArchTone>>;
+  /** Makes each element selectable, by click, Enter or Space: called with its id. The host keeps the selection (a client component). */
+  onSelect?: (id: string) => void;
+  /** The selected element: its links and its neighbours stay lit, the rest is dimmed. */
+  selectedId?: string | null;
 };
 
 const RELATIVE_BASE = "https://relative.invalid";
@@ -171,13 +189,16 @@ function arrowOf(points: readonly Point[]): string | null {
   return `${tip[0]},${tip[1]} ${wing(SIZE.arrowAngle)} ${wing(-SIZE.arrowAngle)}`;
 }
 
-/** Lines of text, one `<text>` each, centred on `x`. */
+/** Lines of text, one `<text>` each, centred on `x`. The space between two is read, never drawn: words stay apart for a screen reader. */
 function Lines({ rows, x, y, size, leading, className }: Readonly<{ rows: string[]; x: number; y: number; size: number; leading: number; className: string }>) {
   /* A row's text is its identity: the same line twice in one block is told apart by its place. */
   return rows.map((row, i) => (
-    <text key={`${i}:${row}`} x={tenth(x)} y={tenth(y + i * size * leading)} fontSize={size} textAnchor="middle" className={className}>
-      {row}
-    </text>
+    <Fragment key={`${i}:${row}`}>
+      {i > 0 && " "}
+      <text x={tenth(x)} y={tenth(y + i * size * leading)} fontSize={size} textAnchor="middle" className={className}>
+        {row}
+      </text>
+    </Fragment>
   ));
 }
 
@@ -275,8 +296,73 @@ function Group({ node }: Readonly<{ node: ArchNode }>) {
   );
 }
 
+/** What the selection and the tones say about the elements: shared by the drawing and its words. */
+interface Reading {
+  tone: (id: string) => ArchTone;
+  /** The selected element and the ends of its links; undefined when nothing is selected. */
+  lit: ReadonlySet<string> | undefined;
+  selectedId: string | null;
+  /** The one element the Tab key reaches; the arrow keys go to the others. */
+  tabStop: string | undefined;
+  onSelect: ((id: string) => void) | undefined;
+  words: ArchitectureDiagramWords;
+}
+
+function readingOf(view: ArchView, words: ArchitectureDiagramWords, { tones, onSelect, selectedId }: Pick<ArchitectureDiagramProps, "tones" | "onSelect" | "selectedId">): Reading {
+  const elements = view.nodes.filter((n) => !n.compound);
+  const selected = elements.find((n) => n.id === selectedId)?.id ?? null;
+  const ends = view.edges.filter((e) => e.source === selected || e.target === selected).flatMap((e) => [e.source, e.target]);
+  return {
+    tone: (id) => (tones && Object.hasOwn(tones, id) ? tones[id] : undefined) ?? "present",
+    lit: selected === null ? undefined : new Set([selected, ...ends]),
+    selectedId: selected,
+    tabStop: selected ?? elements[0]?.id,
+    onSelect,
+    words,
+  };
+}
+
+/** The name of an element said aloud: the words drawn, in their order, then its tone when it is not in place. */
+function spokenName(node: ArchNode, { tone, words }: Reading): string {
+  const said = tone(node.id);
+  return [node.title, node.technology, said === "present" ? null : words.tones[said]].filter(Boolean).join(" ");
+}
+
+/** The keys that move between the options; the step is the number of options to go. */
+const MOVES: ReadonlyMap<string, number> = new Map([["ArrowRight", 1], ["ArrowDown", 1], ["ArrowLeft", -1], ["ArrowUp", -1]]);
+
+/** The arrow keys take the focus to the next or the previous element, in the order of the view. */
+function moveFocus(event: React.KeyboardEvent<SVGSVGElement>) {
+  const step = MOVES.get(event.key);
+  const options = [...event.currentTarget.querySelectorAll<SVGGElement>('[role="option"]')];
+  const at = options.findIndex((option) => option === event.target);
+  const next = step === undefined || at < 0 ? undefined : options[at + step];
+  if (!next) return;
+  event.preventDefault();
+  next.focus();
+}
+
+/** What makes an element an option of the list; nothing when the drawing is an image. */
+function optionProps(node: ArchNode, reading: Reading): React.SVGAttributes<SVGGElement> {
+  const { onSelect } = reading;
+  if (!onSelect) return {};
+  return {
+    role: "option",
+    "aria-selected": node.id === reading.selectedId,
+    "aria-label": spokenName(node, reading),
+    tabIndex: node.id === reading.tabStop ? 0 : -1,
+    onClick: () => onSelect(node.id),
+    onKeyDown: (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      onSelect(node.id);
+    },
+  };
+}
+
 /** An element: its shape, its title and its technology centred in it. */
-function Element({ node }: Readonly<{ node: ArchNode }>) {
+function Element({ node, reading }: Readonly<{ node: ArchNode; reading: Reading }>) {
+  const tone = reading.tone(node.id);
   const shape = SHAPES.get(node.shape) ?? "box";
   const pad = shape === "queue" ? SIZE.queuePad : SIZE.pad;
   const room = node.width - 2 * pad;
@@ -289,9 +375,17 @@ function Element({ node }: Readonly<{ node: ArchNode }>) {
   const top = node.y + lid + (node.height - lid - block) / 2 + SIZE.title * SIZE.ascent;
   const cx = node.x + node.width / 2;
   return (
-    <g className="kz-arch-element" data-shape={shape} data-outside={OUTSIDE.has(node.kind) || undefined}>
+    <g
+      className="kz-arch-element"
+      data-shape={shape}
+      data-outside={OUTSIDE.has(node.kind) || undefined}
+      data-tone={tone === "present" ? undefined : tone}
+      data-dim={(reading.lit && !reading.lit.has(node.id)) || undefined}
+      {...optionProps(node, reading)}
+    >
       <ShapeOf node={node} shape={shape} />
       <Lines rows={title} x={cx} y={top} size={SIZE.title} leading={SIZE.titleLeading} className="kz-arch-title" />
+      {tech.length > 0 && " "}
       <Lines rows={tech} x={cx} y={top + titleHeight + SIZE.gap} size={SIZE.technology} leading={SIZE.technologyLeading} className="kz-arch-technology" />
     </g>
   );
@@ -303,10 +397,11 @@ function middleOf(points: readonly Point[]): Point | undefined {
 }
 
 /** An edge's line and arrowhead (drawn under the elements). */
-function Stroke({ edge, dynamic }: Readonly<{ edge: ArchEdge; dynamic: boolean }>) {
+function Stroke({ edge, dynamic, selectedId }: Readonly<{ edge: ArchEdge; dynamic: boolean; selectedId: string | null }>) {
+  const lit = edge.source === selectedId || edge.target === selectedId;
   const arrow = arrowOf(edge.back ? [...edge.points].reverse() : edge.points);
   return (
-    <g className="kz-arch-edge" data-dynamic={dynamic || undefined}>
+    <g className="kz-arch-edge" data-dynamic={dynamic || undefined} data-lit={lit || undefined} data-dim={(selectedId !== null && !lit) || undefined}>
       <path d={pathOf(edge.points)} className="kz-arch-line" />
       {arrow && <polygon points={arrow} className="kz-arch-arrow" />}
     </g>
@@ -353,20 +448,22 @@ function EdgeLabel({ edge, dynamic }: Readonly<{ edge: ArchEdge; dynamic: boolea
 }
 
 /** An element's line of the text version: its title (a link when the host gave a safe one), technology, description. */
-function ElementText({ node, links }: Readonly<{ node: ArchNode; links: Readonly<Record<string, string>> | undefined }>) {
+function ElementText({ node, links, reading }: Readonly<{ node: ArchNode; links: Readonly<Record<string, string>> | undefined; reading: Reading }>) {
+  const tone = reading.tone(node.id);
   const given = links && Object.hasOwn(links, node.id) ? links[node.id] : undefined;
   const href = given === undefined ? undefined : safeHref(given);
   return (
     <>
       {href ? <a href={href}>{node.title}</a> : <b>{node.title}</b>}
       {node.technology && <span className="kz-arch-text-tech"> ({node.technology})</span>}
+      {tone !== "present" && <em> [{reading.words.tones[tone]}]</em>}
       {node.description && <>: {node.description}</>}
     </>
   );
 }
 
 /** The elements as nested lists: a group lists the elements inside it. */
-function ElementList({ nodes, parent, links }: Readonly<{ nodes: readonly ArchNode[]; parent: string | null; links: Readonly<Record<string, string>> | undefined }>) {
+function ElementList({ nodes, parent, links, reading }: Readonly<{ nodes: readonly ArchNode[]; parent: string | null; links: Readonly<Record<string, string>> | undefined; reading: Reading }>) {
   const ids = new Set(nodes.map((n) => n.id));
   const here = nodes.filter((n) => (parent === null ? n.parent === null || !ids.has(n.parent) : n.parent === parent));
   if (here.length === 0) return null;
@@ -374,8 +471,23 @@ function ElementList({ nodes, parent, links }: Readonly<{ nodes: readonly ArchNo
     <ul className="kz-arch-text-list">
       {here.map((n) => (
         <li key={n.id}>
-          <ElementText node={n} links={links} />
-          {n.compound && <ElementList nodes={nodes} parent={n.id} links={links} />}
+          <ElementText node={n} links={links} reading={reading} />
+          {n.compound && <ElementList nodes={nodes} parent={n.id} links={links} reading={reading} />}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** The tones the drawing uses, each with its swatch; nothing when every element is in place. */
+function Legend({ nodes, reading }: Readonly<{ nodes: readonly ArchNode[]; reading: Reading }>) {
+  const used = new Set(nodes.map((n) => reading.tone(n.id)));
+  if (used.size === 0 || (used.size === 1 && used.has("present"))) return null;
+  return (
+    <ul className="kz-arch-legend">
+      {TONES.filter((t) => used.has(t)).map((t) => (
+        <li key={t} data-tone={t}>
+          {reading.words.tones[t]}
         </li>
       ))}
     </ul>
@@ -390,9 +502,10 @@ function relationText(edge: ArchEdge, titles: ReadonlyMap<string, string>): stri
 
 /**
  * One laid-out C4 view (context, containers, components, or a dynamic flow) drawn on the plate: groups, elements by
- * shape, edges with their labels and, in a dynamic view, numbered steps. The full text version follows it.
+ * shape, edges with their labels and, in a dynamic view, numbered steps. The full text version follows it. With `onSelect`
+ * the elements are the options of a list: a click, Enter or Space selects one.
  */
-export function ArchitectureDiagram({ view, title, subtitle, links, words, textOpen = false, className, ...props }: Readonly<ArchitectureDiagramProps>) {
+export function ArchitectureDiagram({ view, title, subtitle, links, words, textOpen = false, tones, onSelect, selectedId, className, ...props }: Readonly<ArchitectureDiagramProps>) {
   const w = { ...WORDS, ...words };
   const name = title ?? view.title;
   const m = SIZE.margin;
@@ -401,6 +514,7 @@ export function ArchitectureDiagram({ view, title, subtitle, links, words, textO
   const vbHeight = height + 2 * m + SIZE.shadow;
   const groups = view.nodes.filter((n) => n.compound);
   const elements = view.nodes.filter((n) => !n.compound);
+  const reading = readingOf(view, w, { tones, onSelect, selectedId });
   const titles = new Map(view.nodes.map((n) => [n.id, n.title]));
   const relations = view.dynamic
     ? [...view.edges].sort((a, b) => (a.step ?? Number.MAX_SAFE_INTEGER) - (b.step ?? Number.MAX_SAFE_INTEGER))
@@ -411,11 +525,13 @@ export function ArchitectureDiagram({ view, title, subtitle, links, words, textO
         <span className="kz-plate-title">{name}</span>
         {subtitle && <span className="kz-plate-sub">{subtitle}</span>}
       </figcaption>
+      <Legend nodes={elements} reading={reading} />
       <section className="kz-arch-frame" aria-label={name} {...SCROLL_FOCUS}>
         <svg
           viewBox={`${x - m} ${y - m} ${vbWidth} ${vbHeight}`}
-          role="img"
+          role={onSelect ? "listbox" : "img"}
           aria-label={name}
+          onKeyDown={onSelect && moveFocus}
           className="kz-arch-svg"
           style={{ minWidth: vbWidth * SIZE.minScale, maxWidth: vbWidth }}
         >
@@ -423,10 +539,10 @@ export function ArchitectureDiagram({ view, title, subtitle, links, words, textO
             <Group key={n.id} node={n} />
           ))}
           {view.edges.map((e) => (
-            <Stroke key={e.id} edge={e} dynamic={view.dynamic} />
+            <Stroke key={e.id} edge={e} dynamic={view.dynamic} selectedId={reading.selectedId} />
           ))}
           {elements.map((n) => (
-            <Element key={n.id} node={n} />
+            <Element key={n.id} node={n} reading={reading} />
           ))}
           {view.edges.map((e) => (
             <EdgeLabel key={e.id} edge={e} dynamic={view.dynamic} />
@@ -436,7 +552,7 @@ export function ArchitectureDiagram({ view, title, subtitle, links, words, textO
       <details className="kz-arch-text" open={textOpen}>
         <summary>{w.summary}</summary>
         <p className="kz-arch-text-head">{w.elements}</p>
-        <ElementList nodes={view.nodes} parent={null} links={links} />
+        <ElementList nodes={view.nodes} parent={null} links={links} reading={reading} />
         {relations.length > 0 && (
           <>
             <p className="kz-arch-text-head">{view.dynamic ? w.steps : w.relations}</p>

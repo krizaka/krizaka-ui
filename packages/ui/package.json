@@ -2324,7 +2324,7 @@
     {
       "name": "./architecture-diagram",
       "path": "dist/architecture-diagram.js",
-      "limit": "3.5 kB",
+      "limit": "4.8 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",

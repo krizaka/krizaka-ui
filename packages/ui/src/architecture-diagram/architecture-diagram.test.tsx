@@ -1,7 +1,10 @@
-import { render, screen, within } from "@testing-library/react";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+import { fireEvent, render, screen, within } from "@testing-library/react";
 
 import { axeViolations } from "../test/axe";
-import { type ArchEdge, ArchitectureDiagram, type ArchNode, type ArchView, safeHref } from "./index";
+import { type ArchEdge, ArchitectureDiagram, type ArchNode, type ArchView, layerView, safeHref } from "./index";
 
 const node = (over: Partial<ArchNode> & Pick<ArchNode, "id" | "title">): ArchNode => ({
   parent: null,
@@ -184,6 +187,131 @@ describe("ArchitectureDiagram", () => {
     const view: ArchView = { ...staticView, nodes: [node({ id: "constructor", title: "Constructor" }), node({ id: "toString", title: "ToString" })], edges: [] };
     const { container } = render(<ArchitectureDiagram view={view} links={{}} textOpen />);
     expect(container.querySelector("a")).toBeNull();
+  });
+});
+
+describe("ArchitectureDiagram, selectable", () => {
+  it("calls onSelect on a click and on Enter, and the selected node has aria-selected", async () => {
+    const onSelect = vi.fn();
+    const { container, rerender } = render(<ArchitectureDiagram view={staticView} onSelect={onSelect} />);
+    const list = screen.getByRole("listbox", { name: "The shop · containers" });
+    const option = (name: RegExp) => within(list).getByRole("option", { name });
+    fireEvent.click(option(/Storefront/));
+    fireEvent.keyDown(option(/Jobs/), { key: "Enter" });
+    fireEvent.keyDown(option(/Database/), { key: " " });
+    fireEvent.keyDown(option(/Database/), { key: "a" });
+    expect(onSelect.mock.calls).toEqual([["shop.web"], ["shop.jobs"], ["db"]]);
+    rerender(<ArchitectureDiagram view={staticView} onSelect={onSelect} selectedId="shop.web" />);
+    expect(option(/Storefront/).getAttribute("aria-selected")).toBe("true");
+    expect(option(/Jobs/).getAttribute("aria-selected")).toBe("false");
+    expect(await axeViolations(container)).toEqual([]);
+  });
+
+  it("is reached once by Tab, then the arrow keys go from one element to the next", () => {
+    render(<ArchitectureDiagram view={staticView} onSelect={() => undefined} />);
+    const options = screen.getAllByRole("option");
+    expect(options.map((o) => o.getAttribute("tabindex"))).toEqual(["0", "-1", "-1"]);
+    options[0]!.focus();
+    fireEvent.keyDown(options[0]!, { key: "ArrowRight" });
+    expect(document.activeElement).toBe(options[1]);
+    fireEvent.keyDown(options[1]!, { key: "ArrowUp" });
+    fireEvent.keyDown(options[0]!, { key: "ArrowLeft" });
+    expect(document.activeElement).toBe(options[0]);
+  });
+
+  it("lights the selected element's links and neighbours, and dims the rest", () => {
+    const { container } = render(<ArchitectureDiagram view={staticView} onSelect={() => undefined} selectedId="db" />);
+    const dimmed = [...container.querySelectorAll<SVGGElement>(".kz-arch-element[data-dim]")].map((g) => g.textContent);
+    expect(dimmed).toEqual(["Jobs"]);
+    expect([...container.querySelectorAll<SVGGElement>(".kz-arch-edge")].map((g) => [g.dataset.lit, g.dataset.dim])).toEqual([
+      [undefined, "true"],
+      ["true", undefined],
+    ]);
+  });
+
+  it("stays one image when nobody listens", () => {
+    render(<ArchitectureDiagram view={staticView} />);
+    expect(screen.queryByRole("option")).toBeNull();
+    expect(screen.getByRole("img")).toBeTruthy();
+  });
+});
+
+describe("ArchitectureDiagram, tones", () => {
+  it("draws a missing node in the danger tone, with its legend entry and its words, in light and dark", () => {
+    const { container } = render(<ArchitectureDiagram view={staticView} tones={{ db: "missing", "shop.jobs": "retiring" }} textOpen />);
+    expect(container.querySelector('.kz-arch-element[data-tone="missing"]')?.textContent).toContain("Database");
+    expect([...container.querySelectorAll<HTMLLIElement>(".kz-arch-legend li")].map((li) => [li.dataset.tone, li.textContent])).toEqual([
+      ["present", "In place"],
+      ["missing", "Missing"],
+      ["retiring", "Retiring"],
+    ]);
+    expect(within(container.querySelector("details")!).getByText("[Missing]")).toBeTruthy();
+    /* One rule for both themes: the role changes with the theme, never the rule. */
+    const css = readFileSync(join(import.meta.dirname, "../blocks.css"), "utf8");
+    expect(css).toMatch(/\[data-tone="missing"\] \.kz-arch-body \{[^}]*stroke: var\(--kz-danger\)/);
+  });
+
+  it("has no legend when every element is in place, and never reads a tone from the prototype", () => {
+    const view: ArchView = { ...staticView, nodes: [node({ id: "constructor", title: "Constructor" })], edges: [] };
+    const { container } = render(<ArchitectureDiagram view={view} tones={{}} />);
+    expect(container.querySelector(".kz-arch-legend, [data-tone]")).toBeNull();
+  });
+});
+
+describe("layerView", () => {
+  const items = (layer: string, count: number) => Array.from({ length: count }, (_, i) => ({ id: `${layer}${i}`, title: `${layer} ${i}` }));
+  const view = layerView({
+    id: "v",
+    title: "Rows",
+    columns: 3,
+    layers: [
+      { id: "people", title: "People", items: items("p", 1) },
+      { id: "none", title: "Nothing", items: [] },
+      { id: "services", title: "Services", items: items("s", 4) },
+    ],
+    links: [
+      { source: "p0", target: "s0", label: "asks" },
+      { source: "s0", target: "s1" },
+      { source: "s3", target: "p0" },
+      { source: "p0", target: "gone" },
+    ],
+  });
+  const at = (id: string) => view.nodes.find((n) => n.id === id)!;
+
+  it("puts each layer on its row, wraps a long one, and leaves an empty one out", () => {
+    expect(view.nodes.filter((n) => n.compound).map((n) => n.title)).toEqual(["People", "Services"]);
+    expect(at("p0").y).toBeLessThan(at("s0").y);
+    expect(at("s0").y).toBe(at("s2").y);
+    expect(at("s3").y).toBeGreaterThan(at("s0").y);
+  });
+
+  it("keeps every element inside its layer and no two on each other", () => {
+    const boxes = view.nodes.filter((n) => !n.compound);
+    for (const b of boxes) {
+      const frame = at(b.parent!);
+      expect(b.x >= frame.x && b.x + b.width <= frame.x + frame.width && b.y >= frame.y && b.y + b.height <= frame.y + frame.height).toBe(true);
+      const over = boxes.filter((o) => o !== b && o.x < b.x + b.width && b.x < o.x + o.width && o.y < b.y + b.height && b.y < o.y + o.height);
+      expect(over).toEqual([]);
+    }
+  });
+
+  it("draws the links whose two ends are there, from side to side", () => {
+    expect(view.edges.map((e) => [e.source, e.target, e.label])).toEqual([["p0", "s0", "asks"], ["s0", "s1", null], ["s3", "p0", null]]);
+    const [down, level, up] = view.edges;
+    expect([down!.points[0]![1], down!.points.at(-1)![1]]).toEqual([at("p0").y + at("p0").height, at("s0").y]);
+    expect(level!.points[0]![1]).toBe(level!.points.at(-1)![1]);
+    expect([up!.points[0]![1], up!.points.at(-1)![1]]).toEqual([at("s3").y, at("p0").y + at("p0").height]);
+  });
+
+  it("widens every box for the longest title", () => {
+    const long = layerView({ id: "l", title: "L", links: [], layers: [{ id: "a", title: "A", items: [{ id: "x", title: "JobExecutorAutoConfiguration" }, { id: "y", title: "Job" }] }] });
+    const [x, y] = long.nodes.filter((n) => !n.compound);
+    expect(x!.width).toBeGreaterThan(at("p0").width);
+    expect(y!.width).toBe(x!.width);
+  });
+
+  it("gives an empty view for no element", () => {
+    expect(layerView({ id: "e", title: "E", layers: [], links: [] })).toMatchObject({ nodes: [], edges: [], bounds: { height: 0 } });
   });
 });
 
