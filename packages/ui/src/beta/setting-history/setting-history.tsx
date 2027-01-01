@@ -51,6 +51,13 @@ export interface SettingHistoryLabels {
 export const settingHistoryLabels: SettingHistoryLabels = { history: "History", empty: "No change yet.", to: "to" };
 
 export interface SettingHistoryProps extends Omit<React.ComponentProps<"div">, "children" | "onChange"> {
+  /**
+   * `plain`: the settings on the page. `card`: in one frame, each value in large figures and its two ends under the track.
+   * @default "plain"
+   */
+  look?: "plain" | "card";
+  /** Under the settings, in the same frame: what is fixed beside them. */
+  aside?: React.ReactNode;
   /** The settings the reader can change. */
   settings: readonly HistorySetting[];
   /** Lines already in the list, the latest first. */
@@ -98,12 +105,13 @@ function useHistory({ settings, past, onChange }: Readonly<Pick<SettingHistoryPr
 }
 
 interface ControlProps {
+  ends: boolean;
   setting: HistorySetting;
   held: Value;
   onTouch: () => void;
   onCommit: (value: Value) => void;
 }
-function Control({ setting, held, onTouch, onCommit }: Readonly<ControlProps>) {
+function Control({ ends, setting, held, onTouch, onCommit }: Readonly<ControlProps>) {
   // Where the thumb is while it is dragged; the history only knows where it was let go.
   const [dragged, setDragged] = React.useState<number | null>(null);
   if (isOnOff(setting)) {
@@ -121,11 +129,12 @@ function Control({ setting, held, onTouch, onCommit }: Readonly<ControlProps>) {
     setDragged(null);
     onCommit(value);
   };
-  return <Slider label={setting.name} showLabel tone="solid" size="lg" min={setting.min} max={setting.max} step={setting.step} value={dragged ?? Number(held)} formatValue={(value) => inWords(setting, value)} onValueChange={move} onValueCommit={drop} />;
+  const marks = ends ? [setting.min, setting.max].map((value) => ({ value, label: inWords(setting, value) })) : undefined;
+  return <Slider marks={marks} label={setting.name} showLabel tone="solid" size="lg" min={setting.min} max={setting.max} step={setting.step} value={dragged ?? Number(held)} formatValue={(value) => inWords(setting, value)} onValueChange={move} onValueCommit={drop} />;
 }
 
 /** Settings, and the line each change leaves: its name, what it was, what it is. */
-export function SettingHistory({ settings, past = [], shows, onChange, labels = settingHistoryLabels, className, ...props }: Readonly<SettingHistoryProps>) {
+export function SettingHistory({ look = "plain", aside, settings, past = [], shows, onChange, labels = settingHistoryLabels, className, ...props }: Readonly<SettingHistoryProps>) {
   const { held, lines, said, commit } = useHistory({ settings, past, onChange });
   const root = React.useRef<HTMLDivElement>(null);
   const [touched, setTouched] = React.useState(false);
@@ -147,11 +156,12 @@ export function SettingHistory({ settings, past = [], shows, onChange, labels = 
   );
   const title = React.useId();
   return (
-    <div ref={root} className={cn("kz-settings", className)} {...props}>
+    <div ref={root} className={cn("kz-settings", className)} data-look={look === "card" ? look : undefined} {...props}>
       <div className="kz-settings-controls">
         {settings.map((setting) => (
           <Control
             key={setting.id}
+            ends={look === "card"}
             setting={setting}
             held={held[setting.id]!}
             onTouch={() => setTouched(true)}
@@ -161,6 +171,7 @@ export function SettingHistory({ settings, past = [], shows, onChange, labels = 
             }}
           />
         ))}
+        {aside}
       </div>
       <div className="kz-settings-history">
         <p id={title}>{labels.history}</p>

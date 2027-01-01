@@ -28,6 +28,9 @@ export const meta = {
   related: ["action-bar", "page", "button"],
   web: {
     imports: ["CtaPanel"],
-    examples: [{ name: "discuss", title: "Discuss", description: "The end of a building block's page: discuss or propose." }],
+    examples: [
+      { name: "discuss", title: "Discuss", description: "The end of a building block's page: discuss or propose." },
+      { name: "closing", title: "Closing", description: "`align=\"center\"`: a large title in the middle, to close a page." },
+    ],
   },
 } satisfies ComponentMeta;
