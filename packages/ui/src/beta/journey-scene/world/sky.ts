@@ -94,6 +94,26 @@ interface Building {
   readonly width: number;
   readonly height: number;
 }
+/** Where the windows of a building stand, floor by floor. */
+function panesOf({ x, width, height }: Building): (readonly [number, number])[] {
+  const panes: (readonly [number, number])[] = [];
+  for (let y = 190 - height + 7; y < 178; y += 9) {
+    for (let pane = x + 5; pane < x + width - 6; pane += 8) {
+      panes.push([pane, y]);
+    }
+  }
+  return panes;
+}
+/** One window in five is lit, each with its own strength. */
+function lightWindows(g: CanvasRenderingContext2D, building: Building, random: () => number) {
+  for (const [pane, y] of panesOf(building)) {
+    if (random() < 0.2) {
+      g.globalAlpha = 0.45 + random() * 0.5;
+      g.fillRect(pane, y, 3, 4);
+    }
+  }
+  g.globalAlpha = 1;
+}
 /** The town, drawn once on a long strip: low at its ends, tall at its heart, a few windows lit. */
 function townOf(s: Stage, random: () => number): HTMLCanvasElement {
   const length = s.width + LONGEST_ROAD * TOWN_SLIDE + 80;
@@ -111,15 +131,7 @@ function townOf(s: Stage, random: () => number): HTMLCanvasElement {
       g.fillStyle = TOWN;
       g.fillRect(x, 190 - height, width, height);
       g.fillStyle = WINDOW_LIGHT;
-      for (let y = 190 - height + 7; y < 178; y += 9) {
-        for (let pane = x + 5; pane < x + width - 6; pane += 8) {
-          if (random() < 0.2) {
-            g.globalAlpha = 0.45 + random() * 0.5;
-            g.fillRect(pane, y, 3, 4);
-          }
-        }
-      }
-      g.globalAlpha = 1;
+      lightWindows(g, { x, width, height }, random);
     }
   });
 }
