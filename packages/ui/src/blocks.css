@@ -8,6 +8,19 @@
    - the hue of a subject: --kz-hue (rails, icon tiles, lights — decorative, ≥ 3:1), --kz-hue-2 (the end of its rail),
      --kz-hue-text (small text, ≥ 4.5:1). Unset, every block falls back to the brand accent. */
 
+/* ─── A page that is read: nothing under 14 px (founder, 2027-01-01) ───
+   A site says `data-reading="site"` on `<html>`. The small sizes of the blocks, the small roles and the small utilities are
+   14 px under it; a product's screen does not say it, and keeps its sizes. A new small size is written
+   `max(12px, var(--kz-text-floor, 0px))`: reading-floor.test.ts refuses a bare one. */
+[data-reading="site"] {
+  --kz-text-floor: 14px;
+  --kz-type-caption-size: 14px;
+  --kz-type-overline-size: 14px;
+  --kz-type-mono-sm-size: 14px;
+  --text-xs: 14px;
+}
+[data-reading="site"] :is([class~="text-[0.625rem]"], [class~="text-[0.6875rem]"], [class~="text-[0.8125rem]"], [class~="text-[10px]"], [class~="text-[10.5px]"], [class~="text-[11px]"], [class~="text-[11.5px]"], [class~="text-[13px]"]) { font-size: 14px; }
+
 /* ─── Wall: a real list on a handcrafted surface; phone order is the DOM's z order ─── */
 .kz-wall {
   position: relative;
@@ -226,7 +239,7 @@
 .kz-chapter-no,
 .kz-margin-note {
   font-family: var(--kz-font-mono);
-  font-size: 13px;
+  font-size: max(13px, var(--kz-text-floor, 0px));
   line-height: 16px;
   color: var(--kz-paper-rule-margin);
 }
@@ -339,7 +352,7 @@
   align-items: baseline;
   gap: 8px;
   font-family: var(--kz-font-mono);
-  font-size: 13px;
+  font-size: max(13px, var(--kz-text-floor, 0px));
   font-weight: 400;
   line-height: 16px;
   letter-spacing: 0;
@@ -352,7 +365,7 @@
   align-items: center;
   gap: 6px;
   font-family: var(--kz-font-mono);
-  font-size: 12.5px;
+  font-size: max(12.5px, var(--kz-text-floor, 0px));
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
@@ -432,7 +445,7 @@
   border-radius: 999px;
   color: var(--kz-text-primary);
   background: var(--kz-surface-2);
-  font-size: 0.75rem;
+  font-size: max(0.75rem, var(--kz-text-floor, 0px));
   font-weight: 650;
   line-height: 1.3;
 }
@@ -478,7 +491,7 @@
 .kz-kpi-details dt {
   margin-bottom: 3px;
   color: var(--kz-text-secondary);
-  font-size: 0.75rem;
+  font-size: max(0.75rem, var(--kz-text-floor, 0px));
   font-weight: 650;
 }
 .kz-kpi-details dd {
@@ -496,7 +509,7 @@
   gap: 6px 10px;
   margin: 0;
   color: var(--kz-text-secondary);
-  font-size: 0.75rem;
+  font-size: max(0.75rem, var(--kz-text-floor, 0px));
 }
 .kz-kpi-sparkline { min-width: 0; }
 .kz-next-actions,
@@ -597,7 +610,7 @@
   border-radius: 999px;
   white-space: nowrap;
   font-family: var(--kz-font-mono);
-  font-size: 11.5px;
+  font-size: max(11.5px, var(--kz-text-floor, 0px));
   font-weight: 600;
   text-decoration: none;
   color: var(--kz-text-primary);
@@ -641,7 +654,7 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
   gap: 6px;
   min-height: 32px;
   margin-bottom: 14px;
-  font-size: 13px;
+  font-size: max(13px, var(--kz-text-floor, 0px));
   font-weight: 600;
   text-decoration: none;
   color: var(--kz-text-secondary);
@@ -688,7 +701,7 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
 .kz-foundation-base { position: relative; display: grid; min-width: 0; }
 .kz-foundation-base::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 28px; background: var(--kz-rail); }
 .kz-foundation-group { position: relative; margin-top: 28px; padding: 22px 14px 14px; border: 1px solid var(--kz-rail); border-radius: var(--kz-card-radius, 0); }
-.kz-foundation-label { position: absolute; top: -9px; left: 22px; padding: 0 8px; font: 500 11px/18px var(--kz-font-mono, ui-monospace, monospace); letter-spacing: 0; text-transform: none; color: var(--kz-hue-text, var(--kz-accent-text)); background: var(--kz-surface-0); }
+.kz-foundation-label { position: absolute; top: -9px; left: 22px; padding: 0 8px; font: 500 max(11px, var(--kz-text-floor, 0px))/18px var(--kz-font-mono, ui-monospace, monospace); letter-spacing: 0; text-transform: none; color: var(--kz-hue-text, var(--kz-accent-text)); background: var(--kz-surface-0); }
 .kz-foundation[data-position="end"] .kz-foundation-base { order: 2; }
 .kz-foundation[data-position="end"] .kz-foundation-group { order: 1; margin-top: 0; margin-bottom: 28px; }
 .kz-foundation[data-position="end"] .kz-foundation-base::after { top: auto; bottom: 100%; }
@@ -762,7 +775,7 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
    keeps its status and its link on one line. `data-footer="top"` keeps them under the text. */
 .kz-link-card-foot { display: grid; gap: 5px; margin-top: auto; }
 .kz-link-card[data-footer="top"] .kz-link-card-foot { margin-top: 0; }
-.kz-link-card-meta { margin: 0; font-family: var(--kz-font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--kz-hue-text, var(--kz-accent-text)); }
+.kz-link-card-meta { margin: 0; font-family: var(--kz-font-mono); font-size: max(11px, var(--kz-text-floor, 0px)); font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--kz-hue-text, var(--kz-accent-text)); }
 .kz-link-card-title { margin: 0; font-family: var(--kz-font-display); font-size: 16.5px; font-weight: 750; letter-spacing: -0.01em; line-height: 1.3; color: var(--kz-text-primary); }
 .kz-link-card-text { margin: 0; font-size: 14px; line-height: 1.55; color: var(--kz-text-secondary); }
 .kz-link-card-extra { margin-top: 6px; }
@@ -772,7 +785,7 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
   gap: 6px;
   margin-top: 8px;
   width: fit-content;
-  font-size: 13.5px;
+  font-size: max(13.5px, var(--kz-text-floor, 0px));
   font-weight: 650;
   color: var(--kz-hue-text, var(--kz-accent-text));
 }
@@ -787,10 +800,10 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
 .kz-arg-head { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .kz-arg-id { min-width: 0; }
 .kz-arg-title { margin: 0; font-family: var(--kz-font-display); font-size: 17px; font-weight: 400; letter-spacing: -0.01em; line-height: 1.2; color: var(--kz-text-primary); }
-.kz-arg-meta { margin: 3px 0 0; font-family: var(--kz-font-mono); font-size: 12px; color: var(--kz-text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kz-arg-meta { margin: 3px 0 0; font-family: var(--kz-font-mono); font-size: max(12px, var(--kz-text-floor, 0px)); color: var(--kz-text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .kz-arg-mark { margin-left: auto; align-self: flex-start; margin-top: -6px; margin-right: -4px; flex-shrink: 0; --kz-accent: var(--kz-hue, var(--kz-accent)); }
 .kz-arg-line { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.55; color: var(--kz-text-primary); text-wrap: pretty; }
-.kz-arg .kz-fact { min-height: 24px; padding: 0 9px; font-size: 11px; }
+.kz-arg .kz-fact { min-height: 24px; padding: 0 9px; font-size: max(11px, var(--kz-text-floor, 0px)); }
 .kz-arg-panel { margin-top: 2px; border-top: 1px solid var(--kz-border-subtle); }
 .kz-arg-panel > summary {
   display: inline-flex;
@@ -800,7 +813,7 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
   padding-top: 10px;
   cursor: pointer;
   list-style: none;
-  font-size: 13.5px;
+  font-size: max(13.5px, var(--kz-text-floor, 0px));
   font-weight: 650;
   color: var(--kz-hue-text, var(--kz-accent-text));
   border-radius: 6px;
@@ -826,7 +839,7 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
   min-height: 32px;
   padding: 4px 12px;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: max(13px, var(--kz-text-floor, 0px));
   font-weight: 650;
   line-height: 1.25;
   text-decoration: none;
@@ -881,7 +894,7 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
   gap: 8px;
   padding-left: 4px;
   font-family: var(--kz-font-mono);
-  font-size: 10.5px;
+  font-size: max(10.5px, var(--kz-text-floor, 0px));
   font-weight: 700;
   letter-spacing: 0; text-transform: none;
   color: var(--kz-hue-text, var(--kz-accent-text));
@@ -891,7 +904,7 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
 .kz-quote[data-variant="callout"] blockquote::before { left: 18px; top: 12px; font-size: 72px; }
 .kz-quote[data-variant="callout"] blockquote::after { left: 36px; bottom: -8px; width: 14px; height: 14px; }
 .kz-quote[data-variant="callout"] blockquote p { font-family: var(--kz-font-display); font-size: clamp(16px, 2vw, 19px); font-weight: 400; line-height: 1.55; letter-spacing: -0.01em; }
-.kz-quote[data-variant="callout"] figcaption { gap: 12px; padding-left: 14px; font-size: 11px; }
+.kz-quote[data-variant="callout"] figcaption { gap: 12px; padding-left: 14px; font-size: max(11px, var(--kz-text-floor, 0px)); }
 @media (max-width: 480px) {
   .kz-quote[data-variant="callout"] blockquote { padding: 50px 20px 20px; }
   .kz-quote[data-variant="callout"] blockquote::before { top: 6px; left: 16px; font-size: 58px; }
@@ -931,14 +944,14 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
   min-height: 40px;
   padding: 5px 6px 5px 16px;
   font-family: var(--kz-font-mono);
-  font-size: 11.5px;
+  font-size: max(11.5px, var(--kz-text-floor, 0px));
   color: var(--kz-text-secondary);
   background: var(--kz-surface-2);
   border-bottom: 1px solid var(--kz-border-subtle);
 }
 .kz-code-file { display: inline-flex; align-items: center; gap: 10px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.kz-code-lang { padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--kz-text-primary); background: var(--kz-surface-3); }
-.kz-code pre { margin: 0 0 3px; padding: 16px 18px 0; overflow-x: auto; container-type: scroll-state; font-family: var(--kz-font-mono); font-size: 12.5px; line-height: 1.7; color: var(--kz-text-primary); tab-size: 2; }
+.kz-code-lang { padding: 2px 7px; border-radius: 6px; font-size: max(10px, var(--kz-text-floor, 0px)); font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--kz-text-primary); background: var(--kz-surface-3); }
+.kz-code pre { margin: 0 0 3px; padding: 16px 18px 0; overflow-x: auto; container-type: scroll-state; font-family: var(--kz-font-mono); font-size: max(12.5px, var(--kz-text-floor, 0px)); line-height: 1.7; color: var(--kz-text-primary); tab-size: 2; }
 /* 16 px under the last line: 3 lift the bar off the frame's round corners, 13 are the code's. Where the sample scrolls, the bar takes
    most of them instead of adding its own strip (Chromium; elsewhere it stands under them, on the sample's own surface). A phone's
    bar floats: nothing to give. */
@@ -1026,7 +1039,7 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
   padding: 0 10px;
   border-radius: 8px;
   cursor: pointer;
-  font: 600 11.5px var(--kz-font-mono);
+  font: 600 max(11.5px, var(--kz-text-floor, 0px)) var(--kz-font-mono);
   color: var(--kz-text-secondary);
   background: var(--kz-surface-1);
   border: 1px solid var(--kz-border-default);
@@ -1054,7 +1067,7 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
   border-radius: 6px;
   white-space: nowrap;
   pointer-events: none;
-  font: 600 12px/1.4 var(--kz-font-sans);
+  font: 600 max(12px, var(--kz-text-floor, 0px))/1.4 var(--kz-font-sans);
   color: var(--kz-text-primary);
   background: var(--kz-surface-3);
   border: 1px solid var(--kz-border-default);
@@ -1089,7 +1102,7 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
 .kz-toc-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px; align-items: start; }
 .kz-toc-aside { position: sticky; top: var(--kz-anchor-offset, 96px); padding-top: 4px; }
 .kz-toc ol { position: relative; margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 2px; border-left: 1px solid var(--kz-border-default); }
-.kz-toc a { position: relative; display: flex; align-items: center; min-height: 34px; padding: 4px 0 4px 14px; font-size: 13.5px; font-weight: 600; text-decoration: none; color: var(--kz-text-secondary); transition: color 0.2s; }
+.kz-toc a { position: relative; display: flex; align-items: center; min-height: 34px; padding: 4px 0 4px 14px; font-size: max(13.5px, var(--kz-text-floor, 0px)); font-weight: 600; text-decoration: none; color: var(--kz-text-secondary); transition: color 0.2s; }
 .kz-toc a:hover, .kz-toc a[aria-current] { color: var(--kz-text-primary); }
 .kz-toc a[aria-current]::before { content: ""; position: absolute; left: -1px; top: 6px; bottom: 6px; width: 2px; border-radius: 2px; background: var(--kz-hue, var(--kz-accent)); }
 /* One mark for the list, hung on the link being read: it slides from one to the next. Without anchor positioning, each link draws its own. */
@@ -1135,7 +1148,7 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
   box-shadow: var(--kz-shadow-md);
 }
 .kz-tpl-stage-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--kz-border-subtle); background: var(--kz-surface-2);
-  font-family: var(--kz-font-mono); font-size: 11px; color: var(--kz-text-secondary); }
+  font-family: var(--kz-font-mono); font-size: max(11px, var(--kz-text-floor, 0px)); color: var(--kz-text-secondary); }
 .kz-tpl-stage-bar i { display: none; } /* Cahier: no fake window controls — the bar is the plate's caption */
 .kz-tpl-stage-bar span { margin-left: 0; }
 .kz-tpl-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
@@ -1145,7 +1158,7 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
 .kz-tpl-band > div { padding: 20px 18px; border-left: 1px solid var(--kz-border-subtle); }
 .kz-tpl-band > div:first-child { border-left: 0; }
 .kz-tpl-band dt { font-variant-numeric: var(--kz-figures, lining-nums tabular-nums); font-family: var(--kz-font-display); font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 400; letter-spacing: -0.01em; color: var(--kz-text-primary); }
-.kz-tpl-band dd { margin: 4px 0 0; font-size: 13px; color: var(--kz-text-secondary); }
+.kz-tpl-band dd { margin: 4px 0 0; font-size: max(13px, var(--kz-text-floor, 0px)); color: var(--kz-text-secondary); }
 @media (max-width: 560px) { .kz-tpl-band > div { border-left: 0; border-top: 1px solid var(--kz-border-subtle); } .kz-tpl-band > div:first-child { border-top: 0; } }
 
 /* A bento: features of different weights on a six-column grid (one column on a phone). */
@@ -1187,13 +1200,13 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
 .kz-tpl-figure-media > :is(img, video) { display: block; width: 100%; height: auto; }
 .kz-tpl-figure figcaption { display: grid; gap: 4px; padding: 12px 14px; }
 .kz-tpl-figure strong { font-size: 14px; color: var(--kz-text-primary); }
-.kz-tpl-figure span { font-size: 13px; line-height: 1.5; color: var(--kz-text-secondary); }
+.kz-tpl-figure span { font-size: max(13px, var(--kz-text-floor, 0px)); line-height: 1.5; color: var(--kz-text-secondary); }
 .kz-tpl-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
 
 /* The documentation hub: the search in the middle, the collections as brand panels with their quick links. */
 .kz-tpl-hub-search { display: grid; justify-items: center; gap: 12px; margin: 24px auto 0; width: min(100%, 40rem); }
 .kz-tpl-hub-search > * { width: 100%; }
-.kz-tpl-hub-hints { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: 13px; color: var(--kz-text-secondary); }
+.kz-tpl-hub-hints { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: max(13px, var(--kz-text-floor, 0px)); color: var(--kz-text-secondary); }
 .kz-tpl-collections { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
 .kz-tpl-collection { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: 12px; height: 100%; padding: 20px; border-radius: var(--kz-card-radius, 0);
   background: linear-gradient(160deg, color-mix(in srgb, var(--kz-accent) 14%, var(--kz-surface-1)), var(--kz-surface-1) 55%);
@@ -1206,7 +1219,7 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
 .kz-tpl-collection p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--kz-text-secondary); }
 .kz-tpl-collection ul { position: relative; z-index: 1; margin: auto 0 0; padding: 10px 0 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px;
   border-top: 1px solid var(--kz-border-subtle); }
-.kz-tpl-collection ul a { display: inline-flex; min-height: 28px; align-items: center; padding: 0 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+.kz-tpl-collection ul a { display: inline-flex; min-height: 28px; align-items: center; padding: 0 10px; border-radius: 999px; font-size: max(12.5px, var(--kz-text-floor, 0px)); font-weight: 600;
   text-decoration: none; color: var(--kz-text-primary); background: var(--kz-surface-2); border: 1px solid var(--kz-border-subtle); }
 .kz-tpl-collection[data-links="stack"] ul { display: grid; justify-items: start; }
 .kz-tpl-collection[data-links="stack"] ul a { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1225,10 +1238,10 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
 .kz-tpl-links a:hover { color: var(--kz-accent-text); }
 .kz-tpl-links a:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); outline-offset: 2px; border-radius: 6px; }
 .kz-tpl-links strong { font-size: 14.5px; font-weight: 650; }
-.kz-tpl-links small { flex-shrink: 0; font-family: var(--kz-font-mono); font-size: 11.5px; color: var(--kz-text-secondary); }
+.kz-tpl-links small { flex-shrink: 0; font-family: var(--kz-font-mono); font-size: max(11.5px, var(--kz-text-floor, 0px)); color: var(--kz-text-secondary); }
 
 /* An article: breadcrumb, title, meta, then the reading column; previous / next at the foot. */
-.kz-tpl-crumbs { margin: 0 0 12px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; color: var(--kz-text-secondary); }
+.kz-tpl-crumbs { margin: 0 0 12px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; font-size: max(13px, var(--kz-text-floor, 0px)); color: var(--kz-text-secondary); }
 .kz-tpl-crumbs li + li::before { content: "/"; margin-right: 6px; color: var(--kz-border-strong); }
 .kz-tpl-crumbs a { color: inherit; text-decoration: none; }
 .kz-tpl-crumbs a:hover { color: var(--kz-text-primary); }
@@ -1243,14 +1256,14 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
 .kz-tpl-pager a:hover { border-color: var(--kz-accent); }
 .kz-tpl-pager a:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); outline-offset: 2px; }
 .kz-tpl-pager a[rel="next"] { grid-column: 2; text-align: right; }
-.kz-tpl-pager small { font-family: var(--kz-font-mono); font-size: 11px; letter-spacing: 0; text-transform: none; color: var(--kz-text-secondary); }
+.kz-tpl-pager small { font-family: var(--kz-font-mono); font-size: max(11px, var(--kz-text-floor, 0px)); letter-spacing: 0; text-transform: none; color: var(--kz-text-secondary); }
 
 /* A catalogue: the filters in a sticky column (folded above the results on a phone). */
 .kz-tpl-catalogue { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 32px; align-items: start; }
 .kz-tpl-catalogue-filters { position: sticky; top: var(--kz-anchor-offset, 96px); }
 .kz-tpl-catalogue-filters > summary { display: none; }
 .kz-tpl-catalogue-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-.kz-tpl-count { margin: 0; font-family: var(--kz-font-mono); font-size: 12px; color: var(--kz-text-secondary); }
+.kz-tpl-count { margin: 0; font-family: var(--kz-font-mono); font-size: max(12px, var(--kz-text-floor, 0px)); color: var(--kz-text-secondary); }
 @media (max-width: 900px) {
   .kz-tpl-catalogue { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .kz-tpl-catalogue-filters { position: static; border-radius: var(--kz-card-radius, 0); border: 1px solid var(--kz-border-default); background: var(--kz-surface-1); }
@@ -1291,11 +1304,11 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
 .kz-tpl-log-entry { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 24px; padding: 24px 0; border-top: 1px solid var(--kz-border-subtle); }
 .kz-tpl-log-entry:first-child { border-top: 0; }
 .kz-tpl-log-when { position: sticky; top: var(--kz-anchor-offset, 96px); align-self: start; display: grid; gap: 6px; }
-.kz-tpl-log-when time { font-family: var(--kz-font-mono); font-size: 12.5px; color: var(--kz-text-secondary); }
+.kz-tpl-log-when time { font-family: var(--kz-font-mono); font-size: max(12.5px, var(--kz-text-floor, 0px)); color: var(--kz-text-secondary); }
 .kz-tpl-log-entry :is(h2, h3) { margin: 0 0 10px; font-family: var(--kz-font-display); font-size: 19px; font-weight: 400; color: var(--kz-text-primary); }
 .kz-tpl-log-items { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
 .kz-tpl-log-items li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 10px; font-size: 14.5px; line-height: 1.6; color: var(--kz-text-secondary); }
-.kz-tpl-log-kind { font-family: var(--kz-font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0; text-transform: none; padding-top: 3px; }
+.kz-tpl-log-kind { font-family: var(--kz-font-mono); font-size: max(11px, var(--kz-text-floor, 0px)); font-weight: 700; letter-spacing: 0; text-transform: none; padding-top: 3px; }
 .kz-tpl-log-kind[data-kind="added"] { color: var(--kz-success-text); }
 .kz-tpl-log-kind[data-kind="changed"] { color: var(--kz-accent-text); }
 .kz-tpl-log-kind[data-kind="fixed"] { color: var(--kz-warning-text); }
@@ -1315,7 +1328,7 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
 .kz-tpl-next { margin: 0; padding: 0; list-style: none; counter-reset: next; display: grid; gap: 12px; }
 .kz-tpl-next li { counter-increment: next; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; font-size: 14px; line-height: 1.6; color: var(--kz-text-secondary); }
 .kz-tpl-next li::before { content: counter(next); display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%;
-  font-family: var(--kz-font-mono); font-size: 12px; font-weight: 700; color: var(--kz-accent-text); background: var(--kz-accent-soft); }
+  font-family: var(--kz-font-mono); font-size: max(12px, var(--kz-text-floor, 0px)); font-weight: 700; color: var(--kz-accent-text); background: var(--kz-accent-soft); }
 .kz-tpl-next strong { display: block; color: var(--kz-text-primary); }
 
 /* Status: one line per service, its state in words and a dot; an incident log under it. */
@@ -1334,7 +1347,7 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
 .kz-tpl-services li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-top: 1px solid var(--kz-border-subtle);
   font-size: 14.5px; color: var(--kz-text-primary); background: var(--kz-surface-1); }
 .kz-tpl-services li:first-child { border-top: 0; }
-.kz-tpl-services small { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--kz-text-secondary); }
+.kz-tpl-services small { display: inline-flex; align-items: center; gap: 8px; font-size: max(13px, var(--kz-text-floor, 0px)); color: var(--kz-text-secondary); }
 
 /* An error: the code, huge and drawn in outline, the bird beside it, the ways out under it. */
 .kz-tpl-error { display: grid; justify-items: center; gap: 16px; padding-block: calc(var(--kz-hero-top, 120px) - 16px) clamp(48px, 8vw, 96px); text-align: center; }
@@ -1352,14 +1365,14 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
   box-shadow: var(--kz-shadow-md); }
 .kz-tpl-plan :is(h2, h3) { margin: 0; font-family: var(--kz-font-display); font-size: 18px; font-weight: 400; color: var(--kz-text-primary); }
 .kz-tpl-price { font-variant-numeric: var(--kz-figures, lining-nums tabular-nums); margin: 0; font-family: var(--kz-font-display); font-size: 2.6rem; font-weight: 400; letter-spacing: -0.01em; line-height: 1; color: var(--kz-text-primary); }
-.kz-tpl-price small { display: block; margin-top: 6px; font-family: var(--kz-font-text, inherit); font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--kz-text-secondary); }
+.kz-tpl-price small { display: block; margin-top: 6px; font-family: var(--kz-font-text, inherit); font-size: max(13px, var(--kz-text-floor, 0px)); font-weight: 500; letter-spacing: 0; color: var(--kz-text-secondary); }
 .kz-tpl-plan ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; color: var(--kz-text-secondary); }
 .kz-tpl-plan ul li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; }
 .kz-tpl-plan ul svg { margin-top: 3px; color: var(--kz-success-text); }
 .kz-tpl-plan > :last-child { margin-top: auto; }
 .kz-tpl-compare { width: 100%; border-collapse: collapse; font-size: 14px; }
 .kz-tpl-compare th, .kz-tpl-compare td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--kz-border-subtle); color: var(--kz-text-secondary); }
-.kz-tpl-compare thead th { font-family: var(--kz-font-mono); font-size: 11px; letter-spacing: 0; text-transform: none; }
+.kz-tpl-compare thead th { font-family: var(--kz-font-mono); font-size: max(11px, var(--kz-text-floor, 0px)); letter-spacing: 0; text-transform: none; }
 .kz-tpl-compare tbody th { color: var(--kz-text-primary); font-weight: 600; }
 .kz-tpl-scroll { overflow-x: auto; border-radius: var(--kz-card-radius, 0); border: 1px solid var(--kz-border-default); background: var(--kz-surface-1); }
 .kz-tpl-faq { display: grid; gap: 8px; }
@@ -1434,17 +1447,17 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
   opacity: 0.75;
 }
 .kz-tag-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 26px; }
-.kz-tag-code { font-family: var(--kz-font-mono); font-size: 12.5px; font-weight: 700; line-height: 16px; }
+.kz-tag-code { font-family: var(--kz-font-mono); font-size: max(12.5px, var(--kz-text-floor, 0px)); font-weight: 700; line-height: 16px; }
 .kz-tag-title { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: var(--kz-font-display); font-weight: 400; font-size: 26px; line-height: 32px; color: inherit; }
 .kz-tag-mark { display: inline-flex; flex-shrink: 0; }
 .kz-tag-mark > svg, .kz-tag-mark > img { width: 32px; height: 32px; }
 .kz-tag-body { font-size: 15px; line-height: 22px; }
 .kz-tag-body > p { margin: 0; }
-.kz-tag-fields { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; font-family: var(--kz-font-mono); font-size: 13px; line-height: 24px; }
+.kz-tag-fields { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; font-family: var(--kz-font-mono); font-size: max(13px, var(--kz-text-floor, 0px)); line-height: 24px; }
 .kz-tag-fields > div { display: contents; }
 .kz-tag-fields dt { opacity: 0.72; }
 .kz-tag-fields dd { margin: 0; font-weight: 700; border-bottom: 1px dashed var(--kz-paper-tag-edge); overflow-wrap: anywhere; }
-.kz-tag-foot { margin-top: auto; padding-top: 10px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; font-family: var(--kz-font-mono); font-size: 12.5px; line-height: 16px; border-top: 1px dashed var(--kz-paper-tag-edge); }
+.kz-tag-foot { margin-top: auto; padding-top: 10px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; font-family: var(--kz-font-mono); font-size: max(12.5px, var(--kz-text-floor, 0px)); line-height: 16px; border-top: 1px dashed var(--kz-paper-tag-edge); }
 .kz-tag-foot a { color: inherit; font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 
 /* Stamp — a rubber stamp: lower case, double-ruled, askew; the tone is its ink. */
@@ -1454,7 +1467,7 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
   flex-shrink: 0;
   padding: 3px 8px 2px;
   font-family: var(--kz-font-mono);
-  font-size: 12px;
+  font-size: max(12px, var(--kz-text-floor, 0px));
   font-weight: 700;
   line-height: 16px;
   white-space: nowrap;
@@ -1465,7 +1478,7 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
   outline-offset: 2px;
   transform: rotate(-3deg);
 }
-.kz-stamp[data-size="sm"] { padding: 2px 6px 1px; font-size: 11.5px; line-height: 14px; gap: 4px; }
+.kz-stamp[data-size="sm"] { padding: 2px 6px 1px; font-size: max(11.5px, var(--kz-text-floor, 0px)); line-height: 14px; gap: 4px; }
 .kz-stamp[data-tone="ink"] { --kz-stamp-ink: var(--kz-text-primary); }
 .kz-stamp[data-tone="hue"] { --kz-stamp-ink: var(--kz-hue-text, var(--kz-accent-text)); }
 .kz-stamp[data-figure] { font-size: 15px; line-height: 20px; font-variant-numeric: var(--kz-figures, tabular-nums); }
@@ -1512,7 +1525,7 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
 .kz-taped[data-tape="top"]::after, .kz-taped[data-tape="none"]::before, .kz-taped[data-tape="none"]::after, .kz-stuck-body[data-hold="tape"]::after { display: none; }
 .kz-taped-picture { position: relative; overflow: hidden; }
 .kz-taped-picture > img, .kz-taped-picture > video { display: block; width: 100%; height: auto; }
-.kz-taped-caption { margin: 0; padding: 10px 4px 2px; font-family: var(--kz-font-mono); font-size: 13px; line-height: 20px; color: var(--kz-print-ink); }
+.kz-taped-caption { margin: 0; padding: 10px 4px 2px; font-family: var(--kz-font-mono); font-size: max(13px, var(--kz-text-floor, 0px)); line-height: 20px; color: var(--kz-print-ink); }
 @media (max-width: 640px) {
   .kz-taped { transform: rotate(calc(var(--kz-taped-tilt, -1.6deg) * 0.6)); }
   .kz-taped::before, .kz-stuck-body[data-hold="tape-corners"]::before { left: -4px; } .kz-taped::after, .kz-stuck-body[data-hold="tape-corners"]::after { right: -4px; }
@@ -1572,7 +1585,7 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
 .kz-signature-stamp { flex: none; width: 48px; height: 48px; transform: rotate(-6deg); }
 .kz-signature-text { display: grid; gap: 2px; transform: rotate(-2deg); transform-origin: 0 100%; }
 .kz-signature-name { font-family: var(--kz-font-cahier, var(--kz-font-display)); font-size: 26px; line-height: 32px; white-space: nowrap; }
-.kz-signature-date { font-family: var(--kz-font-mono); font-size: 12px; line-height: 16px; color: var(--kz-text-secondary); }
+.kz-signature-date { font-family: var(--kz-font-mono); font-size: max(12px, var(--kz-text-floor, 0px)); line-height: 16px; color: var(--kz-text-secondary); }
 /* ─── The retro pieces of the Krizaka style (a school notebook, the arcade, the manga): refined, never kitsch — each one is
    decoration with a real text equivalent, and none of them moves under `prefers-reduced-motion`. ─── */
 
@@ -1599,9 +1612,9 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
 .kz-versus-fighter { display: grid; justify-items: center; gap: 6px; min-width: 0; text-align: center; }
 .kz-versus-fighter[data-side="right"] .kz-versus-bird { transform: scaleX(-1); }
 .kz-versus-name { margin: 0; font-family: var(--kz-font-display); font-size: 20px; line-height: 26px; font-weight: 400; color: var(--kz-text-primary); overflow-wrap: anywhere; }
-.kz-versus-caption { margin: 0; font-size: 13px; line-height: 20px; color: var(--kz-text-secondary); }
+.kz-versus-caption { margin: 0; font-size: max(13px, var(--kz-text-floor, 0px)); line-height: 20px; color: var(--kz-text-secondary); }
 .kz-versus-stats { margin: 8px 0 0; padding: 0; width: 100%; display: grid; gap: 10px; text-align: start; }
-.kz-versus-stat dt { font-family: var(--kz-font-mono); font-size: 12px; line-height: 16px; color: var(--kz-text-secondary); }
+.kz-versus-stat dt { font-family: var(--kz-font-mono); font-size: max(12px, var(--kz-text-floor, 0px)); line-height: 16px; color: var(--kz-text-secondary); }
 .kz-versus-stat dd { margin: 2px 0 0; display: grid; gap: 4px; }
 .kz-versus-value { font-family: var(--kz-font-mono); font-size: 14px; line-height: 20px; font-weight: 600; color: var(--kz-text-primary); font-variant-numeric: var(--kz-figures, lining-nums tabular-nums); }
 .kz-versus-bar { display: block; height: 8px; background: var(--kz-surface-0); border: 1px solid var(--kz-border-default); }
@@ -1609,7 +1622,7 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
 .kz-versus-fighter[data-side="right"] .kz-versus-bar::before { margin-inline-start: auto; }
 .kz-versus-mark { font-family: var(--kz-font-display); font-size: clamp(32px, 6vw, 56px); line-height: 1; font-weight: 400; font-style: italic; color: var(--kz-text-primary);
   transform: skewX(-8deg) rotate(-4deg); text-shadow: 3px 3px 0 var(--kz-versus-ink); }
-.kz-versus-source { grid-column: 1 / -1; margin: 0; font-family: var(--kz-font-mono); font-size: 12px; line-height: 18px; color: var(--kz-text-muted); text-align: center; }
+.kz-versus-source { grid-column: 1 / -1; margin: 0; font-family: var(--kz-font-mono); font-size: max(12px, var(--kz-text-floor, 0px)); line-height: 18px; color: var(--kz-text-muted); text-align: center; }
 @media (max-width: 640px) {
   .kz-versus { grid-template-columns: minmax(0, 1fr); }
   .kz-versus-mark { justify-self: center; }
@@ -1646,18 +1659,18 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
 }
 .kz-plate-head, .kz-anatomy-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 16px; }
 .kz-plate-title { font-family: var(--kz-font-display); font-size: 22px; line-height: 32px; font-weight: 400; color: var(--kz-text-primary); }
-.kz-plate-sub { font-family: var(--kz-font-mono); font-size: 13px; line-height: 16px; color: var(--kz-text-secondary); }
+.kz-plate-sub { font-family: var(--kz-font-mono); font-size: max(13px, var(--kz-text-floor, 0px)); line-height: 16px; color: var(--kz-text-secondary); }
 .kz-plate-figures { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 24px 20px; }
 .kz-plate-figure { display: grid; justify-items: center; align-content: start; gap: 4px; text-align: center; }
 .kz-plate-bird { width: 112px; height: 112px; }
-.kz-plate-caption { position: relative; margin: 0; padding-top: 22px; max-width: 24ch; font-family: var(--kz-font-mono); font-size: 12.5px; line-height: 16px; color: var(--kz-text-secondary); }
+.kz-plate-caption { position: relative; margin: 0; padding-top: 22px; max-width: 24ch; font-family: var(--kz-font-mono); font-size: max(12.5px, var(--kz-text-floor, 0px)); line-height: 16px; color: var(--kz-text-secondary); }
 .kz-plate-caption b { display: block; font-weight: 700; color: var(--kz-text-primary); }
 .kz-plate-caption::before { content: ""; position: absolute; top: 2px; left: 50%; height: 16px; border-left: 1px solid var(--kz-text-secondary); }
 .kz-plate-caption::after { content: ""; position: absolute; top: 0; left: calc(50% - 2.5px); width: 5px; height: 5px; border-radius: 9999px; background: var(--kz-paper-rule-margin); }
 .kz-plate[data-layout="single"] .kz-plate-figures { grid-template-columns: 1fr; }
 .kz-plate[data-layout="single"] .kz-plate-figure { grid-template-columns: auto minmax(0, 1fr); align-items: center; justify-items: start; text-align: left; gap: 32px; }
 .kz-plate[data-layout="single"] .kz-plate-bird { width: 168px; height: 168px; }
-.kz-plate[data-layout="single"] .kz-plate-caption { padding: 0 0 0 4px; max-width: 32ch; font-size: 13.5px; line-height: 20px; }
+.kz-plate[data-layout="single"] .kz-plate-caption { padding: 0 0 0 4px; max-width: 32ch; font-size: max(13.5px, var(--kz-text-floor, 0px)); line-height: 20px; }
 .kz-plate[data-layout="single"] .kz-plate-caption::before { top: 50%; left: -28px; height: 0; width: 26px; border-left: 0; border-top: 1px solid var(--kz-text-secondary); }
 .kz-plate[data-layout="single"] .kz-plate-caption::after { top: calc(50% - 2.5px); left: -31px; }
 
@@ -1665,9 +1678,9 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
 .kz-anatomy-specimen { display: grid; place-items: center; padding: 40px 24px; }
 .kz-anatomy-scale { transform: scale(var(--kz-anatomy-scale, 1.6)); transform-origin: center; }
 .kz-anatomy-parts { margin: 0; padding: 0; list-style: none; display: grid; gap: 28px; }
-.kz-anatomy-part { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: start; font-family: var(--kz-font-mono); font-size: 12.5px; line-height: 16px; color: var(--kz-text-secondary); }
+.kz-anatomy-part { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: start; font-family: var(--kz-font-mono); font-size: max(12.5px, var(--kz-text-floor, 0px)); line-height: 16px; color: var(--kz-text-secondary); }
 .kz-anatomy-part b { font-weight: 700; color: var(--kz-paper-rule-margin); }
-.kz-anatomy-n { display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid var(--kz-paper-rule-margin); border-radius: 9999px; font-family: var(--kz-font-text); font-size: 12px; font-weight: 700; color: var(--kz-paper-rule-margin); }
+.kz-anatomy-n { display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid var(--kz-paper-rule-margin); border-radius: 9999px; font-family: var(--kz-font-text); font-size: max(12px, var(--kz-text-floor, 0px)); font-weight: 700; color: var(--kz-paper-rule-margin); }
 .kz-anatomy-parts[data-side="left"] .kz-anatomy-part::after,
 .kz-anatomy-parts[data-side="right"] .kz-anatomy-part::after { content: ""; position: absolute; top: 12px; width: 44px; border-top: 1px solid var(--kz-text-secondary); }
 .kz-anatomy-parts[data-side="left"] .kz-anatomy-part::after { right: -52px; }
@@ -1711,33 +1724,33 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
 .kz-arch-step-badge { fill: var(--kz-surface-1); stroke: var(--kz-accent-text); stroke-width: 2; }
 .kz-arch-step-number { font-family: var(--kz-font-sans); font-weight: 700; fill: var(--kz-accent-text); }
 .kz-arch-text { margin-top: 16px; font-size: 14px; line-height: 22px; color: var(--kz-text-secondary); }
-.kz-arch-text > summary { cursor: pointer; font-family: var(--kz-font-mono); font-size: 13px; color: var(--kz-text-primary); }
-.kz-arch-text-head { margin: 12px 0 4px; font-family: var(--kz-font-mono); font-size: 12.5px; font-weight: 700; color: var(--kz-text-primary); }
+.kz-arch-text > summary { cursor: pointer; font-family: var(--kz-font-mono); font-size: max(13px, var(--kz-text-floor, 0px)); color: var(--kz-text-primary); }
+.kz-arch-text-head { margin: 12px 0 4px; font-family: var(--kz-font-mono); font-size: max(12.5px, var(--kz-text-floor, 0px)); font-weight: 700; color: var(--kz-text-primary); }
 .kz-arch-text-list { margin: 0; padding-inline-start: 20px; overflow-wrap: anywhere; }
 .kz-arch-text-list b, .kz-arch-text-list a { color: var(--kz-text-primary); }
-.kz-arch-text-tech { font-family: var(--kz-font-mono); font-size: 13px; }
+.kz-arch-text-tech { font-family: var(--kz-font-mono); font-size: max(13px, var(--kz-text-floor, 0px)); }
 
 /* PageIndex — a book's index: dotted leaders and page numbers; the current entry marked in the margin. */
 .kz-index { font-size: 15px; line-height: 24px; }
 .kz-index-group + .kz-index-group { margin-top: 16px; }
-.kz-index-title { margin: 0 0 4px; font-family: var(--kz-font-mono); font-size: 12.5px; font-weight: 700; line-height: 24px; color: var(--kz-paper-rule-margin); }
+.kz-index-title { margin: 0 0 4px; font-family: var(--kz-font-mono); font-size: max(12.5px, var(--kz-text-floor, 0px)); font-weight: 700; line-height: 24px; color: var(--kz-paper-rule-margin); }
 .kz-index ul { margin: 0; padding: 0; list-style: none; }
 .kz-index-entry { position: relative; display: flex; align-items: baseline; gap: 6px; padding: 4px 0; color: var(--kz-text-secondary); text-decoration: none; }
 .kz-index-entry:hover { color: var(--kz-text-primary); }
 .kz-index-entry:focus-visible { outline: var(--kz-ring-width, 2px) solid var(--kz-ring); outline-offset: 2px; }
 .kz-index-label { min-width: 0; }
 .kz-index-leader { flex: 1; min-width: 12px; border-bottom: 1.5px dotted var(--kz-text-muted); transform: translateY(-4px); }
-.kz-index-page { font-family: var(--kz-font-mono); font-size: 12.5px; color: var(--kz-text-secondary); font-variant-numeric: var(--kz-figures, lining-nums tabular-nums); }
+.kz-index-page { font-family: var(--kz-font-mono); font-size: max(12.5px, var(--kz-text-floor, 0px)); color: var(--kz-text-secondary); font-variant-numeric: var(--kz-figures, lining-nums tabular-nums); }
 .kz-index-entry[aria-current="page"] { color: var(--kz-text-primary); font-weight: 700; }
 .kz-index-entry[aria-current="page"]::before { content: "→"; position: absolute; left: -20px; color: var(--kz-paper-rule-margin); font-weight: 400; }
 
 /* Caption, footnote refs and the notes — the small print. */
-.kz-caption { display: block; margin: 8px 0 0; font-family: var(--kz-font-mono); font-size: 12.5px; line-height: 16px; color: var(--kz-text-secondary); }
+.kz-caption { display: block; margin: 8px 0 0; font-family: var(--kz-font-mono); font-size: max(12.5px, var(--kz-text-floor, 0px)); line-height: 16px; color: var(--kz-text-secondary); }
 .kz-caption-figure { font-weight: 700; color: var(--kz-text-primary); }
 .kz-fnref { line-height: 0; }
 .kz-fnref a { padding: 0 1px; font-family: var(--kz-font-mono); font-size: 0.72em; font-weight: 700; color: var(--kz-paper-rule-margin); text-decoration: none; }
 .kz-fnref a:hover { text-decoration: underline; }
-.kz-footnotes { margin-top: 24px; padding-top: 12px; font-size: 13.5px; line-height: 20px; color: var(--kz-text-secondary); background: linear-gradient(var(--kz-text-secondary), var(--kz-text-secondary)) top left / 12ch 1px no-repeat; }
+.kz-footnotes { margin-top: 24px; padding-top: 12px; font-size: max(13.5px, var(--kz-text-floor, 0px)); line-height: 20px; color: var(--kz-text-secondary); background: linear-gradient(var(--kz-text-secondary), var(--kz-text-secondary)) top left / 12ch 1px no-repeat; }
 .kz-footnotes ol { margin: 0; padding-left: 1.6em; display: grid; gap: 6px; }
 .kz-footnotes li::marker { font-family: var(--kz-font-mono); color: var(--kz-paper-rule-margin); }
 .kz-fn-back { color: var(--kz-accent-text); text-decoration: none; }
@@ -1793,7 +1806,7 @@ a.kz-fact:focus-visible { outline: 2px solid var(--kz-ring, var(--kz-accent)); o
 .kz-chapter-period,
 .kz-chapter-meta {
   font-family: var(--kz-font-mono);
-  font-size: 12.5px;
+  font-size: max(12.5px, var(--kz-text-floor, 0px));
   line-height: 16px;
   font-variant-numeric: var(--kz-figures, lining-nums tabular-nums);
 }
@@ -1964,7 +1977,7 @@ svg[data-bird="beaver"]{--kzb-pivot:60px 56px;--kzb-head-a:kzb-beaver-head 10s e
 }
 .kz-embed-play:hover { border-color: var(--kz-accent); }
 .kz-embed-play:focus-visible { outline: 2px solid var(--kz-ring); outline-offset: 3px; }
-.kz-embed-notice { margin: 0; max-inline-size: 28ch; padding: .25rem .5rem; background: var(--kz-surface-0); color: var(--kz-text-secondary); font: .75rem/1.4 var(--kz-font-sans); }
+.kz-embed-notice { margin: 0; max-inline-size: 28ch; padding: .25rem .5rem; background: var(--kz-surface-0); color: var(--kz-text-secondary); font: max(.75rem, var(--kz-text-floor, 0px))/1.4 var(--kz-font-sans); }
 
 /* ─── Reviews (krizaka-ui#606): the score as a stamp, five meters, the clients' cards. Paper and ink; never a school grade ─── */
 .kz-reviews { display: grid; gap: .75rem; max-inline-size: 28rem; }
@@ -1972,12 +1985,12 @@ svg[data-bird="beaver"]{--kzb-pivot:60px 56px;--kzb-head-a:kzb-beaver-head 10s e
 .kz-reviews-count { font: .9375rem/1.4 var(--kz-font-sans); color: var(--kz-text-primary); }
 .kz-reviews-bars { display: grid; gap: .35rem; margin: 0; padding: 0; list-style: none; }
 .kz-reviews-bars > li { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) 2rem; align-items: center; gap: .5rem; }
-.kz-reviews-rank, .kz-reviews-n { font: .8125rem/1 var(--kz-font-mono); font-variant-numeric: var(--kz-figures, tabular-nums); color: var(--kz-text-secondary); }
+.kz-reviews-rank, .kz-reviews-n { font: max(.8125rem, var(--kz-text-floor, 0px))/1 var(--kz-font-mono); font-variant-numeric: var(--kz-figures, tabular-nums); color: var(--kz-text-secondary); }
 .kz-reviews-n { text-align: end; }
 .kz-review { display: grid; gap: .5rem; box-sizing: border-box; padding: 1rem 1.25rem; background: var(--kz-surface-0); color: var(--kz-text-primary); border: 1px solid var(--kz-border-default); box-shadow: 4px 5px 0 -2px var(--kz-border-default); min-inline-size: 0; overflow-wrap: anywhere; }
 .kz-review-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .125rem .75rem; align-items: baseline; }
 .kz-review-author { margin: 0; font: 600 1rem/1.4 var(--kz-font-sans); }
-.kz-review-meta { grid-column: 1; display: flex; flex-wrap: wrap; gap: .125rem .5rem; margin: 0; font: .8125rem/1.4 var(--kz-font-mono); color: var(--kz-text-secondary); }
+.kz-review-meta { grid-column: 1; display: flex; flex-wrap: wrap; gap: .125rem .5rem; margin: 0; font: max(.8125rem, var(--kz-text-floor, 0px))/1.4 var(--kz-font-mono); color: var(--kz-text-secondary); }
 .kz-review-meta > :not(:first-child)::before { content: "· "; }
 .kz-review-rating { grid-column: 2; grid-row: 1 / span 2; margin: 0; align-self: start; color: var(--kz-accent-text); }
 .kz-review-stars { display: inline-flex; gap: 1px; }
@@ -1986,7 +1999,7 @@ svg[data-bird="beaver"]{--kzb-pivot:60px 56px;--kzb-head-a:kzb-beaver-head 10s e
 .kz-review-text { margin: 0; font: 1rem/1.6 var(--kz-font-sans); white-space: pre-wrap; }
 /* The owner's reply: indented under the review, in the pen's ink but in the text face (a reply is content, not decoration). */
 .kz-review-reply { margin-inline-start: 1rem; padding-inline-start: .75rem; border-inline-start: 2px solid var(--kz-paper-rule-margin); display: grid; gap: .25rem; }
-.kz-review-reply-label { margin: 0; font: .8125rem/1.4 var(--kz-font-mono); color: var(--kz-text-secondary); }
+.kz-review-reply-label { margin: 0; font: max(.8125rem, var(--kz-text-floor, 0px))/1.4 var(--kz-font-mono); color: var(--kz-text-secondary); }
 .kz-review-reply-text { margin: 0; font: .9375rem/1.55 var(--kz-font-sans); color: var(--kz-accent-text); white-space: pre-wrap; }
 
 /* ─── Shop page (ADR-007 §2, krizaka-ui#742): the frame and the rhythm of every section of a shop page ───
@@ -2107,10 +2120,10 @@ html[data-session] [data-signed-out-only] { display: none !important; }
 .kz-sketch-legend { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--kz-text-secondary); font-size: 15px; line-height: 24px; }
 .kz-sketch-item { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; align-items: baseline; overflow-wrap: anywhere; }
 .kz-sketch-item b { font-weight: 600; color: var(--kz-text-primary); }
-.kz-sketch-item-n { display: inline-grid; place-items: center; inline-size: 24px; block-size: 24px; border: 1.5px solid var(--kz-paper-rule-margin); border-radius: 999px; font-family: var(--kz-font-mono); font-size: 13px; font-weight: 700; color: var(--kz-paper-rule-margin); }
-.kz-sketch-caption { font-family: var(--kz-font-mono); font-size: 13px; line-height: 16px; color: var(--kz-text-secondary); }
+.kz-sketch-item-n { display: inline-grid; place-items: center; inline-size: 24px; block-size: 24px; border: 1.5px solid var(--kz-paper-rule-margin); border-radius: 999px; font-family: var(--kz-font-mono); font-size: max(13px, var(--kz-text-floor, 0px)); font-weight: 700; color: var(--kz-paper-rule-margin); }
+.kz-sketch-caption { font-family: var(--kz-font-mono); font-size: max(13px, var(--kz-text-floor, 0px)); line-height: 16px; color: var(--kz-text-secondary); }
 .kz-sketch-pair { container-type: inline-size; }
 .kz-sketch-pair-grid { display: grid; gap: 32px; }
 @container (min-width: 48rem) { .kz-sketch-pair-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .kz-sketch-side { display: grid; gap: 8px; align-content: start; min-inline-size: 0; }
-.kz-sketch-side-label { margin: 0; font-family: var(--kz-font-mono); font-size: 13px; line-height: 16px; color: var(--kz-paper-rule-margin); }
+.kz-sketch-side-label { margin: 0; font-family: var(--kz-font-mono); font-size: max(13px, var(--kz-text-floor, 0px)); line-height: 16px; color: var(--kz-paper-rule-margin); }

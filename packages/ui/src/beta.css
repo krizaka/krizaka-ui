@@ -392,7 +392,7 @@
   .kz-journey-code {
     margin: 9px 0 8px;
     padding: 6px 9px;
-    font-size: 12px;
+    font-size: max(12px, var(--kz-text-floor, 0px));
   }
   .kz-journey-proof {
     font-size: 14px;
@@ -1756,7 +1756,7 @@
 .kz-where-pin {
   position: absolute;
   color: var(--kz-text-primary);
-  font-size: 13px;
+  font-size: max(13px, var(--kz-text-floor, 0px));
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;

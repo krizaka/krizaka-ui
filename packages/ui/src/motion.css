@@ -595,7 +595,7 @@ svg[data-kz-icon="ExternalIcon"] {
 .kz-flow-node-mark { width: var(--kz-flow-mark); height: var(--kz-flow-mark); }
 .kz-flow-node-mark > svg { width: 62%; height: 62%; }
 /* The label hangs below the circle: the circle's centre is the node's point, where its conduit is anchored. */
-.kz-flow-node-label { position: absolute; top: 100%; left: 50%; translate: -50% 0.125rem; font-size: 0.8125rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.kz-flow-node-label { position: absolute; top: 100%; left: 50%; translate: -50% 0.125rem; font-size: max(0.8125rem, var(--kz-text-floor, 0px)); font-weight: 600; line-height: 1.2; white-space: nowrap; }
 .kz-flow-node:is(:hover, :focus-visible, [data-active]) .kz-flow-node-mark {
   border-color: var(--kz-accent);
   box-shadow: 0 0 0 4px var(--kz-accent-soft);
@@ -623,7 +623,7 @@ svg[data-kz-icon="ExternalIcon"] {
 }
 .kz-flow-hub-mark > svg { width: 64%; height: 64%; }
 .kz-flow-hub-label { font-weight: 700; font-size: 0.9375rem; color: var(--kz-text-primary); }
-.kz-flow-hub-caption { font-size: 0.75rem; color: var(--kz-text-secondary); }
+.kz-flow-hub-caption { font-size: max(0.75rem, var(--kz-text-floor, 0px)); color: var(--kz-text-secondary); }
 .kz-flow-detail {
   min-height: 3lh;
   max-width: 40rem;
@@ -639,7 +639,7 @@ svg[data-kz-icon="ExternalIcon"] {
   padding: 0.0625rem 0.5rem;
   border-radius: 999px;
   border: 1px solid var(--kz-border-default, currentColor);
-  font-size: 0.75rem;
+  font-size: max(0.75rem, var(--kz-text-floor, 0px));
 }
 .kz-flow-detail a { color: var(--kz-accent-text, var(--kz-accent)); font-weight: 600; text-underline-offset: 3px; }
 
