@@ -79,9 +79,9 @@ describe("FamilyFooter rows", () => {
     expect(screen.queryByRole("navigation", { name: "This project" })).toBeNull();
   });
 
-  it("row D names the company once, with its NEQ and city, then the legal links; row E is the signature line", () => {
+  it("row D names the company once, with its city and no NEQ, then the legal links; row E is the signature line", () => {
     draw("developer");
-    expect(screen.getByText("Technologies Krizaka Inc. · NEQ 1182652231 · Montréal (Québec)")).toBeTruthy();
+    expect(screen.getByText("Technologies Krizaka Inc. · Montréal (Québec)")).toBeTruthy();
     expect(within(screen.getByRole("navigation", { name: "Legal" })).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["https://x/en/privacy", "https://x/en/terms"]);
     // Said once (#4470): the legal line names the company, so the signature line is not repeated.
     expect(screen.queryByText("A Technologies Krizaka company · Made in Montréal")).toBeNull();

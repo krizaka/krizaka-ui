@@ -467,7 +467,8 @@ export default defineConfig([
     // Server — the language helpers (`languagesFor`, `languageHref`, `languageNames`): pure functions, usable in a Server Component
     // (`@krizaka/ui/language-switch` is a client module: its banner would make them unimportable there).
     ...shared,
-    entry: { "language-switch/server": "src/language-switch/server.ts" },
+    // Server too — the footer's data from the org or from the app's settings: the blocks that draw it are client.
+    entry: { "language-switch/server": "src/language-switch/server.ts", "site-footer/config": "src/site-footer/config/index.ts" },
   },
   {
     // The storytelling kit (story.css) without a hook: usable in a Server Component as it is.

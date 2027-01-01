@@ -12,7 +12,6 @@ const settings: FooterSettings = {
   ],
   legal: {
     legalName: "Technologies Krizaka Inc.",
-    neq: "1182652231",
     city: "Montréal (Québec)",
     showVersion: true,
     links: [{ labelKey: "footer.privacy", href: "#privacy" }],
