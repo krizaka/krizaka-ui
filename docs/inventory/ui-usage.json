@@ -2,8 +2,8 @@
   "generated": "2026-12-25",
   "package": {
     "name": "@krizaka/ui",
-    "version": "5.18.0",
-    "distMeasured": "packages/ui/dist (@krizaka/ui@5.18.0)"
+    "version": "5.19.0",
+    "distMeasured": "packages/ui/dist (@krizaka/ui@5.19.0)"
   },
   "consumers": [
     {
@@ -92,7 +92,7 @@
       "absent": false,
       "head": null,
       "sha": null,
-      "files": 220
+      "files": 216
     },
     {
       "name": "java-site",
@@ -2271,7 +2271,7 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": "chip",
-      "sizeGzip": 2963,
+      "sizeGzip": 3190,
       "budget": 3050,
       "tests": 1,
       "stories": 1,
@@ -2685,7 +2685,7 @@
       "issue": null,
       "mergeInto": null,
       "sizeGzip": 2842,
-      "budget": 39770,
+      "budget": 39800,
       "tests": 1,
       "stories": 2,
       "lastChange": "2026-11-27",
@@ -2986,7 +2986,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 19645,
+      "sizeGzip": 19681,
       "budget": null,
       "tests": 3,
       "stories": 1,
@@ -4286,11 +4286,11 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 8298,
+      "sizeGzip": 8339,
       "budget": 9000,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-24",
+      "lastChange": "2027-01-01",
       "created": "2026-10-11",
       "verdict": "keep",
       "why": "6 live importer file(s)"
@@ -4415,11 +4415,11 @@
       "builtOnBy": [],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 4595,
+      "sizeGzip": 7616,
       "budget": 5000,
       "tests": 1,
       "stories": 1,
-      "lastChange": "2026-11-19",
+      "lastChange": "2027-01-01",
       "created": "2026-11-15",
       "verdict": "keep",
       "why": "4 live importer file(s)"
@@ -4588,7 +4588,7 @@
       "builtOnBy": [],
       "issue": "folioviv#315",
       "mergeInto": null,
-      "sizeGzip": 3387,
+      "sizeGzip": 3389,
       "budget": 2283,
       "tests": 1,
       "stories": 1,
@@ -4960,7 +4960,7 @@
       ],
       "issue": null,
       "mergeInto": null,
-      "sizeGzip": 5761,
+      "sizeGzip": 5762,
       "budget": 3140,
       "tests": 1,
       "stories": 1,
