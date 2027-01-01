@@ -42,7 +42,7 @@ export function TicketSheet({ eyebrow, tag, title, rows, note, live = "polite", 
         <span>{eyebrow}</span>
         {tag && <small>{tag}</small>}
       </p>
-      <h3>{title}</h3>
+      <p className="kz-ticket-title">{title}</p>
       <dl aria-live={live}>
         {rows.map((row) => (
           <div key={row.label} data-state={row.state}>

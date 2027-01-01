@@ -18,7 +18,7 @@ export function LaneLandscape() {
         <circle key={r} cx="478" cy="46" r={r} fill="none" stroke="#8c6e21" strokeOpacity=".45" />
       ))}
       <circle cx="478" cy="46" r="7" fill="#1d3654" />
-      <path d={`M-20 ${BASE}C120 ${BASE - 18} 170 64 262 58C340 54 390 96 470 104C560 114 640 124 740 ${BASE}z`} fill="#223d72" />
+      <path d={`M-20,${BASE}C120,${BASE - 18} 170,64 262,58C340,54 390,96 470,104C560,114 640,124 740,${BASE}z`} fill="#223d72" />
       <path d="M262 58v-15M256 48h12" stroke="#ffe9b0" strokeWidth="1.8" strokeLinecap="round" />
       <rect y="138" width="720" height="40" fill="#a9bfde" />
       {PINES.map(({ x, top }) => {

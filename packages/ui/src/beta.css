@@ -491,7 +491,7 @@
   background: light-dark(var(--kz-surface-1, #fff), #101d40);
   color: var(--kz-text-primary);
 }
-.kz-ticket :is(p, h3, dl, dd) {
+.kz-ticket :is(p, dl, dd) {
   margin: 0;
 }
 .kz-ticket-eyebrow {
@@ -516,7 +516,7 @@
   letter-spacing: 0;
   text-transform: none;
 }
-.kz-ticket h3 {
+.kz-ticket .kz-ticket-title {
   margin-top: 10px;
   font-family: var(--kz-font-display);
   font-size: 20px;
