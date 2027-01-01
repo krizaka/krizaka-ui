@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0, persist-credentials: false }
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 22, cache: pnpm, registry-url: https://registry.npmjs.org }
       - run: npm install -g --ignore-scripts npm@11.21.1      # trusted publishing (OIDC) needs npm >= 11.5.1; Node 22 ships npm 10
       - run: pnpm install --frozen-lockfile
@@ -45,14 +45,14 @@ jobs:
       # Until they exist the step is skipped and GITHUB_TOKEN is used, as before.
       - id: app
         if: ${{ vars.RELEASE_APP_ID != '' }}
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           app-id: ${{ vars.RELEASE_APP_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
           permission-contents: write
           permission-pull-requests: write
       - id: changesets
-        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           version-script: pnpm changeset version
           publish-script: bash tools/publish-packages.sh   # every package by OIDC first, NPM_TOKEN as the logged fallback; tags
@@ -94,7 +94,7 @@ jobs:
         env:
           PUBLISHED: ${{ steps.changesets.outputs.published }}
       - if: steps.family.outputs.packages != '' && vars.RELEASE_APP_ID != ''
-        uses: krizaka/.github/actions/dispatch-release@d917d05a492b99e8125098316cd5ee00021960a1 # main
+        uses: krizaka/.github/actions/dispatch-release@d2c26eb377c259ec6157b978319cffd0d65dbc5d # main
         with:
           packages: ${{ steps.family.outputs.packages }}
           app-id: ${{ vars.RELEASE_APP_ID }}
@@ -120,7 +120,7 @@ jobs:
       # brand-icons-sync workflow opens one pull request per drifted repository of its registry. Skipped as the export is (no storage secrets).
       - id: brand-app
         if: ${{ steps.ver.outputs.changed == 'true' && vars.RELEASE_APP_ID != '' && env.MEDIA_STORAGE_API_KEY != '' }}
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         env:
           MEDIA_STORAGE_API_KEY: ${{ secrets.MEDIA_STORAGE_API_KEY }}
         with:
