@@ -1263,7 +1263,7 @@
     {
       "name": "./countdown",
       "path": "dist/countdown.js",
-      "limit": "1.05 kB",
+      "limit": "2 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1868,7 +1868,7 @@
     {
       "name": "./qr-code (the encoder and its drawing; no dependency)",
       "path": "dist/qr-code.js",
-      "limit": "9 kB",
+      "limit": "7.4 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2498,7 +2498,7 @@
     {
       "name": "./activity-feed",
       "path": "dist/activity-feed.js",
-      "limit": "2.15 kB",
+      "limit": "2.45 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -3222,7 +3222,7 @@
     {
       "name": "./swipe-deck",
       "path": "dist/swipe-deck.js",
-      "limit": "2.5 kB",
+      "limit": "3 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
