@@ -14,6 +14,11 @@ describe("a page that is read", () => {
     expect(sizes.filter(([, value, unit]) => pixels(value!, unit!) < 14).map(([found]) => found)).toEqual([]);
   });
 
+  it("writes no smaller share of the text around it without the floor, but for an exponent", () => {
+    const shares = [...css("blocks").matchAll(/([^{}]+)\{[^{}]*font-size:\s*0?\.\d+em/g)].map(([, selector]) => selector!.trim());
+    expect(shares).toEqual([".kz-grade-out", ".kz-fnref a"]);
+  });
+
   it("raises every small utility a component of the web wears", () => {
     const rule = css("blocks").match(/\[data-reading="site"\] :is\(([^{]*)\) \{ font-size: 14px; \}/)![1]!;
     const worn = globSync("src/**/*.{ts,tsx}", { exclude: (path) => /native|recipes|\.test\.|\.stories\./.test(path) })
