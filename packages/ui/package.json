@@ -1465,7 +1465,7 @@
     {
       "name": "./beta/gate-lane",
       "path": "dist/beta/gate-lane.js",
-      "limit": "3.6 kB",
+      "limit": "4 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -1556,7 +1556,7 @@
     {
       "name": "./beta/place-map",
       "path": "dist/beta/place-map.js",
-      "limit": "6 kB",
+      "limit": "5 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",

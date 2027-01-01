@@ -53,7 +53,7 @@ export interface GateLaneProps extends Omit<React.ComponentProps<"div">, "childr
   cases: readonly LaneCase[];
   /** The case shown first. Default: the first one. */
   defaultCase?: string;
-  /** `rail`: lamps on a rail, beside the choices. `card`: one card, the choices over the checks, the verdict under them. @default "rail" */
+  /** `rail`: lamps on a rail, beside the choices. `card`: one card, the choices over the checks (five at most), the verdict under them. @default "rail" */
   look?: "rail" | "card";
   /** The card only: the words before the choices (“Hand over:”). */
   prompt?: string;

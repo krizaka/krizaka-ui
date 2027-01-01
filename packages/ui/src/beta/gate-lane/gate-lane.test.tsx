@@ -140,7 +140,9 @@ describe("GateLane", () => {
     expect([stamp(), ...signs()]).toEqual(["Refused", 1, 1, 1, 0]);
     fireEvent.click(radio("A doubt"));
     expect(lamps(container)).toEqual(["passed", "passed", "pending", "idle"]);
-    expect(stamp()).toBe("On hold");
+    expect([stamp(), ...signs()]).toEqual(["On hold", 1, 1, 1, 0]);
+    // A mark of its own: neither the tick of the checks before it, nor the cross of a refusal.
+    expect(container.querySelector("[data-shows=pending] path")?.getAttribute("d")).toBe("M7 2.5v5M7 11v.5");
   });
 
   it("the rail stays the default", () => {
@@ -156,6 +158,15 @@ describe("GateLane", () => {
     const narrow = card.slice(card.indexOf("@container (width < 860px)"));
     expect(narrow).toMatch(/\.kz-lane-zone > ol \{\s*display: block/);
     expect(card).not.toMatch(/white-space: nowrap|overflow-x/);
+    // The widths are measured in a browser by the story « Card ».
+    expect(card).toMatch(/\.kz-lane-zone b \{[^}]*overflow-wrap: anywhere/);
+  });
+
+  it("the card's rules reach no other block that has a card look, and its choice is seen in forced colours", () => {
+    const css = readFileSync("src/beta.css", "utf8");
+    const card = css.slice(css.indexOf("/* GateLane, the card:"), css.indexOf("/* ——— AnswerBoard"));
+    expect(card).not.toMatch(/(?<!\.kz-lane)\[data-look="card"\]/);
+    expect(card).toMatch(/@media \(forced-colors: active\) \{\s*[^{]*\[aria-checked="true"\] \{[^}]*background: Highlight/);
   });
 
   it("the card has no accessibility violation", async () => {

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import ClosingExample from "../../registry/examples/cta-panel/closing";
 import DiscussExample from "../../registry/examples/cta-panel/discuss";
 import { CtaPanel } from "./cta-panel";
 
@@ -13,3 +14,4 @@ export default meta;
 type Story = StoryObj;
 
 export const Discuss: Story = { render: () => <DiscussExample /> };
+export const Closing: Story = { render: () => <ClosingExample /> };

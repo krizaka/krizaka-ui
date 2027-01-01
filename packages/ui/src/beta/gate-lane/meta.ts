@@ -19,7 +19,7 @@ export const meta = {
   ],
   bestPractices: [
     "Import `@krizaka/ui/beta.css` once, beside `blocks.css`.",
-    "Three to six gates, one word or two each.",
+    "Three to six gates, one word or two each; five at most with `look=\"card\"`, where each name stands in its own column.",
     "A verdict in a few words, then one sentence that says what happens.",
     "`look=\"card\"` for a file or a request with a name and a journal; the rail for a landscape and a marker that travels.",
     "Give `start`, `destination` and `journal` only when they say something: nothing is drawn in their place.",

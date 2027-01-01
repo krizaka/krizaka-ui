@@ -37,6 +37,7 @@ export const meta = {
     imports: ["SettingHistory"],
     examples: [
       { name: "reminders", title: "Two settings", description: "A slider and a switch, one line already written." },
+      { name: "card", title: "One card", description: "`look=\"card\"`: large values, the two ends of each range, and what is fixed beside them." },
     ],
   },
 } satisfies ComponentMeta;
