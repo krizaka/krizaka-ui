@@ -1,6 +1,8 @@
-// Is the `beta` tag of a package behind its `latest`? Read by tools/publish-packages.sh (krizaka-internal#8839).
-// Reads `npm view <package> dist-tags --json` on stdin. exit 0 = stale, the tag goes; exit 1 = no beta, or a beta of the next version.
-import { readFileSync } from "node:fs";
+// A `beta` tag behind `latest` sends its readers majors back: the tag goes, every version stays (krizaka-internal#8839).
+// Run by release.yml after the publish: only NODE_AUTH_TOKEN may move a tag (trusted publishing covers the publish alone). A refusal is a
+// warning: an old tag never stops a release.
+import { spawnSync } from "node:child_process";
+import { readdirSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 const numbers = (version) => version.split("-")[0].split(".").map(Number);
@@ -13,6 +15,21 @@ export function isStaleBeta({ beta, latest }) {
   return at === -1 || ours[at] < theirs[at];
 }
 
+/** Removes the stale beta tag of each package, through `npm(args)` which answers `{ status, stdout }`. Returns what to say. */
+export function removeStaleBetas(packages, npm) {
+  return packages.flatMap((name) => {
+    const seen = npm(["view", name, "dist-tags", "--json"]);
+    if (seen.status !== 0 || !isStaleBeta(JSON.parse(seen.stdout || "{}"))) return [];
+    const removed = npm(["dist-tag", "rm", name, "beta"]).status === 0;
+    return [removed ? `${name}: old beta tag removed` : `::warning::${name}: its old beta tag is still there`];
+  });
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
-  process.exit(isStaleBeta(JSON.parse(readFileSync(0, "utf8") || "{}")) ? 0 : 1);
+  const published = readdirSync("packages")
+    .map((dir) => JSON.parse(readFileSync(`packages/${dir}/package.json`, "utf8")))
+    .filter((manifest) => !manifest.private);
+  const env = { ...process.env, "npm_config_//registry.npmjs.org/:_authToken": process.env.NODE_AUTH_TOKEN };
+  const npm = (args) => spawnSync("npm", args, { env, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] });
+  for (const line of removeStaleBetas(published.map(({ name }) => name), npm)) console.log(line);
 }
