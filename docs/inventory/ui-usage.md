@@ -17,7 +17,7 @@ an entry with itself over time, not with its budget).
 | none | 2 | 15.0 | 31.9 |
 | Foundations | 26 | 63.1 | 111.0 |
 | Forms | 14 | 87.6 | 202.9 |
-| Data display | 15 | 88.4 | 84.4 |
+| Data display | 15 | 91.4 | 84.4 |
 | Navigation & shell | 29 | 188.7 | 196.8 |
 | Feedback & overlays | 14 | 26.8 | 114.4 |
 | Geolocation & maps | 5 | 24.5 | 34.1 |
@@ -42,7 +42,7 @@ an entry with itself over time, not with its budget).
 | `card` | Foundations | stable | Yo 15 Ak 30 Oz 27 Oz-mac 6 console 1 www 1 blog 1 ui 2 cockpit 2 (native: Yo 7 Ak 8 Oz-phone 6) | — | 3 | 2.2 / 3.0 | 1 | 2 | 2026-11-15 | **keep** | 106 live importer file(s) |
 | `chip` | Foundations | beta | Yo 4 Ak 3 Oz 3 www 2 ui 1 java 1 (native: Yo 1 Ak 2 Oz-phone 2) | — | 8 | 3.8 / 13.0 | 2 | 2 | 2026-11-16 | **keep** | 19 live importer file(s) |
 | `chip-link` | Foundations | beta | Yo 3 Ak 5 www 1 cockpit 2 | — | 2 | 0.8 / 2.0 | 1 | 1 | 2026-11-15 | **keep** | 11 live importer file(s) |
-| `chip-row` | Foundations | beta | console 1 | — | — | 3.0 / 3.0 | 1 | 1 | 2026-12-26 | **merge** → `chip` | ADR-006 merge (#675), or deprecated in favour of another entry |
+| `chip-row` | Foundations | beta | console 1 | — | — | 3.2 / 3.0 | 1 | 1 | 2026-12-26 | **merge** → `chip` | ADR-006 merge (#675), or deprecated in favour of another entry |
 | `cn` | Foundations | stable | Ak 4 Oz 32 console 4 agents 1 www 4 blog 2 ui 5 java 3 ts 2 cockpit 2 | — | 86 | 0.5 / 14.0 | — | — | 2026-12-25 | **keep** | 59 live importer file(s) |
 | `copy-button` | Foundations | beta | console 1 cockpit 1 | — | — | 5.4 / 4.0 | 1 | 1 | 2026-11-15 | **keep** | 2 live importer file(s) |
 | `kbd` | Foundations | stable | www 2 ui 2 java 1 ts 1 | — | 4 | 0.4 / 0.4 | 1 | 1 | 2026-11-15 | **keep** | 6 live importer file(s) |
@@ -83,7 +83,7 @@ an entry with itself over time, not with its budget).
 | `tag-input` | Forms | beta | cockpit 1 | — | 1 | 9.9 / 16.0 | 1 | 1 | 2026-12-26 | **merge** → `tag-selector` | ADR-006 merge (#675), or deprecated in favour of another entry |
 | `tag-selector` | Forms | beta | Yo 3 Ak 1 | — | — | 4.9 / 13.8 | 1 | 2 | 2026-11-16 | **keep** | 4 live importer file(s) |
 | `activity-feed` | Data display | beta | Kd 1 Oz-mac 2 cockpit 1 | — | — | 2.5 / 2.5 | 0 | 2 | 2026-11-17 | **keep** | 4 live importer file(s) |
-| `architecture-diagram` | Data display | experimental | agents 2 blog 2 | — | — | 4.6 / 3.5 | 1 | 1 | 2026-11-19 | **keep** | 4 live importer file(s) |
+| `architecture-diagram` | Data display | experimental | agents 2 blog 2 | — | — | 7.5 / 5.0 | 1 | 1 | 2027-01-01 | **keep** | 4 live importer file(s) |
 | `beta/list-shift` | Data display | beta | — | — | — | 2.8 / 2.5 | 1 | 1 | 2026-12-26 | **keep** | a trial until 2027-03-20 |
 | `beta/stage-track` | Data display | beta | — | — | — | 1.8 / 1.5 | 1 | 1 | 2026-12-31 | **keep** | a trial until 2027-03-25 |
 | `beta/zoom-pane` | Data display | beta | — | — | — | 5.6 / 6.9 | 1 | 1 | 2026-12-31 | **keep** | a trial until 2027-03-25 |
@@ -95,7 +95,7 @@ an entry with itself over time, not with its budget).
 | `meter` | Data display | beta | Yo 1 Ak 3 Oz 1 console 2 www 1 ui 1 | — | 4 | 2.4 / 2.0 | 2 | 2 | 2026-11-15 | **keep** | 9 live importer file(s) |
 | `native:swipeable-row` | Data display | beta | — | — | — | — / — | — | — | 2026-10-29 | **keep** | filed need krizaka-internal#7399 (it rewrites the row) |
 | `native/list` | Data display | — | Yo 3 Ak 1 | — | — | 1.8 / 2.0 | — | — | 2026-12-31 | **keep** | 4 live importer file(s) |
-| `qr-code` | Data display | beta | Ak 1 cockpit 1 | — | 1 | 9.2 / 9.0 | 3 | 2 | 2026-11-19 | **keep** | 2 live importer file(s) |
+| `qr-code` | Data display | beta | Ak 1 cockpit 1 | — | 1 | 9.2 / 7.5 | 3 | 2 | 2026-11-19 | **keep** | 2 live importer file(s) |
 | `stat` | Data display | stable | Yo 1 Ak 3 Oz 4 console 1 www 1 blog 2 cockpit 2 | — | 2 | 1.7 / 1.5 | 1 | 1 | 2026-11-15 | **keep** | 14 live importer file(s) |
 | `status-chip` | Data display | beta | Yo 2 Ak 1 console 3 cockpit 1 | — | — | 5.2 / 32.0 | 1 | 2 | 2026-11-15 | **keep** | 7 live importer file(s) |
 | `swipe-deck` | Data display | deprecated | — | — | — | 4.2 / 3.0 | 0 | 2 | 2026-12-31 | **retire** | already deprecated (#674), removed in 4.0 |
@@ -129,8 +129,8 @@ an entry with itself over time, not with its budget).
 | `platform-bar` | Navigation & shell | experimental | — | — | — | 0.9 / 0.8 | 1 | 1 | 2026-11-15 | **keep** | filed need krizaka-internal#7390, krizaka-internal#7391 |
 | `rail-nav` | Navigation & shell | beta | — | — | 1 | 5.8 / 3.1 | 1 | 1 | 2026-12-26 | **keep** | built on by app-frame |
 | `settings-layout` | Navigation & shell | beta | Yo 7 Ak 11 Kd 1 Oz 8 | — | 2 | 6.2 / 5.8 | 1 | 2 | 2026-11-29 | **keep** | 27 live importer file(s) |
-| `site-footer` | Navigation & shell | beta | Yo 4 Ak 5 Kd 1 Oz 3 agents 1 www 3 blog 1 ui 1 java 1 ts 1 | — | 3 | 13.5 / 11.9 | 6 | 1 | 2027-01-01 | **keep** | 21 live importer file(s) |
-| `site-footer/config` | Navigation & shell | — | — | — | 3 | 1.6 / 1.3 | 6 | 1 | 2027-01-01 | **keep** | built on by product-page, site-cahier, sites |
+| `site-footer` | Navigation & shell | beta | Yo 4 Ak 5 Kd 1 Oz 3 agents 1 www 3 blog 1 ui 1 java 1 ts 1 | — | 3 | 13.5 / 11.9 | 6 | 1 | 2026-12-31 | **keep** | 21 live importer file(s) |
+| `site-footer/config` | Navigation & shell | — | — | — | 3 | 1.6 / 1.3 | 6 | 1 | 2026-12-31 | **keep** | built on by product-page, site-cahier, sites |
 | `split-view` | Navigation & shell | beta | Ak 1 | — | — | 0.8 / 1.0 | 1 | 1 | 2026-11-15 | **keep** | 1 live importer file(s) |
 | `step-progress` | Navigation & shell | deprecated | — | — | 1 | 1.1 / 1.0 | 1 | 2 | 2026-12-31 | **retire** | no live importer left to move: `stepper` replaces it |
 | `stepper` | Navigation & shell | beta | Yo 5 Oz 1 console 2 (native: Yo 1) | — | — | 2.1 / 2.0 | 1 | 2 | 2026-11-16 | **keep** | 9 live importer file(s) |
@@ -243,7 +243,7 @@ an entry with itself over time, not with its budget).
 | `beta/reading-line` | Page blocks & templates | beta | — | — | — | 1.2 / 1.6 | 1 | 1 | 2026-12-31 | **keep** | a trial until 2027-03-20 |
 | `beta/setting-history` | Page blocks & templates | beta | — | — | — | 4.3 / 13.8 | 1 | 1 | 2026-12-31 | **keep** | a trial until 2027-03-20 |
 | `beta/word-marks` | Page blocks & templates | beta | — | — | — | 0.6 / 0.7 | 1 | 1 | 2026-12-31 | **keep** | a trial until 2027-03-20 |
-| `blocks.css` | Page blocks & templates | — | Yo 3 Ak 3 Kd 1 Oz 2 console 1 agents 1 www 1 blog 2 ui 1 java 1 ts 1 cockpit 1 | — | — | — / — | — | — | 2026-12-27 | **keep** | 18 live importer file(s) |
+| `blocks.css` | Page blocks & templates | — | Yo 3 Ak 3 Kd 1 Oz 2 console 1 agents 1 www 1 blog 2 ui 1 java 1 ts 1 cockpit 1 | — | — | — / — | — | — | 2027-01-01 | **keep** | 18 live importer file(s) |
 | `card-grid` | Page blocks & templates | beta | Oz 1 console 1 www 2 blog 2 java 1 ts 1 cockpit 2 | — | — | 1.8 / 0.8 | 1 | 1 | 2026-12-31 | **keep** | 10 live importer file(s) |
 | `catalogue-page` | Page blocks & templates | deprecated | — | — | — | 3.2 / 2.3 | 1 | 1 | 2026-12-31 | **retire** | no live importer left to move: `data-table` replaces it |
 | `changelog-page` | Page blocks & templates | beta | www 2 ui 3 java 3 | — | — | 3.4 / 2.7 | 2 | 1 | 2026-12-31 | **keep** | 8 live importer file(s) |

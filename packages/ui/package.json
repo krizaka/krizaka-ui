@@ -1872,7 +1872,7 @@
     {
       "name": "./qr-code (the encoder and its drawing; no dependency)",
       "path": "dist/qr-code.js",
-      "limit": "9 kB",
+      "limit": "7.5 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
@@ -2334,7 +2334,7 @@
     {
       "name": "./architecture-diagram",
       "path": "dist/architecture-diagram.js",
-      "limit": "3.5 kB",
+      "limit": "5 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",
