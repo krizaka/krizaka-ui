@@ -19,7 +19,7 @@ export interface CheckColumn {
   /** The column of a person, not of a check: it stands apart, in the night's colours. */
   person?: boolean;
 }
-export interface CheckTableProps extends Omit<React.ComponentProps<"div">, "children"> {
+export interface CheckTableProps extends Omit<React.ComponentProps<"section">, "children"> {
   /** The table's accessible name (“What each check looks at”). */
   label: string;
   /** A column for each check, in the order a change meets them. */
@@ -47,7 +47,7 @@ export function CheckTable({ label, columns, hits = {}, hit, className, ...props
   const lit = hits[hit ?? shown ?? ""];
   const column = columns.find((one) => one.id === lit?.column);
   return (
-    <div role="group" aria-label={label} className={cn("kz-checks", className)} style={{ "--count": columns.length } as React.CSSProperties} {...props}>
+    <section aria-label={label} className={cn("kz-checks", className)} style={{ "--count": columns.length } as React.CSSProperties} {...props}>
       {columns.map((one) => (
         <section key={one.id} data-person={one.person ? "" : undefined} data-hit={one === column ? "" : undefined}>
           <header>
@@ -67,6 +67,6 @@ export function CheckTable({ label, columns, hits = {}, hit, className, ...props
         </section>
       ))}
       <output className="sr-only">{column ? `${column.title} : ${column.lines[lit!.line] ?? ""}` : ""}</output>
-    </div>
+    </section>
   );
 }
