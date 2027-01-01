@@ -1882,7 +1882,7 @@
     {
       "name": "./entity-header",
       "path": "dist/entity-header.js",
-      "limit": "39.8 kB",
+      "limit": "39.77 kB",
       "gzip": true,
       "ignore": [
         "tailwind-variants",

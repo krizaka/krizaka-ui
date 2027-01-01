@@ -136,9 +136,10 @@ export function Dropzone({
   const limit = maxFiles ?? (multiple ? Infinity : 1);
 
   const take = (list: FileList | File[]) => {
+    const files = [...list];
     const accepted: File[] = [];
     const rejections: FileRejection[] = [];
-    for (const file of list) {
+    for (const file of files) {
       if (!acceptsFile(file, accept)) rejections.push({ file, reason: "type" });
       else if (maxSize !== undefined && file.size > maxSize) rejections.push({ file, reason: "size" });
       else if (accepted.length >= limit) rejections.push({ file, reason: "count" });
@@ -149,15 +150,14 @@ export function Dropzone({
     if (rejections.length) onReject?.(rejections);
   };
 
-  /** Takes what the input holds and empties it, so the same file can be chosen again. */
-  const empty = (field: HTMLInputElement) => {
-    if (field.files?.length) take(field.files);
-    field.value = "";
-  };
-  // On a slow page the person can choose a file before React takes over: the browser's `change` event is gone, only the input still holds the
-  // file. Read once, when the zone mounts; every later choice comes by `onChange`.
-  const early = React.useRef(disabled ? undefined : empty);
-  React.useEffect(() => early.current?.(input.current!), []);
+  // On a slow page the person can choose a file before React takes over: the input holds it, but its `change` event is gone. It is sent again,
+  // once, when the zone mounts.
+  React.useEffect(() => {
+    const field = input.current;
+    if (field?.files?.length && !field.disabled) {
+      field.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+  }, []);
 
   return (
     <div
@@ -218,7 +218,10 @@ export function Dropzone({
         multiple={multiple}
         capture={capture}
         disabled={disabled}
-        onChange={(event) => empty(event.target)}
+        onChange={(event) => {
+          if (event.target.files?.length) take(event.target.files);
+          event.target.value = "";
+        }}
       />
       {refusalLabel && refused.length > 0 ? (
         <ul role="alert" className={s.refusals()}>
