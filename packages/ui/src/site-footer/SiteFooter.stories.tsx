@@ -6,6 +6,7 @@ import ConfiguredExample from "../../registry/examples/site-footer/configured";
 import DocsExample from "../../registry/examples/site-footer/docs";
 import EverySiteExample from "../../registry/examples/site-footer/every-site";
 import FamilyExample from "../../registry/examples/site-footer/family";
+import FromOrgExample from "../../registry/examples/site-footer/from-org";
 import HostedExample from "../../registry/examples/site-footer/hosted";
 import OpenSourceFrExample from "../../registry/examples/site-footer/open-source-fr";
 import ProductExample from "../../registry/examples/site-footer/product";
@@ -36,6 +37,8 @@ export const App: Story = { render: () => <AppExample /> };
 export const Docs: Story = { render: () => <DocsExample /> };
 /** The footer as the admin configured it (`config`): real columns, then one legal line that names the company once. */
 export const Configured: Story = { render: () => <ConfiguredExample /> };
+/** The footer of a site built from the org (`siteFooterConfig`): the family, the site's links, the legal line. */
+export const FromOrg: Story = { render: () => <FromOrgExample /> };
 /** The company's accounts (Instagram, Facebook, LinkedIn, YouTube) from `org.links.social`, drawn as its icon on the last line. */
 export const Socials: Story = { render: () => <SocialsExample /> };
 /** The developer sites' footer from the org JSON (`footerFor`): at most three lines on a desktop, folded groups at 360 px. */

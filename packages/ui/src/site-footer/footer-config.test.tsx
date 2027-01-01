@@ -96,10 +96,11 @@ describe("SiteFooter with a config", () => {
     expect(await axeViolations(container)).toEqual([]);
   });
 
-  it("names the company once, with its NEQ, the version and the legal and social links on the last line", () => {
+  it("names the company once, without its NEQ, the version and the legal and social links on the last line", () => {
     const { container } = render(<SiteFooter current="krizaka" labels={familyLabels.fr} version="0.15.0" config={config} />);
     const text = container.textContent!;
-    expect(text).toContain("Technologies Krizaka Inc. · NEQ 1182652231 · Montréal (Québec)");
+    expect(text).toContain("Technologies Krizaka Inc. · Montréal (Québec)");
+    expect(text).not.toContain("NEQ");
     expect(text.split("Technologies Krizaka")).toHaveLength(2);
     expect(text).toContain("v0.15.0");
     expect(screen.queryByRole("link", { name: /v0\.15\.0/ })).toBeNull();

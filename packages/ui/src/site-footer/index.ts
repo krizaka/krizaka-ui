@@ -3,9 +3,11 @@ export { FamilyFooter, type FamilyFooterCompany, type FamilyFooterData, type Fam
 export {
   FOOTER_LIMITS,
   type FooterColumn,
+  type FooterFamily,
   type FooterLegal,
   type FooterLink,
   type FooterLinkSetting,
+  type FooterMember,
   type FooterSettings,
   footerSettingsProblems,
   type FooterStatus,
@@ -13,6 +15,7 @@ export {
   resolveFooterSettings,
   type SiteFooterConfig,
 } from "./footer-config";
+export { footerFamily, type FooterOrg, siteFooterConfig, type SiteFooterOptions } from "./org-footer";
 export {
   SiteFooter,
   siteFooter,
