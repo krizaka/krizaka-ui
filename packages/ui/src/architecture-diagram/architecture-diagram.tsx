@@ -205,25 +205,14 @@ function Lines({ rows, x, y, size, leading, className }: Readonly<{ rows: string
   ));
 }
 
-function ShapeOf({ node, shape }: Readonly<{ node: ArchNode; shape: Shape }>) {
-  const { x, y, width: w, height: h } = node;
-  const s = SIZE.shadow;
-  const rect = <rect x={x} y={y} width={w} height={h} className="kz-arch-body" />;
-  const shadow = <rect x={x + s} y={y + s} width={w} height={h} className="kz-arch-shadow" />;
+/** What a shape adds to the plain box. */
+function MarkOf({ node: { x, y, width: w, height: h }, shape }: Readonly<{ node: ArchNode; shape: Shape }>) {
   switch (shape) {
     case "person":
-      return (
-        <>
-          {shadow}
-          {rect}
-          <circle cx={x + w / 2} cy={y} r={SIZE.head} className="kz-arch-body" />
-        </>
-      );
+      return <circle cx={x + w / 2} cy={y} r={SIZE.head} className="kz-arch-body" />;
     case "browser":
       return (
         <>
-          {shadow}
-          {rect}
           <line x1={x} y1={y + SIZE.browserBar} x2={x + w} y2={y + SIZE.browserBar} className="kz-arch-detail" />
           {SIZE.browserDots.map((dx) => (
             <circle key={dx} cx={x + dx} cy={y + SIZE.browserBar / 2} r={SIZE.browserDot} className="kz-arch-dot" />
@@ -231,60 +220,40 @@ function ShapeOf({ node, shape }: Readonly<{ node: ArchNode; shape: Shape }>) {
         </>
       );
     case "mobile":
-      return (
-        <>
-          <rect x={x + s} y={y + s} width={w} height={h} rx={SIZE.phoneCorner} className="kz-arch-shadow" />
-          <rect x={x} y={y} width={w} height={h} rx={SIZE.phoneCorner} className="kz-arch-body" />
-          <circle cx={x + w / 2} cy={y + h - SIZE.phoneCorner / 2} r={SIZE.phoneDot} className="kz-arch-dot" />
-        </>
-      );
-    case "storage": {
-      const ry = SIZE.lid;
-      const d = `M${x},${y + ry} A${w / 2},${ry} 0 0 1 ${x + w},${y + ry} V${y + h - ry} A${w / 2},${ry} 0 0 1 ${x},${y + h - ry} Z`;
-      return (
-        <>
-          <path d={d} transform={`translate(${s},${s})`} className="kz-arch-shadow" />
-          <path d={d} className="kz-arch-body" />
-          <path d={`M${x},${y + ry} A${w / 2},${ry} 0 0 0 ${x + w},${y + ry}`} className="kz-arch-detail" />
-        </>
-      );
-    }
-    case "queue": {
-      const rx = SIZE.queueEnd;
-      const d = `M${x + rx},${y} H${x + w - rx} A${rx},${h / 2} 0 0 1 ${x + w - rx},${y + h} H${x + rx} A${rx},${h / 2} 0 0 1 ${x + rx},${y} Z`;
-      return (
-        <>
-          <path d={d} transform={`translate(${s},${s})`} className="kz-arch-shadow" />
-          <path d={d} className="kz-arch-body" />
-          <path d={`M${x + w - rx},${y} A${rx},${h / 2} 0 0 0 ${x + w - rx},${y + h}`} className="kz-arch-detail" />
-        </>
-      );
-    }
+      return <circle cx={x + w / 2} cy={y + h - SIZE.phoneCorner / 2} r={SIZE.phoneDot} className="kz-arch-dot" />;
     case "component":
-      return (
-        <>
-          {shadow}
-          {rect}
-          {SIZE.tab.at.map((k) => (
-            <rect
-              key={k}
-              x={x - SIZE.tab.width / 2}
-              y={tenth(y + h * k)}
-              width={SIZE.tab.width}
-              height={SIZE.tab.height}
-              className="kz-arch-body kz-arch-tab"
-            />
-          ))}
-        </>
-      );
+      return SIZE.tab.at.map((k) => (
+        <rect key={k} x={x - SIZE.tab.width / 2} y={tenth(y + h * k)} width={SIZE.tab.width} height={SIZE.tab.height} className="kz-arch-body kz-arch-tab" />
+      ));
+    case "storage":
+      return <path d={`M${x},${y + SIZE.lid} A${w / 2},${SIZE.lid} 0 0 0 ${x + w},${y + SIZE.lid}`} className="kz-arch-detail" />;
+    case "queue":
+      return <path d={`M${x + w - SIZE.queueEnd},${y} A${SIZE.queueEnd},${h / 2} 0 0 0 ${x + w - SIZE.queueEnd},${y + h}`} className="kz-arch-detail" />;
     case "box":
-      return (
-        <>
-          {shadow}
-          {rect}
-        </>
-      );
+      return null;
   }
+}
+
+/** The corners of a shape's box: round on a phone, half an ellipse at the two ends of a cylinder, square on the others. */
+function cornersOf(shape: Shape, { width, height }: ArchNode): { rx?: number; ry?: number } {
+  if (shape === "mobile") {
+    return { rx: SIZE.phoneCorner };
+  }
+  if (shape === "storage") {
+    return { rx: width / 2, ry: SIZE.lid };
+  }
+  return shape === "queue" ? { rx: SIZE.queueEnd, ry: height / 2 } : {};
+}
+
+function ShapeOf({ node, shape }: Readonly<{ node: ArchNode; shape: Shape }>) {
+  const box = { x: node.x, y: node.y, width: node.width, height: node.height, ...cornersOf(shape, node) };
+  return (
+    <>
+      <rect {...box} x={node.x + SIZE.shadow} y={node.y + SIZE.shadow} className="kz-arch-shadow" />
+      <rect {...box} className="kz-arch-body" />
+      <MarkOf node={node} shape={shape} />
+    </>
+  );
 }
 
 /** A group (a compound node): a dashed frame and its name in capitals at the top left. */
@@ -311,12 +280,16 @@ interface Reading {
   words: ArchitectureDiagramWords;
 }
 
+const touches = (edge: ArchEdge, id: string | null) => edge.source === id || edge.target === id;
+/** Something is selected, and this link is not one of its own. */
+const isApart = (edge: ArchEdge, id: string | null) => (id !== null && !touches(edge, id)) || undefined;
+
 function readingOf(view: ArchView, words: ArchitectureDiagramWords, { tones, onSelect, selectedId }: Pick<ArchitectureDiagramProps, "tones" | "onSelect" | "selectedId">): Reading {
   const elements = view.nodes.filter((n) => !n.compound);
   const selected = elements.find((n) => n.id === selectedId)?.id ?? null;
-  const ends = view.edges.filter((e) => e.source === selected || e.target === selected).flatMap((e) => [e.source, e.target]);
+  const ends = view.edges.filter((e) => touches(e, selected)).flatMap((e) => [e.source, e.target]);
   return {
-    tone: (id) => (tones && Object.hasOwn(tones, id) ? tones[id] : undefined) ?? "present",
+    tone: (id) => (tones && Object.hasOwn(tones, id) && tones[id]) || "present",
     lit: selected === null ? undefined : new Set([selected, ...ends]),
     selectedId: selected,
     tabStop: selected ?? elements[0]?.id,
@@ -359,9 +332,8 @@ function optionProps(node: ArchNode, reading: Reading): React.SVGAttributes<SVGG
 }
 
 /** The focus mark: a ring around the box, apart from the stroke that says « selected », so the two never look alike. */
-function FocusRing({ node }: Readonly<{ node: ArchNode }>) {
-  const out = SIZE.focusOut;
-  return <rect x={node.x - out} y={node.y - out} width={node.width + 2 * out} height={node.height + 2 * out} className="kz-arch-focus" />;
+function FocusRing({ node: { x, y, width, height } }: Readonly<{ node: ArchNode }>) {
+  return <rect x={x - SIZE.focusOut} y={y - SIZE.focusOut} width={width + 2 * SIZE.focusOut} height={height + 2 * SIZE.focusOut} className="kz-arch-focus" />;
 }
 
 /** An element: its shape, its title and its technology centred in it. */
@@ -407,14 +379,11 @@ interface EdgeProps {
   selectedId: string | null;
 }
 
-const touches = (edge: ArchEdge, id: string | null) => edge.source === id || edge.target === id;
-
 /** An edge's line and arrowhead (drawn under the elements). */
 function Stroke({ edge, dynamic, selectedId }: Readonly<EdgeProps>) {
-  const lit = touches(edge, selectedId);
   const arrow = arrowOf(edge.back ? [...edge.points].reverse() : edge.points);
   return (
-    <g className="kz-arch-edge" data-dynamic={dynamic || undefined} data-lit={lit || undefined} data-dim={(selectedId !== null && !lit) || undefined}>
+    <g className="kz-arch-edge" data-dynamic={dynamic || undefined} data-lit={touches(edge, selectedId) || undefined} data-dim={isApart(edge, selectedId)}>
       <path d={pathOf(edge.points)} className="kz-arch-line" />
       {arrow && <polygon points={arrow} className="kz-arch-arrow" />}
     </g>
@@ -434,7 +403,7 @@ function EdgeLabel({ edge, dynamic, selectedId }: Readonly<EdgeProps>) {
   const height = rows.length * SIZE.label * SIZE.technologyLeading + 2 * SIZE.labelPad;
   const badgeX = rows.length ? cx - width / 2 - SIZE.badgeGap - SIZE.badge : cx;
   return (
-    <g className="kz-arch-label" data-dim={(selectedId !== null && !touches(edge, selectedId)) || undefined}>
+    <g className="kz-arch-label" data-dim={isApart(edge, selectedId)}>
       {rows.length > 0 && (
         <>
           <rect x={tenth(cx - width / 2)} y={tenth(cy - height / 2)} width={tenth(width)} height={tenth(height)} className="kz-arch-label-plate" />
@@ -495,7 +464,7 @@ function ElementList({ nodes, parent, links, reading }: Readonly<{ nodes: readon
 /** The tones the drawing uses, each with its swatch; nothing when every element is in place. */
 function Legend({ nodes, reading }: Readonly<{ nodes: readonly ArchNode[]; reading: Reading }>) {
   const used = new Set(nodes.map((n) => reading.tone(n.id)));
-  if (used.size === 0 || (used.size === 1 && used.has("present"))) {
+  if ([...used].every((t) => t === "present")) {
     return null;
   }
   return (
@@ -534,6 +503,7 @@ export function ArchitectureDiagram({ view, title, subtitle, links, words, textO
   const relations = view.dynamic
     ? [...view.edges].sort((a, b) => (a.step ?? Number.MAX_SAFE_INTEGER) - (b.step ?? Number.MAX_SAFE_INTEGER))
     : view.edges;
+  const Steps = view.dynamic ? "ol" : "ul";
   return (
     <figure className={cx("kz-plate kz-arch", className)} data-dynamic={view.dynamic || undefined} {...props}>
       <figcaption className="kz-plate-head">
@@ -571,21 +541,13 @@ export function ArchitectureDiagram({ view, title, subtitle, links, words, textO
         {relations.length > 0 && (
           <>
             <p className="kz-arch-text-head">{view.dynamic ? w.steps : w.relations}</p>
-            {view.dynamic ? (
-              <ol className="kz-arch-text-list">
-                {relations.map((e, i) => (
-                  <li key={e.id} value={e.step ?? i + 1}>
-                    {relationText(e, titles)}
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              <ul className="kz-arch-text-list">
-                {relations.map((e) => (
-                  <li key={e.id}>{relationText(e, titles)}</li>
-                ))}
-              </ul>
-            )}
+            <Steps className="kz-arch-text-list">
+              {relations.map((e, i) => (
+                <li key={e.id} value={view.dynamic ? (e.step ?? i + 1) : undefined}>
+                  {relationText(e, titles)}
+                </li>
+              ))}
+            </Steps>
           </>
         )}
       </details>

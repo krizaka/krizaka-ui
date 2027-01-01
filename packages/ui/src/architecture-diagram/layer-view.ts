@@ -105,11 +105,12 @@ function portOf(node: ArchNode, place: number, count: number): number {
 /** A link's curve: down to a lower box, up to a higher one, and under the line between two boxes of it. */
 function curveOf(from: ArchNode, to: ArchNode, x1: number, x2: number): Point[] {
   const up = to.y < from.y;
-  const level = to.y === from.y;
+  /* A box of the same line is reached from under it, as a higher one is. */
+  const under = to.y <= from.y;
   const y1 = up ? from.y : from.y + from.height;
-  const y2 = up || level ? to.y + to.height : to.y;
+  const y2 = under ? to.y + to.height : to.y;
   const out = up ? -ROW.bend : ROW.bend;
-  const into = up || level ? ROW.bend : -ROW.bend;
+  const into = under ? ROW.bend : -ROW.bend;
   return [[x1, y1], [x1, y1 + out], [x2, y2 + into], [x2, y2]];
 }
 
@@ -132,19 +133,15 @@ function edgesOf(links: readonly LayerLink[], nodes: ReadonlyMap<string, ArchNod
   });
 }
 
-/** An element is drawn once: the links and the selection name it by its id. */
-function oncePerId(layers: readonly Layer[]): Layer[] {
-  const seen = new Set<string>();
-  const first = ({ id }: LayerItem) => !seen.has(id) && seen.add(id);
-  return layers.map((layer) => ({ ...layer, items: layer.items.filter(first) }));
-}
-
 /**
  * A view with one row per layer, to pass to `ArchitectureDiagram`. The links carry their label for the text version only: on the
  * drawing, many short links between rows leave no room for words.
  */
 export function layerView({ id, title, layers, links, columns = COLUMNS }: LayerViewInput): ArchView {
-  const filled = oncePerId(layers).filter((l) => l.items.length > 0);
+  /* An element is drawn once: the links and the selection name it by its id. */
+  const seen = new Set<string>();
+  const first = ({ id: key }: LayerItem) => !seen.has(key) && seen.add(key);
+  const filled = layers.map((l) => ({ ...l, items: l.items.filter(first) })).filter((l) => l.items.length > 0);
   const widest = Math.min(columns, Math.max(1, ...filled.map((l) => l.items.length)));
   const box = boxWidthOf(filled);
   const width = spanOf(widest, box) + 2 * ROW.pad;
