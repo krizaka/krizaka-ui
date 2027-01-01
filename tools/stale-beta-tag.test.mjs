@@ -7,7 +7,7 @@ import { isStaleBeta, removeStaleBetas } from "./stale-beta-tag.mjs";
 test("a beta older than latest is stale, a newer one is not", () => {
   for (const [beta, latest] of [["2.0.0-beta.6", "5.19.0"], ["0.1.0-beta.2", "0.2.9"], ["5.19.0-beta.1", "5.19.0"], ["5.9.0-beta.1", "5.19.0"]])
     assert.equal(isStaleBeta({ beta, latest }), true, `${beta} ${latest}`);
-  for (const tags of [{ beta: "6.0.0-beta.1", latest: "5.19.0" }, { beta: "5.19.1-beta.1", latest: "5.19.0" }, { latest: "5.19.0" }, { beta: "1.0.0-beta.1" }, {}])
+  for (const tags of [{ beta: "6.0.0-beta.1", latest: "5.19.0" }, { beta: "5.19.1-beta.1", latest: "5.19.0" }, { latest: "5.19.0" }, { beta: "1.0.0-beta.1" }, { beta: "1.0.0-beta.2", latest: "1.0.0-beta.1" }, { beta: "1.0.0", latest: "1.0.0" }, {}])
     assert.equal(isStaleBeta(tags), false, JSON.stringify(tags));
 });
 

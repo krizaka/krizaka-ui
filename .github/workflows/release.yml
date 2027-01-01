@@ -85,6 +85,7 @@ jobs:
       # Not worth a red release: an old tag misleads, a stopped release blocks.
       - name: No beta tag behind latest
         continue-on-error: true
+        timeout-minutes: 5
         run: node tools/stale-beta-tag.mjs
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

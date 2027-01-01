@@ -6,6 +6,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 
+const isPrerelease = (version) => version.includes("-");
 const numbers = (version) => version.split("-")[0].split(".").map(Number);
 
 /** A beta of 2.0.0 comes before 2.0.0: it is behind as soon as `latest` reaches its numbers. */
@@ -13,7 +14,7 @@ export function isStaleBeta({ beta, latest }) {
   if (!beta || !latest) return false;
   const [ours, theirs] = [numbers(beta), numbers(latest)];
   const at = ours.findIndex((n, i) => n !== theirs[i]);
-  return at === -1 || ours[at] < theirs[at];
+  return at === -1 ? isPrerelease(beta) && !isPrerelease(latest) : ours[at] < theirs[at];
 }
 
 /** Removes the stale beta tag of each package, through `npm(args)` which answers `{ status, stdout }`. Returns what to say. */
