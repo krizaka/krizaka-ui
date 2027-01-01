@@ -2,6 +2,8 @@
 // — words as message keys, so FR and EN come from the app's catalogues — and the resolved config `SiteFooter` draws.
 // Pure: no React, no fetch. The structure is the design rule (founder, 2026-11-01): a few short columns, then one legal
 // line that names the company once.
+import type { ReactNode } from "react";
+
 import type { SiteStatus } from "../sites/sites";
 
 /** At most four columns of at most six links: past that a footer is a sitemap, and nobody reads it. */
@@ -16,10 +18,10 @@ export type FooterLink = { label: string; href: string; external?: boolean };
 /** A column, its words resolved. */
 export type FooterColumn = { id: string; title: string; status?: FooterStatus; links: readonly FooterLink[] };
 
-/** The legal line: who publishes the site, once — `legalName · NEQ … · city`, then the version and the legal links. */
+/** The legal line: who publishes the site, once — `legalName · city`, then the version and the legal links. */
 export type FooterLegal = {
   legalName: string;
-  /** The Québec enterprise number, shown as the publisher's legal identity (`NEQ 1182652231`). */
+  /** @deprecated Ignored: the enterprise number stays on the company's about and legal pages (krizaka-internal#8485). It leaves in the next major. */
   neq?: string;
   city: string;
   showVersion: boolean;
@@ -28,10 +30,20 @@ export type FooterLegal = {
   links: readonly FooterLink[];
 };
 
-/** What `SiteFooter` draws from `config`: the columns, then the legal line and the socials. */
+/** A member of the family as the strip draws it: with its `mark` on the first line, in words on the second. */
+export type FooterMember = { id: string; name: string; href: string; mark?: ReactNode };
+
+/** The family's strip: its accessible name and its members, in reading order (`footerFamily`). */
+export type FooterFamily = { label: string; members: readonly FooterMember[] };
+
+/** What `SiteFooter` draws from `config`: the family, the site's links, the columns, then the legal line and the socials. */
 export type SiteFooterConfig = {
   /** The name of the columns' navigation (« Pied de page » / « Footer »). */
   label: string;
+  /** The family's strip, on the first row. Without it no other site is listed. */
+  family?: FooterFamily;
+  /** The site's own links, on one row (for a few links that need no heading). */
+  links?: { label: string; items: readonly FooterLink[] };
   columns: readonly FooterColumn[];
   legal: FooterLegal;
   social?: readonly { id: string; label: string; href: string }[];

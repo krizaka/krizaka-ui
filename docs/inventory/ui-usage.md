@@ -6,7 +6,7 @@ Package: @krizaka/ui@5.18.0; sizes measured from packages/ui/dist (@krizaka/ui@5
 Consumers: verikora 54bf555b · folioviv f97a75c6 · kridoc c7731f78 · sovkora-web b6f79af8 · sovkora-mobile b6f79af8 · sovkora-desktop b6f79af8 · agents-console 0848a326 · agents-site 0db9af8c · krizaka-com 60dc8c9e · blog 3b0af50f · ui-site · java-site d27db31e · ts-site bf6fd0ea · cockpit.
 Paused (counted apart): .
 
-Verdicts: keep 208 · retire 44 · merge 16.
+Verdicts: keep 209 · retire 44 · merge 16.
 
 Sizes: the gzip of an entry's own file and every chunk it pulls in (shared chunks are counted in each entry, so a sum
 over-counts); the budget is the entry's size-limit row in packages/ui/package.json (size-limit measures differently: compare
@@ -18,7 +18,7 @@ an entry with itself over time, not with its budget).
 | Foundations | 26 | 63.1 | 111.0 |
 | Forms | 14 | 87.6 | 202.9 |
 | Data display | 15 | 91.4 | 84.4 |
-| Navigation & shell | 28 | 186.1 | 196.8 |
+| Navigation & shell | 29 | 188.7 | 196.8 |
 | Feedback & overlays | 14 | 26.8 | 114.4 |
 | Geolocation & maps | 5 | 24.5 | 34.1 |
 | Media | 9 | 45.8 | 57.3 |
@@ -27,7 +27,7 @@ an entry with itself over time, not with its budget).
 | Abuse protection | 1 | 5.9 | 5.0 |
 | Conversation & AI | 7 | 74.4 | 36.7 |
 | Page blocks & templates | 42 | 97.9 | 190.0 |
-| Cahier (sites register) | 8 | 45.9 | 33.8 |
+| Cahier (sites register) | 8 | 46.4 | 33.8 |
 
 | Entry | Domain | Status | Live importers (files) | Paused | Built on by | gzip kB / budget | Tests | Stories | Last change | Verdict | Why |
 | :-- | :-- | :-- | :-- | :-- | --: | :-- | --: | --: | :-- | :-- | :-- |
@@ -122,14 +122,15 @@ an entry with itself over time, not with its budget).
 | `native:screen` | Navigation & shell | beta | Yo 7 Ak 9 Oz-phone 10 ui 1 | — | 2 | — / — | — | — | 2026-12-31 | **keep** | 27 live importer file(s) |
 | `native:segmented` | Navigation & shell | beta | Yo 3 Ak 1 Oz-phone 1 | — | — | — / — | — | — | 2026-10-29 | **keep** | 5 live importer file(s) |
 | `native:tab-bar` | Navigation & shell | beta | Yo 1 Ak 1 Oz-phone 1 | — | — | — / — | — | — | 2026-10-29 | **keep** | 3 live importer file(s) |
-| `nav-bar` | Navigation & shell | beta | Yo 2 Ak 4 Kd 1 Oz 3 www 2 blog 1 ui 2 java 1 ts 1 | — | — | 20.3 / 27.5 | 3 | 1 | 2026-11-29 | **keep** | 17 live importer file(s) |
+| `nav-bar` | Navigation & shell | beta | Yo 2 Ak 4 Kd 1 Oz 3 www 2 blog 1 ui 2 java 1 ts 1 | — | — | 20.3 / 26.0 | 3 | 1 | 2026-11-29 | **keep** | 17 live importer file(s) |
 | `nav-bar/me` | Navigation & shell | — | — | — | 1 | 0.5 / 1.0 | 3 | 1 | 2026-11-29 | **keep** | built on by nav-bar |
 | `page-header` | Navigation & shell | stable | Yo 13 Ak 14 | — | — | 0.6 / 1.0 | 1 | 1 | 2026-11-15 | **keep** | 27 live importer file(s) |
 | `pagination` | Navigation & shell | beta | ui 1 | — | 1 | 2.8 / 2.0 | 1 | 2 | 2026-11-15 | **keep** | 1 live importer file(s) |
 | `platform-bar` | Navigation & shell | experimental | — | — | — | 0.9 / 0.8 | 1 | 1 | 2026-11-15 | **keep** | filed need krizaka-internal#7390, krizaka-internal#7391 |
 | `rail-nav` | Navigation & shell | beta | — | — | 1 | 5.8 / 3.1 | 1 | 1 | 2026-12-26 | **keep** | built on by app-frame |
 | `settings-layout` | Navigation & shell | beta | Yo 7 Ak 11 Kd 1 Oz 8 | — | 2 | 6.2 / 5.8 | 1 | 2 | 2026-11-29 | **keep** | 27 live importer file(s) |
-| `site-footer` | Navigation & shell | beta | Yo 4 Ak 5 Kd 1 Oz 3 agents 1 www 3 blog 1 ui 1 java 1 ts 1 | — | 3 | 12.5 / 11.7 | 4 | 1 | 2026-12-31 | **keep** | 21 live importer file(s) |
+| `site-footer` | Navigation & shell | beta | Yo 4 Ak 5 Kd 1 Oz 3 agents 1 www 3 blog 1 ui 1 java 1 ts 1 | — | 3 | 13.5 / 11.9 | 6 | 1 | 2026-12-31 | **keep** | 21 live importer file(s) |
+| `site-footer/config` | Navigation & shell | — | — | — | 3 | 1.6 / 1.3 | 6 | 1 | 2026-12-31 | **keep** | built on by product-page, site-cahier, sites |
 | `split-view` | Navigation & shell | beta | Ak 1 | — | — | 0.8 / 1.0 | 1 | 1 | 2026-11-15 | **keep** | 1 live importer file(s) |
 | `step-progress` | Navigation & shell | deprecated | — | — | 1 | 1.1 / 1.0 | 1 | 2 | 2026-12-31 | **retire** | no live importer left to move: `stepper` replaces it |
 | `stepper` | Navigation & shell | beta | Yo 5 Oz 1 console 2 (native: Yo 1) | — | — | 2.1 / 2.0 | 1 | 2 | 2026-11-16 | **keep** | 9 live importer file(s) |
@@ -292,7 +293,7 @@ an entry with itself over time, not with its budget).
 | `grade-stamp` | Cahier (sites register) | deprecated | — | — | — | 2.2 / 19.4 | 1 | 1 | 2026-12-31 | **retire** | no live importer left to move: `stat` replaces it |
 | `margin-layout` | Cahier (sites register) | deprecated | — | — | — | 1.2 / 0.6 | 1 | 1 | 2026-12-31 | **retire** | no live importer left to move: `page` replaces it |
 | `mascot-quote` | Cahier (sites register) | beta | www 1 | — | 1 | 8.8 / 6.1 | 1 | 1 | 2026-12-31 | **keep** | 1 live importer file(s) |
-| `site-cahier` | Cahier (sites register) | beta | ui 1 | — | — | 22.2 / 17.3 | 1 | 1 | 2026-12-31 | **keep** | 1 live importer file(s) |
+| `site-cahier` | Cahier (sites register) | beta | ui 1 | — | — | 22.8 / 17.3 | 1 | 1 | 2026-12-31 | **keep** | 1 live importer file(s) |
 | `sketch` | Cahier (sites register) | deprecated | blog 15 | — | — | 4.3 / 3.0 | 1 | 1 | 2026-12-31 | **merge** → `architecture-diagram` | ADR-006 merge (#675), or deprecated in favour of another entry |
 | `specimen-tag` | Cahier (sites register) | beta | Ak 2 Kd 1 www 3 blog 1 java 1 ts 1 | — | 3 | 1.2 / 0.8 | 1 | 1 | 2026-12-31 | **keep** | 9 live importer file(s) |
 | `speed-lines` | Cahier (sites register) | beta | — | — | — | 1.4 / 1.0 | 1 | 1 | 2026-12-31 | **keep** | the notebook look, sorted as one batch by krizaka-internal#8032 |

@@ -30,14 +30,14 @@ is one CSS file. The primitives: **React 19** and Tailwind CSS v4 with the Kriza
 
 ## Primitives
 
-> 2.0 beta: the atoms, the structure of a page and what opens over it (cards, dialogs, sheets, toasts, popovers,
+> The atoms, the structure of a page and what opens over it (cards, dialogs, sheets, toasts, popovers,
 > menus, tooltips), then navigation and input (tabs, chips, switches, sliders, checkboxes, radios, the command palette,
 > the two-step confirm button, progress).
 
 ### Install
 
 ```bash
-npm install @krizaka/ui@beta @krizaka/tailwind@beta @krizaka/tokens@beta tailwindcss
+npm install @krizaka/ui @krizaka/tailwind tailwindcss   # the tokens come with the preset
 ```
 
 ```css
