@@ -6,6 +6,7 @@ import { cn } from "../../cn";
 import { useCalm, useInView, useLatest, usePageHidden } from "../../media";
 import { ENDS, HORIZONTAL, nextIndex, VERTICAL } from "../../roving";
 import { PlayButton } from "../play-button";
+import { LaneSheet } from "./lane-sheet";
 
 /** How long a case stays, when the lane shows them by itself. */
 const CASE_MS = 4200;
@@ -15,6 +16,8 @@ export interface LaneGate {
   id: string;
   /** The checkpoint's name. */
   label: string;
+  /** What it looks at, in a few words. Shown by the card only. */
+  hint?: string;
 }
 export type LaneOutcome = "accepted" | "refused" | "pending";
 export interface LaneCase {
@@ -50,15 +53,21 @@ export interface GateLaneProps extends Omit<React.ComponentProps<"div">, "childr
   cases: readonly LaneCase[];
   /** The case shown first. Default: the first one. */
   defaultCase?: string;
+  /** `rail`: lamps on a rail, beside the choices. `card`: one card, the choices over the checks (five at most), the verdict under them. @default "rail" */
+  look?: "rail" | "card";
+  /** The card only: the words before the choices (“Hand over:”). */
+  prompt?: string;
+  /** The card only: a line over the checks. */
+  caption?: string;
   /** Shows the cases once by itself, until one is picked (never under reduced motion). @default false */
   autoplay?: boolean;
-  /** What travels on the lane. Default: a plain square. */
+  /** What travels on the lane. Default: a plain square on the rail, a sheet in the card. */
   marker?: React.ReactNode;
   /** What goes in, at the start of the lane: the file's card. Decoration, as the whole lane is: never a control. */
   start?: React.ReactNode;
   /** Where it goes, at the end of the lane. Decoration, never a control. */
   destination?: React.ReactNode;
-  /** On a phone: `line` keeps the lane and names the reached gate only, `column` stands the gates one under the other with their names. @default "line" */
+  /** The rail on a phone: `line` keeps the lane and names the reached gate only, `column` stands the gates one under the other with their names. @default "line" */
   phone?: "line" | "column";
   /** A picture behind the lane, decoration; the lane then stays a daylight picture in both themes. */
   backdrop?: React.ReactNode;
@@ -117,6 +126,57 @@ function Track({ gates, marker, backdrop, start, destination, phone, current, sh
   );
 }
 
+const SIGNS: Readonly<Record<Exclude<GateState, "idle">, string>> = { passed: "M2.5 7.5l3 3 6-7", refused: "M3 3l8 8M11 3l-8 8", pending: "M7 2.5v5M7 11v.5" };
+
+type CardTrackProps = Pick<GateLaneProps, "gates" | "marker" | "start" | "destination" | "caption"> & { current: LaneCase; shown: Shown; stop: number };
+/** The card's drawing: what goes in with its stamp, the checks on a line, where it goes. Its words are read, its signs are not: the verdict says them. */
+function CardTrack({ gates, marker, start, destination, caption, current, shown, stop }: Readonly<CardTrackProps>) {
+  const count = gates.length;
+  const turn = `${shown.index}-${shown.tours}`;
+  const last = Math.min(stop, count - 1) + 1;
+  return (
+    <div className="kz-lane-row" data-outcome={current.outcome}>
+      {start && (
+        <div className="kz-lane-from">
+          {start}
+          <span key={turn} className="kz-lane-stamp" aria-hidden="true">
+            {current.title}
+          </span>
+        </div>
+      )}
+      <div className="kz-lane-zone">
+        {caption && <p>{caption}</p>}
+        <ol style={{ "--count": count, "--stop": stop } as React.CSSProperties}>
+          {gates.map((gate, i) => {
+            const shows = gateState(i, stop, current.outcome);
+            return (
+              <li key={gate.id} data-gate={gate.id} data-shows={shows} style={{ "--late": (i + 1) / last } as React.CSSProperties}>
+                <span className="kz-lane-node" aria-hidden="true">
+                  {shows !== "idle" && (
+                    <svg key={turn} viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+                      <path d={SIGNS[shows]} />
+                    </svg>
+                  )}
+                </span>
+                <b>{gate.label}</b>
+                {gate.hint && <small>{gate.hint}</small>}
+              </li>
+            );
+          })}
+          <li key={turn} className="kz-lane-fill" aria-hidden="true">
+            <span>{marker ?? <LaneSheet />}</span>
+          </li>
+        </ol>
+      </div>
+      {destination && (
+        <div className="kz-lane-to" data-reached={current.outcome === "accepted" ? "" : undefined}>
+          {destination}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function Verdict({ current }: Readonly<{ current: LaneCase }>) {
   return (
     <div className="kz-lane-verdict" data-outcome={current.outcome}>
@@ -167,7 +227,7 @@ function useTour({ cases, first, autoplay, onCaseChange }: Readonly<{ cases: rea
 }
 
 /** A lane with its checkpoints: pick a case, see where it stops and why. */
-export function GateLane({ label, gates, cases, defaultCase, autoplay = false, marker, start, destination, phone = "line", backdrop, onCaseChange, labels = gateLaneLabels, className, ...props }: Readonly<GateLaneProps>) {
+export function GateLane({ label, gates, cases, defaultCase, autoplay = false, marker, start, destination, phone = "line", look = "rail", prompt, caption, backdrop, onCaseChange, labels = gateLaneLabels, className, ...props }: Readonly<GateLaneProps>) {
   const first = Math.max(0, cases.findIndex((one) => one.id === defaultCase));
   const { root, shown, picked, touring, playing, toggle, pick } = useTour({ cases, first, autoplay, onCaseChange });
   const radios = React.useRef<HTMLDivElement>(null);
@@ -181,15 +241,21 @@ export function GateLane({ label, gates, cases, defaultCase, autoplay = false, m
     radios.current!.querySelectorAll<HTMLElement>("[role=radio]")[next]!.focus();
   };
 
+  const card = look === "card";
   const current = cases[shown.index]!;
   const found = gates.findIndex((gate) => gate.id === current.gate);
   const stop = found === -1 ? gates.length : found;
   const verdict = `${current.title} ${current.text}`;
   const said = found === -1 ? verdict : `${gates[found]!.label}: ${verdict}`;
   return (
-    <div ref={root} className={cn("kz-lane", className)} data-single={cases.length === 1 ? "" : undefined} {...props}>
+    <div ref={root} className={cn("kz-lane", className)} data-look={card ? "card" : undefined} data-single={cases.length === 1 ? "" : undefined} {...props}>
       {cases.length > 1 && (
         <div className="kz-lane-choice">
+          {card && prompt && (
+            <span className="kz-lane-prompt" aria-hidden="true">
+              {prompt}
+            </span>
+          )}
           <div ref={radios} role="radiogroup" tabIndex={-1} aria-label={label} onKeyDown={onKeyDown}>
             {cases.map((one, i) => (
               <button key={one.id} type="button" role="radio" aria-checked={i === shown.index} tabIndex={i === shown.index ? 0 : -1} onClick={() => pick(i)}>
@@ -201,7 +267,11 @@ export function GateLane({ label, gates, cases, defaultCase, autoplay = false, m
         </div>
       )}
       <div className="kz-lane-board">
-        <Track gates={gates} marker={marker} backdrop={backdrop} start={start} destination={destination} phone={phone} current={current} shown={shown} stop={stop} />
+        {card ? (
+          <CardTrack gates={gates} marker={marker} start={start} destination={destination} caption={caption} current={current} shown={shown} stop={stop} />
+        ) : (
+          <Track gates={gates} marker={marker} backdrop={backdrop} start={start} destination={destination} phone={phone} current={current} shown={shown} stop={stop} />
+        )}
         <Verdict key={current.id} current={current} />
       </div>
       {/* Said once, and only for a case the reader picked: what plays by itself does not speak over them. */}

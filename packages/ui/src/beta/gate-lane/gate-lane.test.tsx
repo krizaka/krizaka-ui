@@ -1,5 +1,8 @@
+import { readFileSync } from "node:fs";
+
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 
+import CardExample from "../../../registry/examples/beta/gate-lane/card";
 import FileExample from "../../../registry/examples/beta/gate-lane/file";
 import { axeViolations } from "../../test/axe";
 import { type Clock, stubClock } from "../../test/frames";
@@ -114,6 +117,61 @@ describe("GateLane", () => {
     const { container } = render(<FileExample />);
     expect(container.querySelectorAll(".kz-lane-end")).toHaveLength(2);
     expect(screen.getByText(/Checked, then filed/)).toBeTruthy();
+  });
+
+  it("the card puts the choices over the checks, each with its hint", () => {
+    const { container } = render(<CardExample />);
+    const card = container.querySelector('.kz-lane[data-look="card"]')!;
+    expect(card.querySelector(".kz-lane-choice")?.nextElementSibling?.className).toBe("kz-lane-board");
+    expect(screen.getByText("Hand over:")).toBeTruthy();
+    expect(screen.getByText("Set apart, outside your documents")).toBeTruthy();
+    const checks = [...card.querySelectorAll("[data-gate]")];
+    expect(checks.map((one) => one.textContent)).toContain("AntivirusEvery file, no exception");
+    expect(card.querySelector(".kz-lane-track")).toBeNull();
+  });
+
+  it("the card stamps the outcome and signs the check that stops the file", () => {
+    const { container } = render(<CardExample />);
+    const stamp = () => container.querySelector(".kz-lane-stamp")?.textContent;
+    const signs = () => [...container.querySelectorAll("[data-gate]")].map((one) => one.querySelectorAll("svg").length);
+    expect([stamp(), ...signs()]).toEqual(["Accepted", 1, 1, 1, 1]);
+    fireEvent.click(radio("An infected invoice"));
+    expect(lamps(container)).toEqual(["passed", "passed", "refused", "idle"]);
+    expect([stamp(), ...signs()]).toEqual(["Refused", 1, 1, 1, 0]);
+    fireEvent.click(radio("A doubt"));
+    expect(lamps(container)).toEqual(["passed", "passed", "pending", "idle"]);
+    expect([stamp(), ...signs()]).toEqual(["On hold", 1, 1, 1, 0]);
+    // A mark of its own: neither the tick of the checks before it, nor the cross of a refusal.
+    expect(container.querySelector("[data-shows=pending] path")?.getAttribute("d")).toBe("M7 2.5v5M7 11v.5");
+  });
+
+  it("the rail stays the default", () => {
+    const container = lane({ prompt: "Hand over:", caption: "Set apart" });
+    expect(container.querySelector(".kz-lane-track")).toBeTruthy();
+    expect(container.querySelector("[data-look], .kz-lane-row, .kz-lane-prompt")).toBeNull();
+  });
+
+  it("every check of the card keeps its own column, and the checks stack on a narrow card", () => {
+    const css = readFileSync("src/beta.css", "utf8");
+    const card = css.slice(css.indexOf("/* GateLane, the card:"), css.indexOf("/* ——— AnswerBoard"));
+    expect(card).toMatch(/\.kz-lane-zone > ol \{[^}]*grid-template-columns: repeat\(var\(--count\), minmax\(0, 1fr\)\)/);
+    const narrow = card.slice(card.indexOf("@container (width < 860px)"));
+    expect(narrow).toMatch(/\.kz-lane-zone > ol \{\s*display: block/);
+    expect(card).not.toMatch(/white-space: nowrap|overflow-x/);
+    // The widths are measured in a browser by the story « Card ».
+    expect(card).toMatch(/\.kz-lane-zone b \{[^}]*overflow-wrap: anywhere/);
+  });
+
+  it("the card's rules reach no other block that has a card look, and its choice is seen in forced colours", () => {
+    const css = readFileSync("src/beta.css", "utf8");
+    const card = css.slice(css.indexOf("/* GateLane, the card:"), css.indexOf("/* ——— AnswerBoard"));
+    expect(card).not.toMatch(/(?<!\.kz-lane)\[data-look="card"\]/);
+    expect(card).toMatch(/@media \(forced-colors: active\) \{\s*[^{]*\[aria-checked="true"\] \{[^}]*background: Highlight/);
+  });
+
+  it("the card has no accessibility violation", async () => {
+    vi.useRealTimers();
+    expect(await axeViolations(render(<CardExample />).container)).toEqual([]);
   });
 
   it("one case has no choice to make", () => {

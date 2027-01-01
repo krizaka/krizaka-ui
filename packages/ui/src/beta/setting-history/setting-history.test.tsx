@@ -19,6 +19,21 @@ describe("SettingHistory", () => {
     vi.unstubAllGlobals();
   });
 
+  it("as a card, each range says its two ends and what is fixed stands under the settings", async () => {
+    const { container } = render(<SettingHistory look="card" settings={settings} aside={<p>PDF only</p>} />);
+    expect(container.firstElementChild?.getAttribute("data-look")).toBe("card");
+    expect(screen.getByText("0 days")).toBeTruthy();
+    expect(screen.getByText("10 days")).toBeTruthy();
+    expect(screen.getByText("PDF only").closest(".kz-settings-controls")).toBeTruthy();
+    expect(await axeViolations(container)).toEqual([]);
+  });
+
+  it("plain, the ends are not written", () => {
+    const { container } = render(<SettingHistory settings={settings} />);
+    expect(container.firstElementChild?.hasAttribute("data-look")).toBe(false);
+    expect(screen.queryByText("10 days")).toBeNull();
+  });
+
   it("a committed change adds one row", () => {
     const told = vi.fn();
     render(<SettingHistory settings={settings} onChange={told} />);
