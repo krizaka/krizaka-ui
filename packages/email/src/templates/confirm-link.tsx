@@ -10,8 +10,15 @@ export const confirmLinkSchema = baseSchema.extend({
   hours: z.number().int().min(1).max(168).default(48),
 });
 
+interface ConfirmLinkProps {
+  /** The template whose words are said. */
+  id: "newsletterConfirm" | "waitlistConfirm";
+  confirmUrl: string;
+  hours: number;
+}
+
 /** The double opt-in, for a list of any kind: one button, its life, the link small underneath, and nothing kept until it is clicked. */
-export function ConfirmLink({ id, confirmUrl, hours }: { id: "newsletterConfirm" | "waitlistConfirm"; confirmUrl: string; hours: number }) {
+export function ConfirmLink({ id, confirmUrl, hours }: Readonly<ConfirmLinkProps>) {
   const { t, theme } = useEmail();
   return (
     <>
