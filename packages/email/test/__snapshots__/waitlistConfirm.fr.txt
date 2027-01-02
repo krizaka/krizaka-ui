@@ -13,7 +13,7 @@ Confirmer mon adresse https://www.example.com/api/waitlist/confirm?t=example
 
 Le lien est valable 48 heures.
 
-Si ce n’était pas vous, ignorez ce courriel : sans ce clic, votre adresse n’est pas gardée, et nous ne vous écrirons plus.
+Si ce n’était pas vous, ignorez ce courriel : sans ce clic, votre adresse n’est pas ajoutée à la liste d’attente, et vous ne recevrez pas d’invitation.
 
 ----------------------------------------
 

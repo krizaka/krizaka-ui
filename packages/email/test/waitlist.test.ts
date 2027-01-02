@@ -8,7 +8,7 @@ const products = BRAND_IDS.filter((id) => id !== "krizaka");
 describe.each(products)("waitlistConfirm of %s", (brand) => {
   const name = BRAND_NAMES[brand];
 
-  it("names the product, the 48 hours and that no address is kept without the click, in French and English", async () => {
+  it("names the product, the 48 hours and that no address joins the list without the click, in French and English", async () => {
     const fr = await renderEmail("waitlistConfirm", { brand, confirmUrl }, { locale: "fr" });
     const en = await renderEmail("waitlistConfirm", { brand, confirmUrl }, { locale: "en" });
     expect(fr.subject).toBe(`${name} : confirmez votre adresse`);
@@ -17,8 +17,8 @@ describe.each(products)("waitlistConfirm of %s", (brand) => {
     expect(en.text).toContain(`an invitation when ${name} opens`);
     expect(fr.text).toContain("Le lien est valable 48 heures.");
     expect(en.text).toContain("The link is valid for 48 hours.");
-    expect(fr.text).toContain("sans ce clic, votre adresse n’est pas gardée");
-    expect(en.text).toContain("without this click, your address is not kept");
+    expect(fr.text).toContain("sans ce clic, votre adresse n’est pas ajoutée à la liste d’attente");
+    expect(en.text).toContain("without this click, your address is not added to the waiting list");
     for (const email of [fr, en]) {
       expect(email.category).toBe("transactional");
       expect(email.text).toContain(confirmUrl);

@@ -13,7 +13,7 @@ Confirm my address https://www.example.com/api/waitlist/confirm?t=example
 
 The link is valid for 48 hours.
 
-If it wasn't you, ignore this email: without this click, your address is not kept, and we won't write to you again.
+If it wasn't you, ignore this email: without this click, your address is not added to the waiting list, and you won't receive an invitation.
 
 ----------------------------------------
 

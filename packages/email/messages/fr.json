@@ -185,7 +185,7 @@
     "body": "Quelqu’un, sans doute vous, a demandé à recevoir une invitation quand {brand} ouvrira. Confirmez que cette adresse est bien la vôtre.",
     "button": "Confirmer mon adresse",
     "expiry": "Le lien est valable {hours} heures.",
-    "ignore": "Si ce n’était pas vous, ignorez ce courriel : sans ce clic, votre adresse n’est pas gardée, et nous ne vous écrirons plus.",
+    "ignore": "Si ce n’était pas vous, ignorez ce courriel : sans ce clic, votre adresse n’est pas ajoutée à la liste d’attente, et vous ne recevrez pas d’invitation.",
     "why": "Vous recevez ce courriel parce que cette adresse a été saisie dans le formulaire de la liste d’attente de {brand}."
   },
   "verificationCode": {
