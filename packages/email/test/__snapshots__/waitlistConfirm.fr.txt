@@ -1,0 +1,28 @@
+Krizaka : confirmez votre adresse
+
+Krizaka
+
+
+CONFIRMEZ VOTRE ADRESSE
+
+Bonjour,
+
+Quelqu’un, sans doute vous, a demandé à recevoir une invitation quand Krizaka ouvrira. Confirmez que cette adresse est bien la vôtre.
+
+Confirmer mon adresse https://www.example.com/api/waitlist/confirm?t=example
+
+Le lien est valable 48 heures.
+
+Si ce n’était pas vous, ignorez ce courriel : sans ce clic, votre adresse n’est pas ajoutée à la liste d’attente, et vous ne recevrez pas d’invitation.
+
+----------------------------------------
+
+Oussama
+
+Fondateur, Krizaka
+
+Vous recevez ce courriel parce que cette adresse a été saisie dans le formulaire de la liste d’attente de Krizaka.
+
+Confidentialité https://www.krizaka.com/fr/privacy · Contact https://www.krizaka.com/fr/contact
+
+Envoyé par Technologies Krizaka Inc., Montréal (Québec), Canada.

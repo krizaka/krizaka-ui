@@ -5,6 +5,7 @@ import { notification, verificationCode } from "./generic";
 import { signupInvitation } from "./invitations";
 import { newPost, newsletterConfirm, newsletterUnsubscribed, newsletterWelcome } from "./newsletter";
 import { shareLink } from "./sharing";
+import { waitlistConfirm } from "./waitlist";
 
 /** Every template of Krizaka's emails, by id. */
 export const templates = {
@@ -24,6 +25,7 @@ export const templates = {
   shareLink,
   bookingReceipt,
   signupInvitation,
+  waitlistConfirm,
   verificationCode,
   notification,
 } as const;

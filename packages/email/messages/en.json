@@ -178,6 +178,16 @@
     "ignore": "If you did not expect this, ignore it: no account is created without this link.",
     "why": "You receive this email because {brand} invited this address to create an account."
   },
+  "waitlistConfirm": {
+    "subject": "{brand}: confirm your address",
+    "preheader": "One click to confirm. The link is valid for {hours} hours.",
+    "heading": "Confirm your address",
+    "body": "Someone, probably you, asked to receive an invitation when {brand} opens. Confirm that this address is yours.",
+    "button": "Confirm my address",
+    "expiry": "The link is valid for {hours} hours.",
+    "ignore": "If it wasn't you, ignore this email: without this click, your address is not added to the waiting list, and you won't receive an invitation.",
+    "why": "You receive this email because this address was entered in the waiting list form of {brand}."
+  },
   "verificationCode": {
     "subject": "{code} is your {brand} code",
     "preheader": "Your code is valid for {duration}.",
