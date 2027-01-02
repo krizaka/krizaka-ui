@@ -1,5 +1,11 @@
 # @krizaka/email
 
+## 1.3.0
+
+### Minor Changes
+
+- [#1263](https://github.com/krizaka/krizaka-ui/pull/1263) [`19f3efd`](https://github.com/krizaka/krizaka-ui/commit/19f3efd22fe79d33ea7fbd03a667f18e69adf3d5) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - `waitlistConfirm`: the « confirm your address » email of a product's waiting list, in the product's name (`brand`), in French and English. It shares its body with `newsletterConfirm`, whose output does not change.
+
 ## 1.2.3
 
 ### Patch Changes
