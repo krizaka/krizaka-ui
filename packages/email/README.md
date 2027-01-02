@@ -27,6 +27,7 @@ Only rendering, without sending: `const { subject, html, text, headers } = await
 | `contactAutoreply` | transactional | krizaka.com contact form: « we received it », the visitor's message echoed |
 | `contactNotification` | internal | the team's notification: every field, a reply button |
 | `signInLink`, `commentReply`, `accountDeletion`, `dataExport`, `signupInvitation`, `confirmEmail`, `passwordReset`, `emailChange` | transactional | accounts |
+| `waitlistConfirm` | transactional | a product’s waiting list: confirm the address the invitation will go to; the product is the `brand` |
 | `verificationCode` | transactional | a one-time code (exactly 6 digits, `ttlMinutes` 1–60, optional one-line `purpose`) in the `Code` block, and « ignore it if you didn’t ask » |
 | `notification` | transactional | generic: `title` (the subject), `line`, and optionally `actionLabel` + https-only `actionUrl`; the caller’s words, escaped |
 

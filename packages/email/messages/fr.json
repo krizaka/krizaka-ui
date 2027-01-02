@@ -178,6 +178,16 @@
     "ignore": "Si vous n’attendiez pas ce message, ignorez-le : aucun compte n’est créé sans ce lien.",
     "why": "Vous recevez ce courriel parce que {brand} a invité cette adresse à créer un compte."
   },
+  "waitlistConfirm": {
+    "subject": "{brand} : confirmez votre adresse",
+    "preheader": "Un clic pour confirmer. Le lien est valable {hours} heures.",
+    "heading": "Confirmez votre adresse",
+    "body": "Quelqu’un, sans doute vous, a demandé à recevoir une invitation quand {brand} ouvrira. Confirmez que cette adresse est bien la vôtre.",
+    "button": "Confirmer mon adresse",
+    "expiry": "Le lien est valable {hours} heures.",
+    "ignore": "Si ce n’était pas vous, ignorez ce courriel : sans ce clic, votre adresse n’est pas gardée, et nous ne vous écrirons plus.",
+    "why": "Vous recevez ce courriel parce que cette adresse a été saisie dans le formulaire de la liste d’attente de {brand}."
+  },
   "verificationCode": {
     "subject": "{code} est votre code {brand}",
     "preheader": "Votre code est valable {duration}.",

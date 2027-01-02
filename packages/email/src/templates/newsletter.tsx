@@ -4,35 +4,16 @@ import { Button, FallbackLink, Heading, PostPreview, Signature, Text } from "../
 import { useEmail } from "../context";
 import { baseSchema, httpsUrl, line } from "../schema";
 import { defineTemplate } from "../template";
-
-const hours = z.number().int().min(1).max(168).default(48);
+import { ConfirmLink, confirmLinkSchema } from "./confirm-link";
 
 /** The double opt-in: one button, the link small underneath, nothing recorded until it is clicked. */
 export const newsletterConfirm = defineTemplate({
   category: "transactional",
-  schema: baseSchema.extend({ confirmUrl: httpsUrl, hours }),
+  schema: confirmLinkSchema,
   subject: (_p, t) => t("newsletterConfirm.subject"),
   preheader: (p, t) => t("newsletterConfirm.preheader", { hours: p.hours }),
   why: (_p, t) => t("newsletterConfirm.why"),
-  Body: (p) => {
-    const { t } = useEmail();
-    return (
-      <>
-        <Heading>{t("newsletterConfirm.heading")}</Heading>
-        <Text>{t("common.hello")}</Text>
-        <Text>{t("newsletterConfirm.body")}</Text>
-        <Button href={p.confirmUrl}>{t("newsletterConfirm.button")}</Button>
-        <Text muted small>
-          {t("newsletterConfirm.expiry", { hours: p.hours })}
-        </Text>
-        <FallbackLink href={p.confirmUrl} />
-        <Text muted small>
-          {t("newsletterConfirm.ignore")}
-        </Text>
-        <Signature />
-      </>
-    );
-  },
+  Body: (p) => <ConfirmLink id="newsletterConfirm" confirmUrl={p.confirmUrl} hours={p.hours} />,
   example: { confirmUrl: "https://blog.krizaka.com/api/newsletter/confirm?t=eyJleGFtcGxlIjoidG9rZW4ifQ.c2lnbmF0dXJl" },
 });
 
