@@ -1,5 +1,20 @@
 # @krizaka/ui
 
+## 5.20.0
+
+### Minor Changes
+
+- [#1261](https://github.com/krizaka/krizaka-ui/pull/1261) [`4895bd9`](https://github.com/krizaka/krizaka-ui/commit/4895bd9dc06375f4da2636fd4e4059754dfab853) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - The trials of agents.krizaka.com take their night dress (« heure bleue »). `beta/journey-scene` is a night scene: `change` is `{ title, promise }`, `marks` names the three marks and the two stamps, `sheet` shows the ticket beside the picture, the words come out of the one who says them, and each step is sent as a `kz:journey-step` event; `JourneyReading` and the `pointers` prop are removed. `beta/gate-lane` with a `backdrop` is a night picture, takes a `keeper` above a gate and `where` / `says` on a case, and sends a `kz:lane-case` event. `beta/decision-card`, `beta/answer-board` and the `PlaceMap` of `beta/plain-figures` are night panels. New trials: `beta/ticket-sheet`, `beta/departures-board`, `beta/check-table`, `beta/cast-card` (`CastCard`, `RoleCards` and the `Lantern` drawing), `beta/exchange-line`.
+
+- [#1260](https://github.com/krizaka/krizaka-ui/pull/1260) [`28a8f1c`](https://github.com/krizaka/krizaka-ui/commit/28a8f1c590f24ef6be53cb9e29b804b95feedc00) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - A site that says `data-reading="site"` on `<html>` writes nothing under 14 px: the small sizes of the blocks and of the storytelling kit, the small type roles and the small utilities rise to it. A drawing (an avatar's initials, a map pin, a diagram that shrinks) and the shell of an app keep theirs. A page that does not say it keeps its sizes.
+
+### Patch Changes
+
+- [#1258](https://github.com/krizaka/krizaka-ui/pull/1258) [`3de8d9d`](https://github.com/krizaka/krizaka-ui/commit/3de8d9da551f621552a013cf863fa54f9be74799) Thanks [@krizaka-agents](https://github.com/apps/krizaka-agents)! - `Dropzone` and the form's `FileUpload` keep a file the person chose before the page was ready (a slow phone or connection). It goes through the same size and type rules as any other, once. Before, the file was forgotten and the form said that none was given.
+- Updated dependencies []:
+  - @krizaka/tailwind@5.20.0
+  - @krizaka/tokens@5.20.0
+
 ## 5.19.0
 
 ### Minor Changes
